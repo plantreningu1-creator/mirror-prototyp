@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:na-zywo:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demonstrator: trening na żywo z pasa tętna (gamer-024)</title>
+<style>
+:root{--bg:#10151c;--pan:#1a222d;--pan2:#222c3a;--tx:#e8edf3;--mu:#9fb0c2;--ak:#59c2a0;--wa:#f0b24a;--er:#ef7b7b;--ln:#2f3b4b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#070a0e;color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:360px;margin:0 auto;min-height:100vh;background:var(--bg);padding:12px 12px 40px}
+h1{font-size:19px;margin:4px 0 2px}
+h2{font-size:15px;margin:0 0 8px;color:var(--ak);letter-spacing:.02em}
+.sub{color:var(--mu);font-size:13px;margin:0 0 10px}
+.k{background:var(--pan);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:0 0 12px}
+.bdg{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#3a2f12;color:var(--wa);border:1px solid #6b5420;margin-left:4px;vertical-align:middle}
+.bdg.ok{background:#12352b;color:var(--ak);border-color:#1f6a53}
+.bdg.er{background:#3a1a1a;color:var(--er);border-color:#7a3030}
+button,.btn,select,input{font:inherit;color:var(--tx)}
+button,.btn{min-height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--pan2);padding:8px 12px;cursor:pointer;text-align:center}
+button.gl{background:var(--ak);color:#07211a;border-color:var(--ak);font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #8fd6ff;outline-offset:2px}
+.rz{display:flex;gap:8px;flex-wrap:wrap}.rz>*{flex:1 1 100px}
+input,select{min-height:44px;width:100%;border-radius:10px;border:1px solid var(--ln);background:#0e141b;padding:6px 10px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+.tr{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.tr:last-child{border-bottom:0}.tr span:first-child{color:var(--mu)}
+.tr b{text-align:right}
+.ost{margin:6px 0 0;padding:8px 10px;border-radius:8px;background:#2b2412;border-left:3px solid var(--wa);font-size:13px}
+.ost b{color:var(--wa)}
+.bl{margin:6px 0 0;padding:8px 10px;border-radius:8px;background:#2f1a1a;border-left:3px solid var(--er);font-size:13px}
+.inf{margin:6px 0 0;padding:8px 10px;border-radius:8px;background:var(--pan2);border-left:3px solid var(--ak);font-size:13px}
+.dec{font-size:17px;font-weight:700;margin:2px 0 4px}
+.hr{display:flex;align-items:baseline;gap:8px;margin:4px 0}
+.hr .v{font-size:56px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.hr .u{color:var(--mu);font-size:14px}
+.hr.br .v{color:var(--mu)}
+.st{font-size:14px;font-weight:700;margin:2px 0 6px}
+.st.ok{color:var(--ak)}.st.wa{color:var(--wa)}.st.er{color:var(--er)}
+.dwa{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0}
+.dwa div{background:var(--pan2);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--mu)}
+.dwa b{display:block;font-size:18px;color:var(--tx);font-variant-numeric:tabular-nums}
+.pk{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;font-size:14px;align-items:baseline}
+.pk .h{color:var(--mu);font-size:12px}.pk .n{text-align:right;font-variant-numeric:tabular-nums}
+.pk .wy{color:var(--ak);font-weight:700}.pk .zl{color:var(--er);text-decoration:line-through}
+.spark{width:100%;height:56px;display:block;margin:6px 0 2px;background:#0e141b;border-radius:8px}
+.zn{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;font-size:13px;align-items:center}
+.zn i{display:block;height:8px;border-radius:4px;background:var(--ak)}
+details{margin:0 0 8px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--tx)}
+.ust{border:1px dashed #6b5420;border-radius:10px;padding:8px 10px;margin:8px 0}
+.ust .nz{font-size:12px;color:var(--wa);font-weight:700}
+.lst{display:grid;gap:6px}
+.mu{color:var(--mu)}.sm{font-size:12px}
+.sep{height:8px}
+</style>
+</head>
+<body>
+<div id="app">
+<h1>Trening na żywo <span class="bdg">DEMONSTRATOR</span></h1>
+<p class="sub">Gamer + Connect (gamer-024). Działa offline. Tętno z <b>symulowanego</b> pasa: strumienie syntetyczne odtwarzane w czasie. Parser pakietów i agregator sesji to <b>niezmieniony</b> kod Connect (connect-020, ROBOCZE, jeszcze niezatwierdzony), deduplikacja jak w gamer-023.</p>
+
+<div class="k" id="k-pas">
+<h2>1. Pas tętna</h2>
+<label for="strumien">Strumień symulowanego pasa</label>
+<select id="strumien"></select>
+<div id="strumien-opis" class="sm mu" style="margin-top:4px"></div>
+<div class="sep"></div>
+<button id="polacz" style="width:100%" aria-expanded="false" aria-controls="polacz-opis">Połącz pas tętna</button>
+<div id="polacz-opis" class="inf" hidden>
+<b>Tu nie ma prawdziwego łączenia.</b> W pełnej aplikacji ten przycisk (po dotknięciu przez gracza, bo tego wymaga Web Bluetooth) otworzy wybór urządzenia z usługą tętna (0x180D) i zacznie odbierać pakiety 0x2A37. Każdy pakiet trafi do tego samego parsera i agregatora, które widzisz tutaj. Web Bluetooth działa w Chrome i Edge (HTTPS), nie ma go w Safari na iPhonie. Zegarki zwykle nie nadają tętna tą drogą, pierwszym odbiornikiem są pasy piersiowe i opaski BLE. Identyfikator urządzenia nie byłby zapisywany ani wysyłany. <span class="bdg">NIE W DEMO</span>
+</div>
+</div>
+
+<div class="k" id="k-zywo">
+<h2>2. Trening na żywo</h2>
+<div class="rz"><button id="start" class="gl">Start</button><button id="pauza" disabled>Pauza</button><button id="koniec" disabled>Zakończ</button></div>
+<label for="tempo">Tempo odtwarzania</label>
+<select id="tempo"><option value="1">1× (czas rzeczywisty)</option><option value="5" selected>5×</option><option value="10">10×</option></select>
+<div class="sep"></div>
+<div id="zywo" aria-live="polite"></div>
+</div>
+
+<div class="k" id="k-podsum"><h2>3. Podsumowanie</h2><div id="podsum" aria-live="polite"><p class="mu">Pojawi się po zakończeniu treningu.</p></div></div>
+
+<div class="k" id="k-wpisy">
+<h2>4. „Doszła dziś inna aktywność?”</h2>
+<p class="sub">Przekazanie sesji do deduplikacji jak w gamer-023. Dodaj wpis ręczny, żeby zobaczyć, jak sesja z pasa łączy się z wpisem.</p>
+<div id="wpisy-lista" class="lst"></div>
+<div class="rz" id="wpis-skroty"></div>
+</div>
+
+<div class="k" id="k-dedup"><h2>5. Decyzja: scal, pomiń czy zapytaj</h2><div id="dedup"><p class="mu">Czeka na zakończony trening.</p></div></div>
+
+<div class="k" id="k-punkty"><h2>6. Punkty Kondycji dziś</h2><div id="punkty"><p class="mu">Czeka na zakończony trening.</p></div>
+<div class="rz" style="margin-top:10px"><button id="zatwierdz" class="gl" disabled>Dodaj do dnia</button><button id="reset">Zacznij dzień od nowa</button></div>
+<p class="sm mu" id="zatw-info"></p></div>
+
+<div class="k" id="k-ust"><h2>Ustawienia robocze <span class="bdg">ROBOCZE</span></h2>
+<p class="sub">Parametry connect-020 czekają na decyzję Dawida. Tu można je tylko obejrzeć.</p>
+<div id="ustawienia"></div></div>
+
+<p class="sm mu">Bez zmian w głównym prototypie. Nic nie jest wysyłane ani zapisywane poza tą kartą.</p>
+</div>
+
+<!-- ==== kod Connect dołączony BEZ ZMIAN (generuje gamer/budowa-demo-na-zywo.js) ==== -->
+<script type="text/plain" id="src-tetno" data-zrodlo="connect-020/connect/ble/tetno.js">'use strict';
+/*
+ * connect/ble/tetno.js (connect-020)
+ * 1) parsujHrm(bajty): parser charakterystyki Bluetooth „Heart Rate Measurement” (0x2A37, GATT, Bluetooth SIG).
+ * 2) sesjaZProbek(probki, opcje): agregator sesji na żywo -> obiekt jak z parserów plików (connect-011/015),
+ *    który przyjmuje dedup()/dedupWpis() z connect/dedup/dedup.js (connect-015).
+ * Czyste funkcje: bez Bluetooth, plików i sieci, bez dostępu do prototypu. Prototypu nie zmienia.
+ *
+ * Układ pomiaru (little endian):
+ *   bajt 0 = flagi: bit0 format tętna (0 = uint8, 1 = uint16); bity1-2 kontakt czujnika
+ *     (0,1 = funkcja nieobsługiwana; 2 = obsługiwana, brak kontaktu; 3 = obsługiwana, jest kontakt);
+ *     bit3 pole „energia” (uint16, kJ) obecne; bit4 odstępy RR (uint16, jednostka 1/1024 s, jeden lub wiele
+ *     do końca pakietu) obecne; bity5-7 zarezerwowane.
+ *   dalej: tętno (1 lub 2 B), [energia 2 B], [RR 2 B każdy].
+ *
+ * Wartości nierealne (decyzja robocza, do zatwierdzenia): tętno poza HR_MIN..HR_MAX odrzucane (próbka
+ * pomijana, nie zerowana); RR poza RR_MIN..RR_MAX ms odrzucane pojedynczo (nie psują próbki).
+ * Strefy tętna: wyłącznie z opcje.strefa = zjZone z prototypu (albo funkcja z engine-001). Bez niej strefy = BRAK
+ * (strefySek: null + ostrzeżenie 'brak_stref_tetna'); nie definiujemy tu własnych progów.
+ */
+
+const STALE = {
+  HR_MIN: 30, HR_MAX: 240,          // fizjologiczny zakres próbki (puls spoczynkowy bywa < 60; dedup sam ignoruje srHR poza 60..220)
+  RR_MIN: 250, RR_MAX: 2000,        // ms (30..240 uderzeń/min)
+  MAX_PRZERWA_S: 10,                // przerwa między próbkami dłuższa = brak sygnału, czas nie liczony
+  MIN_SESJA_S: 60                   // krótsza sesja nie jest zapisem treningu
+};
+
+function parsujHrm(bajty) {
+  const b = bajty instanceof Uint8Array ? bajty : (Array.isArray(bajty) ? Uint8Array.from(bajty) : null);
+  if (!b) return { ok: false, kod: 'zly_typ', komunikat: 'Oczekiwano tablicy bajtów.' };
+  if (b.length < 2) return { ok: false, kod: 'za_krotki', komunikat: 'Pakiet krótszy niż 2 bajty.' };
+  const f = b[0];
+  const f16 = (f & 1) === 1, kk = (f >> 1) & 3, maE = (f & 8) !== 0, maRR = (f & 16) !== 0;
+  let i = 1;
+  if (b.length < (f16 ? 3 : 2)) return { ok: false, kod: 'ucieto', komunikat: 'Pakiet ucięty w polu tętna.' };
+  let hr = b[i]; i += 1;
+  if (f16) { hr |= b[i] << 8; i += 1; }
+  let energiaKj = null;
+  if (maE) {
+    if (b.length < i + 2) return { ok: false, kod: 'ucieto', komunikat: 'Pakiet ucięty w polu energii.' };
+    energiaKj = b[i] | (b[i + 1] << 8); i += 2;
+  }
+  const rr = [], rrOdrzucone = [];
+  if (maRR) {
+    if ((b.length - i) % 2 !== 0) return { ok: false, kod: 'ucieto', komunikat: 'Nieparzysta liczba bajtów w polu RR.' };
+    for (; i + 1 < b.length; i += 2) {
+      const ms = Math.round(((b[i] | (b[i + 1] << 8)) / 1024) * 1000);
+      (ms >= STALE.RR_MIN && ms <= STALE.RR_MAX ? rr : rrOdrzucone).push(ms);
+    }
+  }
+  const kontaktObslugiwany = kk >= 2;
+  return {
+    ok: true,
+    format: f16 ? 16 : 8,
+    tetno: hr,
+    tetnoRealne: hr >= STALE.HR_MIN && hr <= STALE.HR_MAX,
+    kontaktObslugiwany,
+    kontakt: kontaktObslugiwany ? kk === 3 : null,    // true / false / null = czujnik tego nie zgłasza
+    energiaKj,
+    rr, rrOdrzucone
+  };
+}
+
+const hexNaBajty = h => Uint8Array.from((String(h).replace(/\s+/g, '').match(/../g) || []).map(x => parseInt(x, 16)));
+
+function iso(ms, offMin) {
+  if (!offMin) return new Date(ms).toISOString().slice(0, 19) + 'Z';
+  const a = Math.abs(offMin), s = (offMin < 0 ? '-' : '+') + String(Math.floor(a / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0');
+  return new Date(ms + offMin * 60000).toISOString().slice(0, 19) + s;
+}
+
+/*
+ * probki: [{ t: ms (zegar telefonu, UTC), bajty: Uint8Array|Array  albo  hex: 'string' }]
+ * opcje:  { strefa?: h=>1..6 (zjZone), strefaOffsetMin?: number (strefa lokalna telefonu, np. 60),
+ *           rodzaj?: 'bieg'|'rower'|..., maxPrzerwaS?, minSekund? }
+ * wynik (ok) = pola jak z parsera TCX: { ok:true, zrodlo:'ble', start, strefa, czasMin, dystansM:null, kcal:null,
+ *   srHR, maxHR, rodzaj, ostrzezenia:[{kod,...}] } + dodatki: czasAktywnySek, strefySek, przerwy, probek, odrzucone.
+ */
+function sesjaZProbek(probki, opcje) {
+  opcje = opcje || {};
+  const maxPrz = (opcje.maxPrzerwaS || STALE.MAX_PRZERWA_S) * 1000;
+  const minSek = opcje.minSekund !== undefined ? opcje.minSekund : STALE.MIN_SESJA_S;
+  const ostrz = [];
+  const odrz = { zlyPakiet: 0, nierealne: 0, brakKontaktu: 0, czasWstecz: 0 };
+  const ok = [];                                        // { t, hr }
+  let ostT = -Infinity;
+  (probki || []).forEach(p => {
+    if (!p || !isFinite(p.t)) { odrz.zlyPakiet++; return; }
+    const r = parsujHrm(p.bajty !== undefined ? p.bajty : hexNaBajty(p.hex));
+    if (!r.ok) { odrz.zlyPakiet++; return; }
+    if (p.t <= ostT) { odrz.czasWstecz++; return; }       // zegar cofnięty lub duplikat powiadomienia
+    ostT = p.t;
+    if (r.kontaktObslugiwany && r.kontakt === false) { odrz.brakKontaktu++; ok.push({ t: p.t, hr: null }); return; }
+    if (!r.tetnoRealne) { odrz.nierealne++; ok.push({ t: p.t, hr: null }); return; }
+    ok.push({ t: p.t, hr: r.tetno });
+  });
+  const dobre = ok.filter(x => x.hr !== null);
+  if (!dobre.length) return { ok: false, kod: 'brak_probek', komunikat: 'Brak poprawnych próbek tętna.', odrzucone: odrz };
+
+  // czas: próbka „trzyma” wartość do następnej; przerwa > maxPrz albo próbka bez tętna = bez sygnału, nie liczymy
+  let sek = 0, suma = 0, maxHR = 0, przerwy = 0;
+  const strefySek = opcje.strefa ? [0, 0, 0, 0, 0, 0, 0] : null;
+  for (let i = 0; i < ok.length; i++) {
+    const a = ok[i];
+    const dt = i + 1 < ok.length ? ok[i + 1].t - a.t : 1000;   // ostatnia próbka: 1 s
+    if (a.hr === null) continue;
+    if (a.hr > maxHR) maxHR = a.hr;
+    if (dt > maxPrz) { przerwy++; suma += a.hr * 1; sek += 1; if (strefySek) strefySek[opcje.strefa(a.hr)] += 1; continue; }
+    const s = dt / 1000;
+    sek += s; suma += a.hr * s;
+    if (strefySek) strefySek[opcje.strefa(a.hr)] += s;
+  }
+  if (sek < minSek) return { ok: false, kod: 'za_krotka', komunikat: 'Sesja krótsza niż ' + minSek + ' s.', czasAktywnySek: Math.round(sek), odrzucone: odrz };
+  if (przerwy) ostrz.push({ kod: 'przerwa_sygnalu', ile: przerwy });
+  if (odrz.brakKontaktu) ostrz.push({ kod: 'brak_kontaktu', ile: odrz.brakKontaktu });
+  if (odrz.nierealne) ostrz.push({ kod: 'nierealne_tetno', ile: odrz.nierealne });
+  if (odrz.czasWstecz) ostrz.push({ kod: 'czas_wstecz', ile: odrz.czasWstecz });
+  if (!strefySek) ostrz.push({ kod: 'brak_stref_tetna' });                    // strefy: BRAK, bo nie podano zjZone/engine-001
+  const first = ok[0].t, last = ok[ok.length - 1].t;
+  const okno = (last - first) / 60000 + 1 / 60;                          // czas zegarowy sesji (z przerwami), minuty
+  const off = opcje.strefaOffsetMin || 0;
+  return {
+    ok: true, zrodlo: 'ble',
+    start: iso(first, off), strefa: off ? iso(0, off).slice(19) : 'Z',
+    czasMin: Math.round(okno * 100) / 100,
+    dystansM: null, kcal: null,
+    srHR: Math.round((suma / sek) * 10) / 10, maxHR,
+    rodzaj: opcje.rodzaj || 'inne',
+    ostrzezenia: ostrz,
+    czasAktywnySek: Math.round(sek),
+    strefySek: strefySek ? strefySek.map(x => Math.round(x)) : null,    // indeks = strefa 1..6, [0] nieużywany
+    przerwy, probek: dobre.length, odrzucone: odrz
+  };
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { parsujHrm, sesjaZProbek, hexNaBajty, STALE };
+</script>
+<script type="text/plain" id="src-dedup" data-zrodlo="gamer/demo-import.html#src-dedup (= connect-015/connect/dedup/dedup.js)">'use strict';
+/*
+ * connect/dedup/dedup.js (connect-015)
+ * Łączy wynik parsera TCX (connect/import/tcx.js, connect-011) z regułami z connect-008
+ * (connect/v244-deduplikacja.md) i rozstrzyga, co zrobić z importem względem wpisów ręcznych
+ * „Doszła dziś inna aktywność?” (v2.44): SCAL, POMIŃ, ZAPYTAJ albo policz OSOBNO.
+ * Czysta funkcja: bez plików, sieci i dostępu do prototypu. Prototypu nie zmienia.
+ * Punkty i kcal liczy funkcja z prototypu przekazana w opcje.licz ({ptsH(m,h), kH(m,h)} =
+ * zjPtsH, zjKH); dzięki temu moduł nie powiela wag i tabel (connect-005 L5).
+ *
+ * Wpis ręczny W (jak z xaSave v2.44): { d:'YYYY-MM-DD', t, m, h, p, k, godz? }.
+ *   godz ('HH:MM', początek treningu, czas lokalny) nie istnieje w v2.44; pole opcjonalne
+ *   z wariantu (a) DD-343. Bez niego para może mieć co najwyżej status „kandydat”.
+ *
+ * Wynik dedup(wpisy, imp, opcje) / dedupWpis(W, importy, opcje):
+ *   { akcja:'scal'|'pomin'|'zapytaj'|'osobno'|'blad',
+ *     status:'ten_sam'|'kandydat'|'inny'|'brak'|'ten_sam_plik'|null, powod, pewnosc,
+ *     wpisIdx, impIdx, pozostale:[indeksy wpisów nieparowanych],
+ *     punkty:{wpis,zegarek,bezLaczenia,jesliTenSam,jesliDwa}  (każde {p,k} albo null),
+ *     razem:{p,k}|null  (co liczymy teraz dla PARY wpis↔zapis, bez podwójnego liczenia; gdy brak pary
+ *       (status 'inny' albo 'brak') to sam zapis z zegarka, a wpis ręczny liczy się osobno jak dotąd),
+ *     oczekuje:true przy 'zapytaj' (do odpowiedzi liczymy tylko wpis, import czeka),
+ *     spadek, uzupelnienie, pytanie, ostrzezenia, klucz, stale }
+ * Odpowiedź gracza: opcje.odpowiedz = 'ten_sam' | 'dwa' (nadpisuje też automat „okno”).
+ */
+
+// ---------- stałe robocze (jawne, do zmiany po decyzjach Dawida) ----------
+const STALE = {
+  // spec connect-003 3.2: część wspólna okien >= 50% krótszego zapisu = ten sam trening.
+  // Działa tylko dla wpisu z godziną = wariant (a) DD-343 („o której”).
+  PROG_NAKLADANIA: 0.5,                 // DD-343 (a)
+  // Różnica dni między dniem wpisu a dniem start/end zapisu. 0 = bez tolerancji; 1 = wariant (b) DD-343.
+  DNI_ROZNICY: 0,                       // DD-343 (b); powiązane DD-375 (wpis „wczoraj”)
+  // Tylko etykieta pewności kandydata (silna/słaba), NIE zmienia akcji: oba warianty pytają.
+  TOLERANCJA_MIN: 0.2,                  // DD-343 (b): własna propozycja tolerancji nierozstrzygnięta
+  // 1:1: jeden zapis z zegarka paruje się z jednym wpisem; reszta liczy się osobno.
+  PARUJ: '1:1',                         // connect-008 pyt. 1 (nie DD-343), K9/K16
+  // Klasy źródła przy wyborze zwycięzcy (spec 3.3): zegarek z pomiarem tętna > blok > ręczny.
+  KLASY: { zegarek_tetno: 3, blok: 2, reczny: 1 },   // DD-352 (klasy źródła), DD-308 T-1
+  // Czas bez strefy w pliku: godzina wymaga potwierdzenia, więc automat „okno” → pytanie.
+  BRAK_STREFY_POTWIERDZ: true,          // DD-412
+  // Zaokrąglenie czasu z pliku (sekundy → minuty całkowite jak w xaSave).
+  ZAOKR_MIN: Math.round,                // connect-007 pyt. 3
+  // Zakres tętna akceptowany przez prototyp (zjHok).
+  HR_MIN: 60, HR_MAX: 220
+};
+
+const NAZWY = { spacer: 'Spacer', rower: 'Rower', bieg: 'Bieg', basen: 'Basen', fit: 'Zajęcia fitness', inne: 'Inna aktywność' };
+
+// ---------- czas ----------
+const MIN = 60000, DOBA = 86400000;
+const dzienZ = ms => new Date(ms).toISOString().slice(0, 10);
+const dniMiedzy = (a, b) => Math.round((Date.parse(a + 'T00:00:00Z') - Date.parse(b + 'T00:00:00Z')) / DOBA);
+
+// Przesunięcie czasu lokalnego (minuty): jawny offset z pliku; dla 'Z' i braku strefy strefa telefonu.
+function przesuniecie(imp, opcje) {
+  const m = imp.strefa && /^([+-])(\d{2}):(\d{2})$/.exec(imp.strefa);
+  if (m) return (m[1] === '-' ? -1 : 1) * (+m[2] * 60 + +m[3]);
+  return +(opcje && opcje.strefaTelMin) || 0;
+}
+
+function oknoImportu(imp, opcje) {
+  const s = Date.parse(imp.start) + przesuniecie(imp, opcje) * MIN;
+  return { s, e: s + imp.czasMin * MIN };
+}
+
+function oknoWpisu(w) {
+  const m = w && typeof w.godz === 'string' && /^(\d{2}):(\d{2})$/.exec(w.godz);
+  if (!m || !/^\d{4}-\d{2}-\d{2}$/.test(w.d)) return null;
+  const s = Date.parse(w.d + 'T' + m[1] + ':' + m[2] + ':00Z');   // czas lokalny „naiwny”, jak okno importu
+  return isFinite(s) ? { s, e: s + w.m * MIN } : null;
+}
+
+function nakladanie(a, b) {
+  const wsp = Math.min(a.e, b.e) - Math.max(a.s, b.s);
+  const krotszy = Math.min(a.e - a.s, b.e - b.s);
+  return krotszy > 0 && wsp > 0 ? wsp / krotszy : 0;
+}
+
+const klucz = imp => imp.start + '|' + imp.czasMin + '|' + (imp.dystansM === null || imp.dystansM === undefined ? '' : imp.dystansM);
+const maTetno = imp => imp.srHR !== null && imp.srHR !== undefined && imp.srHR >= STALE.HR_MIN && imp.srHR <= STALE.HR_MAX;
+const minutyImp = imp => Math.max(1, STALE.ZAOKR_MIN(imp.czasMin));
+const maBrakStrefy = imp => (imp.ostrzezenia || []).some(o => o.kod === 'brak_strefy');
+
+function punktyImportu(imp, licz) {
+  if (!maTetno(imp)) return null;                  // bez tętna zegarek nie punktuje (connect-008 K13)
+  const m = minutyImp(imp);
+  return { p: licz.ptsH(m, imp.srHR), k: licz.kH(m, imp.srHR) };
+}
+const suma = (a, b) => ({ p: (a ? a.p : 0) + (b ? b.p : 0), k: (a ? a.k : 0) + (b ? b.k : 0) });
+
+// ---------- ocena pary wpis ↔ import ----------
+function ocenPare(w, imp, opcje) {
+  const oi = oknoImportu(imp, opcje);
+  const dS = dzienZ(oi.s), dE = dzienZ(Math.max(oi.s, oi.e - 1));
+  const roznica = Math.min(Math.abs(dniMiedzy(w.d, dS)), Math.abs(dniMiedzy(w.d, dE)));
+  if (roznica > STALE.DNI_ROZNICY) return { status: 'inny', powod: 'dzien' };
+  const ow = oknoWpisu(w);
+  if (ow) {
+    const n = nakladanie(ow, oi);
+    if (n < STALE.PROG_NAKLADANIA) return { status: 'inny', powod: 'okno', nakladanie: n };
+    if (STALE.BRAK_STREFY_POTWIERDZ && maBrakStrefy(imp)) return { status: 'kandydat', powod: 'brak_strefy', nakladanie: n, pewnosc: 'silna' };
+    return { status: 'ten_sam', powod: 'okno', nakladanie: n };
+  }
+  const mi = minutyImp(imp);
+  const rozn = Math.abs(w.m - mi) / Math.max(w.m, mi);
+  return { status: 'kandydat', powod: 'brak_godziny', pewnosc: rozn <= STALE.TOLERANCJA_MIN ? 'silna' : 'slaba', rozn };
+}
+
+function pytanie(w, imp, pi, jesliTenSam) {
+  const zeg = `${NAZWY[imp.rodzaj] || NAZWY.inne}, ${minutyImp(imp)} min${maTetno(imp) ? ', tętno ' + Math.round(imp.srHR) : ''}` + (pi ? ` (+${pi.p} pkt)` : ' (bez tętna, bez punktów)');
+  return `Masz dziś wpis: ${NAZWY[w.t] || NAZWY.inne}, ${w.m} min (+${w.p} pkt). Zegarek zapisał: ${zeg}. To ten sam trening?` +
+    (jesliTenSam.p < w.p ? ` Jeśli tak, liczymy ${jesliTenSam.p} pkt (wpis: ${w.p}).` : '');
+}
+
+// Buduje wynik dla wybranej pary.
+function wynikPary(w, imp, ocena, opcje, meta) {
+  const pw = { p: w.p, k: w.k };
+  const pi = punktyImportu(imp, opcje.licz);
+  const jesliTenSam = pi ? { p: pi.p, k: pi.k, zwyciezca: 'zegarek' } : { p: pw.p, k: pw.k, zwyciezca: 'wpis' };
+  const jesliDwa = suma(pw, pi);
+  const punkty = { wpis: pw, zegarek: pi, bezLaczenia: jesliDwa, jesliTenSam, jesliDwa };
+  const o = opcje.odpowiedz;
+  let akcja, razem;
+  if (o === 'dwa') akcja = 'osobno';
+  else if (o === 'ten_sam' || ocena.status === 'ten_sam') akcja = 'scal';
+  else akcja = 'zapytaj';
+  if (akcja === 'scal') razem = { p: jesliTenSam.p, k: jesliTenSam.k };
+  else if (akcja === 'osobno') razem = { p: jesliDwa.p, k: jesliDwa.k };
+  else razem = { p: pw.p, k: pw.k };                  // pytanie: import czeka, nic nie liczymy podwójnie
+  const r = Object.assign({
+    akcja, status: ocena.status, powod: o ? 'odpowiedz' : ocena.powod, pewnosc: ocena.pewnosc || null,
+    punkty, razem, oczekuje: akcja === 'zapytaj',
+    spadek: akcja === 'scal' && jesliTenSam.p < pw.p,
+    uzupelnienie: akcja === 'scal' && !pi ? { dystansM: imp.dystansM, kcalPlik: imp.kcal } : null,
+    pytanie: akcja === 'zapytaj' ? pytanie(w, imp, pi, jesliTenSam) : null
+  }, meta);
+  return r;
+}
+
+function baza(imp, opcje) {
+  return { ostrzezenia: (imp.ostrzezenia || []).map(o => o.kod), klucz: klucz(imp), stale: STALE };
+}
+function sprawdz(opcje) {
+  if (!opcje || !opcje.licz || typeof opcje.licz.ptsH !== 'function' || typeof opcje.licz.kH !== 'function')
+    throw new Error('dedup: wymagane opcje.licz = {ptsH(m,h), kH(m,h)} (zjPtsH, zjKH z prototypu)');
+}
+const ranga = o => (o.status === 'ten_sam' ? 0 : 1);
+
+// ---------- 1. przyszedł import ----------
+function dedup(wpisy, imp, opcje) {
+  sprawdz(opcje);
+  if (!imp || imp.ok !== true) return { akcja: 'blad', status: null, kod: imp && imp.kod, komunikat: imp && imp.komunikat, razem: null, punkty: null };
+  const b = baza(imp, opcje);
+  // ten sam plik drugi raz (T13, S3)
+  if ((opcje.zaimportowane || []).indexOf(b.klucz) !== -1) return Object.assign({ akcja: 'pomin', status: 'ten_sam_plik', powod: 'klucz', razem: null, punkty: null }, b);
+  // ten sam trening z innego pliku/źródła (spec 3.2 między dwoma zapisami z zegarka)
+  const oi = oknoImportu(imp, opcje);
+  const prev = opcje.poprzednie || [];
+  for (let i = 0; i < prev.length; i++) {
+    const p = prev[i];
+    if (!p || p.ok !== true) continue;
+    if (klucz(p) === b.klucz) return Object.assign({ akcja: 'pomin', status: 'ten_sam_plik', powod: 'klucz', razem: null, punkty: null }, b);
+    if (nakladanie(oknoImportu(p, opcje), oi) >= STALE.PROG_NAKLADANIA) {
+      const klasaN = maTetno(imp) ? STALE.KLASY.zegarek_tetno : STALE.KLASY.blok, klasaP = maTetno(p) ? STALE.KLASY.zegarek_tetno : STALE.KLASY.blok;
+      const nowyWygrywa = klasaN !== klasaP ? klasaN > klasaP : imp.czasMin > p.czasMin;   // spec 3.3: klasa, potem więcej minut
+      const zw = nowyWygrywa ? imp : p, pz = punktyImportu(zw, opcje.licz);
+      const odp = opcje.odpowiedz === 'dwa';
+      const pn = punktyImportu(imp, opcje.licz), pp = punktyImportu(p, opcje.licz);
+      return Object.assign({ akcja: odp ? 'osobno' : 'scal', status: 'ten_sam', powod: odp ? 'odpowiedz' : 'okno_importow', zrodlo: 'import', impIdx: i,
+        zwyciezca: nowyWygrywa ? 'nowy' : 'poprzedni', punkty: { zegarek: pn, poprzedni: pp, bezLaczenia: suma(pn, pp) },
+        razem: odp ? suma(pn, pp) : (pz ? { p: pz.p, k: pz.k } : null), oczekuje: false }, b);
+    }
+  }
+  // wpisy ręczne
+  const ocenione = [];
+  (wpisy || []).forEach((w, i) => { if (w) { const o = ocenPare(w, imp, opcje); if (o.status !== 'inny') ocenione.push({ i, w, o }); } });
+  if (!ocenione.length) {
+    const pi = punktyImportu(imp, opcje.licz);
+    return Object.assign({ akcja: 'osobno', status: (wpisy || []).length ? 'inny' : 'brak', powod: 'brak_pary', wpisIdx: null, pozostale: [], punkty: { zegarek: pi, wpis: null },
+      razem: pi ? { p: pi.p, k: pi.k } : null, oczekuje: false, bezPunktow: !pi }, b);
+  }
+  const mi = minutyImp(imp);
+  ocenione.sort((x, y) => ranga(x.o) - ranga(y.o) || Math.abs(x.w.m - mi) - Math.abs(y.w.m - mi) || x.i - y.i);
+  const naj = ocenione[0];
+  const pozostale = (wpisy || []).map((w, i) => i).filter(i => i !== naj.i && wpisy[i]);   // 1:1 (connect-008 pyt. 1)
+  return Object.assign(wynikPary(naj.w, imp, naj.o, opcje, { wpisIdx: naj.i, pozostale }), b);
+}
+
+// ---------- 2. gracz dopisuje wpis, a zapis z zegarka już jest (S1) ----------
+function dedupWpis(w, importy, opcje) {
+  sprawdz(opcje);
+  const ocenione = [];
+  (importy || []).forEach((imp, i) => { if (imp && imp.ok === true) { const o = ocenPare(w, imp, opcje); if (o.status !== 'inny') ocenione.push({ i, imp, o }); } });
+  if (!ocenione.length) return { akcja: 'osobno', status: (importy || []).length ? 'inny' : 'brak', powod: 'brak_pary', impIdx: null, razem: { p: w.p, k: w.k }, oczekuje: false, punkty: { wpis: { p: w.p, k: w.k } } };
+  ocenione.sort((x, y) => ranga(x.o) - ranga(y.o) || Math.abs(w.m - minutyImp(x.imp)) - Math.abs(w.m - minutyImp(y.imp)) || x.i - y.i);
+  const naj = ocenione[0];
+  return Object.assign(wynikPary(w, naj.imp, naj.o, opcje, { wpisIdx: null, impIdx: naj.i, pozostale: [] }), baza(naj.imp, opcje));
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { dedup, dedupWpis, kluczImportu: klucz, STALE, NAZWY };
+</script>
+<script type="text/plain" id="src-proto" data-zrodlo="prototyp v2.44.1-g21 (wycinki)">// STUBY demonstratora (dane testowe, nie użytkownika): jak w gamer-023
+let dzisV="2026-11-03";
+const dzis=()=>dzisV;
+const actRec=()=>{};
+const hrMax=()=>190;
+const S={w:70,hrr:60,ltHR:0,xaL:[]};
+// WYCINKI z prototypu v2.44.1-g21 (bez zmian)
+const atHR=()=>{if(+S.ltHR>80)return +S.ltHR+8;const m=hrMax(),r=+S.hrr||0;return r>30&&r<m?(m-r)*.85+r:m*.85};
+const ZP=[null,[.75,.81],[.81,.86],[.86,.91],[.91,1.005],[1.005,1.05],[1.06,null]];
+const ZW=[0,1,1.5,2.85,4.6,7,11.5];
+const medOff=m=>m==='rower'?8:0;
+const zLo=(z,m)=>Math.round(atHR()*ZP[z][0])-medOff(m);
+const zLoad=(m,a,b)=>{let s=0;for(let z=a;z<=b;z++)s+=ZW[z];return m*s/(b-a+1)};
+const r10=x=>Math.round(x/10)*10;
+const ZJI={easy:[1,2,3.5],mid:[2,3,5],hard:[3,4,6.5]};
+const zjPts=(m,i)=>Math.round(zLoad(m,ZJI[i][0],ZJI[i][1]));
+const zjKcal=(m,i)=>r10(ZJI[i][2]*(+S.w||70)*m/60);const zjHok=h=>+h>=60&&+h<=220;const zjZone=h=>{for(let z=6;z>=1;z--)if(+h>=zLo(z,'bieg'))return z;return 1};const zjPtsH=(m,h)=>Math.round(m*ZW[zjZone(h)]);const zjKH=(m,h)=>r10([0,3.5,3.5,5,6.5,8,9][zjZone(h)]*(+S.w||70)*m/60);
+function xaSave(){
+ const m=Math.round(+S.xaM),h=zjHok(S.xaH)?+S.xaH:0;if(!S.xaT||!(m>0))return;
+ const e={d:dzis(),t:S.xaT,m,h,p:h?zjPtsH(m,h):zjPts(m,'easy'),k:h?zjKH(m,h):zjKcal(m,'easy')};
+ S.xaL=(S.xaL||[]).concat([e]);actRec('inna',{a:e.t,m:e.m,h:e.h||null,i:h?null:'easy'});
+ S.xaO=0;S.xaT=null;S.xaM=null;S.xaH=null;
+}
+// koniec wycinków
+const wpis=(d,t,m,h)=>{dzisV=d;S.xaL=[];S.xaT=t;S.xaM=m;S.xaH=h;xaSave();return S.xaL[0]};
+return {wpis,zjPtsH,zjKH,zjZone,atHR};</script>
+<script type="text/plain" id="src-strumienie" data-zrodlo="connect-020/connect/ble/probki/strumienie.json">{
+  "opis": "Krótkie strumienie syntetyczne: t = ms od początku, hex = pakiet 0x2A37. Czas minSekund obniżony w teście.",
+  "strumienie": [
+    { "id": "rowno", "oczek": "6 próbek co 1 s po 100 bpm (+ ostatnia 1 s) = 6 s, srHR 100, maxHR 100",
+      "probki": [ {"t":0,"hex":"00 64"}, {"t":1000,"hex":"00 64"}, {"t":2000,"hex":"00 64"}, {"t":3000,"hex":"00 64"}, {"t":4000,"hex":"00 64"}, {"t":5000,"hex":"00 64"} ] },
+    { "id": "przerwa", "oczek": "próbki 0..2 s, przerwa 30 s, próbki 32..33 s: odstęp 30 s nie liczony (liczy się 1 s)",
+      "probki": [ {"t":0,"hex":"00 5A"}, {"t":1000,"hex":"00 5A"}, {"t":2000,"hex":"00 5A"}, {"t":32000,"hex":"00 78"}, {"t":33000,"hex":"00 78"} ] },
+    { "id": "brak_kontaktu", "oczek": "środek bez kontaktu: pominięty",
+      "probki": [ {"t":0,"hex":"06 64"}, {"t":1000,"hex":"04 00"}, {"t":2000,"hex":"04 00"}, {"t":3000,"hex":"06 64"} ] }
+  ]
+}
+</script>
+
+<script id="rdzen">
+/* Rdzeń demonstratora: bez DOM i bez zegara. Test (testy/demo-na-zywo.test.js) uruchamia ten blok w vm. */
+function ZywoZaladuj(getSrc, opcje) {
+  'use strict';
+  opcje = opcje || {};
+  const mod = id => { const m = { exports: {} }; new Function('module', 'exports', getSrc(id))(m, m.exports); return m.exports; };
+  const B = mod('tetno'), D = mod('dedup');
+  const P = new Function(getSrc('proto'))();
+  const licz = { ptsH: P.zjPtsH, kH: P.zjKH };
+  const STALE = D.STALE;
+  // strefy tętna: tylko gdy źródło istnieje (zjZone z prototypu); inaczej „czeka na źródło”
+  const strefa = (!opcje.bezStref && typeof P.zjZone === 'function') ? P.zjZone : null;
+  const STRUMIENIE = JSON.parse(getSrc('strumienie')).strumienie;
+  const START_MS = Date.parse('2026-11-03T10:00:00Z');   // zegar telefonu w demo (dane testowe)
+  const ROB = { MIN_SEK: 1 };                              // jak w teście connect-020 (domyślnie 60 s); ROBOCZE
+
+  const lista = () => STRUMIENIE.map(s => ({ id: s.id, oczek: s.oczek, koniecMs: s.probki[s.probki.length - 1].t }));
+  const strumien = id => { const s = STRUMIENIE.find(x => x.id === id); if (!s) throw new Error('brak strumienia ' + id); return s; };
+  const abs = s => s.probki.map(p => ({ t: START_MS + p.t, hex: p.hex }));
+  const widoczne = (id, tMs) => { const s = strumien(id); return abs(s).filter((p, i) => s.probki[i].t <= tMs); };
+  const sesja = (probki, telMin) => B.sesjaZProbek(probki, { strefa: strefa || undefined, strefaOffsetMin: telMin, rodzaj: 'bieg', minSekund: ROB.MIN_SEK });
+
+  // stan ekranu w chwili tMs (ms od początku strumienia)
+  function stan(id, tMs) {
+    const s = strumien(id), w = widoczne(id, tMs);
+    const wyn = { tMs, probek: w.length, strefyZrodlo: !!strefa };
+    if (!w.length) return Object.assign(wyn, { status: 'czeka', tetno: null, srednie: null, max: null, strefaTeraz: null, czasAktywnySek: 0 });
+    const ost = s.probki[w.length - 1], r = B.parsujHrm(B.hexNaBajty(ost.hex));
+    const maxPrz = B.STALE.MAX_PRZERWA_S * 1000;
+    const bezSygnalu = tMs - ost.t > maxPrz;
+    let status = 'ok';
+    if (!r.ok) status = 'zly_pakiet';
+    else if (r.kontaktObslugiwany && r.kontakt === false) status = 'kontakt_utracony';
+    else if (!r.tetnoRealne) status = 'nierealne';
+    if (bezSygnalu) status = 'przerwa';
+    const tetno = status === 'ok' ? r.tetno : null;
+    const ag = B.sesjaZProbek(w, { strefa: strefa || undefined, rodzaj: 'bieg', minSekund: 0 });   // średnia z agregatora Connect
+    return Object.assign(wyn, {
+      status, tetno, bezSygnaluSek: bezSygnalu ? Math.floor((tMs - ost.t) / 1000) : 0,
+      srednie: ag.ok ? ag.srHR : null, max: ag.ok ? ag.maxHR : null, czasAktywnySek: ag.ok ? ag.czasAktywnySek : 0,
+      strefaTeraz: strefa && tetno !== null ? strefa(tetno) : null,
+      wykres: w.map((p, i) => [s.probki[i].t, (() => { const q = B.parsujHrm(B.hexNaBajty(p.hex)); return q.ok && q.tetnoRealne && !(q.kontaktObslugiwany && q.kontakt === false) ? q.tetno : null; })()])
+    });
+  }
+
+  // podsumowanie po zakończeniu = wynik agregatora Connect dla próbek do chwili tMs
+  const podsumowanie = (id, tMs, telMin) => sesja(widoczne(id, tMs), telMin === undefined ? 60 : telMin);
+
+  // ---- przekazanie do deduplikacji (jak gamer-023, jeden zapis) ----
+  const pusty = () => ({ wpisy: [], ledger: [], zaimportowane: [], poprzednie: [], strefaTelMin: 60 });
+  const kopia = x => ({ wpisy: x.wpisy.slice(), ledger: x.ledger.slice(), zaimportowane: x.zaimportowane.slice(), poprzednie: x.poprzednie.slice(), strefaTelMin: x.strefaTelMin });
+  const przetworz = (imp, st, odp) => D.dedup(st.wpisy, imp, { licz, strefaTelMin: st.strefaTelMin, zaimportowane: st.zaimportowane, poprzednie: st.poprzednie, odpowiedz: odp });
+  function dodajWpis(st, w) {
+    const e = Object.assign({}, P.wpis(w.d, w.t, +w.m, w.h ? +w.h : 0));
+    if (!e.t) return null;
+    if (w.godz) e.godz = w.godz;
+    const n = kopia(st); n.wpisy.push(e); return n;
+  }
+  const opisImp = imp => (D.NAZWY[imp.rodzaj] || D.NAZWY.inne) + ', ' + Math.max(1, STALE.ZAOKR_MIN(imp.czasMin)) + ' min';
+  function zatwierdz(st, imp, r) {
+    const s = kopia(st);
+    if (r.akcja === 'pomin' || r.akcja === 'blad' || r.akcja === 'zapytaj') return s;
+    const idx = s.poprzednie.length; s.poprzednie.push(imp);
+    let pk;
+    if (r.akcja === 'scal') {
+      if (r.zrodlo === 'import') s.ledger = s.ledger.filter(l => l.pIdx !== r.impIdx);
+      else if (r.wpisIdx !== null && r.wpisIdx !== undefined) s.wpisy = s.wpisy.filter((w, i) => i !== r.wpisIdx);
+      pk = r.razem || { p: 0, k: 0 };
+    } else pk = (r.punkty && r.punkty.zegarek) || { p: 0, k: 0 };
+    s.ledger.push({ opis: opisImp(imp), p: pk.p, k: pk.k, pIdx: idx });
+    s.zaimportowane.push(r.klucz);
+    return s;
+  }
+  const sumuj = x => ({
+    p: x.ledger.reduce((a, l) => a + l.p, 0) + x.wpisy.reduce((a, w) => a + w.p, 0),
+    k: x.ledger.reduce((a, l) => a + l.k, 0) + x.wpisy.reduce((a, w) => a + w.k, 0)
+  });
+  function punktyZapisu(imp) {
+    if (!imp || imp.ok !== true || imp.srHR === null || imp.srHR === undefined || imp.srHR < STALE.HR_MIN || imp.srHR > STALE.HR_MAX) return { p: 0, k: 0 };
+    const m = Math.max(1, STALE.ZAOKR_MIN(imp.czasMin));
+    return { p: licz.ptsH(m, imp.srHR), k: licz.kH(m, imp.srHR) };
+  }
+  function podsumujDzien(st, imp, r) {
+    const przed = sumuj(st), po = sumuj(zatwierdz(st, imp, r)), z = punktyZapisu(imp);
+    return { przed, po, naiwnie: { p: przed.p + z.p, k: przed.k + z.k }, oczekujace: r.akcja === 'zapytaj' ? 1 : 0 };
+  }
+  function lokalnyStart(imp, st) {
+    const m = imp.strefa && /^([+-])(\d{2}):(\d{2})$/.exec(imp.strefa);
+    const off = m ? (m[1] === '-' ? -1 : 1) * (+m[2] * 60 + +m[3]) : st.strefaTelMin;
+    const iso = new Date(Date.parse(imp.start) + off * 60000).toISOString();
+    return { d: iso.slice(0, 10), godz: iso.slice(11, 16) };
+  }
+  const parametry = () => ({ tetno: B.STALE, minSek: ROB.MIN_SEK, dedup: STALE, strefyZrodlo: !!strefa, profil: { hrMax: 190, masaKg: 70 } });
+
+  return { lista, strumien, widoczne, stan, podsumowanie, pusty, przetworz, dodajWpis, zatwierdz, sumuj, podsumujDzien, lokalnyStart, punktyZapisu, parametry, NAZWY: D.NAZWY, START_MS, B, D, P };
+}
+</script>
+
+<script id="ui">
+(function () {
+  'use strict';
+  const el = document.getElementById.bind(document);
+  const Z = ZywoZaladuj(id => el('src-' + id).textContent);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const n1 = x => (Math.round(x * 10) / 10).toString().replace('.', ',');
+  const wiersz = (a, b) => '<div class="tr"><span>' + a + '</span><b>' + b + '</b></div>';
+  const OPIS_STR = { rowno: 'Równe tętno 100, 6 s', przerwa: 'Przerwa 30 s w środku strumienia', brak_kontaktu: 'Utrata kontaktu pasa ze skórą' };
+  const STATUS = {
+    czeka: ['wa', 'Czekam na pierwszy pakiet z pasa'], ok: ['ok', 'Pas połączony, sygnał dobry'],
+    kontakt_utracony: ['er', 'Utrata kontaktu pasa ze skórą: tętno niepoliczone'], nierealne: ['wa', 'Odczyt nierealny: pominięty'],
+    przerwa: ['er', 'Przerwa w strumieniu: brak pakietów, czas nie jest liczony'], zly_pakiet: ['wa', 'Uszkodzony pakiet: pominięty']
+  };
+  const OSTRZ = { przerwa_sygnalu: 'Przerwa w sygnale', brak_kontaktu: 'Utrata kontaktu', nierealne_tetno: 'Nierealne tętno', czas_wstecz: 'Zegar cofnięty', brak_stref_tetna: 'Strefy: czeka na źródło' };
+  const AKCJA = { scal: 'Scalone: liczymy raz', pomin: 'Pominięte: już wczytane', zapytaj: 'Zapytaj: czy to ten sam trening?', osobno: 'Osobno: dwa różne treningi', blad: 'Nie wczytano' };
+  const POWOD = {
+    okno: 'godziny wpisu i zapisu nakładają się w co najmniej 50%', brak_godziny: 'wpis nie ma godziny, więc nie da się tego rozstrzygnąć samemu',
+    brak_strefy: 'zapis nie ma strefy czasowej, więc godzinę potwierdza użytkownik', dzien: 'inny dzień niż wpis', okno_importow: 'ten sam trening z innego źródła',
+    klucz: 'ta sesja została już dodana', brak_pary: 'brak pasującego wpisu: liczymy sam zapis', odpowiedz: 'według Twojej odpowiedzi'
+  };
+
+  let strId = Z.lista()[0].id, tMs = 0, dziala = false, koniec = false, ost = null;
+  let sesja = null, stanDnia = Z.pusty(), odp, dziennik = '';
+
+  function wykres(w) {
+    if (!w || w.length < 1) return '<svg class="spark" viewBox="0 0 300 56" role="img" aria-label="Przebieg tętna: brak danych"></svg>';
+    const W = 300, H = 56, dane = w.filter(p => p[1] !== null);
+    const tmax = Math.max(1000, Z.lista().find(s => s.id === strId).koniecMs);
+    if (!dane.length) return '<svg class="spark" viewBox="0 0 300 56" role="img" aria-label="Przebieg tętna: brak odczytów"></svg>';
+    const lo = Math.min.apply(null, dane.map(p => p[1])) - 5, hi = Math.max.apply(null, dane.map(p => p[1])) + 5;
+    const x = t => (t / tmax * W).toFixed(1), y = h => (H - (h - lo) / (hi - lo) * H).toFixed(1);
+    const seg = []; let cur = [];
+    w.forEach((p, i) => {
+      if (p[1] === null || (i && p[0] - w[i - 1][0] > Z.parametry().tetno.MAX_PRZERWA_S * 1000)) { if (cur.length) seg.push(cur); cur = []; }
+      if (p[1] !== null) cur.push([x(p[0]), y(p[1])]);
+    });
+    if (cur.length) seg.push(cur);
+    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Przebieg tętna"><g fill="none" stroke="#59c2a0" stroke-width="2">' +
+      seg.map(s => s.length > 1 ? '<polyline points="' + s.map(q => q.join(',')).join(' ') + '"/>' : '<circle r="2" cx="' + s[0][0] + '" cy="' + s[0][1] + '"/>').join('') + '</g></svg>';
+  }
+
+  function renderStrumien() {
+    const s = Z.lista().find(x => x.id === strId);
+    el('strumien-opis').textContent = (OPIS_STR[s.id] || s.id) + ' · ' + Math.round(s.koniecMs / 1000) + ' s';
+  }
+
+  function renderZywo() {
+    const st = Z.stan(strId, tMs), b = el('zywo'), inf = STATUS[st.status];
+    const hr = st.tetno === null ? '–' : st.tetno;
+    let h = '<div class="hr' + (st.tetno === null ? ' br' : '') + '"><span class="v" aria-label="Tętno teraz">' + hr + '</span><span class="u">uderzeń/min</span></div>';
+    h += '<div class="st ' + inf[0] + '" role="status">' + esc(inf[1]) + (st.status === 'przerwa' ? ' (' + st.bezSygnaluSek + ' s)' : '') + '</div>';
+    h += '<div class="dwa"><div>Średnie<b>' + (st.srednie === null ? '–' : n1(st.srednie)) + '</b></div><div>Maks.<b>' + (st.max === null ? '–' : st.max) + '</b></div><div>Czas<b>' + st.czasAktywnySek + ' s</b></div></div>';
+    h += st.strefyZrodlo ? wiersz('Strefa tętna', st.strefaTeraz === null ? '–' : st.strefaTeraz + ' z 6') : '<div class="inf">Strefy: czeka na źródło. Bez progów z prototypu nie podajemy własnych.</div>';
+    h += wykres(st.wykres);
+    h += '<div class="sm mu">Czas strumienia: ' + n1(tMs / 1000) + ' s</div>';
+    b.innerHTML = h;
+  }
+
+  function renderPodsum() {
+    const b = el('podsum');
+    if (!koniec) { b.innerHTML = '<p class="mu">Pojawi się po zakończeniu treningu.</p>'; return; }
+    if (!sesja.ok) { b.innerHTML = '<div class="bl"><b>Sesja nie jest zapisem treningu.</b><br>' + esc(sesja.komunikat) + '</div>'; return; }
+    let h = wiersz('Czas aktywny', sesja.czasAktywnySek + ' s') + wiersz('Czas zegarowy', n1(sesja.czasMin) + ' min') +
+      wiersz('Tętno średnie / maks.', n1(sesja.srHR) + ' / ' + sesja.maxHR) + wiersz('Próbek tętna', sesja.probek) +
+      wiersz('Przerwy w sygnale', sesja.przerwy) + wiersz('Pominięte: brak kontaktu', sesja.odrzucone.brakKontaktu);
+    if (sesja.strefySek) {
+      const mx = Math.max(1, Math.max.apply(null, sesja.strefySek.slice(1)));
+      h += '<div class="sm mu" style="margin-top:8px">Czas w strefach tętna (s)</div><div class="zn">' +
+        [1, 2, 3, 4, 5, 6].map(z => '<span>Z' + z + '</span><i style="width:' + Math.round(sesja.strefySek[z] / mx * 100) + '%"></i><b>' + sesja.strefySek[z] + '</b>').join('') + '</div>';
+    } else h += '<div class="inf">Strefy: czeka na źródło.</div>';
+    sesja.ostrzezenia.forEach(o => { if (o.kod !== 'brak_stref_tetna') h += '<div class="ost"><b>' + esc(OSTRZ[o.kod] || o.kod) + '.</b>' + (o.ile ? ' Ile: ' + o.ile + '.' : '') + '</div>'; });
+    if (!sesja.ostrzezenia.length) h += '<div class="inf">Agregator nie zgłasza ostrzeżeń.</div>';
+    b.innerHTML = h;
+  }
+
+  function renderWpisy() {
+    const l = el('wpisy-lista');
+    l.innerHTML = stanDnia.wpisy.length ? stanDnia.wpisy.map((w, i) => '<div class="inf"><b>' + esc(Z.NAZWY[w.t] || w.t) + ', ' + w.m + ' min</b> · ' + esc(w.d) + (w.godz ? ', ' + esc(w.godz) : ', bez godziny') +
+      '<br>+' + w.p + ' pkt, ' + w.k + ' kcal <button data-usun="' + i + '" style="min-height:44px;float:right;margin-top:-6px" aria-label="Usuń wpis ' + (i + 1) + '">Usuń</button></div>').join('') : '<p class="sm mu">Brak wpisów ręcznych.</p>';
+    el('wpis-skroty').innerHTML = (koniec && sesja && sesja.ok) ? '<button data-skrot="godz">Wpis z godziną (ten sam trening)</button><button data-skrot="bez">Wpis bez godziny</button><button data-skrot="inny">Wpis z innej pory dnia</button>' : '';
+  }
+  function skrot(rodz) {
+    const lok = Z.lokalnyStart(sesja, stanDnia), m = Math.max(1, Math.round(sesja.czasMin));
+    const godz = rodz === 'inny' ? String((+lok.godz.slice(0, 2) + 12) % 24).padStart(2, '0') + ':00' : lok.godz;
+    const n = Z.dodajWpis(stanDnia, { d: lok.d, t: 'bieg', m: m, h: 0, godz: rodz === 'bez' ? '' : godz });
+    if (n) { stanDnia = n; odp = undefined; renderDalej(); }
+  }
+
+  function renderDedup() {
+    const b = el('dedup'), z = el('zatwierdz'); z.disabled = true;
+    if (!koniec || !sesja || !sesja.ok) { b.innerHTML = '<p class="mu">' + (koniec ? 'Brak poprawnej sesji do porównania.' : 'Czeka na zakończony trening.') + '</p>'; return null; }
+    const r = Z.przetworz(sesja, stanDnia, odp);
+    let h = '<div class="dec">' + esc(AKCJA[r.akcja] || r.akcja) + '</div>';
+    if (r.akcja === 'blad') h += '<div class="bl">' + esc(r.komunikat || '') + '</div>';
+    else {
+      h += '<div class="sm mu">Powód: ' + esc(POWOD[r.powod] || r.powod || '') + (r.pewnosc ? ' (pewność: ' + (r.pewnosc === 'silna' ? 'wysoka' : 'niska') + ')' : '') + '.</div>';
+      if (r.akcja === 'zapytaj') h += '<div class="inf">' + esc(r.pytanie) + '</div><div class="rz" style="margin-top:8px"><button data-odp="ten_sam" class="gl">Tak, to ten sam</button><button data-odp="dwa">Nie, to dwa treningi</button></div><p class="sm mu">Do odpowiedzi liczymy tylko wpis, żeby nic nie liczyć podwójnie.</p>';
+      else if (odp) h += '<div class="rz" style="margin-top:6px"><button data-odp="">Zmień odpowiedź</button></div>';
+      if (r.status === 'ten_sam_plik') h += '<div class="inf">Ta sesja już policzona. Punkty się nie zmieniają.</div>';
+      if (r.bezPunktow) h += '<div class="inf">Przy tak niskim tętnie sesja nie daje punktów Kondycji. Dopisz wpis ręczny.</div>';
+    }
+    b.innerHTML = h; return r;
+  }
+  function renderPunkty(r) {
+    const b = el('punkty');
+    if (!r) { b.innerHTML = '<p class="mu">Czeka na zakończony trening.</p>'; return; }
+    const s = Z.podsumujDzien(stanDnia, sesja, r);
+    const pk = (a, c) => '<span class="n">' + a + '</span><span class="n">' + c + '</span>';
+    let h = '<div class="pk"><span class="h">&nbsp;</span><span class="h n">pkt</span><span class="h n">kcal</span><span>Dziś przed sesją</span>' + pk(s.przed.p, s.przed.k) +
+      '<span class="wy">Dziś po sesji</span><span class="n wy">' + s.po.p + '</span><span class="n wy">' + s.po.k + '</span>' +
+      '<span class="zl">Gdyby liczyć podwójnie</span><span class="n zl">' + s.naiwnie.p + '</span><span class="n zl">' + s.naiwnie.k + '</span></div>';
+    if (s.oczekujace) h += '<div class="inf" style="margin-top:8px">Czekamy na odpowiedź. Do tego czasu sesja nie dodaje punktów.</div>';
+    b.innerHTML = h;
+    el('zatwierdz').disabled = !(r.akcja === 'scal' || r.akcja === 'osobno');
+    el('zatw-info').textContent = dziennik;
+  }
+  function renderUstawienia() {
+    const p = Z.parametry();
+    const u = (nz, t, tr) => '<div class="ust"><div class="nz">' + nz + ' · ROBOCZE</div><b>' + t + '</b><div class="sm">' + tr + '</div></div>';
+    el('ustawienia').innerHTML =
+      u('connect-020', 'Wartości nierealne', 'Tętno poza ' + p.tetno.HR_MIN + '–' + p.tetno.HR_MAX + ' odrzucane, RR poza ' + p.tetno.RR_MIN + '–' + p.tetno.RR_MAX + ' ms. Przerwa dłuższa niż ' + p.tetno.MAX_PRZERWA_S + ' s to brak sygnału i czas nie jest liczony.') +
+      u('connect-020', 'Minimalna sesja', 'Connect domyślnie: ' + p.tetno.MIN_SESJA_S + ' s. W demo ' + p.minSek + ' s, żeby krótkie strumienie syntetyczne dało się zakończyć (tak jak w teście Connect).') +
+      u('gamer-024', 'Strefy tętna', p.strefyZrodlo ? 'Źródło: zjZone z prototypu v2.44.1-g21.' : 'Strefy: czeka na źródło.') +
+      '<div class="ust"><div class="nz">DANE TESTOWE PROFILU</div><span class="sm">Tętno maks. ' + p.profil.hrMax + ' · masa ' + p.profil.masaKg + ' kg · strefa telefonu UTC+1 (stałe demonstratora, nie dane użytkownika).</span></div>';
+  }
+
+  function przyciski() {
+    el('start').disabled = dziala;
+    el('start').textContent = koniec ? 'Od nowa' : (tMs > 0 && !dziala ? 'Wznów' : 'Start');
+    el('pauza').disabled = !dziala; el('koniec').disabled = koniec || (tMs === 0 && !dziala);
+    el('strumien').disabled = dziala;
+  }
+  function renderDalej() { renderPodsum(); renderWpisy(); const r = renderDedup(); renderPunkty(r); }
+  function renderuj() { renderStrumien(); renderZywo(); przyciski(); renderDalej(); renderUstawienia(); }
+
+  function zakoncz() {
+    dziala = false; koniec = true; sesja = Z.podsumowanie(strId, tMs, stanDnia.strefaTelMin); odp = undefined; dziennik = ''; renderuj();
+  }
+  function nowy() { dziala = false; koniec = false; tMs = 0; sesja = null; odp = undefined; dziennik = ''; ost = null; }
+  function tik() {
+    if (!dziala) return;
+    const t = performance.now(), dt = ost === null ? 0 : t - ost; ost = t;
+    tMs += dt * (+el('tempo').value);
+    const kon = Z.lista().find(s => s.id === strId).koniecMs + 1000;   // ostatnia próbka trwa 1 s (agregator)
+    if (tMs >= kon) { tMs = kon; zakoncz(); return; }
+    renderZywo();
+  }
+
+  el('strumien').innerHTML = Z.lista().map(s => '<option value="' + s.id + '">' + esc(OPIS_STR[s.id] || s.id) + '</option>').join('');
+  el('strumien').addEventListener('change', e => { strId = e.target.value; nowy(); renderuj(); });
+  el('polacz').addEventListener('click', () => { const o = el('polacz-opis'); o.hidden = !o.hidden; el('polacz').setAttribute('aria-expanded', String(!o.hidden)); });
+  el('start').addEventListener('click', () => { if (koniec) nowy(); dziala = true; ost = performance.now(); renderuj(); });
+  el('pauza').addEventListener('click', () => { dziala = false; ost = null; renderuj(); });
+  el('koniec').addEventListener('click', zakoncz);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.skrot) skrot(b.dataset.skrot);
+    else if (b.dataset.usun) { stanDnia.wpisy.splice(+b.dataset.usun, 1); odp = undefined; renderDalej(); }
+    else if (b.dataset.odp !== undefined) { odp = b.dataset.odp || undefined; renderDalej(); }
+  });
+  el('zatwierdz').addEventListener('click', () => {
+    const r = Z.przetworz(sesja, stanDnia, odp); stanDnia = Z.zatwierdz(stanDnia, sesja, r);
+    const s = Z.sumuj(stanDnia); dziennik = 'Dodano. Dziś: ' + s.p + ' pkt, ' + s.k + ' kcal. Ta sama sesja dodana jeszcze raz zostanie pominięta.'; odp = undefined; renderDalej();
+  });
+  el('reset').addEventListener('click', () => { const t = stanDnia.strefaTelMin; stanDnia = Z.pusty(); stanDnia.strefaTelMin = t; odp = undefined; dziennik = 'Dzień wyczyszczony.'; renderDalej(); });
+  setInterval(tik, 100);
+  renderuj();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:sklep:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstrator sklepu waluty W (gamer-017)</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#111;color:#eee}
+  .uwaga{background:#3a2f00;border:1px solid #a88a00;padding:10px;border-radius:8px;font-size:14px}
+  .saldo{font-size:28px;margin:16px 0}
+  button{padding:8px 12px;margin:4px 4px 4px 0;border-radius:8px;border:1px solid #555;background:#222;color:#eee;cursor:pointer}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .poz{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding:6px 0}
+  h2{font-size:17px;margin-top:24px}
+  code,.dd{color:#ffcf5a}
+  #komunikat{min-height:1.4em;color:#9fd}
+  table{border-collapse:collapse;font-size:13px;width:100%} td,th{border-bottom:1px solid #333;padding:4px;text-align:left}
+</style>
+</head>
+<body>
+<h1>Sklep waluty W – demonstrator</h1>
+<p class="uwaga"><b>Prototyp techniczny.</b> Wszystkie liczby (ceny, stawki, wyprawka) to hipotezy z raportu S-15 i czekają na decyzje (DD-otwarte). To nie jest cennik ani decyzja produktowa. Waluta nie kupuje punktów, rang ani treningu.</p>
+
+<div class="saldo">Saldo: <b id="saldo">–</b> W <small>(dzień <span id="dzien">1</span>, DEC-162: waluta od pierwszego dnia)</small></div>
+<div id="komunikat"></div>
+
+<h2>Droga</h2>
+<button id="tydz100">Tydzień zrealizowany w 100%</button>
+<button id="tydz70">Tydzień zrealizowany w 70%</button>
+<button id="nowy">Nowa postać</button>
+
+<h2>Półka zasłużona (katalog dnia 1)</h2>
+<div id="polka"></div>
+
+<h2>Polecenia (DEC-163: bez gotówki)</h2>
+<p>Przyprowadzone płacące osoby: <b id="polecone">0</b>
+<button id="polecaj">+1 polecona płacąca osoba</button></p>
+<p>Miesiące gratis: <b id="gratis">0</b> (próg: <span id="prog"></span> osoby; sama waluta W się nie zmienia)</p>
+
+<h2>Parametry czekające na decyzję (DD-otwarte)</h2>
+<p>Edytuj JSON i zastosuj – symulator przyjmuje parametry jako wejście.</p>
+<textarea id="parametry" rows="10" style="width:100%;background:#1a1a1a;color:#eee"></textarea><br>
+<button id="zastosuj">Zastosuj parametry</button>
+
+<h2>Symulacja miasta (S-15, seed 7)</h2>
+<label>Model: <select id="model"><option>M1</option><option>M2</option><option>M2b</option><option>M3</option><option>M4</option></select></label>
+<button id="uruchom">Uruchom 36 miesięcy</button>
+<table id="wynik"></table>
+
+<script src="waluta/symulator.js"></script>
+<script>
+(function(){
+  var S = window.MirrorWaluta, P = S.domyslneParametry(), portfel, polecone = 0;
+  function $(id){ return document.getElementById(id); }
+  function katalogDnia1(){ return S.katalog('M1', P).filter(function(k){ return k[0] === 1; }); }
+  function msg(t){ $('komunikat').textContent = t; }
+  function odswiez(){
+    $('saldo').textContent = Math.round(portfel.saldo * 10) / 10;
+    var el = $('polka'); el.textContent = '';
+    katalogDnia1().forEach(function(k){
+      var div = document.createElement('div'); div.className = 'poz';
+      var nazwa = document.createElement('span'); nazwa.textContent = k[2] + ' – ' + k[1] + ' W';
+      var b = document.createElement('button'); var ma = portfel.posiada.indexOf(k[2]) >= 0;
+      b.textContent = ma ? 'Posiadasz' : 'Kup'; b.disabled = ma || k[1] > portfel.saldo;
+      b.onclick = function(){ var r = S.kup(portfel, {nazwa:k[2], cena:k[1]}); msg(r.ok ? 'Kupiono: ' + k[2] : 'Nie kupiono: ' + r.powod); odswiez(); };
+      div.appendChild(nazwa); div.appendChild(b); el.appendChild(div);
+    });
+    var pol = S.polecenia(polecone, P);
+    $('polecone').textContent = polecone; $('gratis').textContent = pol.darmoweMiesiace; $('prog').textContent = P.POLECENIA.PROG_PLATACYCH;
+  }
+  function nowa(){ portfel = S.nowyPortfel(P); polecone = 0; msg('Nowa postać: darmowy pakiet startowy ' + P.WYPRAWKA + ' W (hipoteza, DD-otwarte).'); odswiez(); }
+  $('nowy').onclick = nowa;
+  $('tydz100').onclick = function(){ msg('+' + S.dodajTydzien(portfel, 1, P) + ' W'); odswiez(); };
+  $('tydz70').onclick = function(){ msg('+' + S.dodajTydzien(portfel, 0.7, P) + ' W'); odswiez(); };
+  $('polecaj').onclick = function(){ polecone++; odswiez(); };
+  $('zastosuj').onclick = function(){
+    try {
+      var p = JSON.parse($('parametry').value);
+      if (p.PARTNERZY_PROGI) p.PARTNERZY_PROGI = p.PARTNERZY_PROGI.map(function(x){ return [x[0] === null ? Infinity : x[0], x[1]]; });
+      P = p; msg('Parametry zastosowane.'); nowa();
+    } catch (e) { msg('Błąd JSON: ' + e.message); }
+  };
+  $('uruchom').onclick = function(){
+    var r = S.symulujMiasto($('model').value, P, 7), t = $('wynik'); t.textContent = '';
+    var hdr = document.createElement('tr');
+    ['miesiąc','aktywni','emisja/mies.','saldo aktywnych','saldo odeszłych','skarbiec'].forEach(function(h){ var th = document.createElement('th'); th.textContent = h; hdr.appendChild(th); });
+    t.appendChild(hdr);
+    Object.keys(r.tab).forEach(function(m){
+      var d = r.tab[m], tr = document.createElement('tr');
+      [m, d.aktywni, d.emisja_mies, d.saldo_aktywnych, d.saldo_uspione, d.skarbiec].forEach(function(v){ var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      t.appendChild(tr);
+    });
+    msg('Najniższe saldo w symulacji: ' + Math.round(r.minSaldo) + ' W (nie powinno być ujemne).');
+  };
+  $('parametry').value = JSON.stringify(P, function(k, v){ return v === Infinity ? null : v; }, 1);
+  nowa();
+})();
+</script>
+</body>
+</html>

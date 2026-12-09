@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:test-bezpiecznik:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test bezpiecznika: przypadki z nutrition-003 (prototyp v2.44-g21)</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:16px;max-width:1280px;color:#1b1b1b;background:#fafafa}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 6px}
+p.n{color:#555;margin:4px 0}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid #ccc;padding:5px 7px;vertical-align:top;text-align:left}
+th{background:#eee;position:sticky;top:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{background:#e3f6e3;color:#145214;font-weight:700;text-align:center}
+.diff{background:#fde3e3;color:#8a1010;font-weight:700;text-align:center}
+.err{background:#ffe9b8;color:#6b4700;font-weight:700;text-align:center}
+code,pre{font:12px/1.4 ui-monospace,Consolas,monospace}
+pre{background:#f0f0f0;padding:8px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+small{color:#666}
+#sum{font-weight:700;margin:10px 0;padding:8px;background:#fff;border:1px solid #ccc}
+</style>
+</head>
+<body>
+<h1>Test bezpiecznika i „Wagi stoi”: przypadki z nutrition-003</h1>
+<p class="n">Strona liczy wynik <b>funkcjami skopiowanymi z prototypu v2.44-g21</b> (plik „2026-12-08 - Pierwsze kroki - prototyp v2.44-g21 (Twoje Lustro).html”). „Oczekiwane” to wartość wpisana ręcznie z opisu obecnego kodu (nutrition/bezpiecznik-przypadki.md, ROBOCZE). ZGODNE = funkcje dają to, co opisano. RÓŻNICA = funkcje dają co innego. Strona nie rozstrzyga, który wzór jest właściwy, i nie wprowadza żadnych progów ani norm.</p>
+<div id="sum">Uruchamiam…</div>
+
+<h2>A. 12 przypadków z tabeli nutrition-003</h2>
+<table id="t1"><thead><tr><th>#</th><th>Przypadek</th><th>Wejście (S)</th><th>Oczekiwane wg obecnego kodu</th><th>Otrzymane</th><th>Wynik</th></tr></thead><tbody></tbody></table>
+
+<h2>B. Rozbieżności X-1…X-4</h2>
+<table id="t2"><thead><tr><th>#</th><th>Przypadek</th><th>Wejście (S)</th><th>Oczekiwane wg obecnego kodu</th><th>Otrzymane</th><th>Wynik</th></tr></thead><tbody></tbody></table>
+
+<h2>C. X-1 obok siebie: kcalDay (7700 kcal/kg) a kDay (7000 kcal/kg)</h2>
+<p class="n">Tempo wymuszone przez wagę (szybsze = min(0,9; zaokr.(waga × 0,012; 1 miejsce))) albo „spokojne” = 0,5. Obie wartości liczą funkcje prototypu, kolumna „różnica” to zwykłe odejmowanie. Nie wskazuję, która jest właściwa.</p>
+<table id="t3"><thead><tr><th>Tempo (kg/tydz.)</th><th>Jak uzyskane</th><th>kcalDay(tp) (L. 3350)</th><th>kDay() (L. 3366)</th><th>Różnica kcal/dzień</th><th>kWeek() (L. 3365)</th><th>7 × kcalDay</th><th>Oczekiwane (kcalDay / kDay)</th><th>Wynik</th></tr></thead><tbody></tbody></table>
+
+<h2>D. Pasek „Z zapasu” (wynik funkcji prototypu)</h2>
+<div id="pasek" style="max-width:420px;background:#fff;border:1px solid #ccc;padding:8px"></div>
+<p class="n" id="paskoOpis"></p>
+
+<h2>E. Źródła funkcji (prototyp v2.44-g21)</h2>
+<p class="n">Numery linii dotyczą pliku „2026-12-08 - Pierwsze kroki - prototyp v2.44-g21 (Twoje Lustro).html”. W v2.43-g20 te same funkcje są w innych liniach (np. fuseW L. 3136, rPace L. 3325, kDay L. 3341).</p>
+<table id="t4"><thead><tr><th>Funkcja</th><th>Wersja</th><th>Linia</th><th>Uwaga</th></tr></thead><tbody></tbody></table>
+
+<script>
+"use strict";
+/* ============================================================
+   KOD SKOPIOWANY BEZ ZMIAN Z PROTOTYPU v2.44-g21
+   (każda funkcja ma w komentarzu numer linii)
+   ============================================================ */
+let S={};                       // stan prototypu; w teście ustawiany per przypadek
+let ZL=[];                      // STUB: lista poziomów żywienia (prototyp: stała ZL); pusta => dietDone()=0
+
+// v2.44-g21 L. 3348
+const f1=x=>x.toFixed(1).replace('.',',');
+// v2.44-g21 L. 3349
+const rPace=tp=>{const w=+S.w||0;return tp==='fast'?(w?Math.min(.9,Math.round(w*.012*10)/10):.9):.5};
+// v2.44-g21 L. 3350
+const kcalDay=tp=>Math.round(rPace(tp)*1100/50)*50;
+// v2.44-g21 L. 3352
+const rReady=()=>S.goal==='red'&&S.ageB!=='u18'&&S.w>30&&S.rkg&&S.rt;
+// v2.44-g21 L. 3364
+const r10=x=>Math.round(x/10)*10;
+// v2.44-g21 L. 3365
+const kWeek=()=>Math.round(rPace(S.rt)*7000/50)*50;
+// v2.44-g21 L. 3366
+const kDay=()=>Math.round(kWeek()/7/10)*10;
+// v2.44-g21 L. 3367
+const kTrain=()=>r10(5*(+S.w||70)*firstMin()/60);
+// v2.44-g21 L. 3368
+const kSupp=()=>r10(3.5*(+S.w||70)*30/60);
+// v2.44-g21 L. 3369
+const kDietT=()=>Math.max(0,r10(kDay()-kTrain()));
+// v2.44-g21 L. 3371
+const kDone=()=>(!S.mdone?0:S.rescue?r10(3.5*(+S.w||70)*15/60):kTrain())+dietDone()+suppDone();
+// v2.44-g21 L. 3156
+const suppDone=()=>(S.uDone?S.uDone.k:0)+(S.zajDone?S.zajDone.k:0)+(typeof xaK==='function'?xaK():0);
+// v2.44-g21 L. 3162
+const dietDone=()=>ZL.filter(([k])=>(S.lev||{})[k]).reduce((a,[,,v])=>a+v,0);
+// v2.44-g21 L. 3452 (progStart i simW stoją w tej samej linii)
+const progStart=()=>(S.prog==='kb'&&S.prStart)?S.prStart:((S.m1a&&S.genOK&&(S.genStart||S.genAt))?(S.genStart||S.genAt):null);const simW=()=>{if(+S.simW)return +S.simW;const ps=progStart();if(ps){const d=Math.floor((Date.now()-new Date(ps+'T00:00'))/864e5)-(+S.pauseD||0);return Math.max(1,Math.floor(d/7)+1)}return 1};
+// v2.44-g21 L. 3160  (karta „Zwolnij”)
+const fuseW=()=>{const w0=+S.w,wn=+S.wNow,wk=simW();if(!w0||!wn||wk<2)return '';if((w0-wn)/(wk-1)<=1)return '';return `<div class="blk" style="border-color:#f59e0b;margin:6px 0"><b class="lab" style="color:#f59e0b">Zwolnij</b><p class="sub n" style="margin:4px 0 0">Waga spada szybciej niż ok. 1 kg na tydzień. Przy tak szybkim spadku ciało traci też mięśnie i siły. Zjedz trochę więcej${S.gender==='k'?', a jeśli czujesz się słabo albo zmieniła się miesiączka':', a jeśli czujesz się słabo'}, porozmawiaj z lekarzem.</p></div>`};
+// v2.44-g21 L. 3818  („Waga stoi”)
+const wstCard=()=>!S.wst||!rReady()?'':'<div class="blk" style="margin:10px 0;border-color:#a78bfa"><b class="lab" style="color:#a78bfa">Waga stoi od dwóch tygodni</b><p style="margin:6px 0">To zdarza się prawie każdemu, kto chudnie. Ciało broni się przed zmianą, a woda w pracujących mięśniach potrafi przykryć ubytek tłuszczu.</p><p style="margin:6px 0"><b>Sprawdź dwie rzeczy:</b> talię przy pomiarze i ciężary na treningu. Talia spada albo ciężary rosną? Proces działa.</p><p style="margin:6px 0"><b>Co możesz zrobić:</b> przez tydzień zapisuj, co jesz, i sprawdź, czy kcal z zapasu zgadzają się z planem.</p><button class="trlk" data-k="brf" data-v="d">Otwórz Żywienie ›</button><details class="mor"><summary>Chcę wiedzieć więcej</summary><p class="sub">Nie tnij jedzenia jeszcze bardziej. Bezpieczna granica to nie więcej niż połowa tego, co zwykle jesz. Większy deficyt może spowolnić przemianę materii, a ciało szybciej wraca do dawnej wagi.</p></details></div>';
+// v2.44-g21 L. 4028: wyrażenie paska „Z zapasu w tym tygodniu” wycięte z szablonu ekranu „Twój tydzień” (treść szablonu bez zmian, opakowane w funkcję)
+const zapasBar=()=>rReady()?`<div style="padding:8px 4px 0"><div class="line" style="border:0;padding:0"><span>Z zapasu w tym tygodniu</span><span>ok. <b class="gk">${f1(kDone()/7000)}</b> / ${f1(rPace(S.rt))} kg</span></div><div class="dbar"><i style="width:${Math.min(100,Math.round(kDone()/kWeek()*100))}%"></i></div><p class="sub n" style="margin-top:4px">${kDone()} z ${kWeek()} kcal z zapasu · szacunek: 7 000 kcal ≈ 1 kg</p></div>`:'';
+
+/* ============================================================
+   STUB (jedyna rzecz spoza prototypu, potrzebna do liczenia kTrain)
+   ============================================================ */
+// prototyp: v2.44-g21 L. 2808 firstMin=()=>{const a=getWk();const m=assign(a)||a;return mOf(m[0])}
+// zależy od planu treningowego; w teście długość pierwszego treningu (min) podaje S.fm
+const firstMin=()=>+S.fm||30;
+
+/* ============================================================
+   NARZĘDZIA TESTU (nie z prototypu)
+   ============================================================ */
+const card=h=>h?'KARTA':'brak';
+const txt=h=>h.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const use=(o)=>{S=Object.assign({goal:'red',ageB:'a',gender:'m'},o);return S};
+const PLAN={w:80,rkg:5,rt:'fast'};          // plan szybszy, 80 kg => 0,9 kg/tydz.
+const WEEKS=[1,2,3,4,5,6,7,8,9,10,11,12];
+// tygodnie, w których karta „Zwolnij” się pokazuje, przy stałej wadze startowej 80 i wpisie wNow
+function weeksShown(extra,pace){const out=[];for(const wk of WEEKS){const wn=Math.round((80-(pace*(wk-1)+extra))*10)/10;use({w:80,wNow:wn,simW:wk});if(fuseW())out.push(wk)}return out.length?(out[0]+'–'+out[out.length-1]):'brak'}
+const j=o=>JSON.stringify(o);
+
+/* ============================================================
+   DANE: 12 przypadków z nutrition-003 (tabela) + X-1…X-4
+   ============================================================ */
+const CASES=[
+ {id:'1',t:'Spadek 0,9 kg/tydz. (równy od startu), 0,9 to też górna granica planu „szybsze”',
+  inp:'w=80, wNow=77,3, tydz. 4, plan szybszy',
+  exp:'karta Zwolnij: brak; tempo szybsze: 0,9',
+  run:()=>{use({w:80,wNow:77.3,simW:4,rkg:5,rt:'fast'});return 'karta Zwolnij: '+card(fuseW())+'; tempo szybsze: '+f1(rPace('fast'))}},
+ {id:'1a',t:'0,9 kg/tydz. + woda z pierwszego tygodnia (nadwyżka 1,0 kg albo 0,5 kg ponad tempo w tyg. 1)',
+  inp:'w0=80, spadek 0,9×(tydz.−1) + nadwyżka, tygodnie 1–12',
+  exp:'nadwyżka 1,0 kg: tygodnie 2–10; nadwyżka 0,5 kg: tygodnie 2–5',
+  run:()=>'nadwyżka 1,0 kg: tygodnie '+weeksShown(1.0,.9)+'; nadwyżka 0,5 kg: tygodnie '+weeksShown(.5,.9)},
+ {id:'2',t:'Spadek 1,2 kg/tydz. (równy od startu); karta nie zmienia paska „Z zapasu”',
+  inp:'w=80, wNow=76,4, tydz. 1 / 2 / 4, kobieta; pasek: uDone.k=1700, mdone, plan szybszy',
+  exp:'t1: brak; t2: KARTA; t4: KARTA; tekst o miesiączce: tak; pasek taki sam z kartą i bez: tak; pasek: Z zapasu w tym tygodniu ok. 0,2 / 0,9 kg 1700 z 6300 kcal z zapasu · szacunek: 7 000 kcal ≈ 1 kg',
+  run:()=>{const r=[];for(const wk of [1,2,4]){use({w:80,wNow:76.4,simW:wk,gender:'k'});r.push('t'+wk+': '+card(fuseW()))}
+    use({w:80,wNow:76.4,simW:4,gender:'k'});const mies=fuseW().includes('miesiączka');
+    const base={w:80,rkg:5,rt:'fast',mdone:true,fm:30,uDone:{k:1500}};
+    // kDone = kTrain(200) + uDone(1500) = 1700
+    use(Object.assign({wNow:76.4,simW:4},base));const p1=zapasBar();
+    use(Object.assign({wNow:80,simW:4},base));const p2=zapasBar();
+    return r.join('; ')+'; tekst o miesiączce: '+(mies?'tak':'nie')+'; pasek taki sam z kartą i bez: '+(p1===p2?'tak':'nie')+'; pasek: '+txt(p1)}},
+ {id:'2a',t:'Dokładnie 1,0 kg/tydz.',
+  inp:'w=80; wNow=77 tydz. 4; wNow=79 tydz. 2',
+  exp:'tydz. 4: brak; tydz. 2: brak',
+  run:()=>{use({w:80,wNow:77,simW:4});const a=card(fuseW());use({w:80,wNow:79,simW:2});return 'tydz. 4: '+a+'; tydz. 2: '+card(fuseW())}},
+ {id:'2b',t:'Spadek 1,2 kg/tydz., ale brak wagi rano albo brak daty startu programu',
+  inp:'(a) w=80, wNow puste, tydz. 4; (b) w=80, wNow=76,4, bez simW i bez daty startu',
+  exp:'bez wagi rano: brak; bez daty startu (simW()=1): brak',
+  run:()=>{use({w:80,simW:4});const a=card(fuseW());use({w:80,wNow:76.4});const sw=simW();return 'bez wagi rano: '+a+'; bez daty startu (simW()='+sw+'): '+card(fuseW())}},
+ {id:'3',t:'Pierwszy tydzień z wodą (duży spadek w tyg. 1)',
+  inp:'w=80, wNow=76 (spadek 4 kg), tydz. 1 / 2',
+  exp:'tydz. 1: brak; tydz. 2: KARTA',
+  run:()=>{use({w:80,wNow:76,simW:1});const a=card(fuseW());use({w:80,wNow:76,simW:2});return 'tydz. 1: '+a+'; tydz. 2: '+card(fuseW())}},
+ {id:'3a',t:'Przycisk „Mam okres albo dni przed okresem” nie wpływa na fuseW ani wstCard',
+  inp:'ten sam stan z S.cycD i bez; kobieta, plan, wst=true, spadek 1,2/tydz.',
+  exp:'fuseW identyczne: tak; wstCard identyczne: tak',
+  run:()=>{const b={w:80,wNow:76.4,simW:4,gender:'k',rkg:5,rt:'calm',wst:true};
+    use(b);const f0=fuseW(),w0=wstCard();use(Object.assign({cycD:'2026-12-08'},b));const f1_=fuseW(),w1=wstCard();
+    return 'fuseW identyczne: '+(f0===f1_?'tak':'nie')+'; wstCard identyczne: '+(w0===w1?'tak':'nie')}},
+ {id:'4',t:'Stagnacja: karta „Waga stoi” zależy tylko od przełącznika S.wst i rReady()',
+  inp:'(a) wst=false; (b) wst=true; (c) wst=true bez planu (rkg=0)',
+  exp:'wst=false: brak; wst=true: KARTA; wst=true bez planu: brak',
+  run:()=>{use(Object.assign({},PLAN,{wst:false}));const a=card(wstCard());use(Object.assign({},PLAN,{wst:true}));const b=card(wstCard());use({w:80,wst:true,rkg:0,rt:null});return 'wst=false: '+a+'; wst=true: '+b+'; wst=true bez planu: '+card(wstCard())}},
+ {id:'4a',t:'Stagnacja a granica jedzenia: tekst jest, liczby w kodzie karty nie ma',
+  inp:'wstCard() przy wst=true, plan; analiza tekstu źródła funkcji',
+  exp:'tekst „połowa tego, co zwykle jesz”: tak; liczba kcal/kg w wstCard: nie',
+  run:()=>{use(Object.assign({},PLAN,{wst:true}));const h=wstCard();const src=wstCard.toString();
+    return 'tekst „połowa tego, co zwykle jesz”: '+(h.includes('połowa tego, co zwykle jesz')?'tak':'nie')+'; liczba kcal/kg w wstCard: '+(/kcal\s*\/\s*kg|\d+\s*kcal/i.test(src)?'tak':'nie')}},
+ {id:'4b',t:'Stagnacja i „Zwolnij” jednocześnie',
+  inp:'wst=true, plan, w=80, wNow=76,4, tydz. 4',
+  exp:'Zwolnij: KARTA; Waga stoi: KARTA',
+  run:()=>{use({w:80,wNow:76.4,simW:4,rkg:5,rt:'calm',wst:true});return 'Zwolnij: '+card(fuseW())+'; Waga stoi: '+card(wstCard())}},
+ {id:'5',t:'Mała masa ciała: tempo „szybsze” (kolejno 31, 35, 37, 38, 40, 45, 71, 75 kg) i wejście do planu',
+  inp:'S.w = 31…75, rt=fast; rReady() dla w=30, 31, u18',
+  exp:'31:0,4 35:0,4 37:0,4 38:0,5 40:0,5 45:0,5 71:0,9 75:0,9; spokojne: 0,5; rReady w=30: nie; w=31: tak; u18: nie',
+  run:()=>{const o=[31,35,37,38,40,45,71,75].map(w=>{use({w});return w+':'+f1(rPace('fast'))}).join(' ');
+    use({w:31});const calm=f1(rPace('calm'));
+    const rr=(x)=>{use(Object.assign({w:31,rkg:5,rt:'calm'},x));return rReady()?'tak':'nie'};
+    return o+'; spokojne: '+calm+'; rReady w=30: '+rr({w:30})+'; w=31: '+rr({})+'; u18: '+rr({ageB:'u18'})}},
+ {id:'5a',t:'Mała masa a Odprawa diety: kDietT = max(0, kDay − kTrain)',
+  inp:'w=35, plan szybszy, pierwszy trening 30 min / 150 min (S.fm)',
+  exp:'fm=30: kDay=400, kTrain=90, kDietT=310; fm=150: kDay=400, kTrain=440, kDietT=0',
+  run:()=>{const f=(fm)=>{use({w:35,rkg:5,rt:'fast',fm});return 'fm='+fm+': kDay='+kDay()+', kTrain='+kTrain()+', kDietT='+kDietT()};return f(30)+'; '+f(150)}}
+];
+
+const XCASES=[
+ {id:'X-1',t:'kcalDay (×1100 = 7700/7) a kDay (7000/7): zob. sekcję C (tabela obok siebie)',
+  inp:'tempo 0,5 (spokojne) i 0,9 (szybsze, w=80)',
+  exp:'0,5: kcalDay=550, kDay=500; 0,9: kcalDay=1000, kDay=900',
+  run:()=>{const f=(lab,o)=>{use(Object.assign({rkg:5},o));return lab+': kcalDay='+kcalDay(S.rt)+', kDay='+kDay()};return f('0,5',{w:80,rt:'calm'})+'; '+f('0,9',{w:80,rt:'fast'})}},
+ {id:'X-2',t:'Tekst (L. 3985: spokojne 0,5% masy, szybsze 1%) a rPace (kod: 0,5 kg stałe; 1,2% masy, sufit 0,9)',
+  inp:'waga 40 / 60 / 80 / 100 kg',
+  exp:'40 kg: tekst 0,2/0,4, kod 0,5/0,5; 60 kg: tekst 0,3/0,6, kod 0,5/0,7; 80 kg: tekst 0,4/0,8, kod 0,5/0,9; 100 kg: tekst 0,5/1,0, kod 0,5/0,9',
+  run:()=>[40,60,80,100].map(w=>{use({w});return w+' kg: tekst '+f1(w*.005)+'/'+f1(w*.01)+', kod '+f1(rPace('calm'))+'/'+f1(rPace('fast'))}).join('; ')},
+ {id:'X-3',t:'u18: rReady() blokuje plan, ale fuseW() nie sprawdza wieku',
+  inp:'ageB=u18, goal=red, w=80, wNow=76,4, tydz. 4, rkg=5, rt=calm',
+  exp:'rReady: nie; karta Zwolnij: KARTA',
+  run:()=>{use({ageB:'u18',w:80,wNow:76.4,simW:4,rkg:5,rt:'calm'});return 'rReady: '+(rReady()?'tak':'nie')+'; karta Zwolnij: '+card(fuseW())}},
+ {id:'X-4',t:'Brak granic wpisu wagi: błędny wpis (7,2 zamiast 72,0; 0; 720)',
+  inp:'w0=72, tydz. 3, wNow = 72 / 7,2 / 0 / 720',
+  exp:'wNow=72: brak; wNow=7,2: KARTA (średni spadek 32,4 kg/tydz.); wNow=0: brak; wNow=720: brak',
+  run:()=>[72,7.2,0,720].map(wn=>{use({w:72,wNow:wn,simW:3});const c=card(fuseW());const avg=(72-wn)/(3-1);return 'wNow='+String(wn).replace('.',',')+': '+c+(c==='KARTA'?' (średni spadek '+f1(avg)+' kg/tydz.)':'')}).join('; ')}
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const counts={ok:0,diff:0,err:0};
+function row(tb,c){
+  const tr=el('tr');let obs,st,cls;
+  try{obs=c.run();st=obs===c.exp?'ZGODNE':'RÓŻNICA';cls=obs===c.exp?'ok':'diff'}catch(e){obs='BŁĄD: '+e.message;st='BŁĄD';cls='err'}
+  counts[cls]++;
+  tr.append(el('td','',c.id),el('td','',c.t),el('td','',c.inp),el('td','',c.exp),el('td','',obs),el('td',cls,st));
+  tb.append(tr);
+}
+const tb1=document.querySelector('#t1 tbody'),tb2=document.querySelector('#t2 tbody'),tb3=document.querySelector('#t3 tbody'),tb4=document.querySelector('#t4 tbody');
+CASES.forEach(c=>row(tb1,c));
+XCASES.forEach(c=>row(tb2,c));
+
+// Sekcja C: X-1 obok siebie. [tempo, etykieta, S.w, S.rt, oczekiwane kcalDay, oczekiwane kDay]
+const X1=[[0.4,'szybsze, w=35',35,'fast',450,400],[0.5,'spokojne',80,'calm',550,500],[0.6,'szybsze, w=50',50,'fast',650,600],[0.7,'szybsze, w=58',58,'fast',750,700],[0.8,'szybsze, w=67',67,'fast',900,800],[0.9,'szybsze, w=80',80,'fast',1000,900]];
+for(const [p,how,w,rt,ek,ed] of X1){
+  const tr=el('tr');let k1,k2,kw,pace,st,cls;
+  try{use({w,rt,rkg:5});pace=rPace(rt);k1=kcalDay(rt);k2=kDay();kw=kWeek();
+    const ok=Math.abs(pace-p)<1e-9&&k1===ek&&k2===ed;st=ok?'ZGODNE':'RÓŻNICA';cls=ok?'ok':'diff'}
+  catch(e){k1=k2=kw='BŁĄD';st='BŁĄD';cls='err'}
+  counts[cls]++;
+  const n=el('td','num',typeof k1==='number'?k1-k2:'');
+  tr.append(el('td','num',f1(p)),el('td','',how),el('td','num',k1),el('td','num',k2),n,el('td','num',kw),el('td','num',typeof k1==='number'?7*k1:''),el('td','',ek+' / '+ed),el('td',cls,st));
+  tb3.append(tr);
+}
+
+// Sekcja D: pasek „Z zapasu”
+(function(){
+  use({w:80,rkg:5,rt:'fast',mdone:true,fm:30,uDone:{k:1500}});
+  document.getElementById('pasek').innerHTML=zapasBar();   // HTML pochodzi z funkcji prototypu na stałych danych testowych, nie z danych użytkownika
+  document.getElementById('paskoOpis').textContent='Dane testowe: waga 80 kg, plan szybszy 0,9 kg/tydz., trening 30 min wykonany (kTrain=200) + 1500 kcal z uDone, czyli kDone()=1700, kWeek()=6300. Pasek nie ma stylów prototypu (tylko treść).';
+})();
+
+// Sekcja E: źródła
+const SRC=[
+ ['f1','v2.44-g21','3348','format liczby'],
+ ['rPace','v2.44-g21','3349','tempo planu'],
+ ['kcalDay','v2.44-g21','3350','×1100 (=7700/7)'],
+ ['rReady','v2.44-g21','3352','warunek planu'],
+ ['r10','v2.44-g21','3364',''],
+ ['kWeek','v2.44-g21','3365','×7000'],
+ ['kDay','v2.44-g21','3366','z kWeek (7000)'],
+ ['kTrain','v2.44-g21','3367','firstMin() zastąpione stubem S.fm'],
+ ['kSupp','v2.44-g21','3368','nieużywane w przypadkach, skopiowane dla kompletności'],
+ ['kDietT','v2.44-g21','3369',''],
+ ['kDone','v2.44-g21','3371','dietDone() liczy na pustej ZL (stub)'],
+ ['suppDone','v2.44-g21','3156',''],
+ ['dietDone','v2.44-g21','3162','ZL w teście pusta'],
+ ['progStart, simW','v2.44-g21','3452','numer tygodnia programu; bez daty startu zwraca 1'],
+ ['fuseW (karta „Zwolnij”)','v2.44-g21','3160','próg: (w0−wn)/(wk−1) ≤ 1 => brak karty'],
+ ['wstCard (karta „Waga stoi”)','v2.44-g21','3818',''],
+ ['pasek „Z zapasu w tym tygodniu” (zapasBar)','v2.44-g21','4028','fragment szablonu, treść bez zmian; opakowanie w funkcję dodane'],
+ ['firstMin (STUB, nie kopia)','v2.44-g21','2808','oryginał zależy od planu treningowego (getWk, assign, mOf); w teście S.fm'],
+ ['Tekst X-2 (opis tempa)','v2.44-g21','3985','„0,5% masy ciała na tydzień, szybsze 1%”']
+];
+SRC.forEach(r=>{const tr=el('tr');r.forEach(x=>tr.append(el('td','',x)));tb4.append(tr)});
+
+const total=counts.ok+counts.diff+counts.err;
+const sum=document.getElementById('sum');
+sum.textContent='Wykonano '+total+' sprawdzeń: ZGODNE '+counts.ok+', RÓŻNICA '+counts.diff+', BŁĄD '+counts.err+'. (12 przypadków + 4 rozbieżności X + 6 wierszy tempa w sekcji C.)';
+</script>
+</body>
+</html>

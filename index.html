@@ -684,12 +684,33 @@ button.wd[data-k="wd"]:not(.on) i,button.wd[data-k="tw"]:not(.on) i{box-shadow:i
 .hc244 .hc-tx{margin:0;color:var(--ink);font-size:14px;line-height:1.38}
 .hc244 .hc-min{position:absolute;right:4px;top:2px;width:44px;height:44px;border-radius:50%;background:none;border:0;color:var(--muted);font:600 22px/1 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;cursor:pointer}
 .hc244 .hc-ask{clear:both;display:block;background:none;border:0;padding:8px 0 2px;color:var(--cyan);font:inherit;font-size:13px;cursor:pointer;text-align:left;min-height:36px}
+</style>
+<style id="lab245css">#lab245v{position:fixed;inset:0;z-index:2147483000;background:var(--bg,#000);color:var(--ink,#fff);overflow:auto;-webkit-overflow-scrolling:touch}
+#lab245v .lb-wrap{max-width:480px;margin:0 auto;padding:14px 16px 28px}
+#lab245v .lb-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#lab245v h2{margin:2px 0 6px;font-size:22px}
+#lab245v .lb-x{display:inline-block;margin:0;color:#fbbf24;border:1px solid rgba(251,191,36,.55);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;letter-spacing:.06em}
+#lab245v .lb-cl{flex:none;width:44px;height:44px;border-radius:50%;background:var(--card,#111);border:1px solid var(--line,#333);color:var(--ink,#fff);font-size:18px;cursor:pointer}
+#lab245v .lb-in{margin:4px 0 6px;color:var(--muted,#aaa);font-size:13px;line-height:1.45}
+#lab245v .lb-n{margin:0 0 4px;color:var(--muted,#aaa);font-size:12px}
+#lab245v .lb-g{margin:16px 0 6px;color:var(--cyan,#22d3ee);font-weight:700;font-size:14px}
+#lab245v .lb-it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card,#111);border:1px solid var(--line,#333);border-radius:14px;padding:12px 14px;margin:0 0 8px;color:var(--ink,#fff);font:inherit;cursor:pointer;min-height:44px}
+#lab245v .lb-it span{flex:1;min-width:0}
+#lab245v .lb-it b{display:block;font-size:15px}
+#lab245v .lb-it small{display:block;color:var(--muted,#aaa);font-size:12px;line-height:1.35;margin-top:2px}
+#lab245v .lb-it em{display:block;font-style:normal;color:var(--muted,#888);font-size:11px;margin-top:4px;opacity:.8}
+#lab245v .lb-it i{font-style:normal;color:var(--cyan,#22d3ee);font-size:18px}
+#lab245v .lb-back{display:block;width:100%;margin-top:18px;background:none;border:1px solid var(--line,#333);border-radius:12px;color:var(--ink,#fff);font:inherit;padding:12px;min-height:44px;cursor:pointer}
+#lab245v .lb-vw{display:flex;flex-direction:column;height:100%}
+#lab245v .lb-bar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line,#333);background:var(--bg,#000)}
+#lab245v .lb-bar button{flex:none;background:none;border:0;color:var(--cyan,#22d3ee);font:inherit;font-size:14px;padding:8px 4px;min-height:44px;cursor:pointer}
+#lab245v .lb-bar b{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lab245v iframe{flex:1;width:100%;border:0;background:#000;min-height:0}
 aside.notes{display:none!important}.page{display:block!important;padding:0!important}
 .phone{height:100vh;height:100dvh;max-width:480px;margin:0 auto;border:0;border-radius:0}
 .tbar{font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--muted);padding:calc(env(safe-area-inset-top) + 4px) 8px 0}
 @media(min-width:600px){body{padding:24px 0}.phone{height:860px;max-height:calc(100vh - 48px);border:2px solid #232a3a;border-radius:32px}.tbar{padding-top:8px}}
-</style>
-</head>
+</style></head>
 <body>
 <div class="page">
   <div class="phone"><div class="tbar">Prototyp do testów · postęp zapisuje się tylko w tej przeglądarce</div>
@@ -3196,7 +3217,7 @@ const TABS=[['F-16','Lustro'],['F-17t','Trening'],['','Żywienie'],['','Wsparcie
 function tabHead(){const cur=screens[i].id;return `<div class="thd"><button class="thav hamb ${S.mhint?'':'pulse'}" data-k="menu" data-v="1" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tnm"><b>${g('Gotowa','Gotowy')} na działanie?</b><small data-k="gor" data-v="F-16e" role="button" style="cursor:pointer">Tydzień ${Math.min(simW(),12)} · Etap 1 ›</small></div><div class="thi"><button data-k="gor" data-v="F-16c" aria-label="Kalendarz etapu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button data-k="go" data-v="F-17w" aria-label="Powiadomienia z grupy wsparcia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="ndot"></i></button></div></div>${S.mhint?'':`<div class="mtip"><span>Menu: postać, Wzorzec, kalendarz, ustawienia</span><button data-k="mhint" data-v="1" aria-label="Zamknij podpowiedź">✕</button></div>`}`}
 const ptabs=c=>`<div class="seg2 ptb" style="display:flex;margin:0 0 12px">${[['F-12s','Sytuacja'],['F-16g','Cel'],['F-16q','Cechy i pomiary'],['F-7p','Zdrowie']].map(([v,l])=>`<button class="${v===c?'on':''}" style="flex:1" data-k="ptab" data-v="${v}">${l}</button>`).join('')}</div>`;
 function menuHTML(){const it=(t,sub,at,lk)=>`<button class="mi ${lk?'lk':''}" ${lk?'disabled':at}>${mbFor(t)?`<i class="mib">${mbFor(t)}</i>`:''}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><i>${lk?'🔒':'›'}</i></button>`;
- return `<div class="mbk" data-k="menu" data-v="0"></div><nav class="mpan" aria-label="Menu postaci"><div class="mhd"><div class="ah ${figCls()}" data-k="gor" data-v="F-16q" role="button" aria-label="Twoja postać" style="cursor:pointer"></div><div data-k="gor" data-v="F-16q" style="cursor:pointer"><b>${g('Gotowa','Gotowy')} na działanie?</b><small>Tydzień ${Math.min(simW(),12)} · Etap 1</small></div><button class="mx" data-k="menu" data-v="0" aria-label="Zamknij menu">✕</button></div><p class="mlab">Ty</p>${it('Twoja postać','Cechy i pomiary, sytuacja, cel','data-k="gor" data-v="F-16q"')}${w26Off()?it('Towarzysz',w26Ty(),'',1):it('Towarzysz',w26Ty(),'data-k="gor" data-v="F-16tw"')}${(simW()>=2||S.w33F||S.w33D?it('Frakcja',w33Ty(),'data-k="gor" data-v="F-16fr"'):it('Frakcja','Odsłoni się na karcie pierwszego tygodnia','',1))+it('Twoja kronika',w30Ty(),'data-k="gor" data-v="F-16ks"')+it('Karty Warsztatu',w25Sub(),'data-k="gor" data-v="F-16wk"')}${it('Tarcze zdrowia',TZD.filter(d=>tzSt(d).s==='akt').length+' z 8 aktywnych','data-k="gor" data-v="F-16z"')}${it('Zdrowie i ograniczenia',lims().length?lims().length+' zaznaczone':'Nic nie zaznaczone','data-k="gor" data-v="F-7p"')}${S.chol==='tak'?it('Cholesterol i trening','Co działa i jak to sprawdzić','data-k="gor" data-v="F-16ch"'):''}${simW()>=4?it('Pomiary ciała','Pomiar 1 i Test końcowy','data-k="gor" data-v="F-16o"'):it('Pomiary ciała','Pierwszy pomiar w tygodniu 4','',1)}<p class="mlab">Trening</p>${it('Kalendarz etapu','Pierwszy miesiąc dzień po dniu','data-k="gor" data-v="F-16c"')}${it('Testy','Test Coopera i test siły','data-k="gor" data-v="F-16k"')}${it('Strefy tętna','Zakresy tętna do treningu kondycji','data-k="gor" data-v="F-19z"')}${it('Miejsce treningu',(places().map(k=>PLBL[k]).join(', ')||'Siłownia, plener albo dom'),'data-k="gor" data-v="F-5a"')}<p class="mlab">Gra</p>${it('Punktacja w Mirror','Kcal z zapasu, siła, kondycja i inne znaczki','data-k="gor" data-v="F-19"')}${it('Ligi','III liga → Liga Mistrzów','data-k="gor" data-v="F-21l"')}${simW()>=2?it('Odznaki','Twoja kolekcja i Dziennik odkryć','data-k="gor" data-v="F-16d"'):it('Odznaki','Po pierwszym tygodniu','',1)}${it('Mapa miasta','⟦N⟧ teraz','data-k="gor" data-v="F-20"')}${it('Głosowanie o sezon',w35Votes()?'Twoje głosy: '+w35Votes():'Głosy za tydzień według planu','data-k="gor" data-v="F-20s"')}<div style="margin:8px 4px">${simSw()}</div><p class="mlab">Ustawienia</p><div class="mset"><span>Wygląd</span><div class="seg2">${[['0','Ciemny'],['1','Jasny']].map(([v,t])=>`<button class="${(!!S.lm)===(v==='1')?'on':''}" data-k="mlm" data-v="${v}">${t}</button>`).join('')}</div></div>${it('Napisz do nas','WhatsApp · trener Dawid odpowie najszybciej, jak to możliwe','data-k="wa" data-v="1"')}${S.wa?'<p class="sub n" style="margin:-4px 4px 8px">W pełnej wersji ten przycisk otworzy rozmowę z nami na WhatsAppie.</p>':''}${it('Pomoc','','',1)}<button class="mi mout" disabled>Wyloguj</button></nav>`}
+ return `<div class="mbk" data-k="menu" data-v="0"></div><nav class="mpan" aria-label="Menu postaci"><div class="mhd"><div class="ah ${figCls()}" data-k="gor" data-v="F-16q" role="button" aria-label="Twoja postać" style="cursor:pointer"></div><div data-k="gor" data-v="F-16q" style="cursor:pointer"><b>${g('Gotowa','Gotowy')} na działanie?</b><small>Tydzień ${Math.min(simW(),12)} · Etap 1</small></div><button class="mx" data-k="menu" data-v="0" aria-label="Zamknij menu">✕</button></div><p class="mlab">Ty</p>${it('Twoja postać','Cechy i pomiary, sytuacja, cel','data-k="gor" data-v="F-16q"')}${w26Off()?it('Towarzysz',w26Ty(),'',1):it('Towarzysz',w26Ty(),'data-k="gor" data-v="F-16tw"')}${(simW()>=2||S.w33F||S.w33D?it('Frakcja',w33Ty(),'data-k="gor" data-v="F-16fr"'):it('Frakcja','Odsłoni się na karcie pierwszego tygodnia','',1))+it('Twoja kronika',w30Ty(),'data-k="gor" data-v="F-16ks"')+it('Karty Warsztatu',w25Sub(),'data-k="gor" data-v="F-16wk"')}${it('Tarcze zdrowia',TZD.filter(d=>tzSt(d).s==='akt').length+' z 8 aktywnych','data-k="gor" data-v="F-16z"')}${it('Zdrowie i ograniczenia',lims().length?lims().length+' zaznaczone':'Nic nie zaznaczone','data-k="gor" data-v="F-7p"')}${S.chol==='tak'?it('Cholesterol i trening','Co działa i jak to sprawdzić','data-k="gor" data-v="F-16ch"'):''}${simW()>=4?it('Pomiary ciała','Pomiar 1 i Test końcowy','data-k="gor" data-v="F-16o"'):it('Pomiary ciała','Pierwszy pomiar w tygodniu 4','',1)}<p class="mlab">Trening</p>${it('Kalendarz etapu','Pierwszy miesiąc dzień po dniu','data-k="gor" data-v="F-16c"')}${it('Testy','Test Coopera i test siły','data-k="gor" data-v="F-16k"')}${it('Strefy tętna','Zakresy tętna do treningu kondycji','data-k="gor" data-v="F-19z"')}${it('Miejsce treningu',(places().map(k=>PLBL[k]).join(', ')||'Siłownia, plener albo dom'),'data-k="gor" data-v="F-5a"')}<p class="mlab">Gra</p>${it('Punktacja w Mirror','Kcal z zapasu, siła, kondycja i inne znaczki','data-k="gor" data-v="F-19"')}${it('Ligi','III liga → Liga Mistrzów','data-k="gor" data-v="F-21l"')}${simW()>=2?it('Odznaki','Twoja kolekcja i Dziennik odkryć','data-k="gor" data-v="F-16d"'):it('Odznaki','Po pierwszym tygodniu','',1)}${it('Mapa miasta','⟦N⟧ teraz','data-k="gor" data-v="F-20"')}${it('Głosowanie o sezon',w35Votes()?'Twoje głosy: '+w35Votes():'Głosy za tydzień według planu','data-k="gor" data-v="F-20s"')}<div style="margin:8px 4px">${simSw()}</div><p class="mlab">Eksperymentalne</p>${it('Laboratorium Mirror','Ekrany w budowie do przeklikania · eksperymentalne','data-lab="open"')}<p class="mlab">Ustawienia</p><div class="mset"><span>Wygląd</span><div class="seg2">${[['0','Ciemny'],['1','Jasny']].map(([v,t])=>`<button class="${(!!S.lm)===(v==='1')?'on':''}" data-k="mlm" data-v="${v}">${t}</button>`).join('')}</div></div>${it('Napisz do nas','WhatsApp · trener Dawid odpowie najszybciej, jak to możliwe','data-k="wa" data-v="1"')}${S.wa?'<p class="sub n" style="margin:-4px 4px 8px">W pełnej wersji ten przycisk otworzy rozmowę z nami na WhatsAppie.</p>':''}${it('Pomoc','','',1)}<button class="mi mout" disabled>Wyloguj</button></nav>`}
 const RETL={'F-17w':'Wróć do wsparcia','F-17z':'Wróć do żywienia','F-17t':'Wróć do treningu','F-16c':'Wróć do kalendarza','F-16':'Wróć do Lustra'};
 const retTop=()=>(S.rets||[]).slice(-1)[0];
 function goRet(){const t=S.rets.pop();S.cd=null;i=screens.findIndex(x=>x.id===t);render();const w=document.getElementById('wrap');if(w)w.scrollTop=0}
@@ -4324,6 +4345,53 @@ document.addEventListener('input',e=>{const n=e.target.closest&&e.target.closest
  const b=document.querySelector('[data-xa="save"]');const h=S.xaH;const hBad=h!=null&&h!==''&&!zjHok(h);if(b)b.disabled=!(S.xaT&&+S.xaM>0&&!hBad);try{localStorage.setItem(MIRROR_KEY,JSON.stringify({S,i,awarded}))}catch(x){}},true);
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('[data-xa-n]')&&onHome())render()},true);
 if(onHome())render();
+})();
+</script>
+<script id="lab245">
+(function(){
+'use strict';
+const BASE=location.protocol==='file:'?'2026-12-09%20Laboratorium%20Mirror/lab/':(/\/tworca-[^/]*\//.test(location.pathname)?'../lab/':'lab/');
+const LAB=[
+ ['Postać i wygląd',[['awatar','Personalizacja postaci','Ubrania, okulary i dodatki. W środku trzy warianty układu (A, B, C) do porównania.','gamer-013']]],
+ ['Sklep i waluta',[['sklep','Sklep i waluta','Portfel i zakupy w sklepie na symulacji.','gamer-017']]],
+ ['Ekipa i pomoc koleżeńska',[['ekipy','Ekipy, grupy i pomoc koleżeńska','Wspólne treningi, prośby o pomoc i wsparcie w grupie.','gamer-016']]],
+ ['Etapy rozwoju',[['etapy','Droga: 12 etapów','Jak wyglądają kolejne etapy drogi w aplikacji.','gamer-019']]],
+ ['Żywienie',[['zywienie','Rejestr żywienia i nawyki','Zapisywanie posiłków i rozpoznawanie nawyków.','gamer-014'],['bilans','Bilans i wybór modyfikacji','Bilans indywidualny i wybór zmian w jedzeniu.','gamer-018']]],
+ ['Program treningowy',[['profil-plan','Od profilu do planu','Dobór programu do profilu i jego podgląd.','gamer-021'],['program-12tyg','Plan 12 tygodni','Widok programu 12 tygodni z generatora.','gamer-020']]],
+ ['Import i trening na żywo',[['import-zegarek','Import treningu z zegarka','Pliki TCX, GPX i Apple Health, z wbudowanymi przykładami.','gamer-023'],['na-zywo','Trening na żywo z tętnem','Symulacja pasa tętna w czasie treningu.','gamer-024'],['historia-a','Import historii treningów · wersja 1','Wczytanie historii z pliku CSV. Jest przykład wbudowany.','engine-015'],['historia-b','Import historii treningów · wersja 2','Ta sama funkcja z osobnym modułem odczytu pliku.','engine-018']]],
+ ['Mirror Inside',[['panel-partnera','Panel partnera','Kody, afiliacja i statystyki partnera na fikcyjnych danych.','gamer-015']]],
+ ['Pozostałe ekrany',[['pierwsza-wizyta','Pierwsza wizyta w klubie','Karta przed pierwszym wejściem na siłownię i ścieżka „wstydzę się”.','gamer-005'],['zgody','Zgoda na dane zdrowotne i „Usuń moje dane”','Zgoda, wycofanie, usunięcie i eksport na danych demo.','gamer-022']]],
+ ['Strony testowe',[['test-import','Test importu z zegarka','Tabela przypadków testowych na wzorach prototypu v2.44. Szeroka tabela, przewiń w bok.','connect-009'],['test-bezpiecznik','Test bezpiecznika i kcal dziennych','Tabela przypadków granicznych. Szeroka tabela, przewiń w bok.','nutrition-008']]]
+];
+const N=LAB.reduce((a,g)=>a+g[1].length,0);
+let el=null,top0=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function list(){
+ el.innerHTML=`<div class="lb-wrap"><div class="lb-hd"><div><p class="lb-x">EKSPERYMENTALNE</p><h2>Laboratorium Mirror</h2></div><button class="lb-cl" data-lb="close" aria-label="Zamknij Laboratorium">✕</button></div>
+<p class="lb-in">Ekrany w budowie, przygotowane przez zespół Mirror. Nie są jeszcze częścią aplikacji ani zatwierdzonymi rozwiązaniami. Dane są fikcyjne. Nic, co tu zrobisz, nie zmienia Twojego postępu w aplikacji.</p>
+<p class="lb-n">${N} ekranów do przeklikania</p>
+${LAB.map(([g,it])=>`<p class="lb-g">${esc(g)}${it.length>1?` · ${it.length} do porównania`:''}</p>${it.map(([s,t,d,a])=>`<button class="lb-it" data-lb="v|${s}"><span><b>${esc(t)}</b><small>${esc(d)}</small><em>${esc(a)}</em></span><i>›</i></button>`).join('')}`).join('')}
+<button class="lb-back" data-lb="close">Wróć do aplikacji</button></div>`;
+ el.scrollTop=top0;
+}
+function view(s){
+ const it=LAB.flatMap(g=>g[1]).find(x=>x[0]===s);if(!it)return;
+ top0=el.scrollTop;
+ el.innerHTML=`<div class="lb-vw"><div class="lb-bar"><button data-lb="list">‹ Laboratorium</button><b>${esc(it[1])}</b><span class="lb-x">EKSPERYMENTALNE</span></div><iframe src="${BASE+s}/index.html" title="${esc(it[1])}" loading="eager"></iframe></div>`;
+ el.scrollTop=0;
+}
+function openLab(){if(el)return;el=document.createElement('div');el.id='lab245v';el.setAttribute('role','dialog');el.setAttribute('aria-label','Laboratorium Mirror');document.body.appendChild(el);top0=0;list()}
+function closeLab(){if(el){el.remove();el=null}}
+window.addEventListener('click',e=>{
+ const o=e.target.closest&&e.target.closest('[data-lab="open"]');
+ if(o){e.preventDefault();e.stopPropagation();openLab();return}
+ if(!el||!el.contains(e.target))return;
+ const b=e.target.closest('[data-lb]');if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ const [k,v]=b.dataset.lb.split('|');
+ if(k==='close')closeLab();else if(k==='list')list();else if(k==='v')view(v);
+},true);
+window.lab245Open=openLab;
 })();
 </script>
 </body>

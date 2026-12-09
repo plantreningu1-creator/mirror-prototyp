@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:test-import:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test importu: formuły prototypu v2.44-g21 (connect-009)</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:16px;max-width:1150px;color:#1a1a1a}
+h1{font-size:20px}h2{font-size:17px;margin-top:28px}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#f0f0f0}
+.ok{background:#d7f3d7;font-weight:600}.diff{background:#f9c9c9;font-weight:700}.info{background:#fff3c4;font-weight:600}
+#sum{padding:8px 10px;border:1px solid #999;margin:10px 0;font-weight:600}
+#blad{color:#a00;font-weight:700}
+pre{background:#f6f6f6;border:1px solid #ddd;padding:8px;overflow:auto;font-size:12px}
+small{color:#555}
+</style>
+</head>
+<body>
+<h1>Test importu: formuły prototypu v2.44-g21</h1>
+<p>Status: ROBOCZE (connect-009). Oczekiwane wartości pochodzą z <code>connect/import-przypadki-testowe.md</code> (connect-007, liczone ręcznie) albo są dodatkowymi przypadkami policzonymi ręcznie (oznaczone „+”). Strona liczy wynik funkcjami skopiowanymi z prototypu, bez zmian. Nie rozstrzyga DD-306, DD-308, DD-330, DD-343 ani DD-344.</p>
+<div id="sum">Liczę…</div>
+<div id="blad"></div>
+<div id="wynik"></div>
+
+<!-- Skrypt 1: tylko podstawki (stuby) dla zależności wkPts i profil testowy. To NIE jest kod prototypu. -->
+<script>
+'use strict';
+/* Profil PROF-A (connect-007, sekcja 0.1): hrMax 190, atHR 170,5 */
+const S={gender:'m',age:33,w:70,hrr:60,ltHR:0,xaL:[],uDone:null,zajDone:null,mdone:false,rescue:false,px:false,m1a:false};
+const dzis=()=>'2026-12-08';
+/* Podstawki dla wkPts (wołane przy done != null, px=false, m1a=false) */
+const STUB={n:3,c:{baza:100,wytr:0,moc:0}};
+const mains=n=>n;
+const target=()=>STUB.n;
+const trC=()=>STUB.c;
+const zbr=()=>0;
+const zSub=()=>({og:0,ws:0,bm:0,sm:0});
+const ZSUB=[];
+const CECH=[];
+const rIc=()=>'';
+const cChip=(l,col,t)=>`[${l}: ${t}]`;
+</script>
+
+<!-- Skrypt 2: kod skopiowany bez zmian z prototypu v2.44-g21.
+Plik: 2026-12-08 - Pierwsze kroki - prototyp v2.44-g21 (Twoje Lustro).html
+Linie źródła: 2545 AGEM; 2546 ageN; 2547 hrMax; 2548 atHR; 2549 ZP; 2551 ZW; 2557 medOff; 2564 zLo; 2570 zLoad;
+3156 suppDone; 3364 r10; 3701-3702 wkPts; 3802 ZJI; 3803 zjPts; 3804 zjKcal, zjHok, zjZone, zjPtsH, zjKH;
+4286 xaDzis; 4287 xaP; 4288 xaK. -->
+<script>
+const AGEM={u18:16,a18:21,a25:32,a40:47,a55:60};
+const ageN=()=>+S.age||AGEM[S.ageB||'a25'];
+const hrMax=()=>Math.round(210-ageN()/2-0.11*(+S.w||70)+(S.gender==='m'?4:0));
+const atHR=()=>{if(+S.ltHR>80)return +S.ltHR+8;const m=hrMax(),r=+S.hrr||0;return r>30&&r<m?(m-r)*.85+r:m*.85};
+const ZP=[null,[.75,.81],[.81,.86],[.86,.91],[.91,1.005],[1.005,1.05],[1.06,null]];
+const ZW=[0,1,1.5,2.85,4.6,7,11.5];
+const medOff=m=>m==='rower'?8:0;
+const zLo=(z,m)=>Math.round(atHR()*ZP[z][0])-medOff(m);
+const zLoad=(m,a,b)=>{let s=0;for(let z=a;z<=b;z++)s+=ZW[z];return m*s/(b-a+1)};
+const suppDone=()=>(S.uDone?S.uDone.k:0)+(S.zajDone?S.zajDone.k:0)+(typeof xaK==='function'?xaK():0);
+const r10=x=>Math.round(x/10)*10;
+const wkPts=(done)=>{const n=mains(target()),c=trC(),zb=zbr(),u=(S.uDone?Math.round(zLoad(S.uDone.m,1,2)):0)+(S.zajDone?S.zajDone.p:0)+(typeof xaP==='function'?xaP():0);const d=done==null?(S.mdone&&!S.rescue?1:0):done;
+ const KX=(S.px&&done==null)?pxK(pxWeek()):null;const w32=done==null?w31K():c;const kd=KX?KX.tot:Math.min((c.baza+c.wytr+c.moc)*n,(w32.baza+w32.wytr+w32.moc)*d+u),kp=KX?KX.plan:(c.baza+c.wytr+c.moc)*n;const zp=zSub(zb*n),zbd=(S.m1a&&done==null)?silSum(x=>x.week===(S.px?pxWeek():simW())):(done==null?w31Day():zb*d),zd=zSub(zbd);const det=[...(zp.og>0?[`<span><i style=\"background:var(--cyan)\"></i>Adaptacja <b>${zd.og}</b> / cel ${zp.og}</span>`]:[]),...ZSUB.filter(([k])=>zp[k]>0).map(([k,l,col])=>`<span>${rIc(k,col)}${l} <b>${zd[k]}</b> / cel ${zp[k]}</span>`),...CECH.filter(([k])=>c[k]>0).map(([k,l,col])=>`<span>${rIc(k,col)}${l} <b>${KX?KX.by[k]:Math.min(c[k]*n,w32[k]*d+(k==='baza'?u:0))}</b> / cel ${KX?KX.planBy[k]:c[k]*n}</span>`)];return `<span class="cch">${zb?cChip('Siła','var(--cyan)',`${zbd} / cel ${zb*n}`):(S.px?cChip('Siła','var(--cyan)','nie dotyczy'):'')}${kp?cChip('Kondycja','#f472b6',`${kd} / cel ${kp}`):(S.px?cChip('Kondycja','#f472b6','nie dotyczy'):'')}</span>${det.length?`<span class="wdet">${det.join('')}</span>`:''}`};
+const ZJI={easy:[1,2,3.5],mid:[2,3,5],hard:[3,4,6.5]};
+const zjPts=(m,i)=>Math.round(zLoad(m,ZJI[i][0],ZJI[i][1]));
+const zjKcal=(m,i)=>r10(ZJI[i][2]*(+S.w||70)*m/60);const zjHok=h=>+h>=60&&+h<=220;const zjZone=h=>{for(let z=6;z>=1;z--)if(+h>=zLo(z,'bieg'))return z;return 1};const zjPtsH=(m,h)=>Math.round(m*ZW[zjZone(h)]);const zjKH=(m,h)=>r10([0,3.5,3.5,5,6.5,8,9][zjZone(h)]*(+S.w||70)*m/60);
+const xaDzis=()=>(S.xaL||[]).filter(x=>x&&x.d===dzis());
+window.xaP=()=>xaDzis().reduce((a,x)=>a+(+x.p||0),0);
+window.xaK=()=>xaDzis().reduce((a,x)=>a+(+x.k||0),0);
+</script>
+
+<!-- Skrypt 3: dane przypadków i uruchomienie. Nowy kod strony (nie z prototypu). -->
+<script>
+'use strict';
+/* Pomocnicze: wpis jak w xaSave (prototyp, linia 4302):
+   e={d:dzis(),t,m,h,p:h?zjPtsH(m,h):zjPts(m,'easy'),k:h?zjKH(m,h):zjKcal(m,'easy')} */
+const xaEntry=(m,h,d)=>({d:d||dzis(),t:'x',m,h,p:h?zjPtsH(m,h):zjPts(m,'easy'),k:h?zjKH(m,h):zjKcal(m,'easy')});
+const resetS=()=>{S.xaL=[];S.uDone=null;S.zajDone=null;STUB.n=3;STUB.c={baza:100,wytr:0,moc:0}};
+const H=(m,h)=>[zjPtsH(m,h),zjKH(m,h)];            /* ścieżka ze średnim tętnem */
+const Z=(m,i)=>[zjPts(m,i),zjKcal(m,i)];           /* zajęcia z planu (F-17j) */
+const D0=m=>[zjPts(m,'easy'),zjKcal(m,'easy')];     /* ścieżka bez tętna (xaSave, h=0) */
+const wk=(done)=>{const mt=/\[Kondycja: (\d+) \/ cel (\d+)\]/.exec(wkPts(done));return mt?mt[1]+' / cel '+mt[2]:'brak chipa'};
+
+/* ===== Przypadki NIEZALEŻNE od otwartych decyzji. exp = oczekiwane [punkty, kcal] albo tekst. =====
+   Źródło oczekiwanych: ID z connect-007; „+” = dodatkowy, policzony ręcznie w connect-009 (bez nowych progów). */
+const NIEZALEZNE=[
+ /* Kategoria: tętno średnie (zjPtsH, zjKH), profil PROF-A */
+ {id:'H1',kat:'tętno średnie',opis:'zumba 50 min, śr. 143 (P2)',f:()=>H(50,143),exp:[75,200]},
+ {id:'H2',kat:'tętno średnie',opis:'60 min, śr. 148 (P3)',f:()=>H(60,148),exp:[171,350]},
+ {id:'H3a',kat:'tętno średnie',opis:'40 min, śr. 146 (tuż pod P3)',f:()=>H(40,146),exp:[60,160]},
+ {id:'H3b',kat:'tętno średnie',opis:'40 min, śr. 147 (granica P3)',f:()=>H(40,147),exp:[114,230]},
+ {id:'H4a',kat:'tętno średnie',opis:'60 min, śr. 137 (P1)',f:()=>H(60,137),exp:[60,250]},
+ {id:'H4b',kat:'tętno średnie',opis:'60 min, śr. 138 (granica P2)',f:()=>H(60,138),exp:[90,250]},
+ {id:'H5a',kat:'tętno średnie',opis:'20 min, śr. 154 (P3)',f:()=>H(20,154),exp:[57,120]},
+ {id:'H5b',kat:'tętno średnie',opis:'20 min, śr. 155 (granica P4)',f:()=>H(20,155),exp:[92,150]},
+ {id:'H6a',kat:'tętno średnie',opis:'30 min, śr. 170 (P4)',f:()=>H(30,170),exp:[138,230]},
+ {id:'H6b',kat:'tętno średnie',opis:'30 min, śr. 171 (granica P5)',f:()=>H(30,171),exp:[210,280]},
+ {id:'H7',kat:'tętno średnie',opis:'20 min, śr. 178 (P5)',f:()=>H(20,178),exp:[140,190]},
+ {id:'H8',kat:'tętno średnie',opis:'20 min, śr. 181 (granica P6)',f:()=>H(20,181),exp:[230,210]},
+ {id:'E1+',kat:'tętno średnie',opis:'10 min, śr. 143 (P2)',f:()=>H(10,143),exp:[15,40]},
+ {id:'E2+',kat:'tętno średnie',opis:'90 min, śr. 160 (P4)',f:()=>H(90,160),exp:[414,680]},
+ {id:'E3+',kat:'tętno średnie',opis:'45 min, śr. 175 (P5)',f:()=>H(45,175),exp:[315,420]},
+ {id:'E4+',kat:'tętno średnie',opis:'15 min, śr. 190 (P6)',f:()=>H(15,190),exp:[173,160]},
+ {id:'E5+',kat:'tętno średnie',opis:'30 min, śr. 128 (dolna granica P1)',f:()=>H(30,128),exp:[30,120]},
+ {id:'E6+',kat:'tętno średnie',opis:'60 min, śr. 220 (górna granica ważności)',f:()=>H(60,220),exp:[690,630]},
+ {id:'E7+',kat:'tętno średnie',opis:'1 min, śr. 143 (najkrótszy wpis)',f:()=>H(1,143),exp:[2,0]},
+ {id:'E9+',kat:'tętno średnie',opis:'100 min, śr. 150 (P3)',f:()=>H(100,150),exp:[285,580]},
+ {id:'E10+',kat:'tętno średnie',opis:'25 min, śr. 165 (P4)',f:()=>H(25,165),exp:[115,190]},
+ {id:'E11+',kat:'tętno średnie',opis:'45 min, śr. 140 (P2)',f:()=>H(45,140),exp:[68,180]},
+ {id:'E12+',kat:'tętno średnie',opis:'10 min, śr. 181 (P6)',f:()=>H(10,181),exp:[115,110]},
+ /* Kategoria: zajęcia z planu F-17j (zjPts, zjKcal; bez tętna, deklarowana intensywność) */
+ {id:'D6',kat:'zajęcia z planu',opis:'zumba 45 min, mid',f:()=>Z(45,'mid'),exp:[98,260]},
+ {id:'D7',kat:'zajęcia z planu',opis:'fit 30 min, mid',f:()=>Z(30,'mid'),exp:[65,180]},
+ {id:'D8',kat:'zajęcia z planu',opis:'fit 45 min, hard',f:()=>Z(45,'hard'),exp:[168,340]},
+ {id:'D9',kat:'zajęcia z planu',opis:'basen 60 min, easy',f:()=>Z(60,'easy'),exp:[75,250]},
+ {id:'D10',kat:'zajęcia z planu',opis:'joga 90 min, mid',f:()=>Z(90,'mid'),exp:[196,530]},
+ {id:'D11',kat:'zajęcia z planu',opis:'fit 30 min, hard',f:()=>Z(30,'hard'),exp:[112,230]},
+ {id:'D12',kat:'zajęcia z planu',opis:'fit 90 min, hard',f:()=>Z(90,'hard'),exp:[335,680]},
+ {id:'D13',kat:'zajęcia z planu',opis:'basen 30 min, śr. 143: tętno ma pierwszeństwo przed intensywnością',f:()=>H(30,143),exp:[45,120]},
+ {id:'E13+',kat:'zajęcia z planu',opis:'30 min, easy',f:()=>Z(30,'easy'),exp:[38,120]},
+ {id:'E14+',kat:'zajęcia z planu',opis:'45 min, easy',f:()=>Z(45,'easy'),exp:[56,180]},
+ {id:'E15+',kat:'zajęcia z planu',opis:'90 min, easy',f:()=>Z(90,'easy'),exp:[113,370]},
+ /* Kategoria: sumowanie i limit (xaP, xaK, suppDone, wkPts). Stan prototypu; wyniki wkPts z podstawkami planu. */
+ {id:'SU1+',kat:'sumowanie',opis:'xaP+xaK: wpisy 50 min/143 i 60 min/148 z dzisiaj (zapis jak xaSave)',
+  f:()=>{resetS();S.xaL=[xaEntry(50,143),xaEntry(60,148)];return [xaP(),xaK()]},exp:[246,550]},
+ {id:'SU2+',kat:'sumowanie',opis:'xaP+xaK: wpis z wczoraj (40 min/150) nie liczy się do dzisiaj',
+  f:()=>{resetS();S.xaL=[xaEntry(50,143),xaEntry(60,148),xaEntry(40,150,'2026-12-07')];return [xaP(),xaK()]},exp:[246,550]},
+ {id:'SU3+',kat:'sumowanie',opis:'suppDone: uDone k=160 + zajDone k=260 + xaK 550',
+  f:()=>{resetS();S.uDone={m:40,k:160};S.zajDone={p:98,k:260};S.xaL=[xaEntry(50,143),xaEntry(60,148)];return suppDone()},exp:970},
+ {id:'SU4+',kat:'limit',opis:'wkPts(1): plan 5×100, u=50+98+246=394, dzień domknięty 100: min(500, 100+394)',
+  f:()=>{resetS();STUB.n=5;S.uDone={m:40,k:160};S.zajDone={p:98,k:260};S.xaL=[xaEntry(50,143),xaEntry(60,148)];return wk(1)},exp:'494 / cel 500'},
+ {id:'SU5+',kat:'limit',opis:'wkPts(1): plan 3×100 = 300 ogranicza wynik (u=394)',
+  f:()=>{resetS();STUB.n=3;S.uDone={m:40,k:160};S.zajDone={p:98,k:260};S.xaL=[xaEntry(50,143),xaEntry(60,148)];return wk(1)},exp:'300 / cel 300'},
+ {id:'SU6+',kat:'limit',opis:'wkPts(0): brak domkniętych dni, samo u=394 (plan 500)',
+  f:()=>{resetS();STUB.n=5;S.uDone={m:40,k:160};S.zajDone={p:98,k:260};S.xaL=[xaEntry(50,143),xaEntry(60,148)];return wk(0)},exp:'394 / cel 500'},
+ {id:'SU7+',kat:'limit',opis:'wkPts(2): dwa dni po 100, bez dodatków (plan 500)',
+  f:()=>{resetS();STUB.n=5;return wk(2)},exp:'200 / cel 500'},
+ {id:'SU8+',kat:'limit',opis:'wkPts(0): tylko uDone 60 min (zLoad(60,1,2)=75)',
+  f:()=>{resetS();STUB.n=5;S.uDone={m:60,k:0};return wk(0)},exp:'75 / cel 500'}
+];
+
+/* ===== Przypadki ZALEŻNE od otwartych decyzji: INFORMACYJNE, obie wartości, bez rozstrzygania. =====
+   proto = liczone dziś funkcjami prototypu; ref = wartość z connect-007 (kontrola spójności); spec = wartość wg specyfikacji. */
+const sumP=(...a)=>[a.reduce((s,x)=>s+x[0],0),a.reduce((s,x)=>s+x[1],0)];
+const psp=(arr)=>arr.reduce((s,mn,i)=>s+mn*ZW[i+1],0);   /* poziom próbek wg spec: minuty × waga strefy */
+const r1=x=>x.toFixed(1).replace('.',',');
+const INFO=[
+ /* DD-344 (luka stref 105–106% AT i P1 poniżej 75% AT; limit), DD-308 T-2/T-3 */
+ {id:'H9a',dec:'DD-344 (DD-308 T-2)',opis:'20 min, śr. 179 (luka między P5 a P6)',proto:()=>H(20,179),ref:[140,190],spec:'brak strefy: 0 pkt'},
+ {id:'H9b',dec:'DD-344 (DD-308 T-2)',opis:'20 min, śr. 180 (luka między P5 a P6)',proto:()=>H(20,180),ref:[140,190],spec:'brak strefy: 0 pkt'},
+ {id:'H10a',dec:'DD-344 (DD-308 T-3)',opis:'60 min, śr. 127 (poniżej P1)',proto:()=>H(60,127),ref:[60,250],spec:'0 pkt'},
+ {id:'H10b',dec:'DD-344 (DD-308 T-3)',opis:'60 min, śr. 120 (spacer, spec T19)',proto:()=>H(60,120),ref:[60,250],spec:'0 pkt'},
+ {id:'H11a',dec:'DD-344 (DD-308 T-3)',opis:'30 min, śr. 60 (dolna granica ważności, poniżej P1)',proto:()=>H(30,60),ref:[30,120],spec:'0 pkt (poniżej P1, T-3)'},
+ {id:'S3',dec:'DD-344 (limit)',opis:'limit: tydzień (prototyp) a dzień (spec). Plan 5×100, dzień 100, u=394 (wkPts(1))',
+  proto:()=>{resetS();STUB.n=5;S.uDone={m:40,k:160};S.zajDone={p:98,k:260};S.xaL=[xaEntry(50,143),xaEntry(60,148)];return 'wkPts(1): '+wk(1)+' (limit tygodniowy)'},ref:null,spec:'limit dzienny wg DEC-159 pkt 4; wartości nie liczę'},
+ {id:'S4',dec:'DD-344 (limit)',opis:'plan dnia 150, zegarek 190 pkt w zajDone (spec M7): plan 5×150, dzień domknięty 150',
+  proto:()=>{resetS();STUB.n=5;STUB.c={baza:150,wytr:0,moc:0};S.zajDone={p:190,k:0};return 'wkPts(1): '+wk(1)+' (190 wchodzi do u bez limitu dziennego)'},ref:null,
+  spec:()=>'dzień: min(190,150) = '+Math.min(190,150)+', nadwyżka '+(190-150)+' do historii'},
+ /* DD-330: tylko „easy” bez tętna (brak odpowiednika dla „innej aktywności”) */
+ {id:'D1',dec:'DD-330',opis:'fit 50 min, h=0 (easy)',proto:()=>D0(50),ref:[63,200],spec:'bez rozstrzygnięcia (DD-330)'},
+ {id:'D2',dec:'DD-330',opis:'spacer 30 min, h=0',proto:()=>D0(30),ref:[38,120],spec:'bez rozstrzygnięcia (DD-330)'},
+ {id:'D3',dec:'DD-330',opis:'fit 45 min, h=0',proto:()=>D0(45),ref:[56,180],spec:'bez rozstrzygnięcia (DD-330)'},
+ {id:'D4',dec:'DD-330',opis:'inne 1 min, h=0 (dolna granica pola)',proto:()=>D0(1),ref:[1,0],spec:'bez rozstrzygnięcia (DD-330)'},
+ {id:'D5',dec:'DD-330',opis:'inne 600 min, h=0 (górna granica pola)',proto:()=>D0(600),ref:[750,2450],spec:'bez rozstrzygnięcia (DD-330)'},
+ {id:'S1',dec:'DD-330',opis:'dwa takie same wpisy spacer 30 min, h=0 (= M3)',proto:()=>sumP(D0(30),D0(30)),ref:[76,240],spec:'prototyp sumuje; ostrzeżenie „masz już taki wpis” to rekomendacja'},
+ /* DD-343 (+ DD-330 tam, gdzie wpis bez tętna): łączenie wpisu ręcznego z importem. proto = bez dedup (suma), spec = jeden zwycięzca. */
+ {id:'S2',dec:'DD-343, DD-330',opis:'zajęcia zumba 45 mid + fit 45 h=0 (= M4, bez zegarka)',proto:()=>sumP(Z(45,'mid'),D0(45)),ref:[154,440],spec:'klasa „plan”: bez rozstrzygnięcia (DD-343)'},
+ {id:'DU1',dec:'DD-343',opis:'ręczny fit 50 min h=0 + import bieg 48 min, śr. 150',proto:()=>sumP(D0(50),H(48,150)),ref:[200,480],spec:()=>'import wygrywa: '+H(48,150)[0]+' pkt / '+H(48,150)[1]+' kcal (ref. 137 / 280)'},
+ {id:'DU2',dec:'DD-343',opis:'jak DU1, odwrotna kolejność przyjścia (= T2)',proto:()=>sumP(H(48,150),D0(50)),ref:[200,480],spec:()=>'ten sam wynik: '+H(48,150)[0]+' / '+H(48,150)[1]+' (komunikat: DD-307)'},
+ {id:'DU3',dec:'DD-343',opis:'ręczny 50 min śr. 143 + import 50 min śr. 143 (= M2)',proto:()=>sumP(H(50,143),H(50,143)),ref:[150,400],spec:()=>'jeden zapis: '+H(50,143)[0]+' / '+H(50,143)[1]},
+ {id:'DU4',dec:'DD-343',opis:'ten sam plik FIT dwa razy (= T13); prototyp nie ma id importu',proto:()=>sumP(H(48,150),H(48,150)),ref:null,spec:()=>'jeden zapis: '+H(48,150)[0]+' / '+H(48,150)[1]+' (idempotencja, spec 3.1)'},
+ {id:'DU5',dec:'DD-343, DD-344',opis:'ręczny 40 min h=0 + import 40 min, śr. 120 (poniżej P1) (= M6)',proto:()=>sumP(D0(40),H(40,120)),ref:[90,320],spec:()=>'import wygrywa; wg T-3: 0 pkt (prototyp: '+H(40,120)[0]+' pkt / '+H(40,120)[1]+' kcal)'},
+ {id:'DU6',dec:'DD-343',opis:'zajęcia zumba 45 mid + fit 45 h=0 + import 48 min, śr. 143 (= M4)',proto:()=>sumP(Z(45,'mid'),D0(45),H(48,143)),ref:[226,640],spec:()=>'import wygrywa: '+H(48,143)[0]+' / '+H(48,143)[1]},
+ {id:'DU7',dec:'DD-343',opis:'ręczny bieg 60 min h=0 (po północy) + import 60 min, śr. 160 (= M8)',proto:()=>sumP(D0(60),H(60,160)),ref:[351,710],spec:()=>'dopasowanie ±1 dzień: '+H(60,160)[0]+' / '+H(60,160)[1]},
+ {id:'DU8',dec:'DD-343',opis:'ręczny fit 50 min h=0 + import bieg 50 min, śr. 160 (= M10)',proto:()=>sumP(D0(50),H(50,160)),ref:[293,580],spec:()=>'rodzaj z importu: '+H(50,160)[0]+' / '+H(50,160)[1]},
+ {id:'DU9',dec:'DD-343, DD-330',opis:'import bez tętna + ręczny 30 min h=0 (= T7)',proto:()=>sumP(D0(30),D0(30)),ref:[76,240],spec:()=>'import tylko uzupełnia: '+D0(30)[0]+' / '+D0(30)[1]},
+ /* DD-306: poziom próbek tętna. Prototyp zna tylko średnie tętno, więc „proto” jest tylko tam, gdzie da się je policzyć. */
+ {id:'P-S1',dec:'DD-306',opis:'T1: 5 min P1, 10 P2, 20 P3, 5 P4',proto:'niewykonalne (prototyp zna tylko średnie tętno)',ref:null,spec:()=>r1(psp([5,10,20,5]))+' pkt (ref. 100,0)'},
+ {id:'P-S2',dec:'DD-306',opis:'T9: zumba 50 min: 15 P1, 15 P2, 10 P3, 5 P4, 5 P5',proto:()=>H(50,143),ref:[75,200],spec:()=>r1(psp([15,15,10,5,5]))+' pkt (ref. 124,0); proto = ze średniej 143 (H1)'},
+ {id:'P-S3',dec:'DD-306',opis:'T6: 12 P1, 20 P2, 16 P3 (zegarek 17:01–17:49)',proto:'niewykonalne (prototyp zna tylko średnie tętno)',ref:null,spec:()=>r1(psp([12,20,16]))+' pkt (ref. 87,6)'},
+ {id:'P-S4',dec:'DD-306, DD-344',opis:'T10: bieg 30 min P3 + zumba P-S2, plan dnia 150',proto:'niewykonalne (limit dzienny nie istnieje)',ref:null,spec:()=>{const s=psp([0,0,30])+psp([15,15,10,5,5]);return r1(s)+' pkt, po limicie '+Math.min(s,150)+', nadwyżka '+r1(s-150)+' (ref. 209,5 / 150 / 59,5)'}},
+ {id:'P-S5',dec:'DD-306, DD-343',opis:'T12: ręczny 60 min + zegarek 30 min P3',proto:'niewykonalne (brak okien czasowych we wpisie ręcznym)',ref:null,spec:()=>r1(psp([0,0,30]))+' pkt (ref. 85,5)'}
+];
+
+/* ===== Render ===== */
+const ESC=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=v=>Array.isArray(v)?v[0]+' pkt / '+v[1]+' kcal':String(v);
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function tabela(naglowki,wiersze){return '<table><thead><tr>'+naglowki.map(h=>'<th>'+ESC(h)+'</th>').join('')+'</tr></thead><tbody>'+wiersze.join('')+'</tbody></table>'}
+function uruchom(){
+ let zg=0,rz=0;const w1=[];let kat='';
+ for(const c of NIEZALEZNE){
+  let got,err='';try{got=c.f()}catch(e){got='BŁĄD: '+e.message;err=1}
+  const ok=!err&&eq(got,c.exp);ok?zg++:rz++;
+  w1.push('<tr><td>'+ESC(c.id)+'</td><td>'+ESC(c.kat)+'</td><td>'+ESC(c.opis)+'</td><td>'+ESC(fmt(c.exp))+'</td><td>'+ESC(fmt(got))+'</td><td class="'+(ok?'ok':'diff')+'">'+(ok?'ZGODNE':'RÓŻNICA')+'</td></tr>');
+ }
+ const w2=INFO.map(c=>{
+  let p,sp;
+  try{const v=typeof c.proto==='function'?c.proto():c.proto;p=fmt(v);if(c.ref&&Array.isArray(v))p+=eq(v,c.ref)?' (= connect-007)':' (≠ connect-007: '+fmt(c.ref)+')'}catch(e){p='BŁĄD: '+e.message}
+  try{sp=typeof c.spec==='function'?c.spec():c.spec}catch(e){sp='BŁĄD: '+e.message}
+  return '<tr><td>'+ESC(c.id)+'</td><td>'+ESC(c.dec)+'</td><td>'+ESC(c.opis)+'</td><td>'+ESC(p)+'</td><td>'+ESC(sp)+'</td><td class="info">INFORMACYJNE</td></tr>';
+ });
+ resetS();
+ document.getElementById('wynik').innerHTML=
+  '<h2>1. Przypadki niezależne od otwartych decyzji ('+NIEZALEZNE.length+')</h2><p><small>Profil PROF-A: M, 33 lata, 70 kg, tętno spoczynkowe 60; hrMax '+hrMax()+', atHR '+atHR()+'. Dolne granice stref (bpm): '+[1,2,3,4,5,6].map(z=>'P'+z+'='+zLo(z,'bieg')).join(', ')+'.</small></p>'+
+  tabela(['ID','Kategoria','Przypadek','Oczekiwane','Otrzymane','Wynik'],w1)+
+  '<h2>2. Przypadki zależne od otwartych decyzji (INFORMACYJNE, '+INFO.length+')</h2><p><small>Bez rozstrzygania: „prototyp” to wynik funkcji prototypu dziś (dla dedup: suma wpisów, bo prototyp nie ma importu ani dopasowania), „spec” to wartość ze specyfikacji lub tekst, gdy decyzja nie zapadła. „= connect-007” oznacza zgodność z ręcznie policzoną wartością z connect-007.</small></p>'+
+  tabela(['ID','Decyzja','Przypadek','Prototyp (dziś)','Spec','Status'],w2);
+ const s=document.getElementById('sum');
+ s.textContent='Niezależne: '+zg+' ZGODNE, '+rz+' RÓŻNICA (razem '+NIEZALEZNE.length+'). Informacyjne: '+INFO.length+'.';
+ s.className=rz?'diff':'ok';
+}
+try{uruchom()}catch(e){document.getElementById('blad').textContent='Błąd uruchomienia: '+e.message;document.getElementById('sum').textContent='Błąd'}
+</script>
+</body>
+</html>

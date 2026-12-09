@@ -1,0 +1,39 @@
+# Mirror MG-G-17: przykład pliku historii (dane FIKCYJNE, bez danych osobowych). Format: mg-g-17-format.md
+# Separator ";" , listy wartości po serii rozdzielone "/" , wiersze zaczynające się od # są pomijane.
+data;cwiczenie;serie;powtorzenia;ciezar;jednostka;cm_kg;partia;miejsce;uwagi
+2026-09-07;Wyciskanie sztangi leżąc;3;12/12/10;40/40/42,5;kg;70;chest;silownia;pierwszy trening po wakacjach
+2026-09-07;Wiosłowanie na maszynie;3;12;30;kg;55;back;silownia;
+2026-09-07;Przysiad ze sztangą;3;12/12/12;50;kg;90;legs;silownia;
+2026-09-09;Podciąganie do brody;3;12/12/10;20;kg;45;shoulderGirdle;silownia;
+2026-09-09;Uginanie ramion ze sztangą;3;12/12/12;20;kg;35;arms;silownia;
+2026-09-09;Brzuszki;3;20/20/18;;cc;;core;dom;ciężar ciała
+2026-09-11;Wyciskanie sztangi leżąc;3;12/12/12;42,5;kg;70;chest;silownia;
+2026-09-11;Przysiad ze sztangą;3;12/12/12;52,5;kg;90;legs;silownia;
+2026-09-11;Wiosłowanie gumą;3;15;;guma;;back;dom;guma średnia
+2026-09-14;Wyciskanie sztangi leżąc;3;12/12/12;42,5/45/45;kg;70;chest;silownia;
+2026-09-14;Wiosłowanie na maszynie;3;12/12/12;32,5;kg;55;back;silownia;
+2026-09-14;Przysiad ze sztangą;3;12;55;kg;90;legs;silownia;
+2026-09-16;Podciąganie do brody;3;12;22,5;kg;45;shoulderGirdle;silownia;
+2026-09-16;Uginanie ramion ze sztangą;3;12;22,5;kg;35;arms;silownia;
+2026-09-16;Brzuszki;3;20;;cc;;core;dom;
+2026-09-28;Wyciskanie sztangi leżąc;3;12;40;kg;70;chest;silownia;po przerwie
+2026-09-28;Wiosłowanie na maszynie;3;12;30;kg;55;back;silownia;
+2026-09-28;Przysiad ze sztangą;3;12;50;kg;90;legs;silownia;
+2026-09-30;Podciąganie do brody;3;12;20;kg;45;shoulderGirdle;silownia;
+2026-09-30;Uginanie ramion ze sztangą;3;12;20;kg;35;arms;silownia;
+2026-09-30;Wyciskanie na maszynie;3;12;8;w;;chest;silownia;ciężar w wkładkach maszyny
+2026-10-02;Wyciskanie sztangi leżąc;3;12/12/12;42,5;kg;70;chest;silownia;
+2026-10-02;Przysiad ze sztangą;3;12;52,5;kg;90;legs;silownia;
+2026-10-05;Wiosłowanie na maszynie;3;12;32,5;kg;55;back;silownia;
+2026-10-05;Wyciskanie sztangi leżąc;3;12/12/12;45;kg;70;chest;silownia;
+2026-10-05;Brzuszki;3;20/20/20;;cc;;core;dom;
+2026-10-07;Podciąganie do brody;3;12;22,5;kg;45;shoulderGirdle;silownia;
+2026-10-07;Uginanie ramion ze sztangą;3;12;22,5;kg;35;arms;silownia;
+2026-10-07;Przysiad ze sztangą;3;12;55;kg;90;legs;silownia;
+2026-10-26;Wyciskanie sztangi leżąc;3;12;40;kg;70;chest;silownia;druga przerwa
+2026-10-26;Wiosłowanie na maszynie;3;12;30;kg;55;back;silownia;
+2026-10-26;Przysiad ze sztangą;3;12;50;kg;90;legs;silownia;
+2026-10-28;Podciąganie do brody;trzy;12;20;kg;45;shoulderGirdle;silownia;błędny wiersz: liczba serii nie jest liczbą
+2026-10-28;Uginanie ramion ze sztangą;3;12;20;kg;35;arms;silownia;
+2026-10-30;Wyciskanie sztangi leżąc;3;12/12/12;42,5;kg;70;chest;silownia;
+2026-10-30;Brzuszki;3;20;;cc;;core;dom;

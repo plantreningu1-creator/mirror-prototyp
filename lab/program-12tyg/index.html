@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:program-12tyg:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo programu 12 tygodni (gamer-020)</title>
+<style>
+:root{--bg:#14161c;--card:#1d212b;--card2:#252a36;--tx:#eef0f5;--mut:#a9afbf;--acc:#7cc4ff;--warn:#ffcf6b;--dep:#c9a6ff;--line:#363c4c}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0c10;color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{width:360px;max-width:100%;min-height:100vh;margin:0 auto;background:var(--bg);padding:0 12px 28px}
+header{position:sticky;top:0;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);z-index:2}
+h1{font-size:17px;margin:0 0 4px}
+h2{font-size:15px;margin:16px 0 6px}
+.mut{color:var(--mut);font-size:13px}
+.banner{background:var(--card2);border:1px dashed var(--warn);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--warn);margin:8px 0}
+button{font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 10px;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed="true"],button[aria-current="true"]{border-color:var(--acc);background:#22354a}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>button{flex:1 1 100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}
+.wk{display:block;width:100%}
+.wk .t{display:flex;justify-content:space-between;gap:6px;font-weight:600}
+.wk .s{color:var(--mut);font-size:13px;margin-top:2px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:12px;margin:2px 4px 2px 0}
+.chip.dep{border-color:var(--dep);color:var(--dep)}
+.chip.wait{border-color:var(--warn);color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:4px 2px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.back{min-height:44px;margin-bottom:4px}
+ul{padding-left:18px;margin:4px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="demo-core">
+/* Demo gamer-020. Dane = wyciag z engine-023 (ROBOCZE, czeka na odbior Dawida), liczby bez zmian
+   (obciazenia ROT: wyniki/obciazenia-rot.{json,md}, 2 miejsca po przecinku jak w .md).
+   Test: gamer/testy/demo-program.test.js porownuje je z plikami JSON engine-023. */
+var DEMO_ROBOCZE = 'ROBOCZE: dane z engine-023, czekaja na odbior Dawida; to nie jest decyzja ani zatwierdzony program.';
+
+/* [serie, %CM, AA sesji, AC sesji, OT tydz., OTC 12 tyg.] */
+function rep(row, from, to, out){ for (var i = from; i <= to; i++) out[i] = row; return out; }
+var ROT_LOW = {
+  caseB: (function(){ var o = {};
+    rep([2,0.30,14.74,24.91,43.55,522.59],1,2,o);
+    rep([4,0.30,16.97,48.47,84.75,1017.00],3,4,o);
+    rep([4,0.40,16.97,65.19,113.99,1367.91],5,6,o);
+    rep([5,0.40,17.50,94.12,164.58,1974.92],7,12,o); return o; })(),
+  generator: (function(){ var o = {};
+    o[1] = [2,0.30,14.74,24.91,43.55,522.59];
+    o[2] = [3,0.30,16.15,35.49,62.06,744.69];
+    o[3] = [4,0.30,16.97,48.47,84.75,1017.00];
+    o[4] = [5,0.30,17.50,64.98,113.62,1363.41];
+    rep([5,0.40,17.50,94.12,164.58,1974.92],5,12,o); return o; })()
+};
+/* gorna granica zakresu serii (Case B, tyg. 1-2: 2-3 serie) */
+var ROT_HIGH = { caseB: (function(){ var o = {}; rep([3,0.30,16.15,35.49,62.06,744.69],1,2,o); return o; })(), generator: {} };
+
+var TESTS_BY_WEEK = { 1:['T-cooper'], 2:['T-seria-czasowa'], 4:['T-max5','T-lt','T-aero'], 13:['T-odm','T-aero','T-obw'] };
+var TEST_LABEL = {
+  'T-cooper':'Cooper (kondycja ogólna)', 'T-seria-czasowa':'test serii czasowej (≈18+ powtórzeń w 20 s)',
+  'T-max5':'próba max na 5 powtórzeń', 'T-lt':'test progu LT 40 min', 'T-aero':'aerob 5 min w zakresie tętna P2',
+  'T-odm':'test do odmowy (ten sam ciężar co pomiar 1)', 'T-obw':'obwody i zdjęcia sylwetki'
+};
+var GROUP_PL = { chest:'klatka', back:'grzbiet', arms:'ramiona', shoulderGirdle:'obręcz barkowa', legs:'nogi', core:'brzuch' };
+
+var S1_EX = [
+  ['chest','wyciskanie poziome','Wyciskanie hantli na ławce płaskiej'],
+  ['back','wiosłowanie poziome','Wiosłowanie na wyciągu dolnym siedząc, kierownica'],
+  ['back','wiosłowanie w opadzie','Wiosłowanie hantlami w opadzie tułowia'],
+  ['arms','uginanie przedramion','Uginanie przedramion na modlitewniku, sztanga łamana'],
+  ['shoulderGirdle','wyciskanie nad głowę','Wyciskanie hantli nad głowę siedząc'],
+  ['legs','wyprosty nóg','Wyprosty nóg na maszynie'],
+  ['core','spięcia brzucha','Spięcia brzucha na wyciągu górnym z linką, w klęku']
+];
+function dayExercises(dayId){
+  return S1_EX.map(function(e, i){
+    var known = dayId === 'S1';
+    return { id: dayId + '-' + (i+1), group: e[0], func: known ? e[1] : null, ref: known ? e[2] : null,
+             brak: known ? 'B-01' : 'B-02' };
+  });
+}
+var DAY_DOW = { S1:'Pon', S2:'Śr', S3:'Pt', U1:'Sob' };
+
+var PROGRAMS = {};
+['3','4'].forEach(function(n){ ['caseB','generator'].forEach(function(v){
+  PROGRAMS['RED-S1-' + n + '.wariant-' + v] = { id:'RED-S1-'+n+'.wariant-'+v, cell:'R-S1-'+n, variant:v,
+    days: n === '3' ? ['S1','S2','S3'] : ['S1','S2','S3','U1'] };
+}); });
+
+var PROFILES = [
+  { id:'P-DEMO-1', opis:'nie trenuje (przerwa powyżej 3 lat), redukcja, 3 treningi, siłownia', cell:'R-S1-3', status:'WYKONALNA', progs:{ caseB:'RED-S1-3.wariant-caseB', generator:'RED-S1-3.wariant-generator' } },
+  { id:'P-DEMO-2', opis:'trenuje nieregularnie, redukcja, 4 treningi, siłownia', cell:'R-S1-4', status:'WYKONALNA', progs:{ caseB:'RED-S1-4.wariant-caseB', generator:'RED-S1-4.wariant-generator' } },
+  { id:'P-DEMO-3', opis:'trenuje regularnie (2× w tyg. od ponad 3 mies.), redukcja, 3 treningi, siłownia', cell:'R-S2-3', status:'ZALEŻNA', progs:null,
+    braki:['B-01: DD-302, L-7','B-02: DD-413','B-03: DD-413'],
+    macierz:'DD-302 (metoda obwodowa/mieszana MMS15 S2 3+ i harmonogram tyg. 5–12); wzór jest „domowy z gumami” (L-7), dobór ćwiczeń na siłownię: Dawid (R-004).' }
+];
+
+/* ---- logika (czyste funkcje, testowane) ---- */
+function fmt(n){ return n.toFixed(2); }
+function rng(a, b){ return b == null ? fmt(a) : fmt(a) + ' – ' + fmt(b); }
+function weekInfo(w){
+  if (w >= 1 && w <= 4) return { phase:'F1', variant:null, kind:'trening' };
+  if (w >= 5 && w <= 12) return { phase:'F2', variant:(w % 2 === 1 ? 'A' : 'B'), kind:'trening' };
+  if (w === 13) return { phase:null, variant:null, kind:'test' };
+  return { phase:null, variant:null, kind:'przejsciowy' };
+}
+function weekRot(progId, w){
+  var p = PROGRAMS[progId]; if (!p || w < 1 || w > 12) return null;
+  var lo = ROT_LOW[p.variant][w], hi = ROT_HIGH[p.variant][w] || null;
+  function col(i){ return rng(lo[i], hi ? hi[i] : null); }
+  return { sets: hi ? lo[0] + '–' + hi[0] : String(lo[0]), pcm: Math.round(lo[1]*100) + '%',
+           aa: col(2), ac: col(3), ot: col(4), otc: col(5), range: !!hi, lo: lo, hi: hi };
+}
+function weekTitle(w){
+  var i = weekInfo(w);
+  if (w === 13) return 'Tydzień testowy (13)';
+  if (w === 14) return 'Tydzień przejściowy (14)';
+  return 'Tydz. ' + w + ' · ' + i.phase + (i.variant ? ' · ' + i.variant : '');
+}
+function renderWeekCard(progId, w){
+  var r = weekRot(progId, w), t = weekTitle(w);
+  if (!r){
+    var info = w === 13 ? 'testy: ' + TESTS_BY_WEEK[13].map(function(x){ return TEST_LABEL[x]; }).join('; ')
+                        : 'treść tygodnia: brak (B-13, czeka na decyzję)';
+    return '<button class="card wk" data-w="' + w + '"><span class="t"><span>' + t + '</span></span><div class="s">' + info + '</div></button>';
+  }
+  return '<button class="card wk" data-w="' + w + '"><span class="t"><span>' + t + '</span><span>OT ' + r.ot + ' j.</span></span>' +
+    '<div class="s">serie ' + r.sets + ' × 20 s · ' + r.pcm + ' CM' + (TESTS_BY_WEEK[w] ? ' · testy' : '') + '</div></button>';
+}
+function renderRotTable(progId, w){
+  var r = weekRot(progId, w);
+  return '<table><tr><th>Serie</th><td class="n">' + r.sets + '</td></tr>' +
+    '<tr><th>%CM (plan)</th><td class="n">' + r.pcm + '</td></tr>' +
+    '<tr><th>AA sesji</th><td class="n">' + r.aa + '</td></tr>' +
+    '<tr><th>AC sesji</th><td class="n">' + r.ac + '</td></tr>' +
+    '<tr><th>OT (tydz., j.)</th><td class="n">' + r.ot + '</td></tr>' +
+    '<tr><th>OTC (12 tyg., j.)</th><td class="n">' + r.otc + '</td></tr></table>' +
+    '<div class="mut">Jednostki ROT to narzędzie trenera, nie punkty gry. Wartość nie zależy od osoby.</div>';
+}
+function dependentChips(){
+  return '<span class="chip dep">ZALEŻNE: czas sesji — brak wartości (DD-413)</span>' +
+         '<span class="chip dep">ZALEŻNE: kcal — brak wartości (DD-413)</span>';
+}
+function renderDay(progId, dayId, w){
+  var p = PROGRAMS[progId], r = weekRot(progId, w);
+  if (dayId === 'U1'){
+    return '<div class="card"><b>U1 · ' + DAY_DOW.U1 + ' · uzupełniający (opcjonalny)</b><div class="mut">aerob 20–30 min, strefa P2–P3 (spokojnie). Poza ROT.</div>' + dependentChips() + '</div>';
+  }
+  var html = '<div class="card"><b>' + dayId + ' · ' + DAY_DOW[dayId] + '</b><div class="mut">rama: aerob przed 10–20 min, po 15–30 min, rozciąganie 1–2 min</div>' + dependentChips() + '</div>';
+  dayExercises(dayId).forEach(function(e){
+    var name = e.func ? e.func : '<i>ćwiczenie do wyboru</i>';
+    html += '<div class="card"><b>' + e.id + ' · ' + GROUP_PL[e.group] + '</b><div>' + name + '</div>' +
+      (e.ref ? '<div class="mut">wzorzec z programu testerskiego: ' + e.ref + '</div>' : '') +
+      '<div class="mut">' + (r ? r.sets + ' × 20 s · ' + r.pcm + ' CM' : '') + '</div>' +
+      '<span class="chip wait">nazwa: czeka na decyzję (' + e.brak + ')</span></div>';
+  });
+  return html;
+}
+
+/* ---- widok ---- */
+var state = { profile:'P-DEMO-1', variant:'caseB', screen:'plan', week:1, day:'S1' };
+function curProfile(){ return PROFILES.filter(function(p){ return p.id === state.profile; })[0]; }
+function curProgId(){ var p = curProfile(); return p.progs ? p.progs[state.variant] : null; }
+function btn(label, attrs, pressed){ return '<button ' + attrs + (pressed ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + label + '</button>'; }
+function render(){
+  var app = document.getElementById('app'), p = curProfile(), pid = curProgId(), h = '';
+  h += '<header><h1>Program 12 tygodni (demo)</h1><div class="mut">Redukcja · profil demo (dane wymyślone)</div></header>';
+  h += '<div class="banner">' + DEMO_ROBOCZE + '</div>';
+  if (state.screen === 'plan'){
+    h += '<h2>Profil</h2><div class="row">' + PROFILES.map(function(x){ return btn(x.id, 'data-profile="' + x.id + '"', x.id === state.profile); }).join('') + '</div>';
+    h += '<div class="mut">' + p.opis + '<br>Komórka macierzy ' + p.cell + ': ' + p.status + '</div>';
+    if (!p.progs){
+      h += '<div class="card"><span class="chip wait">czeka na decyzję</span><div>Dla tej komórki nie ma programu — nie wymyślam treści ani obciążeń.</div><b>Braki:</b><ul>' +
+        p.braki.map(function(b){ return '<li>' + b + '</li>'; }).join('') + '</ul><div class="mut">' + p.macierz + '</div></div>';
+    } else {
+      h += '<h2>Wariant liczby serii</h2><div class="row">' + btn('Case B', 'data-variant="caseB"', state.variant === 'caseB') + btn('Generator', 'data-variant="generator"', state.variant === 'generator') + '</div>';
+      h += '<div class="mut">Oba zapisy są robocze; wybór należy do Dawida (DD-415). Tydzień odnowy 50% nie jest uwzględniony.</div>';
+      h += '<h2>Plan</h2>';
+      for (var w = 1; w <= 14; w++) h += renderWeekCard(pid, w);
+    }
+  } else if (state.screen === 'week'){
+    var w2 = state.week, r = weekRot(pid, w2);
+    h += '<button class="back" data-nav="plan">← Plan</button><h2>' + weekTitle(w2) + '</h2>';
+    if (r){
+      h += renderRotTable(pid, w2);
+      if (w2 === 11) h += '<div class="mut">Zapis alternatywny „odnowa 50% po 10 tyg.” — nierozstrzygnięty, tu pominięty.</div>';
+      h += '<h2>Dni</h2><div class="row">' + PROGRAMS[pid].days.map(function(d){ return btn(d + ' · ' + DAY_DOW[d], 'data-day="' + d + '"', false); }).join('') + '</div>';
+    }
+    (TESTS_BY_WEEK[w2] || []).length && (h += '<h2>Testy</h2><ul>' + TESTS_BY_WEEK[w2].map(function(t){ return '<li>' + TEST_LABEL[t] + '</li>'; }).join('') + '</ul>');
+    if (w2 === 14) h += '<div class="card"><span class="chip wait">czeka na decyzję</span> Treść tygodnia przejściowego: brak (B-13).</div>';
+  } else {
+    h += '<button class="back" data-nav="week">← ' + weekTitle(state.week) + '</button><h2>Dzień ' + state.day + ' · ' + weekTitle(state.week) + '</h2>' + renderDay(pid, state.day, state.week);
+  }
+  app.innerHTML = h;
+}
+function onClick(e){
+  var t = e.target.closest('button'); if (!t) return;
+  var d = t.dataset;
+  if (d.profile) state.profile = d.profile;
+  else if (d.variant) state.variant = d.variant;
+  else if (d.w) { state.week = +d.w; state.screen = 'week'; }
+  else if (d.day) { state.day = d.day; state.screen = 'day'; }
+  else if (d.nav) state.screen = d.nav;
+  render(); window.scrollTo(0, 0);
+}
+if (typeof document !== 'undefined' && document.getElementById('app')){
+  document.getElementById('app').addEventListener('click', onClick);
+  render();
+}
+</script>
+</body>
+</html>
