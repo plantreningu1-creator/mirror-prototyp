@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:zgody:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demonstrator Z-01: zgoda, wycofanie, usunięcie, eksport (dane demo)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1b1d22;font:15px/1.45 system-ui,sans-serif;color:#eee;display:flex;justify-content:center}
+#app{width:360px;min-height:100vh;background:#242830;padding:12px 14px 28px}
+h1{font-size:17px;margin:4px 0 8px}
+h2{font-size:16px;margin:10px 0 6px}
+.prawnik{background:#4a3b12;border:1px solid #c9a227;color:#ffe9a3;font-size:12px;padding:6px 8px;border-radius:6px;margin:0 0 10px}
+.demo{font-size:11px;color:#9aa;margin:0 0 8px}
+.tabs{display:flex;gap:4px;margin-bottom:10px}
+.tabs button{flex:1;font-size:11px;padding:6px 2px;background:#333944;color:#ddd;border:1px solid #444;border-radius:6px}
+.tabs button[aria-selected=true]{background:#3d6fb6;color:#fff}
+.karta{background:#2e333d;border-radius:10px;padding:10px 12px;margin:8px 0}
+.ryzyko{border-left:4px solid #e0803a}
+button.d{display:block;width:100%;min-height:44px;margin:6px 0;border-radius:8px;border:0;font-size:15px;background:#3d6fb6;color:#fff}
+button.d.wt{background:#444b58}
+button.d.niebezp{background:#a8382e}
+button:disabled{opacity:.45}
+ul{margin:4px 0;padding-left:18px}
+pre{background:#14161a;color:#bfe;font-size:11px;padding:8px;border-radius:6px;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto}
+.status{font-size:13px;padding:6px 8px;border-radius:6px;background:#14161a;margin:8px 0}
+label{display:flex;gap:8px;align-items:flex-start;min-height:44px;font-size:14px}
+input[type=checkbox]{width:22px;height:22px;flex:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>Zgoda i moje dane</h1>
+  <p class="prawnik">Do oceny prawnika. Teksty robocze, nie są poradą prawną ani gotową treścią dla użytkownika.</p>
+  <p class="demo">Demonstrator, dane demo. Magazyn jest w pamięci strony, nic nie trafia do przeglądarki.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="ekran"></div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+/*ZGODY-START*/
+/* Logika zgód. Czysta: magazyny wstrzykiwane (localStorage / sessionStorage w aplikacji, atrapy w testach).
+ * Lista kluczy pochodzi z prototypu v2.44.1-g21: 'mirror-pierwsze-kroki' (stan prototypu, localStorage)
+ * i 'mirror-rot-journal-v1' (dziennik, localStorage + kopia w sessionStorage). Zgoda ma własny klucz i nie jest daną zdrowotną. */
+var ZGODY_KLUCZ = 'mirror-zgoda-v1';
+var ZGODY_KLUCZE_DANYCH = ['mirror-pierwsze-kroki', 'mirror-rot-journal-v1'];
+
+function zgodyStworz(opt) {
+  var glowny = opt.glowny, pomocniczy = opt.pomocniczy || null;
+  var klucze = (opt.klucze || ZGODY_KLUCZE_DANYCH).slice();
+  var teraz = opt.teraz || function () { return new Date().toISOString(); };
+
+  function odczytStanu() {
+    try {
+      var s = JSON.parse(glowny.getItem(ZGODY_KLUCZ) || 'null');
+      if (s && (s.status === 'udzielona' || s.status === 'wycofana')) return s;
+    } catch (e) {}
+    return { status: 'brak', ts: null };
+  }
+  function ustawStan(status) {
+    var s = { status: status, ts: teraz() };
+    glowny.setItem(ZGODY_KLUCZ, JSON.stringify(s));
+    return s;
+  }
+  // Zapis danych zdrowotnych tylko przy aktywnej zgodzie. Zwraca {ok, powod}.
+  function zapisz(klucz, wartosc) {
+    if (klucze.indexOf(klucz) < 0) return { ok: false, powod: 'nieznany-klucz' };
+    if (odczytStanu().status !== 'udzielona') return { ok: false, powod: 'brak-zgody' };
+    var tekst = typeof wartosc === 'string' ? wartosc : JSON.stringify(wartosc);
+    try {
+      glowny.setItem(klucz, tekst);
+      if (glowny.getItem(klucz) !== tekst) return { ok: false, powod: 'niepotwierdzony' };
+    } catch (e) { return { ok: false, powod: 'blad-magazynu' }; }
+    if (pomocniczy) { try { pomocniczy.setItem(klucz, tekst); } catch (e) {} }
+    return { ok: true };
+  }
+  function udziel() { return ustawStan('udzielona'); }
+  // Wycofanie zatrzymuje dalszy zapis. Dane już zapisane zostają, dopóki użytkownik nie wybierze „Usuń moje dane”.
+  function wycofaj() { return ustawStan('wycofana'); }
+  // Usuwa wszystkie klucze z listy z obu magazynów. Zwraca raport; ok tylko gdy po usunięciu nic nie zostało.
+  function usunWszystko() {
+    var zostalo = [];
+    klucze.forEach(function (k) {
+      try { glowny.removeItem(k); } catch (e) {}
+      if (pomocniczy) { try { pomocniczy.removeItem(k); } catch (e) {} }
+      var jest = false;
+      try { jest = glowny.getItem(k) != null || (pomocniczy && pomocniczy.getItem(k) != null); } catch (e) { jest = true; }
+      if (jest) zostalo.push(k);
+    });
+    return { ok: zostalo.length === 0, zostalo: zostalo, usuniete: klucze.length - zostalo.length };
+  }
+  // Eksport: każdy klucz z listy jest w wyniku (null, gdy brak wartości), żeby kopia była kompletna i czytelna.
+  function eksport() {
+    var dane = {};
+    klucze.forEach(function (k) {
+      var v = null;
+      try { v = glowny.getItem(k); } catch (e) {}
+      if (v == null && pomocniczy) { try { v = pomocniczy.getItem(k); } catch (e) {} }
+      dane[k] = v == null ? null : v;
+    });
+    return { format: 'mirror-eksport-v1', data: teraz(), klucze: dane };
+  }
+  return { stan: odczytStanu, udziel: udziel, wycofaj: wycofaj, zapisz: zapisz, usunWszystko: usunWszystko, eksport: eksport, listaKluczy: function () { return klucze.slice(); } };
+}
+/*ZGODY-END*/
+
+(function () {
+  function atrapa() { var m = {}; return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } }; }
+  var z = zgodyStworz({ glowny: atrapa(), pomocniczy: atrapa() });
+  var DEMO = { 'mirror-pierwsze-kroki': { S: { imie: 'Demo', nastroj: 3 }, i: 2 }, 'mirror-rot-journal-v1': { items: [{ d: '2026-12-01', t: 'Demo: wpis dziennika' }] } };
+  var STANY = [['start', 'Pierwsze uruchomienie'], ['wycofanie', 'Wycofanie'], ['usuniecie', 'Usunięcie'], ['eksport', 'Eksport']];
+  var tryb = 'start', tekstEksportu = '', ekran = document.getElementById('ekran'), status = document.getElementById('status'), tabs = document.getElementById('tabs');
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function przycisk(txt, cls, fn, dis) { var b = el('button', 'd ' + (cls || ''), txt); b.type = 'button'; b.onclick = fn; if (dis) b.disabled = true; return b; }
+  function karta(tytul, linie, cls) { var k = el('div', 'karta ' + (cls || '')); if (tytul) k.appendChild(el('h2', '', tytul)); linie.forEach(function (l) { k.appendChild(el('p', '', l)); }); return k; }
+  function ile() { return z.listaKluczy().filter(function (k) { return z.eksport().klucze[k] != null; }).length; }
+  function stanTxt() { var s = z.stan().status; return 'Zgoda: ' + (s === 'brak' ? 'nie udzielono' : s) + ' · zapisane klucze danych: ' + ile() + '/' + z.listaKluczy().length; }
+  function zapiszDemo() { var wyn = []; z.listaKluczy().forEach(function (k) { wyn.push(z.zapisz(k, DEMO[k] || {})); }); return wyn; }
+
+  var ryzyko = karta('Dane są tylko na tym urządzeniu', ['Nie mamy kopii na serwerze. Usunięcie danych przeglądarki, odinstalowanie aplikacji, zmiana telefonu lub awaria mogą trwale skasować dziennik i postępy. Eksport tworzy kopię, którą trzymasz sam.'], 'ryzyko');
+
+  function rysuj() {
+    ekran.textContent = '';
+    tabs.textContent = '';
+    STANY.forEach(function (s) { var b = el('button', '', s[1]); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(tryb === s[0])); b.onclick = function () { tryb = s[0]; status.textContent = ''; rysuj(); }; tabs.appendChild(b); });
+    var st = z.stan().status;
+    if (tryb === 'start') {
+      ekran.appendChild(karta('Jak przetwarzamy Twoje dane', ['Aplikacja zapisuje na Twoim urządzeniu: stan gry, dziennik i wpisy o samopoczuciu. Część z nich może dotyczyć zdrowia.', 'Zapisujemy je tylko po Twojej zgodzie, w celu pokazania Twoich postępów w aplikacji. Zgodę możesz wycofać w każdej chwili.', 'Dokładny administrator, podstawa i okres przechowywania: [do uzupełnienia, do oceny prawnika].']));
+      ekran.appendChild(ryzyko);
+      var cb = el('label'); var inp = el('input'); inp.type = 'checkbox'; inp.id = 'cb'; cb.appendChild(inp); cb.appendChild(el('span', '', 'Zgadzam się na zapisywanie moich danych zdrowotnych na tym urządzeniu.')); ekran.appendChild(cb);
+      var ok = przycisk('Zgadzam się i zaczynam', '', function () { z.udziel(); var w = zapiszDemo(); status.textContent = 'Zgoda udzielona. Zapisano dane demo (' + w.filter(function (x) { return x.ok; }).length + '/' + w.length + '). ' + stanTxt(); rysuj(); }, true);
+      inp.onchange = function () { ok.disabled = !inp.checked; };
+      ekran.appendChild(ok);
+      ekran.appendChild(przycisk('Nie zgadzam się (bez zapisu)', 'wt', function () { var w = z.zapisz('mirror-rot-journal-v1', DEMO['mirror-rot-journal-v1']); status.textContent = 'Próba zapisu bez zgody: ' + (w.ok ? 'ZAPISANO (błąd)' : 'zablokowana (' + w.powod + ')') + '. ' + stanTxt(); }));
+      if (st !== 'brak') status.textContent = status.textContent || stanTxt();
+    } else if (tryb === 'wycofanie') {
+      ekran.appendChild(karta('Wycofanie zgody', ['Po wycofaniu aplikacja przestaje zapisywać nowe dane zdrowotne. Zapisane wcześniej dane zostają na urządzeniu, dopóki ich nie usuniesz.', 'Wycofanie zgody nie zmienia tego, co działo się przed nią. [sformułowanie do oceny prawnika]']));
+      ekran.appendChild(przycisk('Wycofaj zgodę', 'niebezp', function () { z.wycofaj(); var w = z.zapisz('mirror-rot-journal-v1', { items: [] }); status.textContent = 'Zgoda wycofana. Zapis po wycofaniu: ' + (w.ok ? 'ZAPISANO (błąd)' : 'zablokowany (' + w.powod + ')') + '. ' + stanTxt(); }, st !== 'udzielona'));
+      ekran.appendChild(przycisk('Udziel zgody ponownie (demo)', 'wt', function () { z.udziel(); zapiszDemo(); status.textContent = stanTxt(); rysuj(); }, st === 'udzielona'));
+      if (st !== 'udzielona') ekran.appendChild(el('p', 'demo', 'Najpierw udziel zgody na ekranie „Pierwsze uruchomienie” albo użyj przycisku demo.'));
+    } else if (tryb === 'usuniecie') {
+      ekran.appendChild(karta('Usuń moje dane', ['Usuniemy z tego urządzenia: stan gry, dziennik i ich kopię sesji (' + z.listaKluczy().length + ' klucze danych).', 'Tej operacji nie można cofnąć. Jeśli chcesz zachować kopię, najpierw zrób eksport.'], 'ryzyko'));
+      ekran.appendChild(przycisk('Eksportuj przed usunięciem', 'wt', function () { tryb = 'eksport'; rysuj(); }));
+      ekran.appendChild(przycisk('Usuń moje dane', 'niebezp', function () { var r = z.usunWszystko(); status.textContent = (r.ok ? 'Usunięto wszystkie dane (' + r.usuniete + ' kluczy).' : 'Nie udało się usunąć: ' + r.zostalo.join(', ')) + ' ' + stanTxt(); }));
+      ekran.appendChild(przycisk('Wczytaj dane demo (wymaga zgody)', 'wt', function () { var w = zapiszDemo(); status.textContent = 'Zapis demo: ' + w.map(function (x) { return x.ok ? 'ok' : x.powod; }).join(', ') + '. ' + stanTxt(); }));
+    } else {
+      ekran.appendChild(karta('Eksport moich danych', ['Dostaniesz kopię wszystkich zapisanych danych w jednym pliku tekstowym (JSON). Pole puste (null) oznacza brak zapisu.']));
+      ekran.appendChild(przycisk('Przygotuj eksport', '', function () { tekstEksportu = JSON.stringify(z.eksport(), null, 2); rysuj(); }));
+      if (tekstEksportu) { ekran.appendChild(el('pre', '', tekstEksportu)); ekran.appendChild(przycisk('Pobierz plik (w demo wyłączone)', 'wt', function () {}, true)); }
+      ekran.appendChild(ryzyko);
+    }
+  }
+  rysuj();
+  status.textContent = stanTxt();
+})();
+</script>
+</body>
+</html>

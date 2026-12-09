@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:bilans:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirror · demonstrator bilansu i wyboru modyfikacji (gamer-018) · ROBOCZE</title>
+<style>
+:root{--bg:#0a0a0f;--card:#0f1117;--card2:#161b27;--ink:#f1f5f9;--muted:#94a3b8;--line:rgba(255,255,255,.08);--accent:rgba(0,229,255,.3);--cyan:#00e5ff;--cyanDim:#0090a8;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:460px;margin:0 auto}
+.demo{border:1px dashed var(--warn);border-radius:10px;padding:8px 10px;color:var(--warn);font-size:12.5px;margin-bottom:10px}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:12.5px;color:var(--muted)}
+.ctl .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.open{border:1px solid var(--warn);border-radius:8px;padding:6px 8px;margin:6px 0}
+.open .row{margin:3px 0}
+.seg{border:1px solid var(--line);background:var(--card2);border-radius:8px;padding:5px 9px;font-size:13px}
+.seg.on{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.08)}
+.seg[disabled]{opacity:.4;cursor:not-allowed}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs .seg{flex:1;text-align:center}
+h2{font-size:16px;margin:2px 0 6px}
+h3{font-size:14px;margin:12px 0 6px;color:var(--cyan)}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.card.red{border-color:var(--warn)}
+.card.red b.lab{color:var(--warn)}
+.prog{display:flex;gap:3px;margin:6px 0}
+.prog i{flex:1;height:8px;border-radius:3px;background:var(--line)}
+.prog i.f{background:var(--cyanDim)}
+.btn{border:1px solid var(--accent);background:rgba(0,229,255,.06);border-radius:10px;padding:7px 10px;font-size:14px;margin:3px 3px 3px 0}
+.btn.on{border-color:var(--cyan);background:rgba(0,229,255,.18)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.tag{display:inline-block;border-radius:6px;border:1px solid var(--line);padding:0 6px;font-size:11.5px;color:var(--muted);margin-left:4px}
+.tag.w{border-color:var(--warn);color:var(--warn)}
+.ex{display:inline-block;border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:0 5px;font-size:10.5px;margin-left:4px;text-transform:uppercase}
+.dd{display:inline-block;border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:0 5px;font-size:10.5px;margin-left:4px}
+.brak{display:inline-block;border:1px solid #ef4444;color:#fca5a5;border-radius:6px;padding:0 5px;font-size:10.5px;margin-left:4px}
+.srcs{display:none}
+body.showsrc .srcs{display:inline}
+.src{display:inline-block;background:#1e293b;color:#7dd3fc;border-radius:5px;padding:0 5px;font-size:10.5px;margin-left:3px;font-family:ui-monospace,monospace}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td,th{border-bottom:1px solid var(--line);padding:4px 3px;text-align:left;vertical-align:top}
+.msg{color:var(--warn);font-size:13px;margin:6px 0}
+.lock{color:var(--muted);text-align:center;padding:18px 6px}
+.scale{position:relative;height:16px;background:var(--bg);border:1px solid var(--line);border-radius:4px;margin:8px 0 2px}
+.scale .rng{position:absolute;top:2px;bottom:2px;background:var(--cyanDim);border-radius:3px}
+.scale .thr{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--warn)}
+.scale .zero{position:absolute;top:0;bottom:0;width:1px;background:var(--muted)}
+.scl{position:relative;height:14px;font-size:11px;color:var(--muted)}
+.scl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.scl span:first-child{transform:none}
+.scl span:last-child{transform:translateX(-100%)}
+ul{padding-left:18px;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<!-- Kod Nutrition poniżej jest wklejony BEZ ZMIAN (type="text/plain", wczytywany przez new Function).
+     Źródła: nutrition-011 (nawyki.js), nutrition-012 (modyfikacje.js), nutrition-013 (bilans.js); wszystkie ROBOCZE. -->
+<script type="text/plain" id="kod-nawyki">
+'use strict';
+/*
+ * Mirror Nutrition: rozpoznawanie nawyków z rejestru żywienia (nutrition-011).
+ * Czysta funkcja: wpisy rejestru -> lista rozpoznanych nawyków z uzasadnieniem.
+ * Bez efektów ubocznych, bez dostępu do plików, sieci i czasu systemowego; nie zmienia wejścia.
+ * Źródło reguł: nutrition/nutrition-005-specyfikacja-koncepcyjna.md (C.2, C.4, C.7, C.11) i U-7 (zlecenie 8.12).
+ * Reguł, których nutrition-005 nie określa liczbowo, tu NIE MA (lista „DO DECYZJI” w nutrition-011-raport.md).
+ *
+ * FORMAT WPISU REJESTRU (MealEntry, zgodny z C.11 „Wspólny zarys danych”):
+ *   {
+ *     dzien:    'RRRR-MM-DD'                         // wymagane
+ *     slot:     'sniadanie'|'obiad'|'kolacja'|'przekaska'|'napoj'   // wymagane (C.4: slot = typ posiłku)
+ *     pozycja:  'Chleb z serem'                      // wymagane, tekst; to, co użytkownik nazwał
+ *     porcja:   { ilosc: 2, jednostka: 'kromka' }    // opcjonalne (C.7 L3: jednostki domowe)
+ *     kcal_min: 380, kcal_max: 450                   // opcjonalne, razem (C.7: kcal jako zakres)
+ *     niepewne: true                                 // opcjonalne (C.7 L4: „na mieście”, flaga niepewne)
+ *     zrodlo:   'wpis'                               // opcjonalne; {wpis, urzadzenie} wg C.11, DD-352 otwarte
+ *   }
+ * Jeden wpis = jedno wystąpienie („razy” z C.4). Dwie kawy jednego dnia = dwa wpisy.
+ * WeightEntry i DayStatus (C.11) nie są potrzebne do rozpoznania nawyków i nie są tu czytane.
+ */
+
+const SLOTY = ['sniadanie', 'obiad', 'kolacja', 'przekaska', 'napoj'];
+// C.4: cztery grupy: śniadania, obiady/kolacje, przekąski, napoje
+const GRUPA = {
+  sniadanie: 'sniadania',
+  obiad: 'obiady_kolacje',
+  kolacja: 'obiady_kolacje',
+  przekaska: 'przekaski',
+  napoj: 'napoje'
+};
+// Wszystkie liczby pochodzą z nutrition-005 (źródło w komentarzu).
+const PROG = Object.freeze({
+  OKNO_DNI: 7,        // C.4: „≥ 3 razy w 7 dniach”
+  MIN_RAZY_OKNO: 3,   // C.4 wzorzec, część 1
+  MIN_RAZY_SLOT: 2,   // C.4 wzorzec, część 2: „≥ 2 razy w tym samym slocie dnia”
+  DNI_NAWYKI: 7,      // C.2: 7 dni -> F2a (lista nawyków)
+  DNI_BILANS: 14      // C.2: 14 dni -> F2b (bilans); tu tylko do oznaczenia fazy
+});
+
+const DOBA_MS = 86400000;
+
+function numerDnia(s) {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const t = Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+  const d = new Date(t);
+  if (d.toISOString().slice(0, 10) !== s) return null; // np. 2026-02-30
+  return Math.round(t / DOBA_MS);
+}
+
+function dzienZNumeru(n) {
+  return new Date(n * DOBA_MS).toISOString().slice(0, 10);
+}
+
+// Normalizacja nazw (C.4: „kanapka z serem” = jeden wpis): małe litery, przycięcie, zwinięte spacje.
+// Synonimy i scalanie podobnych nazw: DO DECYZJI (ND-5), tu nie ma.
+function normalizujNazwe(s) {
+  return String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+function skończona(x) { return typeof x === 'number' && isFinite(x); }
+
+// Zwraca null, gdy wpis poprawny, albo tekst powodu odrzucenia.
+function walidujWpis(w) {
+  if (w === null || typeof w !== 'object') return 'wpis nie jest obiektem';
+  if (numerDnia(w.dzien) === null) return 'zła data (dzien)';
+  if (SLOTY.indexOf(w.slot) < 0) return 'nieznany slot';
+  if (typeof w.pozycja !== 'string' || normalizujNazwe(w.pozycja) === '') return 'brak nazwy pozycji';
+  if (w.porcja !== undefined && w.porcja !== null) {
+    if (typeof w.porcja !== 'object' || !skończona(w.porcja.ilosc) || w.porcja.ilosc <= 0 ||
+        typeof w.porcja.jednostka !== 'string' || w.porcja.jednostka.trim() === '') return 'zła porcja';
+  }
+  const maMin = w.kcal_min !== undefined && w.kcal_min !== null;
+  const maMax = w.kcal_max !== undefined && w.kcal_max !== null;
+  if (maMin !== maMax) return 'kcal_min i kcal_max tylko razem';
+  if (maMin) {
+    if (!skończona(w.kcal_min) || !skończona(w.kcal_max) || w.kcal_min < 0) return 'złe kcal';
+    if (w.kcal_min > w.kcal_max) return 'kcal_min większe niż kcal_max';
+  }
+  return null;
+}
+
+function rozpoznajNawyki(wpisy, opcje) {
+  opcje = opcje || {};
+  const lista = Array.isArray(wpisy) ? wpisy : [];
+  const odrzucone = [];
+  let poprawne = [];
+  lista.forEach(function (w, i) {
+    const powod = walidujWpis(w);
+    if (powod) odrzucone.push({ indeks: i, powod: powod });
+    else poprawne.push({ w: w, dz: numerDnia(w.dzien), i: i });
+  });
+
+  // koniec okna: parametr `do` albo ostatni dzień z poprawnym wpisem
+  let doNr = null;
+  if (opcje.do !== undefined && opcje.do !== null) {
+    doNr = numerDnia(opcje.do);
+    if (doNr === null) throw new Error('opcje.do: zła data');
+  } else if (poprawne.length) {
+    doNr = poprawne.reduce(function (m, p) { return p.dz > m ? p.dz : m; }, -Infinity);
+  }
+  if (doNr !== null) poprawne = poprawne.filter(function (p) { return p.dz <= doNr; });
+  // stabilnie chronologicznie (kolejność wejścia przy remisie), żeby wynik nie zależał od kolejności tablicy
+  poprawne.sort(function (a, b) { return a.dz - b.dz || a.i - b.i; });
+
+  const dniZap = {};
+  poprawne.forEach(function (p) { dniZap[p.dz] = true; });
+  const dniZapisanych = Object.keys(dniZap).length;
+
+  const wynik = {
+    okno: null,
+    dni_zapisanych: dniZapisanych,
+    faza: dniZapisanych >= PROG.DNI_BILANS ? 'F2b' : (dniZapisanych >= PROG.DNI_NAWYKI ? 'F2a' : 'F1'),
+    wstrzymane: null,
+    nawyki: [],
+    odrzucone: odrzucone
+  };
+  if (doNr === null) return wynik;
+
+  const odNr = doNr - PROG.OKNO_DNI + 1;
+  wynik.okno = { od: dzienZNumeru(odNr), do: dzienZNumeru(doNr), dni: PROG.OKNO_DNI };
+
+  // C.2: przed 7 dniami zapisu lista nawyków się nie pokazuje (F1: tylko postęp);
+  // użytkownik może skończyć wcześniej („wczesniej: true”, z mniejszą pewnością).
+  if (dniZapisanych < PROG.DNI_NAWYKI && !opcje.wczesniej) {
+    wynik.wstrzymane = { powod: 'za_malo_dni', brakuje_dni: PROG.DNI_NAWYKI - dniZapisanych };
+    return wynik;
+  }
+
+  const grupy = {};
+  const kolejnosc = [];
+  poprawne.forEach(function (p) {
+    if (p.dz < odNr) return;
+    const klucz = normalizujNazwe(p.w.pozycja);
+    if (!grupy[klucz]) { grupy[klucz] = { klucz: klucz, nazwa: p.w.pozycja.replace(/\s+/g, ' ').trim(), wpisy: [] }; kolejnosc.push(klucz); }
+    grupy[klucz].wpisy.push(p.w);
+  });
+
+  const nawyki = [];
+  kolejnosc.forEach(function (klucz) {
+    const g = grupy[klucz];
+    const razy = g.wpisy.length;
+    const poSlotach = {};
+    g.wpisy.forEach(function (w) { poSlotach[w.slot] = (poSlotach[w.slot] || 0) + 1; });
+
+    const powody = [];
+    const reguly = [];
+    if (razy >= PROG.MIN_RAZY_OKNO) {
+      reguly.push('N-R1');
+      powody.push('≥' + PROG.MIN_RAZY_OKNO + ' razy w ' + PROG.OKNO_DNI + ' dniach (' + razy + ')');
+    }
+    SLOTY.forEach(function (s) {
+      if ((poSlotach[s] || 0) >= PROG.MIN_RAZY_SLOT) {
+        if (reguly.indexOf('N-R2') < 0) reguly.push('N-R2');
+        powody.push('≥' + PROG.MIN_RAZY_SLOT + ' razy w slocie „' + s + '” (' + poSlotach[s] + ')');
+      }
+    });
+    if (!reguly.length) return;
+
+    // typowy slot: najczęstszy; remis -> kolejność SLOTY (szczegół techniczny, ND-8)
+    let typowy = null;
+    SLOTY.forEach(function (s) { if ((poSlotach[s] || 0) > (typowy ? poSlotach[typowy] : 0)) typowy = s; });
+
+    const dni = [];
+    g.wpisy.forEach(function (w) { if (dni.indexOf(w.dzien) < 0) dni.push(w.dzien); });
+
+    // typowa porcja: najczęstsza jednostka (remis -> pierwsza w czasie), zakres min–max ilości (ND-10)
+    const jedn = {};
+    const jednKol = [];
+    let bezPorcji = 0;
+    g.wpisy.forEach(function (w) {
+      if (!w.porcja) { bezPorcji++; return; }
+      const j = w.porcja.jednostka.trim();
+      if (!jedn[j]) { jedn[j] = []; jednKol.push(j); }
+      jedn[j].push(w.porcja.ilosc);
+    });
+    let porcja = null;
+    if (jednKol.length) {
+      let jt = jednKol[0];
+      jednKol.forEach(function (j) { if (jedn[j].length > jedn[jt].length) jt = j; });
+      porcja = { jednostka: jt, min: Math.min.apply(null, jedn[jt]), max: Math.max.apply(null, jedn[jt]), wpisow: jedn[jt].length };
+    }
+
+    const skala = 7 / PROG.OKNO_DNI;
+    const n = {
+      klucz: klucz,
+      nazwa: g.nazwa,
+      grupa: GRUPA[typowy],
+      typowy_slot: typowy,
+      sloty: poSlotach,
+      razy_w_oknie: razy,
+      czestosc_tyg: razy * skala,
+      dni: dni,
+      porcja: porcja,
+      wpisow_bez_porcji: bezPorcji,
+      wpisow_niepewnych: g.wpisy.filter(function (w) { return w.niepewne === true; }).length,
+      reguly: reguly,
+      uzasadnienie: ''
+    };
+    if (!opcje.bezLiczb) { // P-12: tryb „bez liczb”, kcal nie wychodzą z funkcji
+      let mn = 0, mx = 0, z = 0;
+      g.wpisy.forEach(function (w) {
+        if (w.kcal_min !== undefined && w.kcal_min !== null) { mn += w.kcal_min; mx += w.kcal_max; z++; }
+      });
+      n.kcal_tyg = z ? { min: mn * skala, max: mx * skala, wpisow_z_kcal: z, wpisow_bez_kcal: razy - z, niepelne: z < razy } : null;
+    }
+    n.uzasadnienie = '„' + g.nazwa + '”: ' + razy + ' razy w ostatnich ' + PROG.OKNO_DNI + ' dniach (' +
+      wynik.okno.od + '…' + wynik.okno.do + '), najczęściej jako ' + typowy + '. Powód: ' + powody.join('; ') + '.' +
+      (dniZapisanych < PROG.DNI_NAWYKI ? ' Rejestr krótszy niż ' + PROG.DNI_NAWYKI + ' dni: mniejsza pewność.' : '');
+    nawyki.push(n);
+  });
+
+  // Kolejność jest techniczna (częstość malejąco, potem nazwa), NIE priorytet zmiany (ranking: ND-1).
+  nawyki.sort(function (a, b) {
+    return b.razy_w_oknie - a.razy_w_oknie || (a.klucz < b.klucz ? -1 : a.klucz > b.klucz ? 1 : 0);
+  });
+  wynik.nawyki = nawyki;
+  return wynik;
+}
+
+const api = { rozpoznajNawyki: rozpoznajNawyki, walidujWpis: walidujWpis, normalizujNazwe: normalizujNazwe, SLOTY: SLOTY, GRUPA: GRUPA, PROG: PROG };
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+</script>
+<script type="text/plain" id="kod-modyfikacje">
+'use strict';
+/*
+ * Mirror Nutrition: wybór modyfikacji w rejestrze żywienia (nutrition-012, kontynuacja nutrition-011).
+ * Dwie czyste funkcje, bez efektów ubocznych, bez plików, sieci i czasu systemowego; nie zmieniają wejścia:
+ *   kandydatyModyfikacji(wynikNawykow, wpisy, opcje) -> lista kandydatów (Rzadziej, Porcja) + osobna lista korekt B/T/W
+ *   podsumujWybor(kandydaci, wybor)                  -> podsumowanie wyboru 1–3 pozycji
+ * wynikNawykow = wynik rozpoznajNawyki() z nawyki.js (nutrition-011); wpisy = te same wpisy rejestru (MealEntry).
+ *
+ * ŹRÓDŁA REGUŁ (każda reguła ma w komentarzu swoje ID):
+ *   005 = nutrition-005-specyfikacja-koncepcyjna.md (C.5 karty, P-3, P-4, P-5, P-12, P-13, C.11)
+ *   011 = nutrition/nawyki/nutrition-011-raport.md (§4: przepływ danych do wyboru modyfikacji)
+ *   DD-97 = Dashboard Dawida (w 005 jako [U-17]): produkty po 7 dniach rejestru; korekty B/T/W jako małe zmiany
+ *           „+25 g białka, −30 g węgli”
+ * Brak: rankingu (ND-1 otwarte), wskaźników jakości i „Zamień” (ND-2 otwarte), nowych norm i progów.
+ * Kolejność wszędzie techniczna (jak w nawyki.js: częstość malejąco, potem nazwa) i oznaczona „bez priorytetu”.
+ *
+ * Zależność: nawyki.js (walidujWpis, normalizujNazwe). W Node: require('./nawyki.js'); w teście vm / w HTML:
+ * globalny obiekt `Nawyki` (= eksport nawyki.js).
+ */
+
+const NAW = (typeof require === 'function') ? require('./nawyki.js') : (typeof Nawyki !== 'undefined' ? Nawyki : null);
+
+// 005 P-4: „jedna do trzech aktywnych zmian naraz”. To jedyna liczba graniczna w tym pliku.
+const LIMIT_WYBORU = 3;
+
+// DD-97 (przykłady, tylko jako dane; zestaw dopuszczalnych kroków to osobna decyzja, 011 §4 pkt 4).
+// „redukcyjna” = zachowawcze oznaczenie do filtra P-13 (005): karty redukcyjne wstrzymuje warstwa karty.
+const KOREKTY_DD97 = Object.freeze([
+  Object.freeze({ id: 'K-BIALKO-PLUS', makro: 'bialko', kierunek: 'wiecej', zmiana_g: 25, redukcyjna: false,
+    opis_z_liczba: '+25 g białka', opis_bez_liczb: 'więcej białka' }),
+  Object.freeze({ id: 'K-WEGLE-MINUS', makro: 'weglowodany', kierunek: 'mniej', zmiana_g: -30, redukcyjna: true,
+    opis_z_liczba: '−30 g węglowodanów', opis_bez_liczb: 'mniej węglowodanów' })
+]);
+
+const ETYKIETA_SLOTU = { sniadanie: 'śniadanie', obiad: 'obiad', kolacja: 'kolacja', przekaska: 'przekąska', napoj: 'napój' };
+
+function rnd(x) { const r = Math.round(x); return r === 0 ? 0 : r; }
+function zakres(a, b) { return { min: rnd(Math.min(a, b)), max: rnd(Math.max(a, b)) }; }
+function nf(x) { return x === null || x === undefined; }
+function znak(x) { return (x > 0 ? '+' : '−') + String(Math.abs(x)).replace('.', ','); }
+
+function pusty(opcje) {
+  return {
+    dostepne: false, powod_niedostepnosci: null, brakuje_dni: 0, uwaga: null,
+    faza: null, okno: null,
+    tryb: { bez_liczb: opcje.bezLiczb === true, bez_redukcji: opcje.bezRedukcji === true },
+    priorytet: 'bez priorytetu',
+    kolejnosc: 'techniczna (częstość malejąco, potem nazwa); nie oznacza priorytetu',
+    limit_wyboru: { max: LIMIT_WYBORU, zrodlo: '005 P-4' },
+    zostaw: { rownorzedne: true, domyslnie_zaznaczone: false, zrodlo: '005 P-3, C.5' },
+    niedostepne: [{ typ: 'Zamień', powod: 'brak tabeli produktowej (ND-2 otwarte)' }],
+    rzadziej: [], porcja: [], korekty: []
+  };
+}
+
+// Kandydaci: tylko z rozpoznanych nawyków (005 P-4: „modyfikujemy to, co użytkownik już je”); bramka jak w 011 §4 pkt 1.
+function kandydatyModyfikacji(wynik, wpisy, opcje) {
+  opcje = opcje || {};
+  const bez = opcje.bezLiczb === true;       // 005 P-12: z funkcji nie wychodzą kcal ani gramy
+  const bezRed = opcje.bezRedukcji === true; // 005 P-13: filtr warstwy karty; domyślnie wyłączony (ND-9: funkcja nie zna wyłączeń)
+  const out = pusty(opcje);
+
+  if (!wynik || typeof wynik !== 'object' || !Array.isArray(wynik.nawyki)) { out.powod_niedostepnosci = 'brak_wyniku'; return out; }
+  out.faza = wynik.faza || null;
+  out.okno = wynik.okno ? { od: wynik.okno.od, do: wynik.okno.do, dni: wynik.okno.dni } : null;
+  if (wynik.wstrzymane) { // DD-97 „po 7 dniach”, 011 §4 pkt 1, 005 C.2
+    out.powod_niedostepnosci = wynik.wstrzymane.powod || 'za_malo_dni';
+    out.brakuje_dni = wynik.wstrzymane.brakuje_dni || 0;
+    return out;
+  }
+  if (!wynik.okno) { out.powod_niedostepnosci = 'brak_zapisow'; return out; }
+  out.dostepne = true;
+  if (!wynik.nawyki.length) out.uwaga = 'brak_nawykow';
+
+  const lista = Array.isArray(wpisy) ? wpisy : [];
+  const sloty = [];     // miejsca dla korekt: typowy slot nawyków, w kolejności nawyków (011 §4 pkt 4, 005 P-4)
+
+  wynik.nawyki.forEach(function (n) {
+    if (sloty.map(function (s) { return s.slot; }).indexOf(n.typowy_slot) < 0) sloty.push({ slot: n.typowy_slot, etykieta: ETYKIETA_SLOTU[n.typowy_slot] || n.typowy_slot, pozycje: [] });
+    sloty.filter(function (s) { return s.slot === n.typowy_slot; })[0].pozycje.push(n.nazwa);
+
+    const baza = {
+      klucz: n.klucz, nazwa: n.nazwa, grupa: n.grupa, typowy_slot: n.typowy_slot,
+      razy_w_oknie: n.razy_w_oknie, czestosc_tyg: n.czestosc_tyg,
+      uzasadnienie: n.uzasadnienie, priorytet: 'bez priorytetu'
+    };
+
+    // --- Rzadziej: efekt = kcal_tyg × (1 − nowa/razy) wyłącznie z zapisów użytkownika (005 C.5, 011 §4 pkt 3).
+    // Dozwolone nowe częstości 1…razy−1: zakres techniczny („rzadziej” = mniej niż dziś; 0 to nie „rzadziej”).
+    const r = Object.assign({}, baza, {
+      id: 'R:' + n.klucz, typ: 'Rzadziej', zrodla: ['005 C.5', '011 §4.3'],
+      obecnie_razy: n.razy_w_oknie,
+      dozwolone_nowe_czestosci: [],
+      wstrzymana: bezRed ? 'redukcja_wstrzymana (005 P-13)' : null
+    });
+    for (let k = 1; k < n.razy_w_oknie; k++) r.dozwolone_nowe_czestosci.push(k);
+    if (!bez) {
+      const kt = n.kcal_tyg || null;
+      r.kcal_tyg = kt ? { min: kt.min, max: kt.max, niepelne: kt.niepelne === true } : null;
+      r.zmiana_kcal_tyg_na_1_mniej = kt ? zakres(-kt.max / n.razy_w_oknie, -kt.min / n.razy_w_oknie) : null;
+      r.efekt_powod = kt ? (kt.niepelne ? 'niepelne_zapisy' : null) : 'brak_kcal_w_zapisach';
+    }
+    out.rzadziej.push(r);
+
+    // --- Porcja: krok w jednostce domowej z zapisu (005 C.5). Efekt tylko, gdy zapisy mają kcal tej jednostki (011 §4 pkt 3).
+    if (n.porcja) {
+      const p = Object.assign({}, baza, {
+        id: 'P:' + n.klucz, typ: 'Porcja', zrodla: ['005 C.5', '011 §4.3'],
+        porcja: { jednostka: n.porcja.jednostka, min: n.porcja.min, max: n.porcja.max, wpisow: n.porcja.wpisow },
+        wpisow_bez_porcji: n.wpisow_bez_porcji,
+        zmiana_porcji: { jednostka: n.porcja.jednostka, wybiera: 'uzytkownik', domyslna: null, kierunek: 'dowolny' },
+        wstrzymana: null // kierunek „mniej” wstrzymuje podsumujWybor przy bez_redukcji
+      });
+      if (!bez) {
+        let mn = Infinity, mx = -Infinity, z = 0;
+        lista.forEach(function (w) {
+          if (NAW.walidujWpis(w) !== null) return;
+          if (w.dzien < wynik.okno.od || w.dzien > wynik.okno.do) return;
+          if (NAW.normalizujNazwe(w.pozycja) !== n.klucz) return;
+          if (!w.porcja || w.porcja.jednostka.trim() !== n.porcja.jednostka) return;
+          if (nf(w.kcal_min)) return;
+          mn = Math.min(mn, w.kcal_min / w.porcja.ilosc);
+          mx = Math.max(mx, w.kcal_max / w.porcja.ilosc);
+          z++;
+        });
+        p.kcal_na_jednostke = z ? { min: mn, max: mx, wpisow: z } : null; // wartości nieokrągłe; wyświetlający zaokrągla
+        p.efekt_powod = z ? null : 'brak_kcal_porcji_w_zapisach';
+      }
+      out.porcja.push(p);
+    }
+  });
+
+  // --- Korekty B/T/W: osobna lista, wartości wyłącznie z przykładów DD-97; zaczepione w miejscach dnia z nawyków.
+  // Wynik nawyków mówi GDZIE (slot, pozycje), nie ILE (011 §4 pkt 4). Bez przeliczenia na kcal ani na produkty (ND-2).
+  if (sloty.length) {
+    KOREKTY_DD97.forEach(function (k) {
+      const kk = {
+        id: k.id, typ: 'Korekta', makro: k.makro, kierunek: k.kierunek,
+        miejsca: sloty.map(function (s) { return { slot: s.slot, etykieta: s.etykieta, pozycje: s.pozycje.slice() }; }),
+        opis: bez ? k.opis_bez_liczb : k.opis_z_liczba,
+        przyklad_z_dd97: true, zrodla: ['DD-97', '011 §4.4'], priorytet: 'bez priorytetu',
+        redukcyjna: k.redukcyjna,
+        wstrzymana: (bezRed && k.redukcyjna) ? 'redukcja_wstrzymana (005 P-13)' : null
+      };
+      if (!bez) kk.zmiana_g = k.zmiana_g; // tryb „bez liczb”: kierunek bez gramów (zachowawcze czytanie P-12, pytanie do kolejki)
+      out.korekty.push(kk);
+    });
+  }
+  return out;
+}
+
+function indeks(kand) {
+  const m = {};
+  ['rzadziej', 'porcja', 'korekty'].forEach(function (k) { (kand[k] || []).forEach(function (x) { m[x.id] = x; }); });
+  return m;
+}
+
+function skladujEfekt(kand, typ, c, parametr, bez) {
+  // zwraca { zmiana_kcal_tyg, efekt_powod, niepelne } z danych kandydata (a te z zapisów użytkownika)
+  if (bez) return {};
+  if (typ === 'Rzadziej') {
+    if (parametr === null) return { zmiana_kcal_tyg: null, efekt_powod: 'brak_parametru', niepelne: false };
+    if (!c.kcal_tyg) return { zmiana_kcal_tyg: null, efekt_powod: 'brak_kcal_w_zapisach', niepelne: false };
+    const f = 1 - parametr / c.razy_w_oknie;
+    return { zmiana_kcal_tyg: zakres(-c.kcal_tyg.max * f, -c.kcal_tyg.min * f), efekt_powod: c.kcal_tyg.niepelne ? 'niepelne_zapisy' : null, niepelne: c.kcal_tyg.niepelne };
+  }
+  if (typ === 'Porcja') {
+    if (parametr === null) return { zmiana_kcal_tyg: null, efekt_powod: 'brak_parametru', niepelne: false };
+    if (!c.kcal_na_jednostke) return { zmiana_kcal_tyg: null, efekt_powod: 'brak_kcal_porcji_w_zapisach', niepelne: false };
+    const a = parametr * c.kcal_na_jednostke.min * c.razy_w_oknie;
+    const b = parametr * c.kcal_na_jednostke.max * c.razy_w_oknie;
+    return { zmiana_kcal_tyg: zakres(a, b), efekt_powod: c.wpisow_bez_porcji ? 'czesc_wpisow_bez_porcji' : null, niepelne: c.wpisow_bez_porcji > 0 };
+  }
+  return { zmiana_kcal_tyg: null, efekt_powod: 'korekta_g_bez_przeliczenia', niepelne: false }; // korekty: bez kcal (ND-2)
+}
+
+function podsumujWybor(kand, wybor) {
+  const bez = !!(kand && kand.tryb && kand.tryb.bez_liczb);
+  const bezRed = !!(kand && kand.tryb && kand.tryb.bez_redukcji);
+  const wyn = {
+    ok: false, przyjety_w_calosci: false, liczba_wybranych: 0,
+    limit: { max: LIMIT_WYBORU, przekroczony: false, zrodlo: '005 P-4' },
+    przyjete: [], nadmiarowe: [], odrzucone: [],
+    zostaw_reszte: true, priorytet: 'bez priorytetu', tekst: ''
+  };
+  const lista = Array.isArray(wybor) ? wybor : [];
+  if (!kand || !kand.dostepne) {
+    lista.forEach(function (x) { wyn.odrzucone.push({ id: String(x && x.id !== undefined ? x.id : x), powod: 'wybor_niedostepny' }); });
+    wyn.tekst = 'Wybór niedostępny: zbyt mało zapisów.';
+    return wyn;
+  }
+  const idx = indeks(kand);
+  const widziane = {}, nawyki = {};
+
+  lista.forEach(function (x) {
+    const poz = (x !== null && typeof x === 'object') ? x : { id: x };
+    const id = String(poz.id);
+    const c = Object.prototype.hasOwnProperty.call(idx, id) ? idx[id] : null;
+    if (!c) { wyn.odrzucone.push({ id: id, powod: 'nieznany_id' }); return; }
+    if (widziane[id]) { wyn.odrzucone.push({ id: id, powod: 'powtorzony_id' }); return; }
+    if (c.wstrzymana) { wyn.odrzucone.push({ id: id, powod: c.wstrzymana }); return; }
+
+    let parametr = null;
+    const brak = [];
+    let opis;
+    if (c.typ === 'Rzadziej') {
+      parametr = nf(poz.nowa_czestosc) ? null : poz.nowa_czestosc;
+      if (parametr === null) brak.push('nowa_czestosc');
+      else if (!Number.isInteger(parametr) || c.dozwolone_nowe_czestosci.indexOf(parametr) < 0) { wyn.odrzucone.push({ id: id, powod: 'nowa_czestosc_poza_zakresem' }); return; }
+      opis = 'Rzadziej: „' + c.nazwa + '”' + (parametr === null ? '' : ' z ' + c.obecnie_razy + ' do ' + parametr + ' razy w tygodniu');
+    } else if (c.typ === 'Porcja') {
+      parametr = nf(poz.zmiana_porcji) ? null : poz.zmiana_porcji;
+      if (parametr === null) brak.push('zmiana_porcji');
+      else {
+        if (typeof parametr !== 'number' || !isFinite(parametr) || parametr === 0) { wyn.odrzucone.push({ id: id, powod: 'zmiana_porcji_niepoprawna' }); return; }
+        if (parametr < 0 && bezRed) { wyn.odrzucone.push({ id: id, powod: 'redukcja_wstrzymana (005 P-13)' }); return; }
+        if (c.porcja.min + parametr <= 0) { wyn.odrzucone.push({ id: id, powod: 'porcja_ponizej_zera' }); return; }
+      }
+      opis = 'Porcja: „' + c.nazwa + '”' + (parametr === null ? '' : ', ' + znak(parametr) + ' ' + c.porcja.jednostka + ' na porcję');
+    } else {
+      const slot = nf(poz.slot) ? null : poz.slot;
+      if (slot === null) brak.push('slot');
+      else if (!c.miejsca.some(function (m) { return m.slot === slot; })) { wyn.odrzucone.push({ id: id, powod: 'miejsce_spoza_nawykow' }); return; }
+      parametr = slot;
+      opis = 'Korekta: ' + c.opis + (slot === null ? '' : ' przy: ' + (ETYKIETA_SLOTU[slot] || slot));
+    }
+    // 005 C.5: jeden wzorzec = jedna karta = jedna odpowiedź (Rzadziej albo Porcja)
+    if (c.typ !== 'Korekta') {
+      if (nawyki[c.klucz]) { wyn.odrzucone.push({ id: id, powod: 'ten_sam_nawyk' }); return; }
+    }
+    // 005 P-4: limit 1–3; nadmiar nie jest po cichu wybierany za użytkownika
+    if (wyn.przyjete.length >= LIMIT_WYBORU) { wyn.nadmiarowe.push({ id: id, powod: 'limit_3 (005 P-4)' }); widziane[id] = true; return; }
+
+    widziane[id] = true;
+    if (c.typ !== 'Korekta') nawyki[c.klucz] = true;
+    const e = skladujEfekt(kand, c.typ, c, parametr, bez);
+    const p = { id: id, typ: c.typ, nazwa: c.nazwa || c.opis, opis: opis, parametr: parametr, do_uzupelnienia: brak, zrodla: c.zrodla.slice() };
+    if (c.typ === 'Korekta') { p.makro = c.makro; p.kierunek = c.kierunek; if (!bez) p.zmiana_g = c.zmiana_g; }
+    if (!bez) { p.zmiana_kcal_tyg = e.zmiana_kcal_tyg; p.efekt_powod = e.efekt_powod; p.efekt_niepelny = e.niepelne; }
+    wyn.przyjete.push(p);
+  });
+
+  wyn.liczba_wybranych = wyn.przyjete.length;
+  wyn.limit.przekroczony = wyn.nadmiarowe.length > 0;
+  wyn.przyjety_w_calosci = wyn.odrzucone.length === 0 && wyn.nadmiarowe.length === 0;
+  wyn.ok = wyn.przyjety_w_calosci;
+
+  if (!bez) {
+    const z = wyn.przyjete.filter(function (p) { return p.typ !== 'Korekta'; });
+    const zE = z.filter(function (p) { return p.zmiana_kcal_tyg; });
+    wyn.suma_obejmuje = 'tylko Rzadziej i Porcja, z zapisów użytkownika; korekty B/T/W bez kcal';
+    wyn.suma_zmiany_kcal_tyg = zE.length ? {
+      min: zE.reduce(function (s, p) { return s + p.zmiana_kcal_tyg.min; }, 0),
+      max: zE.reduce(function (s, p) { return s + p.zmiana_kcal_tyg.max; }, 0)
+    } : null;
+    wyn.suma_niepelna = z.some(function (p) { return !p.zmiana_kcal_tyg || p.efekt_niepelny; });
+  }
+
+  // Tekst bez ocen, bez „deficyt”, „spalone”, „zostało” (005 C.5, P-5).
+  wyn.tekst = wyn.liczba_wybranych
+    ? 'Wybrane zmiany: ' + wyn.liczba_wybranych + ' (maks. ' + LIMIT_WYBORU + '). ' + wyn.przyjete.map(function (p) { return p.opis; }).join('; ') + '. Reszta zostaje bez zmian.'
+    : 'Nic nie wybrano: wszystko zostaje bez zmian.';
+  if (wyn.nadmiarowe.length) wyn.tekst += ' Nie przyjęto ' + wyn.nadmiarowe.length + ' pozycji ponad limit ' + LIMIT_WYBORU + '.';
+  return wyn;
+}
+
+const api = { kandydatyModyfikacji: kandydatyModyfikacji, podsumujWybor: podsumujWybor, LIMIT_WYBORU: LIMIT_WYBORU, KOREKTY_DD97: KOREKTY_DD97 };
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+</script>
+<script type="text/plain" id="kod-bilans">
+'use strict';
+/*
+ * Mirror Nutrition: indywidualny bilans z rejestru posiłków (nutrition-013; dalej nutrition-011 i -012).
+ * Czyste funkcje: bez plików, sieci i czasu systemowego; nie zmieniają wejścia. Wynik to czysty JSON.
+ *   policzBilans(wpisy, opcje)            -> bilans dnia, tygodnia, trend 7/14 dni, bezpiecznik, wpływ modyfikacji
+ *   celDeficytuDzien(tempoKgTyg)          -> cel z tempa wg DEC-134 pkt 1 (7000 kcal/kg), z przycięciem bezpiecznika
+ *   ocenBezpiecznik(bilansKcalDzien)      -> sprawdzenie zakresu bilansu względem progu
+ *   wplywModyfikacji(podsumowanie, ...)   -> wpływ wybranych modyfikacji (wynik podsumujWybor z nutrition-012)
+ *
+ * ŹRÓDŁA (ID w komentarzach przy regułach):
+ *   005  = nutrition-005-specyfikacja-koncepcyjna.md (C.2 fazy, C.3 szacowanie, C.11 dane, P-1, P-2, P-5, P-12, P-13, P-15)
+ *   P2.44 = prototyp v2.44.1-g21: rPace/kWeek/kDay (7000 kcal/kg, DEC-134 pkt 1), karta „Zwolnij” (spadek > 1 kg/tydz.)
+ *   DEC-134 pkt 1 (7000 kcal ≈ 1 kg) i bezpiecznik „spadek szybszy niż ok. 1 kg/tydz.”
+ *   012 = nutrition-012-raport.md (format podsumujWybor)
+ *
+ * CZEGO TU NIE MA (oznaczone BRAK w wyniku, pole `brak`): wzoru na zapotrzebowanie kcal (prototyp v2.44 go nie ma,
+ * ma tylko deficyt celu), bezwzględnej dolnej granicy spożycia (005 P-14, do zatwierdzenia), pasa niepewności K,
+ * korekty zaniżania porcji (N-11), progu dni „dość dobrze” (005 C.3, propozycja do kalibracji).
+ * Nie dodano żadnych nowych zasad żywieniowych: liczby graniczne pochodzą z P2.44 / DEC-134 / 005 i mają ID.
+ *
+ * FORMAT WPISU: MealEntry z nutrition-011 (nawyki.js): { dzien, slot, pozycja, porcja?, kcal_min?, kcal_max?, niepewne? }.
+ * Walidacja wpisu jest kopią reguł walidujWpis z nawyki.js (plik jest samodzielny, bez zależności od niescalonych gałęzi).
+ * DayStatus (005 C.11): { dzien, kompletny: true|false|null, wolne_od_diety?: true }.
+ */
+
+// ----------------------------------------------------------------------------------------------------------------
+// Liczby graniczne: wszystkie mają źródło. Nic poza nimi nie jest progiem.
+const PROG = Object.freeze({
+  KCAL_NA_KG: 7000,         // DEC-134 pkt 1 / P2.44 kWeek (pace*7000). Pas 5500–7700 (005 C.3) to propozycja: BRAK
+  TEMPO_MAX_KG_TYG: 1,      // DEC-134 bezpiecznik „szybciej niż ok. 1 kg/tydz.”, P2.44 karta „Zwolnij” (<=1 = brak karty), 005 P-15
+  DNI_BILANS: 14,           // 005 C.2: 14 dni zapisu -> F2b (bilans)
+  OKNO_TYDZIEN: 7,          // 005 C.2/C.4
+  OKNO_TREND_DLUGIE: 14,    // 005 C.3
+  MIN_DNI_KOMPLETNYCH_14: 10 // 005 C.3 „Orientacyjnie: ≥ 10 dni kompletnych w 14 dniach” (propozycja do kalibracji)
+});
+// Pochodna: 1 kg/tydz. * 7000 / 7 dni = 1000 kcal/dzień. To ten sam próg, nie nowa reguła.
+const DEFICYT_MAX_DZIEN = PROG.TEMPO_MAX_KG_TYG * PROG.KCAL_NA_KG / 7;
+
+const BRAK_ZAPOTRZEBOWANIE = Object.freeze({
+  parametr: 'zapotrzebowanie_kcal',
+  powod: 'prototyp v2.44 nie ma wzoru na zapotrzebowanie (tylko cel tempa i kcal mniej dziennie: rPace, kWeek, kDay); wejście od wywołującego',
+  odnosnik: '005 C.3 (bilans utrzymania z trendu masy), 005 P-1 (szacunek startowy DEC-085); pytanie w raporcie nutrition-013'
+});
+const BRAK_DOLNA_GRANICA = Object.freeze({
+  parametr: 'dolna_granica_bezwzgledna',
+  powod: 'bezwzględne minimum spożycia nie jest zatwierdzone; działa tylko próg tempa (1 kg/tydz.)',
+  odnosnik: '005 P-14, Q2'
+});
+const BRAK_KROK_KOREKT = Object.freeze({
+  parametr: 'kcal_korekt_BTW',
+  powod: 'korekty B/T/W (DD-97) bez przeliczenia na kcal',
+  odnosnik: 'ND-2 (nutrition-012), DD-423'
+});
+
+const DOBA_MS = 86400000;
+
+// ---------- daty i liczby ----------
+function numerDnia(s) {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const t = Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+  if (new Date(t).toISOString().slice(0, 10) !== s) return null;
+  return Math.round(t / DOBA_MS);
+}
+function dzienZNumeru(n) { return new Date(n * DOBA_MS).toISOString().slice(0, 10); }
+function rnd(x) { const r = Math.round(x); return r === 0 ? 0 : r; }
+function skonczona(x) { return typeof x === 'number' && isFinite(x); }
+function nf(x) { return x === null || x === undefined; }
+function zakresRnd(z) { return z ? { min: rnd(z.min), max: rnd(z.max) } : null; }
+
+// Kopia reguł walidujWpis z nawyki.js (nutrition-011). Zwraca null (poprawny) albo powód.
+function walidujWpis(w) {
+  if (w === null || typeof w !== 'object') return 'wpis nie jest obiektem';
+  if (numerDnia(w.dzien) === null) return 'zła data (dzien)';
+  if (['sniadanie', 'obiad', 'kolacja', 'przekaska', 'napoj'].indexOf(w.slot) < 0) return 'nieznany slot';
+  if (typeof w.pozycja !== 'string' || w.pozycja.trim() === '') return 'brak nazwy pozycji';
+  const maMin = !nf(w.kcal_min), maMax = !nf(w.kcal_max);
+  if (maMin !== maMax) return 'kcal_min i kcal_max tylko razem';
+  if (maMin) {
+    if (!skonczona(w.kcal_min) || !skonczona(w.kcal_max) || w.kcal_min < 0) return 'złe kcal';
+    if (w.kcal_min > w.kcal_max) return 'kcal_min większe niż kcal_max';
+  }
+  return null;
+}
+
+// Zapotrzebowanie: liczba albo {min,max}; zwraca {min,max} albo null.
+function normZapotrzebowanie(z) {
+  if (nf(z)) return null;
+  if (skonczona(z) && z > 0) return { min: z, max: z };
+  if (typeof z === 'object' && skonczona(z.min) && skonczona(z.max) && z.min > 0 && z.min <= z.max) return { min: z.min, max: z.max };
+  return null;
+}
+
+// ---------- bezpiecznik (RED-S / tempo) ----------
+// Pierwszeństwo przed wszystkim: bilans (zakres, kcal/dzień, minus = mniej niż zapotrzebowanie) nie sugeruje
+// deficytu większego niż DEFICYT_MAX_DZIEN. Granica: dokładnie −1000 jest dozwolone (jak P2.44: „<= 1” bez karty).
+// Zakres traktujemy ostrożnie: wystarczy, że dolny koniec przekracza próg.
+function ocenBezpiecznik(bilansDzien) {
+  if (!bilansDzien) return { aktywny: false, przyciety: false, bilans: null };
+  if (bilansDzien.min >= -DEFICYT_MAX_DZIEN) return { aktywny: false, przyciety: false, bilans: { min: bilansDzien.min, max: bilansDzien.max } };
+  return {
+    aktywny: true, przyciety: true,
+    prog_kcal_dzien: -DEFICYT_MAX_DZIEN,
+    zrodlo: 'DEC-134, P2.44 „Zwolnij”, 005 P-15',
+    karta: 'Zwolnij',
+    bilans: { min: -DEFICYT_MAX_DZIEN, max: Math.max(bilansDzien.max, -DEFICYT_MAX_DZIEN) } // dolny koniec nie schodzi poniżej progu
+  };
+}
+
+// Cel z tempa: kcal/dzień mniej niż zapotrzebowanie = tempo * 7000 / 7 (DEC-134 pkt 1). Bez zaokrąglania do 50 jak P2.44.
+function celDeficytuDzien(tempoKgTyg) {
+  if (!skonczona(tempoKgTyg) || tempoKgTyg <= 0) return { cel_mniej_kcal_dzien: null, przyciety: false, powod: 'brak_tempa' };
+  const d = tempoKgTyg * PROG.KCAL_NA_KG / 7;
+  if (d > DEFICYT_MAX_DZIEN) return { cel_mniej_kcal_dzien: DEFICYT_MAX_DZIEN, przyciety: true, powod: 'bezpiecznik_tempo (DEC-134)' };
+  return { cel_mniej_kcal_dzien: d, przyciety: false, powod: null };
+}
+
+// ---------- rejestr -> dni ----------
+function grupujDni(wpisy, dniStatus) {
+  const lista = Array.isArray(wpisy) ? wpisy : [];
+  const odrzucone = [];
+  const dni = {}; // numer -> { dzien, wpisow, bez_kcal, niepewnych, min, max }
+  lista.forEach(function (w, i) {
+    const p = walidujWpis(w);
+    if (p) { odrzucone.push({ indeks: i, powod: p }); return; }
+    const n = numerDnia(w.dzien);
+    const d = dni[n] || (dni[n] = { n: n, dzien: w.dzien, wpisow: 0, bez_kcal: 0, niepewnych: 0, min: 0, max: 0 });
+    d.wpisow++;
+    if (w.niepewne === true) d.niepewnych++;
+    if (nf(w.kcal_min)) d.bez_kcal++; else { d.min += w.kcal_min; d.max += w.kcal_max; }
+  });
+  const st = {};
+  (Array.isArray(dniStatus) ? dniStatus : []).forEach(function (s) {
+    if (s && numerDnia(s.dzien) !== null) st[numerDnia(s.dzien)] = s;
+  });
+  Object.keys(dni).forEach(function (k) {
+    const d = dni[k], s = st[k] || {};
+    d.wolne = s.wolne_od_diety === true;                   // 005 C.11 / DEC-151: dzień wolny od diety nie liczy się
+    d.oznaczony_niekompletny = s.kompletny === false;      // 005 C.3: „dzień kompletny = nie”
+    d.kompletny = !d.wolne && !d.oznaczony_niekompletny && d.bez_kcal === 0;
+    d.powod_pominiecia = d.kompletny ? null : (d.wolne ? 'wolne_od_diety' : (d.oznaczony_niekompletny ? 'dzien_niekompletny' : 'wpisy_bez_kcal'));
+  });
+  return { dni: dni, odrzucone: odrzucone };
+}
+
+function sumaDni(lista) {
+  return lista.reduce(function (s, d) { return { min: s.min + d.min, max: s.max + d.max }; }, { min: 0, max: 0 });
+}
+
+function bilansZakres(spozycie, zap) { // minus = mniej niż zapotrzebowanie
+  if (!spozycie || !zap) return null;
+  return { min: spozycie.min - zap.max, max: spozycie.max - zap.min };
+}
+
+function ocena(b) { // wynik bilansu z bezpiecznikiem
+  const bz = ocenBezpiecznik(b);
+  return { bilans: bz.bilans, bezpiecznik: bz };
+}
+
+function wOknie(dni, odNr, doNr) {
+  return Object.keys(dni).map(function (k) { return dni[k]; }).filter(function (d) { return d.n >= odNr && d.n <= doNr; })
+    .sort(function (a, b) { return a.n - b.n; });
+}
+
+// Podsumowanie okna: średnie spożycie z dni kompletnych (brakujące dni NIE są zerami), bilans dzienny średni.
+function oknoSrednie(dni, doNr, ile, zap) {
+  const od = doNr - ile + 1;
+  const wszystkie = wOknie(dni, od, doNr);
+  const komp = wszystkie.filter(function (d) { return d.kompletny; });
+  const r = {
+    okno: { od: dzienZNumeru(od), do: dzienZNumeru(doNr), dni: ile },
+    dni_z_zapisem: wszystkie.length, dni_kompletnych: komp.length,
+    dni_pominietych: wszystkie.filter(function (d) { return !d.kompletny; }).map(function (d) { return { dzien: d.dzien, powod: d.powod_pominiecia }; }),
+    dni_bez_zapisu: ile - wszystkie.length,
+    srednie_spozycie_kcal_dzien: null, bilans_kcal_dzien: null, bezpiecznik: null
+  };
+  if (!komp.length) return r;
+  const s = sumaDni(komp);
+  const sr = { min: s.min / komp.length, max: s.max / komp.length };
+  r.srednie_spozycie_kcal_dzien = sr;
+  const b = bilansZakres(sr, zap);
+  if (b) { const o = ocena(b); r.bilans_kcal_dzien = o.bilans; r.bezpiecznik = o.bezpiecznik; }
+  return r;
+}
+
+function zaokraglOkno(o) {
+  const w = Object.assign({}, o);
+  w.srednie_spozycie_kcal_dzien = zakresRnd(o.srednie_spozycie_kcal_dzien);
+  w.bilans_kcal_dzien = zakresRnd(o.bilans_kcal_dzien);
+  return w;
+}
+
+// ---------- wpływ modyfikacji (wynik podsumujWybor z nutrition-012) ----------
+// Zmiana kcal tygodniowo (min/max, minus = mniej jedzenia) dodaje się do bilansu tygodnia, o ile baza bilansu istnieje.
+// Bezpiecznik ma pierwszeństwo: po zmianach bilans nie może wskazywać deficytu większego niż próg.
+function wplywModyfikacji(podsumowanie, bilansDzienSredni, bezLiczb) {
+  const w = {
+    dostepny: false, powod: null, zmiana_kcal_tyg: null, niepelny: false,
+    bilans_przed_kcal_dzien: null, bilans_po_kcal_dzien: null, bilans_po_kcal_tyg: null,
+    zmiana_masy_kg_tyg: null, ograniczone_przez_bezpiecznik: false, bezpiecznik: null,
+    bez_efektu_kcal: [], zrodla: ['012', 'DEC-134 pkt 1', '005 P-2']
+  };
+  if (bezLiczb) { w.powod = 'tryb_bez_liczb (005 P-12)'; return w; }
+  if (!podsumowanie || typeof podsumowanie !== 'object' || !Array.isArray(podsumowanie.przyjete)) { w.powod = 'brak_podsumowania'; return w; }
+  if (!podsumowanie.przyjete.length) { w.powod = 'nic_nie_wybrano'; return w; }
+  podsumowanie.przyjete.forEach(function (p) {
+    if (p.typ === 'Korekta') w.bez_efektu_kcal.push({ id: p.id, brak: BRAK_KROK_KOREKT });
+    else if (!p.zmiana_kcal_tyg) w.bez_efektu_kcal.push({ id: p.id, powod: p.efekt_powod || 'brak_efektu' });
+  });
+  const s = podsumowanie.suma_zmiany_kcal_tyg;
+  if (!s || !skonczona(s.min) || !skonczona(s.max)) { w.powod = 'brak_efektu_kcal_w_wybranych'; return w; }
+  w.niepelny = podsumowanie.suma_niepelna === true || w.bez_efektu_kcal.length > 0;
+  w.zmiana_kcal_tyg = { min: rnd(s.min), max: rnd(s.max) };
+  if (!bilansDzienSredni) { w.powod = 'brak_bazy_bilansu'; return w; }
+  w.dostepny = true;
+  w.bilans_przed_kcal_dzien = zakresRnd(bilansDzienSredni);
+  const po = { min: bilansDzienSredni.min + s.min / 7, max: bilansDzienSredni.max + s.max / 7 };
+  const o = ocena(po);
+  w.bezpiecznik = o.bezpiecznik;
+  w.ograniczone_przez_bezpiecznik = o.bezpiecznik.aktywny;
+  w.bilans_po_kcal_dzien = zakresRnd(o.bilans);
+  w.bilans_po_kcal_tyg = { min: rnd(o.bilans.min * 7), max: rnd(o.bilans.max * 7) };
+  w.zmiana_masy_kg_tyg = { min: Math.round(o.bilans.min * 7 / PROG.KCAL_NA_KG * 100) / 100, max: Math.round(o.bilans.max * 7 / PROG.KCAL_NA_KG * 100) / 100 };
+  if (w.ograniczone_przez_bezpiecznik) w.powod = 'bezpiecznik: bilans po zmianach nie schodzi poniżej progu';
+  return w;
+}
+
+// ---------- główna funkcja ----------
+/*
+ * opcje:
+ *   do                  'RRRR-MM-DD' koniec okna; domyślnie ostatni dzień z poprawnym wpisem
+ *   zapotrzebowanie_kcal liczba albo {min,max} (kcal/dzień); brak -> bilans null + `brak`
+ *   dniStatus           DayStatus[] (005 C.11)
+ *   cel_tempo_kg_tyg    tempo celu (np. rPace z prototypu) -> cel kcal/dzień z przycięciem bezpiecznika
+ *   spadek_wagi_kg_tyg  zmierzony spadek masy (kg/tydz., dodatni = chudnie), tak jak (w0−wn)/(wk−1) w P2.44; > 1 -> „Zwolnij”
+ *   wybor               wynik podsumujWybor() (nutrition-012) -> wpływ modyfikacji
+ *   bezLiczb            005 P-12: z funkcji nie wychodzą kcal ani bilans, zostają statusy i liczniki dni
+ *   wylaczenie          005 P-13: true -> bez szacunku bilansu
+ *   wczesniej           005 C.2: użytkownik kończy rejestr przed 14 dniami (mniejsza pewność)
+ */
+function policzBilans(wpisy, opcje) {
+  opcje = opcje || {};
+  const bez = opcje.bezLiczb === true;
+  const zap = normZapotrzebowanie(opcje.zapotrzebowanie_kcal);
+  const g = grupujDni(wpisy, opcje.dniStatus);
+
+  const out = {
+    dostepny: false, powod_niedostepnosci: null, brakuje_dni: 0, faza: null,
+    tryb: { bez_liczb: bez }, pewnosc: 'za_malo_danych',
+    dni_zapisanych: Object.keys(g.dni).length, odrzucone: g.odrzucone,
+    dzien: null, tydzien: null, trend: null, cel: null, modyfikacje: null,
+    bezpiecznik: { aktywny: false, powody: [], zrodlo: 'DEC-134, P2.44, 005 P-15' },
+    brak: [], priorytet_bezpiecznika: 'bezpiecznik ma pierwszeństwo przed bilansem i wyborem modyfikacji',
+    uwagi: ['Bez nagród i ocen za niski bilans (005 P-5): wynik nie zawiera punktów, serii ani pochwał.']
+  };
+  if (!zap) out.brak.push(BRAK_ZAPOTRZEBOWANIE);
+  out.brak.push(BRAK_DOLNA_GRANICA);
+
+  // przekazany pomiar spadku masy: ten sam próg co karta „Zwolnij” w P2.44 (aktywna przy > 1 kg/tydz.)
+  if (skonczona(opcje.spadek_wagi_kg_tyg) && opcje.spadek_wagi_kg_tyg > PROG.TEMPO_MAX_KG_TYG) {
+    out.bezpiecznik.aktywny = true; out.bezpiecznik.karta = 'Zwolnij';
+    out.bezpiecznik.powody.push('spadek_wagi_powyzej_1_kg_tyg');
+  }
+
+  if (opcje.wylaczenie === true) { out.powod_niedostepnosci = 'wylaczenie_P13 (005 P-13)'; return out; }
+
+  let doNr = null;
+  if (!nf(opcje.do)) {
+    doNr = numerDnia(opcje.do);
+    if (doNr === null) throw new Error('opcje.do: zła data');
+  } else {
+    const ks = Object.keys(g.dni);
+    if (ks.length) doNr = Math.max.apply(null, ks.map(Number));
+  }
+  // dni po `do` nie wchodzą do oceny
+  let dni = g.dni;
+  if (doNr !== null) {
+    dni = {};
+    Object.keys(g.dni).forEach(function (k) { if (+k <= doNr) dni[k] = g.dni[k]; });
+  }
+  const zapisane = Object.keys(dni).length;
+  out.dni_zapisanych = zapisane;
+  out.faza = zapisane >= PROG.DNI_BILANS ? 'F2b' : (zapisane >= 7 ? 'F2a' : 'F1'); // 005 C.2
+
+  // cel z tempa (nie wymaga rejestru)
+  if (opcje.cel_tempo_kg_tyg !== undefined && opcje.cel_tempo_kg_tyg !== null) {
+    const c = celDeficytuDzien(opcje.cel_tempo_kg_tyg);
+    out.cel = bez ? { przyciety: c.przyciety } : { cel_mniej_kcal_dzien: c.cel_mniej_kcal_dzien === null ? null : rnd(c.cel_mniej_kcal_dzien), przyciety: c.przyciety, powod: c.powod, zrodlo: 'DEC-134 pkt 1, P2.44 kWeek' };
+    if (c.przyciety) { out.bezpiecznik.aktywny = true; out.bezpiecznik.powody.push('cel_tempa_powyzej_1_kg_tyg'); }
+  }
+
+  // bramka F2b (005 C.2, P-1): przed 14 dniami zapisu żadna liczba osobista
+  if (doNr === null || (zapisane < PROG.DNI_BILANS && opcje.wczesniej !== true)) {
+    out.powod_niedostepnosci = zapisane === 0 ? 'brak_zapisow' : 'za_malo_dni';
+    out.brakuje_dni = Math.max(0, PROG.DNI_BILANS - zapisane);
+    return finalizuj(out, bez);
+  }
+  out.dostepny = true;
+  if (zapisane < PROG.DNI_BILANS) out.uwaga_wczesniej = 'Rejestr krótszy niż 14 dni: mniejsza pewność (005 C.2).';
+
+  // dzień (ostatni dzień okna)
+  const dz = dni[doNr] || null;
+  if (dz) {
+    const sp = dz.kompletny ? { min: dz.min, max: dz.max } : null;
+    const b = bilansZakres(sp, zap);
+    const o = b ? ocena(b) : { bilans: null, bezpiecznik: null };
+    out.dzien = {
+      dzien: dz.dzien, kompletny: dz.kompletny, powod_pominiecia: dz.powod_pominiecia, wpisow: dz.wpisow, niepewnych: dz.niepewnych,
+      spozycie_kcal: sp, bilans_kcal: o.bilans, bezpiecznik: o.bezpiecznik
+    };
+    if (o.bezpiecznik && o.bezpiecznik.aktywny) {
+      out.dzien.sprawdz_zapis = 'Zapisałeś mało. Czy to był zwykły dzień?'; // 005 (tabela „zapis podejrzanie niski”), bez pochwały
+      out.bezpiecznik.aktywny = true; out.bezpiecznik.powody.push('dzien_ponizej_progu');
+    }
+  } else {
+    out.dzien = { dzien: dzienZNumeru(doNr), kompletny: false, powod_pominiecia: 'brak_zapisu', wpisow: 0, niepewnych: 0, spozycie_kcal: null, bilans_kcal: null, bezpiecznik: null };
+  }
+
+  // tydzień i trend
+  const t7 = oknoSrednie(dni, doNr, PROG.OKNO_TYDZIEN, zap);
+  const t14 = oknoSrednie(dni, doNr, PROG.OKNO_TREND_DLUGIE, zap);
+  const bilansTyg = t7.bilans_kcal_dzien ? { min: t7.bilans_kcal_dzien.min * 7, max: t7.bilans_kcal_dzien.max * 7 } : null;
+  out.tydzien = Object.assign({}, zaokraglOkno(t7), {
+    bilans_kcal_tydzien: bilansTyg ? { min: rnd(bilansTyg.min), max: rnd(bilansTyg.max) } : null,
+    niepelny: t7.dni_kompletnych < PROG.OKNO_TYDZIEN,
+    zmiana_masy_kg_tyg: bilansTyg ? { min: Math.round(bilansTyg.min / PROG.KCAL_NA_KG * 100) / 100, max: Math.round(bilansTyg.max / PROG.KCAL_NA_KG * 100) / 100 } : null
+  });
+  if (t7.bezpiecznik && t7.bezpiecznik.aktywny) { out.bezpiecznik.aktywny = true; out.bezpiecznik.karta = 'Zwolnij'; out.bezpiecznik.powody.push('tydzien_ponizej_progu'); }
+
+  // 14 dni: pewność wg 005 C.3 („Orientacyjnie” od 10 dni kompletnych); poniżej: bez bilansu
+  const dosc14 = t14.dni_kompletnych >= PROG.MIN_DNI_KOMPLETNYCH_14;
+  const w14 = zaokraglOkno(t14);
+  if (!dosc14) { w14.bilans_kcal_dzien = null; w14.bezpiecznik = null; w14.powod_bez_bilansu = 'za_malo_dni_kompletnych (005 C.3: min. ' + PROG.MIN_DNI_KOMPLETNYCH_14 + ' z 14)'; }
+  else { out.pewnosc = 'orientacyjnie'; }
+  if (t14.bezpiecznik && t14.bezpiecznik.aktywny && dosc14) { out.bezpiecznik.aktywny = true; out.bezpiecznik.karta = 'Zwolnij'; out.bezpiecznik.powody.push('trend_14_ponizej_progu'); }
+  const w7 = zaokraglOkno(t7);
+  w7.bilans_kcal_dzien = null; w7.bezpiecznik = null; // 005 C.3, D-10: przy 7 dniach ±660 kcal/dz. > typowy deficyt: bez bilansu, tylko średnia zapisu
+  w7.powod_bez_bilansu = 'okno_7_dni_za_krotkie_na_bilans (005 C.3, D-10); bilans tygodnia = średnia zapisu, nie szacunek z trendu masy';
+  out.trend = {
+    okno_7: w7, okno_14: w14,
+    kierunek_srednie_spozycie: null, // 7 dni vs 14 dni: różnica średnich, bez oceny
+    zrodla: ['005 C.3', 'D-10']
+  };
+  if (t7.srednie_spozycie_kcal_dzien && t14.srednie_spozycie_kcal_dzien) {
+    const a = (t7.srednie_spozycie_kcal_dzien.min + t7.srednie_spozycie_kcal_dzien.max) / 2;
+    const b = (t14.srednie_spozycie_kcal_dzien.min + t14.srednie_spozycie_kcal_dzien.max) / 2;
+    out.trend.kierunek_srednie_spozycie = { roznica_kcal_dzien: rnd(a - b), opis: 'ostatnie 7 dni względem ostatnich 14 (średnie środków zakresu), bez oceny' };
+  }
+
+  // modyfikacje: baza = średni bilans dzienny z 7 dni; gdy brak bazy, wpływ nie jest zgadywany
+  const baza = (dosc14 && t7.bilans_kcal_dzien) ? t7.bilans_kcal_dzien : null;
+  if (opcje.wybor !== undefined) {
+    out.modyfikacje = wplywModyfikacji(opcje.wybor, baza, bez);
+    if (out.modyfikacje.ograniczone_przez_bezpiecznik) { out.bezpiecznik.aktywny = true; out.bezpiecznik.powody.push('modyfikacje_ponizej_progu'); }
+  }
+  return finalizuj(out, bez);
+}
+
+// Tryb „bez liczb” (005 P-12): zostają statusy, liczniki dni i flagi; znikają kcal, zakresy i bilans.
+function finalizuj(out, bez) {
+  if (!bez) return out;
+  const m = out.modyfikacje;
+  const dzien = out.dzien ? { dzien: out.dzien.dzien, kompletny: out.dzien.kompletny, powod_pominiecia: out.dzien.powod_pominiecia, wpisow: out.dzien.wpisow, sprawdz_zapis: out.dzien.sprawdz_zapis || null } : null;
+  function ok(o) { return o ? { okno: o.okno, dni_z_zapisem: o.dni_z_zapisem, dni_kompletnych: o.dni_kompletnych, dni_bez_zapisu: o.dni_bez_zapisu } : null; }
+  return {
+    dostepny: out.dostepny, powod_niedostepnosci: out.powod_niedostepnosci || (out.dostepny ? 'tryb_bez_liczb (005 P-12)' : null), brakuje_dni: out.brakuje_dni, faza: out.faza,
+    tryb: out.tryb, pewnosc: null, dni_zapisanych: out.dni_zapisanych, odrzucone: out.odrzucone,
+    dzien: dzien,
+    tydzien: out.tydzien ? ok(out.tydzien) : null,
+    trend: out.trend ? { okno_7: ok(out.trend.okno_7), okno_14: ok(out.trend.okno_14) } : null,
+    cel: out.cel, modyfikacje: m ? { dostepny: false, powod: m.powod || 'tryb_bez_liczb (005 P-12)' } : null,
+    bezpiecznik: { aktywny: out.bezpiecznik.aktywny, karta: out.bezpiecznik.karta || null, powody: out.bezpiecznik.powody.slice(), zrodlo: out.bezpiecznik.zrodlo },
+    brak: out.brak.filter(function (b) { return b.parametr !== 'zapotrzebowanie_kcal'; }),
+    priorytet_bezpiecznika: out.priorytet_bezpiecznika, uwagi: out.uwagi
+  };
+}
+
+const api = {
+  policzBilans: policzBilans, celDeficytuDzien: celDeficytuDzien, ocenBezpiecznik: ocenBezpiecznik,
+  wplywModyfikacji: wplywModyfikacji, PROG: PROG, DEFICYT_MAX_DZIEN: DEFICYT_MAX_DZIEN
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+</script>
+<script>
+/* ===== WCZYTANIE KODU NUTRITION (bez zmian; bloki text/plain powyżej) ===== */
+function kodZ(id){return document.getElementById(id).textContent;}
+function wczytaj(id,Naw){var m={exports:{}};(new Function('module','Nawyki',kodZ(id)))(m,Naw);return m.exports;}
+var Nawyki=wczytaj('kod-nawyki');
+var Modyfikacje=wczytaj('kod-modyfikacje',Nawyki);
+var Bilans=wczytaj('kod-bilans');
+
+/* ===== DANE PRZYKŁADOWE (fikcyjne, listopad 2026; nie dane osoby) ===== */
+/* Zapotrzebowanie kcal: BRAK w prototypie v2.44 (nutrition-013) → stała przykładowa, tylko do makiety. */
+var ZAPOTRZEBOWANIE=2400;
+var KAT={
+ chleb:{poz:'Chleb z serem',slot:'sniadanie',j:'kromka',k:[190,225]},
+ owsianka:{poz:'Owsianka z owocami',slot:'sniadanie',j:'miska',k:[330,420]},
+ kawa:{poz:'Kawa z mlekiem i cukrem',slot:'napoj',j:'kubek',k:[60,90]},
+ sok:{poz:'Słodzony napój',slot:'napoj',j:'szklanka',k:[100,140]},
+ makaron:{poz:'Makaron z sosem',slot:'obiad',j:'porcja',k:[600,750]},
+ zupa:{poz:'Zupa z pieczywem',slot:'obiad',j:'talerz',k:[350,450]},
+ kurczak:{poz:'Kurczak z ryżem',slot:'kolacja',j:'porcja',k:[550,700]},
+ baton:{poz:'Batonik po południu',slot:'przekaska',j:'sztuka',k:[200,260]},
+ jogurt:{poz:'Jogurt z owocem',slot:'przekaska',j:'kubek',k:[120,170]},
+ miasto:{poz:'Posiłek na mieście',slot:'obiad',j:null,k:[600,900],niepewne:true}
+};
+function dzienStr(i){return '2026-11-'+(i<10?'0':'')+i;}
+/* token: id[:ilosc][*powtorzenia][!]  ( ! = wpis bez kcal ) */
+function wpisyZDni(dni){
+ var out=[];
+ dni.forEach(function(opis,idx){
+  if(!opis) return;
+  opis.split(',').forEach(function(t){
+   var m=/^([a-z]+)(?::(\d+))?(?:\*(\d+))?(!)?$/.exec(t), it=KAT[m[1]], il=m[2]?+m[2]:1, pow=m[3]?+m[3]:1;
+   for(var r=0;r<pow;r++){
+    var w={dzien:dzienStr(idx+1),slot:it.slot,pozycja:it.poz};
+    if(it.j) w.porcja={ilosc:il,jednostka:it.j};
+    if(!m[4]){w.kcal_min=il*it.k[0];w.kcal_max=il*it.k[1];}
+    if(it.niepewne) w.niepewne=true;
+    out.push(w);
+   }
+  });
+ });
+ return out;
+}
+var PA='chleb:2,kawa*2,makaron,baton,kurczak,sok', PB='owsianka,kawa*2,zupa,jogurt,kurczak,baton', PC='chleb:2,kawa,makaron,kurczak,sok';
+var CYK=[PA,PB,PC,PA,PC,PB,PA,PA,PB,PC,PA,PC,PB,PA,PB,PC,PA,PC];
+function cykl(n){return CYK.slice(0,n);}
+var SCEN=[
+ {id:'s1',nazwa:'Spokojny rejestr',opis:'14 dni kompletnych, zwykłe jedzenie.',dni:cykl(14),do:'2026-11-14',cel:0.5,dniStatus:[]},
+ (function(){var d=cykl(18);d[2]='';d[6]='';d[11]='';d[4]='chleb:2,kawa,miasto!';
+  return {id:'s2',nazwa:'Luki w rejestrze',opis:'18 dni: 3 dni bez zapisu, dzień 5 z wpisem bez kcal, dzień 9 wolny od diety.',dni:d,do:'2026-11-18',cel:0.5,dniStatus:[{dzien:'2026-11-09',wolne_od_diety:true}]};})(),
+ (function(){var d=[],i;for(i=0;i<14;i++)d.push(i%2?'owsianka,kawa,zupa,kurczak':'chleb:2,kawa,zupa,kurczak');
+  return {id:'s3',nazwa:'Bezpiecznik (mało zapisane)',opis:'Zapisane spożycie wyraźnie poniżej zapotrzebowania; cel tempa 1,2 kg/tydz.',dni:d,do:'2026-11-14',cel:1.2,dniStatus:[]};})(),
+ (function(){var d=[],i;for(i=0;i<14;i++)d.push((i===5||i===12)?'chleb:2,kawa*2,miasto,baton,jogurt':'chleb:2,kawa*2,makaron,baton,jogurt');
+  return {id:'s4',nazwa:'Przy granicy: wybór zmian',opis:'Bilans tuż nad granicą; mocne zmiany pchają go pod granicę.',dni:d,do:'2026-11-14',cel:0.5,dniStatus:[]};})(),
+ {id:'s5',nazwa:'Dzień 10 z 14',opis:'10 dni zapisu: nawyki są, bilansu jeszcze nie ma (bramka 14 dni).',dni:cykl(10),do:'2026-11-10',cel:0.5,dniStatus:[]}
+];
+SCEN.forEach(function(sc){sc.wpisy=wpisyZDni(sc.dni);sc.zap=ZAPOTRZEBOWANIE;sc.dzien7='2026-11-07';});
+
+/* ===== ŹRÓDŁA ===== */
+var SRC={
+ 'C.2':'C.2 fazy: F1 rejestr, F2a nawyki (7 dni), F2b bilans (14 dni)',
+ 'C.3':'C.3 szacowanie bilansu, poziomy pewności (≥10 dni kompletnych w 14: propozycja do kalibracji)',
+ 'C.5':'C.5 karty możliwości, efekt jako zakres kcal/tydz.',
+ 'C.11':'C.11 Gamer: żywienie bez nagród',
+ 'D-10':'[D-10] okno 7 dni zbyt krótkie na bilans',
+ 'P-3':'[P-3] „zostaw” równorzędny wybór, brak domyślnie zaznaczonej zmiany',
+ 'P-4':'[P-4] minimalna ingerencja, 1–3 aktywne zmiany naraz',
+ 'P-5':'[P-5] żadnej nagrody za deficyt; tylko słowne uznanie kompletności rejestru',
+ 'P-9':'[P-9] pominięty dzień i dzień wolny są dozwolone',
+ 'P-12':'[P-12] tryb „bez liczb”',
+ 'P-13':'[P-13] wyłączenia (np. poniżej 18 lat), filtr kart redukcyjnych',
+ 'P-14':'[P-14] dolna granica do zatwierdzenia (pytanie Q2 w nutrition-005)',
+ 'P-15':'[P-15] bezpiecznik tempa',
+ 'DD-97':'DD-97 (cytat w [U-17]) korekty B/T/W jako małe zmiany',
+ 'DEC-134':'DEC-134 pkt 1: 7000 kcal ≈ 1 kg; bezpiecznik ok. 1 kg/tydz. (cytat w prototypie)'
+};
+function B(ids){return '<span class="srcs">'+ids.split(' ').map(function(i){return '<span class="src" title="'+(SRC[i]||'')+'">'+i+'</span>';}).join('')+'</span>';}
+function EX(){return '<span class="ex">przykład</span>';}
+function BRAKT(){return '<span class="brak">BRAK</span>';}
+
+/* ===== POTOK: demo wywołuje funkcje Nutrition (nawyki → modyfikacje → bilans) ===== */
+function liczDemo(sc,o){
+ o=o||{};
+ var bez=o.bezLiczb===true, wcz=o.wczesniej===true;
+ var wynikN=Nawyki.rozpoznajNawyki(sc.wpisy,{bezLiczb:bez,wczesniej:wcz,do:(o.oknoNawykow==='pierwsze7'?sc.dzien7:sc.do)});
+ var kand=Modyfikacje.kandydatyModyfikacji(wynikN,sc.wpisy,{bezLiczb:bez,bezRedukcji:o.bezRedukcji===true});
+ var s=Modyfikacje.podsumujWybor(kand,o.wybor||[]);
+ var b=Bilans.policzBilans(sc.wpisy,{zapotrzebowanie_kcal:sc.zap,do:sc.do,dniStatus:sc.dniStatus,cel_tempo_kg_tyg:sc.cel,wybor:s,bezLiczb:bez,wczesniej:wcz});
+ return {wynikN:wynikN,kand:kand,s:s,b:b};
+}
+
+/* ===== STAN ===== */
+var S;
+function initState(){S={sc:0,tab:'bil',noNum:false,wczesniej:false,src:false,v423a:'akt',v423b:'kier',v424:'1',v426:'lim',v427:'ost',wybor:[],zostaw:{},msg:''};}
+initState();
+function wyborLogiki(){return S.wybor.filter(function(x){return !(S.v426==='dod'&&x.id.indexOf('K-')===0);}).map(function(x){return JSON.parse(JSON.stringify(x));});}
+function opcjeStanu(){return {bezLiczb:S.noNum,bezRedukcji:S.v423a==='wst',wczesniej:S.wczesniej,oknoNawykow:S.v427==='pierw'?'pierwsze7':'ost7',wybor:wyborLogiki()};}
+function liczStan(){return liczDemo(SCEN[S.sc],opcjeStanu());}
+function limitWybor(){return Modyfikacje.LIMIT_WYBORU;}
+function usunNawyk(klucz){S.wybor=S.wybor.filter(function(x){return x.id!=='R:'+klucz&&x.id!=='P:'+klucz;});}
+function wybierz(poz,klucz){
+ /* poz: {id, nowa_czestosc|zmiana_porcji|slot}; ponowne dotknięcie tej samej opcji cofa wybór */
+ var ist=S.wybor.filter(function(x){return x.id===poz.id;})[0];
+ if(ist&&ist.nowa_czestosc===poz.nowa_czestosc&&ist.zmiana_porcji===poz.zmiana_porcji&&ist.slot===poz.slot){S.wybor=S.wybor.filter(function(x){return x!==ist;});S.msg='';return;}
+ if(klucz){usunNawyk(klucz);delete S.zostaw[klucz];} else S.wybor=S.wybor.filter(function(x){return x.id!==poz.id;});
+ if(wyborLogiki().length>=limitWybor()&&!(S.v426==='dod'&&poz.id.indexOf('K-')===0)){S.msg='Naraz maksymalnie '+limitWybor()+' aktywne zmiany. Najpierw cofnij jedną albo wybierz „Zostaw”.';return;}
+ S.wybor.push(poz);S.msg='';
+}
+function act(a,arg){
+ if(a==='sc'){S.sc=+arg;S.wybor=[];S.zostaw={};S.msg='';}
+ else if(a==='tab'){S.tab=arg;S.msg='';}
+ else if(a==='noNum'){S.noNum=!S.noNum;}
+ else if(a==='wcz'){S.wczesniej=!S.wczesniej;S.wybor=[];S.zostaw={};S.msg='';}
+ else if(a==='src'){S.src=!S.src;}
+ else if(a==='clear'){S.wybor=[];S.zostaw={};S.msg='';}
+ else if(a==='v'){var p=arg.split('|');S[p[0]]=p[1];if(p[0]==='v427'||p[0]==='v426'){S.wybor=[];S.zostaw={};S.msg='';}}
+ else if(a==='zostaw'){usunNawyk(arg);if(S.zostaw[arg])delete S.zostaw[arg];else S.zostaw[arg]=true;S.msg='';}
+ else if(a==='rz'){var q=arg.split('|');if(S.v423a!=='wst')wybierz({id:'R:'+q[0],nowa_czestosc:+q[1]},q[0]);}
+ else if(a==='po'){var r=arg.split('|');if(!(S.v423a==='wst'&&+r[1]<0))wybierz({id:'P:'+r[0],zmiana_porcji:+r[1]},r[0]);}
+ else if(a==='ko'){var k=arg.split('|');if(!(S.v423a==='wst'&&k[0]==='K-WEGLE-MINUS'))wybierz({id:k[0],slot:k[1]},null);}
+ render();
+}
+
+/* ===== FORMAT ===== */
+function sg(n){return (n>0?'+':n<0?'−':'')+Math.abs(n);}
+function fR(z){return sg(z.min)+'…'+sg(z.max);}
+function fS(z){return z.min+'–'+z.max;}
+function sgK(n){return (n>0?'+':n<0?'−':'')+String(Math.abs(n)).replace('.',',');}
+function fKg(z){return sgK(z.min)+'…'+sgK(z.max);}
+function lic(x){return String(x).replace('.',',');}
+var POWOD_DNIA={brak_zapisu:'brak zapisu',wpisy_bez_kcal:'wpis bez kcal',dzien_niekompletny:'dzień oznaczony jako niekompletny',wolne_od_diety:'dzień wolny od diety'};
+var POWODY_BZ={dzien_ponizej_progu:'zapis dnia poniżej granicy',tydzien_ponizej_progu:'średnia tygodnia poniżej granicy',trend_14_ponizej_progu:'trend 14 dni poniżej granicy',cel_tempa_powyzej_1_kg_tyg:'cel tempa szybszy niż 1 kg/tydz.',spadek_wagi_powyzej_1_kg_tyg:'zmierzony spadek masy powyżej 1 kg/tydz.',modyfikacje_ponizej_progu:'wybrane zmiany prowadziłyby poniżej granicy'};
+var SLOT={sniadanie:'śniadanie',obiad:'obiad',kolacja:'kolacja',przekaska:'przekąska',napoj:'napój'};
+
+/* ===== WIDOKI ===== */
+function seg(label,a,arg,on,dis){return '<button class="seg'+(on?' on':'')+'" data-act="'+a+'" data-arg="'+arg+'"'+(dis?' disabled':'')+'>'+label+'</button>';}
+function vseg(label,key,val){return seg(label,'v',key+'|'+val,S[key]===val);}
+function viewControls(){
+ var h='<div class="demo"><b>DEMONSTRATOR (gamer-018) · ROBOCZE.</b> Dane fikcyjne (listopad 2026), zapotrzebowanie '+ZAPOTRZEBOWANIE+' kcal to stała przykładowa '+BRAKT()+'. Liczby liczy kod Nutrition (nutrition-011, -012, -013, ROBOCZE), wklejony bez zmian. Brak zapisu danych i sieci. To nie jest prototyp „Pierwsze kroki”.</div>';
+ h+='<div class="ctl"><div class="row"><b>Scenariusz:</b>'+SCEN.map(function(sc,i){return seg((i+1)+' · '+sc.nazwa,'sc',i,S.sc===i);}).join('')+'</div>';
+ h+='<div class="sub">'+SCEN[S.sc].opis+'</div>';
+ h+='<div class="row">'+seg('Tryb „bez liczb”','noNum','',S.noNum)+seg('Zakończ rejestr wcześniej','wcz','',S.wczesniej)+seg('Pokaż źródła','src','',S.src)+seg('Wyczyść wybór','clear','',false)+B('P-12 C.2')+'</div>';
+ h+='<div class="open"><b>Otwarte kwestie · przełączniki wariantów demo (nie decyzje)</b>';
+ h+='<div class="row"><span class="dd">DD-423</span> karty redukcyjne: '+vseg('aktywne','v423a','akt')+vseg('wstrzymane (bezRedukcji)','v423a','wst')+'</div>';
+ h+='<div class="row"><span class="dd">DD-423</span> bez liczb, korekty DD-97: '+vseg('tylko kierunek','v423b','kier')+vseg('z gramami','v423b','gr')+'</div>';
+ h+='<div class="row"><span class="dd">DD-424</span> krok porcji (demo): '+vseg('±1 jednostka','v424','1')+vseg('±0,5 jednostki','v424','0.5')+'</div><div class="sub">Dolna granica nowej częstości = 1 raz w tygodniu jest w logice stała; nie przełączana.</div>';
+ h+='<div class="row"><span class="dd">DD-426</span> korekta składników: '+vseg('w limicie 1–3 zmian','v426','lim')+vseg('osobny dodatek','v426','dod')+'</div>';
+ h+='<div class="row"><span class="dd">DD-427</span> okno nawyków: '+vseg('ostatnie 7 dni','v427','ost')+vseg('pierwsze 7 dni (do dnia 7)','v427','pierw')+'</div><div class="sub">„Slot” = typ posiłku (tak liczy logika); wariant „pora dnia” nie jest przełączany.</div></div>';
+ return h+'</div>';
+}
+function viewTabs(){return '<div class="tabs">'+seg('Bilans dnia i tygodnia','tab','bil',S.tab==='bil')+seg('Wybór modyfikacji','tab','mod',S.tab==='mod')+'</div>';}
+function postep(n){var bars='';for(var i=1;i<=14;i++)bars+='<i class="'+(i<=n?'f':'')+'"></i>';return '<div class="prog">'+bars+'</div>';}
+function skala(z,przyciety){
+ var LO=-1500,HI=500;function p(v){v=Math.max(LO,Math.min(HI,v));return (v-LO)/(HI-LO)*100;}
+ var l=p(z.min),w=Math.max(1,p(z.max)-l);
+ return '<div class="scale"><span class="zero" style="left:'+p(0).toFixed(1)+'%"></span><span class="thr" style="left:'+p(-1000).toFixed(1)+'%"></span><span class="rng" style="left:'+l.toFixed(1)+'%;width:'+w.toFixed(1)+'%"></span></div>'+
+  '<div class="scl"><span style="left:'+p(-1500)+'%">−1500</span><span style="left:'+p(-1000)+'%">granica −1000</span><span style="left:'+p(0)+'%">0</span><span style="left:'+p(500)+'%">+500</span></div>'+
+  (przyciety?'<div class="sub"><span class="tag w">przycięte przez bezpiecznik</span> dolny koniec zakresu nie schodzi poniżej granicy.</div>':'');
+}
+function kartaBezpiecznika(bz,sub){
+ var lis=(bz.powody||[]).filter(function(x,i,a){return a.indexOf(x)===i;}).map(function(p){return '<li>'+(POWODY_BZ[p]||p)+'</li>';}).join('');
+ return '<div class="card red"><b class="lab">Zwolnij</b><span class="tag w">bezpiecznik RED-S · ma pierwszeństwo</span> '+B('P-15 DEC-134')+
+  '<p class="sub" style="margin:4px 0 0">Waga spada szybciej niż ok. 1 kg na tydzień. Przy tak szybkim spadku ciało traci też mięśnie i siły. Zjedz trochę więcej, a jeśli czujesz się słabo, porozmawiaj z lekarzem.</p>'+
+  (lis?'<ul class="sub">'+lis+'</ul>':'')+
+  (S.noNum?'':'<div class="sub">Pokazane zakresy nie schodzą poniżej granicy −1000 kcal/dzień (1 kg/tydz. × 7000 kcal/kg ÷ 7). '+(sub||'')+'</div>')+'</div>';
+}
+function kartaBrak(b){
+ var h='<div class="sub" style="margin-top:8px">';
+ b.brak.forEach(function(x){h+=BRAKT()+' '+x.parametr+': '+x.powod+' ('+x.odnosnik+')<br>';});
+ return h+'</div>';
+}
+function viewBilans(R){
+ var b=R.b, sc=SCEN[S.sc], h='<h2>Bilans · '+sc.nazwa+' '+B('C.2 C.3')+'</h2>';
+ h+='<div class="sub">Rejestr: dzień '+Math.min(14,b.dni_zapisanych)+' z 14 · faza '+(b.faza||'—')+(b.pewnosc?' · pewność: '+(b.pewnosc==='orientacyjnie'?'orientacyjnie':'za mało danych'):'')+'</div>'+postep(b.dni_zapisanych);
+ if(b.bezpiecznik.aktywny) h+=kartaBezpiecznika(b.bezpiecznik);
+ if(!b.dostepny){
+  var p=b.powod_niedostepnosci||'';
+  h+='<div class="card">'+(p==='za_malo_dni'?'Bilans pojawi się po 14 dniach zapisu. Brakuje: '+b.brakuje_dni+' '+(b.brakuje_dni===1?'dnia':'dni')+'. Zapisuj jak dotąd; pominięty dzień jest w porządku.':p==='brak_zapisow'?'Brak zapisów.':'Bilans niedostępny ('+p+').')+' '+B('C.2 P-9')+'</div>';
+  if(b.cel&&!S.noNum&&b.cel.cel_mniej_kcal_dzien!==null) h+=viewCel(b);
+  return h+kartaBrak(b);
+ }
+ if(b.uwaga_wczesniej) h+='<div class="sub">'+b.uwaga_wczesniej+'</div>';
+ if(S.noNum){
+  h+='<div class="card">Tryb „bez liczb”: szacunki i bilans są wyłączone. Zostają liczniki dni. '+B('P-12')+'</div>';
+  var d=b.dzien; h+='<div class="card"><b>Dzień '+d.dzien+'</b><div class="sub">'+(d.kompletny?'zapis kompletny':'nie wchodzi do podsumowania: '+(POWOD_DNIA[d.powod_pominiecia]||d.powod_pominiecia))+'</div>'+(d.sprawdz_zapis?'<div class="msg">'+d.sprawdz_zapis+'</div>':'')+'</div>';
+  h+='<div class="card"><b>Tydzień</b><div class="sub">dni z zapisem: '+b.tydzien.dni_z_zapisem+' z 7 · kompletnych: '+b.tydzien.dni_kompletnych+' · bez zapisu: '+b.tydzien.dni_bez_zapisu+'</div></div>';
+  h+='<div class="card"><b>Trend</b><div class="sub">7 dni: kompletnych '+b.trend.okno_7.dni_kompletnych+' z 7 · 14 dni: kompletnych '+b.trend.okno_14.dni_kompletnych+' z 14</div></div>';
+  return h+kartaBrak(b);
+ }
+ /* dzień */
+ var d2=b.dzien;
+ h+='<div class="card"><b>Dzień '+d2.dzien+'</b> '+B('C.3');
+ if(d2.kompletny&&d2.bilans_kcal){
+  h+='<div>Zapisane: ok. '+fS(d2.spozycie_kcal)+' kcal '+EX()+'</div><div>Bilans dnia: ok. '+fR(d2.bilans_kcal)+' kcal</div>'+skala(d2.bilans_kcal,d2.bezpiecznik&&d2.bezpiecznik.przyciety);
+  if(d2.sprawdz_zapis) h+='<div class="msg">'+d2.sprawdz_zapis+'</div>';
+ } else h+='<div class="sub">Ten dzień nie wchodzi do bilansu: '+(POWOD_DNIA[d2.powod_pominiecia]||d2.powod_pominiecia)+'. '+B('P-9')+'</div>';
+ h+='</div>';
+ /* tydzień */
+ var t=b.tydzien;
+ h+='<div class="card"><b>Tydzień '+t.okno.od+'…'+t.okno.do+'</b> '+B('C.2 C.3')+'<div class="sub">dni kompletnych: '+t.dni_kompletnych+' z 7'+(t.niepelny?' · wynik z części dni':'')+(t.dni_bez_zapisu?' · bez zapisu: '+t.dni_bez_zapisu:'')+'</div>';
+ if(t.srednie_spozycie_kcal_dzien) h+='<div>Średnie zapisane: ok. '+fS(t.srednie_spozycie_kcal_dzien)+' kcal/dzień</div>';
+ if(t.bilans_kcal_dzien){
+  h+='<div>Średni bilans: ok. '+fR(t.bilans_kcal_dzien)+' kcal/dzień · tydzień: ok. '+fR(t.bilans_kcal_tydzien)+' kcal</div><div>Zmiana masy z zapisu: ok. '+fKg(t.zmiana_masy_kg_tyg)+' kg/tydz.</div>'+skala(t.bilans_kcal_dzien,t.bezpiecznik&&t.bezpiecznik.przyciety);
+ }
+ if(t.dni_pominietych.length) h+='<div class="sub">Pominięte w średniej: '+t.dni_pominietych.map(function(x){return x.dzien.slice(8)+'.11 ('+(POWOD_DNIA[x.powod]||x.powod)+')';}).join(', ')+'. Dni bez zapisu to nie zera.</div>';
+ h+='</div>';
+ /* trend 7/14 */
+ var o7=b.trend.okno_7,o14=b.trend.okno_14;
+ h+='<div class="card"><b>Trend 7 i 14 dni</b> '+B('C.3 D-10')+'<table><tr><th></th><th>7 dni</th><th>14 dni</th></tr>';
+ h+='<tr><td>Dni kompletne</td><td>'+o7.dni_kompletnych+' z 7</td><td>'+o14.dni_kompletnych+' z 14</td></tr>';
+ h+='<tr><td>Średnie zapisane (kcal/dzień)</td><td>'+(o7.srednie_spozycie_kcal_dzien?'ok. '+fS(o7.srednie_spozycie_kcal_dzien):'—')+'</td><td>'+(o14.srednie_spozycie_kcal_dzien?'ok. '+fS(o14.srednie_spozycie_kcal_dzien):'—')+'</td></tr>';
+ h+='<tr><td>Bilans (kcal/dzień)</td><td class="sub">bez bilansu: 7 dni to za krótko</td><td>'+(o14.bilans_kcal_dzien?'ok. '+fR(o14.bilans_kcal_dzien)+(o14.bezpiecznik&&o14.bezpiecznik.przyciety?' <span class="tag w">przycięte</span>':''):'<span class="sub">brak: za mało dni kompletnych (min. 10)</span>')+'</td></tr></table>';
+ if(b.trend.kierunek_srednie_spozycie) h+='<div class="sub">Ostatnie 7 dni względem 14: '+sg(b.trend.kierunek_srednie_spozycie.roznica_kcal_dzien)+' kcal/dzień (średnie środków zakresu; bez oceny).</div>';
+ h+='</div>';
+ if(b.cel) h+=viewCel(b);
+ return h+kartaBrak(b)+'<div class="sub">Bez nagród i ocen za wynik; jedno słowo uznania dotyczy tylko kompletności rejestru. '+B('P-5 C.11')+'</div>';
+}
+function viewCel(b){
+ var c=b.cel; if(c.cel_mniej_kcal_dzien===null||c.cel_mniej_kcal_dzien===undefined) return '';
+ return '<div class="card"><b>Cel tempa</b> '+B('DEC-134')+'<div class="sub">Zakładane o ok. '+c.cel_mniej_kcal_dzien+' kcal mniej dziennie niż zapotrzebowanie'+(c.przyciety?' <span class="tag w">przycięte do granicy 1 kg/tydz.</span>':'')+'.</div></div>';
+}
+
+/* ----- wybór modyfikacji ----- */
+function nawykiKarty(R){
+ var kand=R.kand, h='';
+ var pm={};kand.porcja.forEach(function(p){pm[p.klucz]=p;});
+ var st=S.v424==='0.5'?0.5:1;
+ kand.rzadziej.forEach(function(r){
+  var cur=S.wybor.filter(function(x){return x.id==='R:'+r.klucz||x.id==='P:'+r.klucz;})[0], p=pm[r.klucz];
+  h+='<div class="card"><b>'+r.nazwa+'</b><div class="sub">ok. '+lic(r.czestosc_tyg)+'× w tygodniu · '+(SLOT[r.typowy_slot]||r.typowy_slot)+(S.noNum||!r.kcal_tyg?'':' · ok. '+fS({min:Math.round(r.kcal_tyg.min),max:Math.round(r.kcal_tyg.max)})+' kcal/tydz.')+'</div>';
+  h+='<div>'+seg('Zostaw','zostaw',r.klucz,!!S.zostaw[r.klucz])+'</div>';
+  h+=rzRow(r,cur);
+  if(p) h+=poRow(p,cur,st);
+  h+='</div>';
+ });
+ return h;
+}
+function rzRow(r,cur){
+ if(r.wstrzymana) return '<div class="sub"><span class="tag w">Rzadziej wstrzymane</span> '+r.wstrzymana+' '+B('P-13')+'</div>';
+ if(!r.dozwolone_nowe_czestosci.length) return '<div class="sub">Rzadziej: brak kroku (pozycja raz w tygodniu).</div>';
+ return '<div class="sub">Rzadziej: z '+r.obecnie_razy+' do (razy w tygodniu):</div><div>'+r.dozwolone_nowe_czestosci.map(function(k){var on=cur&&cur.id==='R:'+r.klucz&&cur.nowa_czestosc===k;return seg(String(k),'rz',r.klucz+'|'+k,on);}).join('')+'</div>';
+}
+function poRow(p,cur,st){
+ var vals=[-2*st,-st,st,2*st], bezR=S.v423a==='wst';
+ return '<div class="sub">Porcja ('+p.porcja.jednostka+', dziś '+(p.porcja.min===p.porcja.max?p.porcja.min:p.porcja.min+'–'+p.porcja.max)+'):</div><div>'+vals.map(function(v){
+  var dis=(p.porcja.min+v<=0)||(v<0&&bezR), on=cur&&cur.id==='P:'+p.klucz&&cur.zmiana_porcji===v;
+  return seg(sgK(v)+' '+p.porcja.jednostka,'po',p.klucz+'|'+v,on,dis);}).join('')+'</div>'+(bezR?'<div class="sub"><span class="tag w">Porcja „mniej” wstrzymana</span> '+B('P-13')+'</div>':'');
+}
+function korektyKarty(R){
+ var kand=R.kand; if(!kand.korekty.length) return '';
+ var dod=S.v426==='dod';
+ var h='<h3>'+(dod?'Dodatek: korekta składników (poza limitem 3)':'Korekta składników (liczy się do 3 zmian)')+' <span class="dd">DD-426</span> '+B('DD-97')+'</h3>';
+ kand.korekty.forEach(function(k){
+  var opis=k.opis;
+  if(S.noNum&&S.v423b==='gr'){var kk=Modyfikacje.KOREKTY_DD97.filter(function(x){return x.id===k.id;})[0];if(kk)opis=kk.opis_z_liczba;}
+  h+='<div class="card"><b>'+opis+'</b> <span class="ex">przykład z DD-97</span>'+(k.wstrzymana?' <span class="tag w">wstrzymane</span> '+B('P-13'):'')+'<div class="sub">Małe zmiany, nie dieta. Bez przeliczenia na energię ('+BRAKT()+' ND-2, DD-423).</div><div>'+
+   k.miejsca.map(function(m){var on=S.wybor.some(function(x){return x.id===k.id&&x.slot===m.slot;});return seg('przy: '+m.etykieta,'ko',k.id+'|'+m.slot,on,!!k.wstrzymana);}).join('')+'</div></div>';
+ });
+ return h;
+}
+function viewMod(R){
+ var kand=R.kand,s=R.s,b=R.b, h='<h2>Wybór modyfikacji '+B('C.5 P-4')+'</h2>';
+ if(!kand.dostepne){
+  return h+postep(R.b.dni_zapisanych)+'<div class="lock">Nawyki i wybór zmian pojawią się po 7 dniach zapisów (brakuje: '+kand.brakuje_dni+'). Zapisuj jak dotąd; rejestr trwa dalej.</div>';
+ }
+ h+='<div class="sub">Możesz wybrać od 0 do '+limitWybor()+' małych zmian naraz. „Zostaw” jest pełnoprawnym wyborem; nic nie jest zaznaczone z góry; kolejność kart nie oznacza priorytetu. '+B('P-3 P-4')+'</div>';
+ h+='<div class="card">Aktywne zmiany: <b>'+s.liczba_wybranych+'</b> z maks. '+limitWybor()+'</div>';
+ if(S.msg) h+='<div class="msg">'+S.msg+'</div>';
+ if(kand.uwaga==='brak_nawykow') h+='<div class="sub">Zapis jest, ale nic się jeszcze nie powtarza.</div>';
+ h+=nawykiKarty(R)+korektyKarty(R);
+ h+='<div class="sub">'+kand.niedostepne.map(function(x){return '„'+x.typ+'” niedostępne: '+x.powod;}).join('; ')+'</div>';
+ /* podsumowanie wyboru */
+ h+='<div class="card"><b>Podsumowanie wyboru</b> <span class="sub">(podsumujWybor)</span><div>'+s.tekst+'</div>';
+ if(S.v426==='dod'){var kd=S.wybor.filter(function(x){return x.id.indexOf('K-')===0;});if(kd.length)h+='<div class="sub">Dodatek (poza limitem): '+kd.map(function(x){return x.id+' przy '+(SLOT[x.slot]||x.slot);}).join('; ')+'</div>';}
+ s.odrzucone.forEach(function(o){h+='<div class="msg">Nie przyjęto: '+o.id+' ('+o.powod+')</div>';});
+ s.nadmiarowe.forEach(function(o){h+='<div class="msg">Ponad limit: '+o.id+'</div>';});
+ if(!S.noNum&&s.suma_zmiany_kcal_tyg) h+='<div>Razem: ≈ '+fR(s.suma_zmiany_kcal_tyg)+' kcal/tydz.'+(s.suma_niepelna?' <span class="tag w">suma niepełna</span>':'')+'</div><div class="sub">Zakres, nie obietnica efektu. '+B('C.5')+'</div>';
+ h+='</div>';
+ /* wpływ na bilans */
+ var m=b.modyfikacje;
+ h+='<div class="card"><b>Wpływ wybranych zmian na bilans</b> '+B('DEC-134 P-15');
+ if(S.noNum) h+='<div class="sub">Tryb „bez liczb”: wpływ nie jest pokazywany. '+B('P-12')+'</div>';
+ else if(!m) h+='<div class="sub">Wpływ na bilans pojawi się po 14 dniach zapisu.</div>';
+ else if(!m.dostepny){h+='<div class="sub">'+({nic_nie_wybrano:'Nic nie wybrano: wszystko zostaje bez zmian.',brak_bazy_bilansu:'Brak bazy bilansu (za mało dni kompletnych).',brak_efektu_kcal_w_wybranych:'Wybrane zmiany nie mają efektu w kcal.',brak_podsumowania:'Brak podsumowania.'}[m.powod]||m.powod)+'</div>';}
+ else {
+  h+='<div>Bilans dzienny: ok. '+fR(m.bilans_przed_kcal_dzien)+' → po zmianach ok. '+fR(m.bilans_po_kcal_dzien)+' kcal</div><div>Tydzień po zmianach: ok. '+fR(m.bilans_po_kcal_tyg)+' kcal · masa ok. '+fKg(m.zmiana_masy_kg_tyg)+' kg/tydz.</div>'+skala(m.bilans_po_kcal_dzien,m.ograniczone_przez_bezpiecznik);
+  if(m.niepelny) h+='<div class="sub">Wynik niepełny: część zmian bez efektu w kcal.</div>';
+  if(m.ograniczone_przez_bezpiecznik) h+='<div class="msg">Bezpiecznik ma pierwszeństwo: po tych zmianach bilans nie schodzi poniżej granicy −1000 kcal/dzień. Zastanów się, czy tyle zmian naraz ma sens.</div>';
+  m.bez_efektu_kcal.forEach(function(x){h+='<div class="sub">'+x.id+': bez efektu w kcal'+(x.brak?' '+BRAKT():'')+'</div>';});
+ }
+ h+='</div>';
+ if(b.bezpiecznik&&b.bezpiecznik.aktywny) h+=kartaBezpiecznika(b.bezpiecznik);
+ return h+'<div class="sub">Dolna granica bezwzględna: do zatwierdzenia '+BRAKT()+' '+B('P-14')+'<br>Żywienie jest poza mechaniką gry. '+B('P-5 C.11')+'</div>';
+}
+function render(){
+ var R=liczStan();
+ var h=viewControls()+'<div class="phone">'+viewTabs()+(S.tab==='bil'?viewBilans(R):viewMod(R))+'</div>';
+ document.getElementById('app').innerHTML=h;
+ document.body.className=S.src?'showsrc':'';
+}
+document.addEventListener('click',function(e){
+ var t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;
+ if(t&&!t.disabled)act(t.getAttribute('data-act'),t.getAttribute('data-arg'));
+});
+render();
+</script>
+</body>
+</html>

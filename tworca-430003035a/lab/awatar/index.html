@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:awatar:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demonstrator: personalizacja awatara (gamer-013)</title>
+<style>
+/* Tokeny z prototypu v2.44.1-g21 (ciemny motyw) */
+:root{--bg:#0a0a0f;--card:#0f1117;--card2:#161b27;--ink:#f1f5f9;--muted:#94a3b8;--line:rgba(255,255,255,.08);--accent:rgba(0,229,255,.3);--cyan:#00e5ff;--cyanDim:#0090a8;--warn:#f59e0b;--violet:#8b5cf6;--green:#22c55e;--bastion:#EDE3D1;--maverick:#7FB3A8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05050a;color:var(--ink);font:15px/1.4 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:12px 8px 32px;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.top{width:100%;max-width:420px;margin-bottom:10px}
+.top h1{font-size:15px;font-weight:600}
+.top p{color:var(--muted);font-size:12px;margin-top:2px}
+.sw{display:flex;gap:6px;margin:10px 0 0}
+.sw button{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 6px;min-height:44px;font-size:13px;font-weight:600;color:var(--muted)}
+.sw button small{display:block;font-weight:500;font-size:11px}
+.sw button.on{border-color:var(--cyan);color:var(--cyan)}
+.phone{position:relative;background:var(--bg);border:2px solid #232a3a;border-radius:32px;width:390px;max-width:100%;height:780px;display:flex;flex-direction:column;overflow:hidden}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 6px}
+.hd .eyebrow{color:var(--cyan);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.hd h2{font-size:20px;font-weight:600;margin-top:2px}
+.demo{font-size:11px;color:var(--warn);border:1px solid var(--warn);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-height:0;background:radial-gradient(circle at 50% 45%,rgba(0,229,255,.12),transparent 62%)}
+.stage svg{height:100%;width:auto;max-width:100%;transition:transform .2s ease-out}
+.pvt{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid var(--warn);color:var(--warn);background:rgba(10,10,15,.8);white-space:nowrap}
+.pvt.ok{border-color:var(--accent);color:var(--cyan)}
+.tabs{display:flex;gap:4px;padding:0 12px}
+.tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font-size:13px;font-weight:600;padding:10px 2px;min-height:44px}
+.tabs button.on{color:var(--cyan);border-color:var(--cyan)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:10px 12px}
+.it{flex:0 0 84px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;min-height:112px}
+.it.sel{border-color:var(--cyan);background:var(--card2)}
+.it .th{width:64px;height:64px;border-radius:10px;background:var(--card2);overflow:hidden}
+.it .th svg{width:100%;height:100%;display:block}
+.it span{font-size:12px;text-align:center;line-height:1.2}
+.it.lk .th{opacity:.55}
+.bd{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+.bd svg{width:11px;height:11px}
+.bd.lock{color:var(--muted)}.bd.earn{color:var(--violet);border-color:var(--violet)}.bd.own{color:var(--green);border-color:var(--green)}
+.info{margin:0 12px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.info b{font-size:14px;font-weight:600}
+.info small{color:var(--muted);font-size:12.5px;line-height:1.4}
+.st{font-size:11px;font-weight:600;letter-spacing:.04em}
+.st.own{color:var(--green)}.st.lock{color:var(--muted)}.st.earn{color:#a78bfa}.st.free{color:var(--cyan)}
+.row{display:flex;gap:8px}
+.btn{background:var(--cyan);color:#0a0a0f;border:0;border-radius:12px;padding:12px 16px;font-weight:600;font-size:15px;min-height:46px;flex:1}
+.btn.ghost{background:none;color:var(--cyan);border:1px solid var(--cyan)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.sm{min-height:40px;font-size:13px;padding:8px 12px}
+.msg{font-size:12.5px;color:var(--warn);min-height:16px}
+/* Wariant B: arkusz */
+.sheet{background:var(--card);border-top:1px solid var(--accent);border-radius:20px 20px 0 0;display:flex;flex-direction:column;transition:height .22s ease-out;overflow:hidden;flex:none}
+.sheet.open{height:61%}.sheet.min{height:150px}
+.grab{background:none;border:0;padding:8px 0 4px;display:grid;place-items:center;min-height:28px}
+.grab i{width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.list{overflow-y:auto;padding:4px 12px;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+.li{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px 10px 6px 6px;text-align:left;width:100%;min-height:56px}
+.li.sel{border-color:var(--cyan)}
+.li .th{width:48px;height:48px;border-radius:8px;background:var(--bg);overflow:hidden}.li .th svg{width:100%;height:100%;display:block}
+.li b{font-size:14px;font-weight:600;display:block}.li small{font-size:12px;color:var(--muted)}
+.li em{font-style:normal;font-size:11px;font-weight:600}
+.li.lk .th{opacity:.55}
+.chips{display:flex;gap:6px;padding:0 12px 6px;overflow-x:auto}
+.chips button{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;min-height:36px;white-space:nowrap;color:var(--ink)}
+.chips button.on{border-color:var(--cyan);color:var(--cyan)}
+.foot{padding:8px 12px 12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;background:var(--card)}
+/* Wariant C: kafelki */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px;text-align:left;min-height:118px}
+.tile .th{height:68px;border-radius:10px;background:var(--card2);overflow:hidden}.tile .th svg{width:100%;height:100%;display:block}
+.tile b{font-size:14px;font-weight:600}.tile small{font-size:12px;color:var(--muted)}
+.back{background:none;border:0;color:var(--cyan);font-size:14px;padding:8px 12px;min-height:44px;text-align:left}
+.cv{display:flex;flex-direction:column;min-height:0}
+.legend{width:100%;max-width:420px;margin-top:10px;color:var(--muted);font-size:12px;line-height:1.5}
+.legend b{color:var(--ink)}
+.legend button{background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);padding:4px 10px;font-size:12px;margin-top:6px;min-height:32px}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Personalizacja awatara: demonstrator (gamer-013)</h1>
+  <p>Wersja robocza do oceny. Prosta postać SVG, bez grafik zewnętrznych. Ceny i waluta nie są rozstrzygnięte (MG-D-11).</p>
+  <div class="sw" role="tablist" aria-label="Wariant układu" id="sw"></div>
+</div>
+<div class="phone" id="phone" aria-live="polite"></div>
+<div class="legend">
+  <p><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color:var(--green)"><path d="M5 12l5 5 9-10"/></svg> <b>odblokowane</b> (można założyć i zapisać) &nbsp;
+  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg> <b>zablokowane</b> (przymiarka tak, zapis nie; „cena: do decyzji”) &nbsp;
+  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg> <b>zasłużone</b> (bez ceny, przynależność nie jest na sprzedaż)</p>
+  <button id="rst" type="button">Wyzeruj demo</button>
+</div>
+<script>
+'use strict';
+/* ---------- dane ---------- */
+var SKIN='#d9a98a',HAIR='#2a2118',DARK='#0a0a0f';
+var CATS=[
+ {id:'top',name:'Góra',vb:'40 76 120 150'},
+ {id:'bot',name:'Dół',vb:'50 200 100 140'},
+ {id:'gla',name:'Okulary',vb:'66 34 68 44'},
+ {id:'ext',name:'Dodatki',vb:'56 6 88 64'}
+];
+/* st: free = podstawa (DEC: darmowa), own = odblokowane na starcie demo, lock = do kupienia (cena do decyzji), earn = zasłużone (bez ceny) */
+var ITEMS={
+ top:[
+  {id:'t0',n:'Strój podstawowy',st:'free',kind:'tee',c:'#475569'},
+  {id:'t1',n:'Koszulka cyjan',st:'own',kind:'tee',c:'#0090a8'},
+  {id:'t2',n:'Bluza z kapturem',st:'lock',kind:'hood',c:'#8b5cf6'},
+  {id:'t3',n:'Kurtka Bastion',st:'earn',kind:'jackB',c:'#EDE3D1',note:'Zasłużona: ranga R2 we frakcji Bastion. Bez ceny (DD-224, roboczo).'},
+  {id:'t4',n:'Kurtka Maverick',st:'earn',kind:'jackM',c:'#7FB3A8',note:'Zasłużona: ranga R2 we frakcji Maverick. Bez ceny (DD-224, roboczo).'}
+ ],
+ bot:[
+  {id:'b0',n:'Strój podstawowy',st:'free',kind:'shorts',c:'#334155'},
+  {id:'b1',n:'Spodenki',st:'own',kind:'shorts',c:'#1e293b'},
+  {id:'b2',n:'Spodnie dresowe',st:'lock',kind:'pants',c:'#64748b'},
+  {id:'b3',n:'Legginsy',st:'lock',kind:'legg',c:'#6d28d9'}
+ ],
+ gla:[
+  {id:'g0',n:'Bez okularów',st:'free',kind:'none'},
+  {id:'g1',n:'Okrągłe',st:'own',kind:'round',c:'#f1f5f9'},
+  {id:'g2',n:'Prostokątne',st:'lock',kind:'rect',c:'#0a0a0f'},
+  {id:'g3',n:'Sportowe',st:'lock',kind:'sport',c:'#00e5ff'}
+ ],
+ ext:[
+  {id:'e0',n:'Bez dodatku',st:'free',kind:'none'},
+  {id:'e1',n:'Opaska',st:'own',kind:'band',c:'#00e5ff'},
+  {id:'e2',n:'Czapka',st:'lock',kind:'cap',c:'#f59e0b'}
+ ]
+};
+var START_OWN=['t0','t1','b0','b1','g0','g1','e0','e1'];
+var START_SEL={top:'t0',bot:'b0',gla:'g0',ext:'e0'};
+
+/* ---------- postać (SVG) ---------- */
+function topSVG(it){
+ if(!it)return '';var c=it.c,k=it.kind,s='';
+ var long=k!=='tee';
+ s+='<rect x="68" y="88" width="64" height="130" rx="10" fill="'+c+'"/>';
+ s+='<rect x="52" y="90" width="20" height="'+(long?112:50)+'" rx="9" fill="'+c+'"/><rect x="128" y="90" width="20" height="'+(long?112:50)+'" rx="9" fill="'+c+'"/>';
+ if(k==='hood'){s+='<path d="M82 88q18 22 36 0" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="9" stroke-linecap="round"/><rect x="84" y="168" width="32" height="22" rx="6" fill="rgba(0,0,0,.2)"/>';}
+ if(k==='jackB'){s+='<rect x="86" y="82" width="28" height="12" rx="3" fill="'+c+'" stroke="#6B5E4B" stroke-width="2"/><line x1="68" y1="150" x2="132" y2="150" stroke="#6B5E4B" stroke-width="5"/><line x1="100" y1="94" x2="100" y2="218" stroke="#6B5E4B" stroke-width="2"/>';}
+ if(k==='jackM'){s+='<line x1="108" y1="88" x2="84" y2="218" stroke="#2F5E57" stroke-width="3"/><line x1="68" y1="128" x2="132" y2="104" stroke="#2F5E57" stroke-width="4"/>';}
+ if(k==='tee'){s+='<path d="M88 88q12 12 24 0" fill="'+SKIN+'"/>';}
+ return s;
+}
+function botSVG(it){
+ if(!it)return '';var c=it.c,k=it.kind,s='';
+ var end=k==='shorts'?262:326;
+ s+='<rect x="68" y="204" width="64" height="22" rx="6" fill="'+c+'"/>';
+ s+='<rect x="70" y="214" width="28" height="'+(end-214)+'" rx="8" fill="'+c+'"/><rect x="102" y="214" width="28" height="'+(end-214)+'" rx="8" fill="'+c+'"/>';
+ if(k==='pants')s+='<line x1="70" y1="226" x2="70" y2="326" stroke="#f1f5f9" stroke-width="2" opacity=".5"/><line x1="130" y1="226" x2="130" y2="326" stroke="#f1f5f9" stroke-width="2" opacity=".5"/>';
+ return s;
+}
+function glaSVG(it){
+ if(!it||it.kind==='none')return '';var c=it.c,k=it.kind;
+ if(k==='round')return '<g fill="rgba(255,255,255,.12)" stroke="'+c+'" stroke-width="2.4"><circle cx="89" cy="56" r="9"/><circle cx="111" cy="56" r="9"/><path d="M98 56h4" fill="none"/></g>';
+ if(k==='rect')return '<g fill="rgba(255,255,255,.1)" stroke="'+c+'" stroke-width="3"><rect x="78" y="49" width="19" height="14" rx="3"/><rect x="103" y="49" width="19" height="14" rx="3"/><path d="M97 55h6" fill="none"/></g>';
+ return '<path d="M75 50h50q2 12-9 14h-32q-11-2-9-14z" fill="rgba(0,229,255,.28)" stroke="'+c+'" stroke-width="2.4"/>';
+}
+function extSVG(it){
+ if(!it||it.kind==='none')return '';var c=it.c;
+ if(it.kind==='band')return '<rect x="73" y="35" width="54" height="7" rx="3" fill="'+c+'"/>';
+ return '<path d="M73 42q0-26 27-26t27 26z" fill="'+c+'"/><path d="M120 42h26q-2 7-12 7h-14z" fill="'+c+'"/>';
+}
+function find(cat,id){var a=ITEMS[cat];for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function charSVG(sel,vb){
+ var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(vb||'0 0 200 360')+'" role="img" aria-label="Awatar">';
+ s+='<ellipse cx="100" cy="345" rx="50" ry="6" fill="rgba(0,229,255,.18)"/>';
+ s+='<rect x="76" y="210" width="22" height="122" rx="9" fill="'+SKIN+'"/><rect x="102" y="210" width="22" height="122" rx="9" fill="'+SKIN+'"/>';
+ s+='<rect x="68" y="320" width="32" height="14" rx="6" fill="#e2e8f0"/><rect x="100" y="320" width="32" height="14" rx="6" fill="#e2e8f0"/>';
+ s+='<rect x="52" y="90" width="18" height="108" rx="9" fill="'+SKIN+'"/><rect x="130" y="90" width="18" height="108" rx="9" fill="'+SKIN+'"/>';
+ s+='<rect x="68" y="88" width="64" height="126" rx="10" fill="'+SKIN+'"/>';
+ s+=botSVG(find('bot',sel.bot));
+ s+=topSVG(find('top',sel.top));
+ s+='<rect x="92" y="74" width="16" height="18" fill="'+SKIN+'"/>';
+ s+='<ellipse cx="100" cy="54" rx="25" ry="28" fill="'+SKIN+'"/><path d="M74 50q-2-30 26-30t26 30q-6-14-26-14T74 50z" fill="'+HAIR+'"/>';
+ s+='<circle cx="90" cy="56" r="2.4" fill="'+DARK+'"/><circle cx="110" cy="56" r="2.4" fill="'+DARK+'"/><path d="M93 70q7 5 14 0" fill="none" stroke="'+DARK+'" stroke-width="2" stroke-linecap="round"/>';
+ s+=glaSVG(find('gla',sel.gla));
+ s+=extSVG(find('ext',sel.ext));
+ return s+'</svg>';
+}
+function thumb(cat,id){var sel=Object.assign({},START_SEL);sel[cat]=id;var c=CATS.filter(function(x){return x.id===cat})[0];return charSVG(sel,c.vb)}
+
+/* ---------- stan ---------- */
+var V='A',S;
+function reset(){S={cat:'top',sel:Object.assign({},START_SEL),saved:Object.assign({},START_SEL),own:START_OWN.slice(),sheet:'open',cview:'tiles',msg:''}}
+function owned(id){return S.own.indexOf(id)>=0}
+function stOf(it){return it.st==='free'||owned(it.id)?(it.st==='free'?'free':'own'):it.st}
+function dirty(){return CATS.some(function(c){return S.sel[c.id]!==S.saved[c.id]})}
+function lockedSel(){return CATS.filter(function(c){var it=find(c.id,S.sel[c.id]);var s=stOf(it);return s==='lock'||s==='earn'})}
+function curItem(){return find(S.cat,S.sel[S.cat])}
+
+/* ---------- elementy wspólne ---------- */
+var ICO={
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+ own:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>',
+ earn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>'
+};
+function badge(it){var s=stOf(it);if(s==='free')return '';return '<span class="bd '+s+'" title="'+s+'">'+ICO[s]+'</span>'}
+var STL={free:'Podstawa, darmowa',own:'Odblokowane',lock:'Zablokowane',earn:'Zasłużone'};
+function previewTag(){
+ var l=lockedSel();
+ if(l.length)return '<div class="pvt">Przymiarka: '+l.map(function(c){return c.name}).join(', ')+' zablokowane</div>';
+ if(dirty())return '<div class="pvt ok">Niezapisane zmiany</div>';
+ return '';
+}
+function infoBox(){
+ var it=curItem(),s=stOf(it),h='<div class="info"><span class="st '+s+'">'+STL[s].toUpperCase()+'</span><b>'+it.n+'</b>';
+ if(s==='lock')h+='<small>Cena: do decyzji (waluta i kwota w MG-D-11). Można przymierzyć; zapis wymaga odblokowania.</small>';
+ else if(s==='earn')h+='<small>'+it.note+'</small>';
+ else if(s==='own')h+='<small>Masz ten przedmiot. Zapisz wygląd, aby go założyć na stałe.</small>';
+ else h+='<small>Część darmowego zestawu podstawowego.</small>';
+ if(s==='lock')h+='<div class="row"><button class="btn ghost sm" data-a="unlock" type="button">Odblokuj (symulacja demo)</button></div>';
+ return h+'</div>';
+}
+function saveBar(){
+ var l=lockedSel(),h='<div class="row"><button class="btn ghost" data-a="revert" type="button"'+(dirty()?'':' disabled')+'>Cofnij</button><button class="btn" data-a="save" type="button"'+(dirty()&&!l.length?'':' disabled')+'>Zapisz wygląd</button></div>';
+ return h+'<div class="msg">'+(S.msg||(l.length?'Zapis zablokowany: '+l.map(function(c){return c.name.toLowerCase()}).join(', ')+' nie odblokowane.':''))+'</div>';
+}
+function strip(){
+ var h='<div class="strip">';
+ ITEMS[S.cat].forEach(function(it){var s=stOf(it);h+='<button class="it'+(S.sel[S.cat]===it.id?' sel':'')+(s==='lock'||s==='earn'?' lk':'')+'" data-a="pick" data-v="'+it.id+'" type="button"><div class="th">'+thumb(S.cat,it.id)+'</div><span>'+it.n+'</span>'+badge(it)+'</button>'}) ;
+ return h+'</div>';
+}
+function tabs(){return '<div class="tabs" role="tablist">'+CATS.map(function(c){return '<button role="tab" class="'+(S.cat===c.id?'on':'')+'" data-a="cat" data-v="'+c.id+'" type="button">'+c.name+'</button>'}).join('')+'</div>'}
+function header(sub){return '<div class="hd"><div><div class="eyebrow">Szafa</div><h2>'+sub+'</h2></div><span class="demo">demo</span></div>'}
+function stage(){return '<div class="stage">'+charSVG(S.sel)+previewTag()+'</div>'}
+
+/* ---------- warianty ---------- */
+function viewA(){ // przymierzalnia pełnoekranowa
+ return header('Przymierzalnia')+stage()+tabs()+strip()+infoBox()+'<div class="foot">'+saveBar()+'</div>';
+}
+function viewB(){ // arkusz od dołu
+ var open=S.sheet==='open',l=ITEMS[S.cat];
+ var h=header('Mój awatar')+'<div class="stage">'+charSVG(S.sel)+previewTag()+'</div>';
+ h+='<div class="sheet '+S.sheet+'"><button class="grab" data-a="sheet" type="button" aria-label="'+(open?'Zwiń arkusz':'Rozwiń arkusz')+'"><i></i></button>';
+ h+='<div class="chips">'+CATS.map(function(c){return '<button class="'+(S.cat===c.id?'on':'')+'" data-a="cat" data-v="'+c.id+'" type="button">'+c.name+'</button>'}).join('')+'</div>';
+ if(open){
+  h+='<div class="list">'+l.map(function(it){var s=stOf(it);return '<button class="li'+(S.sel[S.cat]===it.id?' sel':'')+(s==='lock'||s==='earn'?' lk':'')+'" data-a="pick" data-v="'+it.id+'" type="button"><span class="th">'+thumb(S.cat,it.id)+'</span><span><b>'+it.n+'</b><small>'+(s==='lock'?'cena: do decyzji':s==='earn'?'zasłużone, bez ceny':s==='own'?'odblokowane':'podstawa')+'</small></span><em class="st '+s+'">'+(s==='lock'?'ZABL.':s==='earn'?'ZASŁ.':s==='own'?'MASZ':'')+'</em></button>'}).join('')+'</div>';
+  h+='<div class="foot">'+(stOf(curItem())==='lock'?'<button class="btn ghost sm" data-a="unlock" type="button">Odblokuj (symulacja demo)</button>':'')+saveBar()+'</div>';
+ }else{
+  h+='<div class="foot">'+saveBar()+'</div>';
+ }
+ return h+'</div>';
+}
+function viewC(){ // kategorie kafelkami
+ var h=header('Wygląd');
+ h+='<div class="stage" style="flex:none;height:300px">'+charSVG(S.sel)+previewTag()+'</div>';
+ if(S.cview==='tiles'){
+  h+='<div class="tiles">'+CATS.map(function(c){var it=find(c.id,S.sel[c.id]);return '<button class="tile" data-a="open" data-v="'+c.id+'" type="button"><div class="th">'+thumb(c.id,S.sel[c.id])+'</div><b>'+c.name+'</b><small>'+it.n+'</small></button>'}).join('')+'</div>';
+  h+='<div class="foot" style="margin-top:auto">'+saveBar()+'</div>';
+ }else{
+  var c=CATS.filter(function(x){return x.id===S.cat})[0];
+  h+='<div class="cv" style="flex:1"><button class="back" data-a="back" type="button">‹ '+c.name+'</button>'+strip()+infoBox()+'</div><div class="foot">'+saveBar()+'</div>';
+ }
+ return h;
+}
+
+/* ---------- akcje ---------- */
+function act(a,v){
+ S.msg='';
+ if(a==='var'){V=v}
+ else if(a==='cat'){S.cat=v}
+ else if(a==='open'){S.cat=v;S.cview='list'}
+ else if(a==='back'){S.cview='tiles'}
+ else if(a==='sheet'){S.sheet=S.sheet==='open'?'min':'open'}
+ else if(a==='pick'){S.sel[S.cat]=v}
+ else if(a==='unlock'){var it=curItem();if(it.st==='lock'&&!owned(it.id)){S.own.push(it.id);S.msg='Symulacja: odblokowano bez zakupu. Ceny nie ma w demie.'}}
+ else if(a==='revert'){S.sel=Object.assign({},S.saved)}
+ else if(a==='save'){
+  if(lockedSel().length){S.msg='Najpierw odblokuj wybrane przedmioty.'}
+  else{S.saved=Object.assign({},S.sel);S.msg='Zapisano.'}
+ }
+ render();
+}
+function render(){
+ var sw=document.getElementById('sw'),ph=document.getElementById('phone');
+ var names={A:['A','Przymierzalnia'],B:['B','Arkusz od dołu'],C:['C','Kafelki kategorii']};
+ sw.innerHTML=Object.keys(names).map(function(k){return '<button role="tab" aria-selected="'+(V===k)+'" class="'+(V===k?'on':'')+'" data-a="var" data-v="'+k+'" type="button">'+names[k][0]+'<small>'+names[k][1]+'</small></button>'}).join('');
+ ph.innerHTML=V==='A'?viewA():V==='B'?viewB():viewC();
+}
+function onClick(e){
+ var t=e.target&&e.target.closest?e.target.closest('[data-a]'):null;
+ if(!t||t.disabled)return;
+ act(t.getAttribute('data-a'),t.getAttribute('data-v'));
+}
+reset();
+document.addEventListener('click',onClick);
+document.getElementById('rst').addEventListener('click',function(){reset();render()});
+render();
+</script>
+</body>
+</html>

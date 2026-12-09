@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:panel-partnera:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror Inside: panel partnera (demonstrator)</title>
+<style>
+:root{--bg:#0a0a0f;--card:#0f1117;--card2:#161b27;--ink:#f1f5f9;--muted:#94a3b8;--line:rgba(255,255,255,.12);--cyan:#00e5ff;--warn:#fbbf24;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{padding-bottom:40px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 12px}
+.banner{position:sticky;top:0;z-index:5;background:#2a2108;border-bottom:1px solid var(--warn);color:var(--warn);font-size:13px;padding:6px 12px;text-align:center}
+h1{font-size:19px;margin:14px 0 2px}
+h2{font-size:16px;margin:0 0 8px}
+h3{font-size:14px;margin:12px 0 6px;color:var(--muted);font-weight:600}
+.sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);background:var(--card)}
+.chip.priv{border-color:rgba(0,229,255,.4);color:var(--cyan)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;border-bottom:1px solid var(--line);margin-bottom:12px;-webkit-overflow-scrolling:touch}
+nav button{flex:0 0 auto}
+button,select,input{font:inherit;color:var(--ink)}
+button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--cyan)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.on{background:rgba(0,229,255,.14);border-color:var(--cyan);color:var(--cyan)}
+button.pri{background:rgba(0,229,255,.18);border-color:var(--cyan)}
+button.sm{min-height:36px;padding:0 10px;font-size:13px}
+input,select{min-height:44px;background:#0b0e14;border:1px solid var(--line);border-radius:10px;padding:0 10px;width:100%}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.form{display:grid;gap:10px;grid-template-columns:1fr}
+.tiles{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+.tile{background:var(--card2);border-radius:12px;padding:10px}
+.tile b{display:block;font-size:22px}
+.tile span{font-size:12px;color:var(--muted)}
+.demo{display:inline-block;font-size:10px;letter-spacing:.04em;font-weight:700;color:var(--warn);border:1px dashed var(--warn);border-radius:6px;padding:0 5px;margin-left:4px;vertical-align:middle;cursor:help}
+.sup{color:var(--muted);font-style:italic}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.msg{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--card2);font-size:14px}
+.msg.ok{border-left:3px solid var(--ok)}.msg.no{border-left:3px solid var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+ul.rules{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+ul.rules li{margin:3px 0}
+.never li::marker{content:"✕  ";color:var(--bad)}
+.funnel .f{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.funnel .f i{display:block;height:14px;border-radius:7px;background:var(--cyan);opacity:.75}
+.funnel .f i.s{background:repeating-linear-gradient(45deg,#475569 0 4px,#334155 4px 8px)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:36px;display:flex;align-items:center}
+code{background:#0b0e14;padding:1px 5px;border-radius:5px;font-size:12px}
+svg text{font-family:inherit}
+@media(min-width:760px){
+ .grid.two{grid-template-columns:1fr 1fr}
+ .form{grid-template-columns:repeat(3,1fr)}
+ .tiles{grid-template-columns:repeat(4,1fr)}
+ h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="banner" role="note">DANE PRZYKŁADOWE · demonstrator Mirror Inside · niczego nie ustala · wartości z oznaczeniem <span class="demo" style="margin:0">DEMO</span> są otwarte</div>
+<div class="wrap">
+ <h1>Panel partnera <span class="chip">Partner Przykład (fikcyjny)</span></h1>
+ <p class="sub">Demonstrator gamer-015 na podstawie wariantów connect-013 (materiał ROBOCZY, niezatwierdzony). Wszystko działa lokalnie, bez sieci.</p>
+ <div id="top"></div>
+ <nav id="nav" aria-label="Ekrany panelu"></nav>
+ <main id="main"></main>
+</div>
+
+<script id="logika">
+/*LOGIC-START*/
+var K_MIN = 5;               // DD-184 (kierunek B2B): statystyki partnera tylko przy k >= 5
+var ATTEMPT_LIMIT = 5;       // blokada zgadywania kodów (connect-013 §2)
+var MAX_BATCH_DEMO = 200;    // limit demo, nie decyzja
+var MODELS = { dostep: 'Dostęp w pakiecie', kupon: 'Kupon' };
+var FORBIDDEN_KEY = /(imi[eę]|nazwisk|mail|telefon|phone|wiek|\bage\b|lokaliz|po[lł]o[zż]en|gps|wynik|waga|t[eę]tno|zdrow|health|plan|konto|user|player|gracz_|zdj|photo|to[zż]sam|identity|minor|niepe[lł]nolet)/i;
+
+/* Miejsca zależne od otwartych decyzji (źródło dla znaczników DEMO i zakładki „Założenia”). */
+var DD_MAP = {
+  'okres-dostepu':   { dd: ['DD-421','DD-420'], miejsce: 'Kody: długość dostępu po aktywacji (dni demo)', wartosc: '30 dni (demo)' },
+  'termin-aktywacji':{ dd: ['DD-421'], miejsce: 'Kody: termin, do kiedy kod można aktywować', wartosc: '30 dni od wydania (demo)' },
+  'limit-partii':    { dd: ['DD-420'], miejsce: 'Kody: największa partia w formularzu', wartosc: '200 kodów (demo)' },
+  'modele':          { dd: ['DD-420'], miejsce: 'Kody i nawigacja: które modele i w jakiej kolejności (dostęp, kupon, afiliacja, barter)', wartosc: 'wszystkie cztery pokazane równorzędnie' },
+  'sciezka':         { dd: ['DD-421'], miejsce: 'Kody: sposób wydania dostępu (kody sklepów czy własne kody); demo pokazuje własne kody po stronie serwera', wartosc: 'własne kody (założenie demo)' },
+  'prowizja':        { dd: ['DD-197'], miejsce: 'Afiliacja: stawka i kwota prowizji', wartosc: 'brak kwot, „do ustalenia”' },
+  'okno-zwrotu':     { dd: ['DD-197'], miejsce: 'Afiliacja: okno rozliczeniowe i zdarzenie rozliczeniowe', wartosc: '14 dni (demo)' },
+  'wycena-barteru':  { dd: ['DD-197'], miejsce: 'Barter: wycena wymiany i ewentualne kwoty', wartosc: 'brak kwot, „do ustalenia”' },
+  'finansowanie':    { dd: ['DD-251'], miejsce: 'Afiliacja i Barter: kto finansuje korzyść', wartosc: '„do ustalenia”' },
+  'licencja':        { dd: ['DD-255','DD-420'], miejsce: 'Awatar i Barter: okres licencji znaku i zgoda na logo', wartosc: 'ważna do dnia demo 75' },
+  'niepelnoletni':   { dd: ['DD-422','DD-246'], miejsce: 'Afiliacja i Barter: zakaz kierowania komunikacji partnera do osób poniżej 18 lat', wartosc: 'zasada robocza, bez rozstrzygnięcia' },
+  'aktywny':         { dd: [], zrodlo: 'connect-013 §7 (definicja do potwierdzenia przez Engine/Dawida)', miejsce: 'Statystyki: definicja „aktywny” i okna 7/28 dni', wartosc: 'zapis treningu lub domknięty tydzień (demo)' }
+};
+
+function isInt(n){ return typeof n === 'number' && isFinite(n) && Math.floor(n) === n; }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function fnv(s){ var h=0x811c9dc5; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
+function hashCode(s){ return fnv('a'+s)+fnv('b'+s); } // demo: w produkcji skrót kryptograficzny po stronie serwera
+var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function makeCode(rand){ var g=[]; for(var p=0;p<3;p++){ var s=''; for(var i=0;i<4;i++) s+=ALPHA.charAt(Math.floor(rand()*ALPHA.length)); g.push(s); } return 'MI-'+g.join('-'); }
+function normalizeCode(s){
+  var t = String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');   // spacje i myślniki dowolne
+  return (t.length === 14 && t.slice(0,2) === 'MI') ? 'MI-' + t.slice(2,6) + '-' + t.slice(6,10) + '-' + t.slice(10) : t;
+}
+function maskCode(plain){ return 'MI-••••-••••-'+plain.slice(-4); }
+
+/* Rola -> ekrany i akcje (connect-013 §7). „mirror” nie jest rolą partnera, tylko obsługą Mirror (używane w teście). */
+var ROLES = {
+  wlasciciel: { label: 'Właściciel partnera', tabs: ['kody','afiliacja','barter','awatar','statystyki'], actions: ['generuj','wstrzymaj','zglos_wyciek'] },
+  operator:   { label: 'Operator (kasa)',     tabs: ['kody'], actions: ['realizuj'] },
+  analityk:   { label: 'Analityk (odczyt)',   tabs: ['afiliacja','barter','awatar','statystyki'], actions: [] },
+  mirror:     { label: 'Mirror (obsługa)',    tabs: [], actions: ['uniewaznij','zatwierdz_partie'] }
+};
+function canDo(role, action){ return !!(ROLES[role] && ROLES[role].actions.indexOf(action) >= 0); }
+function allowedTabs(role){ return ROLES[role] ? ROLES[role].tabs.slice() : []; }
+
+function createState(){ return { batches: [], attempts: 0, seq: 0, index: {}, plain: {} }; }
+
+function validateSpec(spec){
+  if(!spec || !MODELS[spec.model]) return 'model';
+  if(typeof spec.name !== 'string' || !spec.name.trim() || spec.name.length > 60) return 'nazwa';
+  if(!isInt(spec.count) || spec.count < 1 || spec.count > MAX_BATCH_DEMO) return 'liczba';
+  if(!isInt(spec.activateWindowDays) || spec.activateWindowDays < 1) return 'termin_aktywacji';
+  if(spec.model === 'dostep' && (!isInt(spec.accessDays) || spec.accessDays < 1)) return 'okres_dostepu';
+  return null;
+}
+
+/* Generowanie partii: kody losowe, unikalne, przechowywane jako skrót; jawny kod tylko w polu demo (symulator). */
+function addBatch(state, spec, rand, role){
+  if(role && !canDo(role, 'generuj')) return { ok: false, error: 'brak_uprawnien' };
+  var err = validateSpec(spec); if(err) return { ok: false, error: err };
+  var today = isInt(spec.today) ? spec.today : 0;
+  var batch = { id: 'P' + (++state.seq), name: spec.name.trim(), model: spec.model, issuedDay: today,
+    activateBy: today + spec.activateWindowDays, accessDays: spec.model === 'dostep' ? spec.accessDays : null,
+    paused: false, leakReported: false, codes: [] };
+  while(batch.codes.length < spec.count){
+    var plain = makeCode(rand), h = hashCode(plain);
+    if(state.index[h]) continue;
+    var code = { hash: h, tail: plain.slice(-4), status: 'wydany', activatedDay: null, accessUntil: null, lastActiveDay: null, converted: false };
+    batch.codes.push(code); state.index[h] = { batch: batch, code: code }; state.plain[h] = plain;
+  }
+  state.batches.push(batch);
+  return { ok: true, batch: batch };
+}
+
+/* Stan efektywny kodu w danym dniu demo. Dostęp trwa accessDays pełnych dni: ważny, gdy dzień < accessUntil. Termin aktywacji włącznie. */
+function effectiveStatus(code, batch, today){
+  if(code.status === 'uniewazniony') return 'uniewazniony';
+  if(code.status === 'wydany') return today > batch.activateBy ? 'wygasly_nieaktywowany' : 'wydany';
+  if(batch.model === 'dostep' && today >= code.accessUntil) return 'wygasly_po_okresie';
+  return 'aktywowany';
+}
+
+/* Użycie kodu po stronie „serwera”. channel: 'gracz' (aktywacja) albo 'kasa' (realizacja kuponu przez operatora).
+   Odpowiedź dla kasy nie zawiera nic poza wynikiem: brak danych gracza. */
+function useCode(state, input, today, channel){
+  if(state.attempts >= ATTEMPT_LIMIT) return { ok: false, reason: 'blokada' };
+  var h = hashCode(normalizeCode(input)), e = state.index[h];
+  if(!e){ state.attempts++; return { ok: false, reason: 'nieznany' }; }
+  var b = e.batch, c = e.code;
+  if(channel === 'kasa' && b.model !== 'kupon') return { ok: false, reason: 'nie_kupon' };
+  var st = effectiveStatus(c, b, today);
+  if(st === 'uniewazniony') return { ok: false, reason: 'uniewazniony' };
+  if(b.paused) return { ok: false, reason: 'wstrzymana' };
+  if(st === 'wygasly_nieaktywowany') return { ok: false, reason: 'wygasly' };
+  if(st !== 'wydany') return { ok: false, reason: st === 'aktywowany' ? 'zuzyty' : 'wygasly' };
+  c.status = 'aktywowany'; c.activatedDay = today; c.lastActiveDay = today;
+  c.accessUntil = b.model === 'dostep' ? today + b.accessDays : null;
+  return { ok: true, reason: 'ok', model: b.model };
+}
+function resetAttempts(state){ state.attempts = 0; }
+var REASON_TEXT = { ok:'Kod przyjęty (zużyty, jednorazowy).', nieznany:'Nieznany kod.', zuzyty:'Kod już zużyty.', wygasly:'Kod wygasły.', uniewazniony:'Kod unieważniony.', wstrzymana:'Partia wstrzymana.', blokada:'Zbyt wiele błędnych prób: blokada.', nie_kupon:'To nie jest kupon (realizacja tylko dla kuponów).' };
+
+function pauseBatch(state, id, role, paused){
+  if(!canDo(role, 'wstrzymaj')) return { ok: false, error: 'brak_uprawnien' };
+  var b = state.batches.filter(function(x){ return x.id === id; })[0]; if(!b) return { ok: false, error: 'brak_partii' };
+  b.paused = !!paused; return { ok: true };
+}
+function reportLeak(state, id, role){
+  if(!canDo(role, 'zglos_wyciek')) return { ok: false, error: 'brak_uprawnien' };
+  var b = state.batches.filter(function(x){ return x.id === id; })[0]; if(!b) return { ok: false, error: 'brak_partii' };
+  b.leakReported = true; return { ok: true };   // zgłoszenie do Mirror; partner sam niczego nie unieważnia
+}
+function revokeBatch(state, id, role){
+  if(!canDo(role, 'uniewaznij')) return { ok: false, error: 'brak_uprawnien' };
+  var b = state.batches.filter(function(x){ return x.id === id; })[0]; if(!b) return { ok: false, error: 'brak_partii' };
+  b.codes.forEach(function(c){ c.status = 'uniewazniony'; }); return { ok: true };
+}
+
+/* Maskowanie małych liczb (k >= K_MIN). */
+function maskCount(n){ return n < K_MIN ? { value: null, tekst: '< ' + K_MIN, ukryte: true } : { value: n, tekst: String(n), ukryte: false }; }
+function maskPct(part, whole){ return (whole > 0 && part >= K_MIN) ? { value: Math.round(100*part/whole), tekst: Math.round(100*part/whole) + '%', ukryte: false } : { value: null, tekst: '—', ukryte: true }; }
+
+function batchCounts(batch, today){
+  var n = { wydane: batch.codes.length, aktywowane: 0, wygasle: 0 };
+  batch.codes.forEach(function(c){
+    var s = effectiveStatus(c, batch, today);
+    if(s === 'aktywowany' || s === 'wygasly_po_okresie') n.aktywowane++;
+    if(s === 'wygasly_nieaktywowany' || s === 'wygasly_po_okresie') n.wygasle++;
+  });
+  return n;
+}
+
+function codesView(state, role, today){
+  if(allowedTabs(role).indexOf('kody') < 0) return null;
+  if(!canDo(role, 'generuj')) return { tryb: 'kasa' };  // operator: tylko realizacja kuponu
+  return { tryb: 'partie', partie: state.batches.map(function(b){
+    var n = batchCounts(b, today);
+    return { id: b.id, nazwa: b.name, model: b.model, modelEtykieta: MODELS[b.model], dzienWydania: b.issuedDay, terminAktywacji: b.activateBy,
+      okresDostepu: b.accessDays, wstrzymana: b.paused, wyciekZgloszony: b.leakReported,
+      wydane: n.wydane, aktywowane: maskCount(n.aktywowane), wygasle: maskCount(n.wygasle), procentAktywacji: maskPct(n.aktywowane, n.wydane),
+      probkaKodow: b.codes.slice(0, 3).map(function(c){ return 'MI-••••-••••-' + c.tail; }) };
+  }) };
+}
+
+/* Afiliacja: tylko liczniki zbiorcze, bez rekordów osób. */
+function createAffiliate(){ return { nazwa: 'Kod polecający partnera', maska: 'MI-••••-••••-AF3K', oknoZwrotuDni: 14, rej: 0, akt: 0, pl: 0, rozl: 0 };}
+var AFF_ORDER = ['rej','akt','pl','rozl'];
+function attribute(aff, type, opts){
+  opts = opts || {};
+  if(opts.samopolecanie) return { ok: false, reason: 'samopolecanie' };
+  if(opts.poziom && opts.poziom > 1) return { ok: false, reason: 'wielopoziomowosc' };
+  var i = AFF_ORDER.indexOf(type); if(i < 0) return { ok: false, reason: 'typ' };
+  if(i > 0 && aff[type] >= aff[AFF_ORDER[i-1]]) return { ok: false, reason: 'kolejnosc' };
+  aff[type]++; return { ok: true };
+}
+function affiliateView(aff){
+  return { nazwa: aff.nazwa, kod: aff.maska, oknoZwrotuDni: aff.oknoZwrotuDni, prowizja: { kwota: null, tekst: 'do ustalenia' },
+    etapy: [ { id:'rej', nazwa:'Zapisy z kodu', n: maskCount(aff.rej), max: aff.rej },
+             { id:'akt', nazwa:'Pierwszy domknięty tydzień', n: maskCount(aff.akt), max: aff.rej },
+             { id:'pl',  nazwa:'Płacący', n: maskCount(aff.pl), max: aff.rej },
+             { id:'rozl',nazwa:'Zdarzenia rozliczeniowe', n: maskCount(aff.rozl), max: aff.rej } ] };
+}
+
+/* Barter i branding. */
+function createBarter(){
+  return { partner: 'Marka Odzieży (fikcyjna)', licencjaDo: 75,
+    przedmioty: [ { id:'koszulka', nazwa:'Koszulka kolekcji (przykład)', posiada: 37, nosi: 12 },
+                  { id:'czapka',   nazwa:'Czapka kolekcji (przykład)',   posiada: 4,  nosi: 2 } ] };
+}
+function licenceState(licDo, today){
+  if(today > licDo) return 'wygasla';
+  if(licDo - today <= 14) return 'wygasa';
+  return 'wazna';
+}
+function avatarVariant(licDo, today){ return licenceState(licDo, today) === 'wygasla' ? 'bez_znaku' : 'ze_znakiem'; }
+function barterView(bt, today){
+  return { partner: bt.partner, licencja: { stan: licenceState(bt.licencjaDo, today), dzien: bt.licencjaDo },
+    wariantAvatara: avatarVariant(bt.licencjaDo, today), wycena: { kwota: null, tekst: 'do ustalenia' },
+    przedmioty: bt.przedmioty.map(function(p){ return { id: p.id, nazwa: p.nazwa, etykieta: 'od partnera', posiada: maskCount(p.posiada), nosi: maskCount(p.nosi) }; }) };
+}
+function avatarView(bt, today){
+  return { wariant: avatarVariant(bt.licencjaDo, today), licencja: licenceState(bt.licencjaDo, today), przedmioty: bt.przedmioty.map(function(p){ return { id: p.id, nazwa: p.nazwa }; }), edycjaGrafiki: false };
+}
+
+/* Statystyki zbiorcze. */
+function weeklyActivations(state, today, weeks){
+  var cur = Math.floor(today/7), out = [];
+  for(var w = cur - weeks + 1; w <= cur; w++){
+    var n = 0;
+    state.batches.forEach(function(b){ b.codes.forEach(function(c){ if(c.activatedDay !== null && Math.floor(c.activatedDay/7) === w) n++; }); });
+    out.push({ tydzien: 'T' + (w + 1), n: maskCount(n), max: n });
+  }
+  return out;
+}
+function statsView(state, role, today, windowDays){
+  if(allowedTabs(role).indexOf('statystyki') < 0) return null;
+  var wydane = 0, akt = 0, wyg = 0, aktywni = 0, przejscia = 0, dostepAkt = 0;
+  state.batches.forEach(function(b){
+    var n = batchCounts(b, today); wydane += n.wydane; akt += n.aktywowane; wyg += n.wygasle;
+    b.codes.forEach(function(c){
+      if(c.activatedDay === null || c.status === 'uniewazniony') return;
+      if(c.lastActiveDay !== null && c.lastActiveDay >= today - windowDays) aktywni++;
+      if(b.model === 'dostep'){ dostepAkt++; if(c.converted) przejscia++; }
+    });
+  });
+  return { okno: windowDays, prog: K_MIN,
+    kafle: { wydane: wydane, aktywowane: maskCount(akt), wygasle: maskCount(wyg), aktywni: maskCount(aktywni) },
+    przejsciaNaWlasnyAbonament: { n: maskCount(przejscia), procent: maskPct(przejscia, dostepAkt) },
+    aktywacjeTygodniami: weeklyActivations(state, today, 8) };
+}
+
+function buildPartnerViews(demo, role){
+  var t = demo.today, v = { rola: role };
+  v.kody = codesView(demo.state, role, t);
+  v.afiliacja = allowedTabs(role).indexOf('afiliacja') >= 0 ? affiliateView(demo.aff) : null;
+  v.barter = allowedTabs(role).indexOf('barter') >= 0 ? barterView(demo.barter, t) : null;
+  v.awatar = allowedTabs(role).indexOf('awatar') >= 0 ? avatarView(demo.barter, t) : null;
+  v.statystyki = statsView(demo.state, role, t, demo.window || 28);
+  return v;
+}
+
+/* Dane przykładowe (deterministyczne). Dzień demo 60. */
+function seedActivations(state, batch, n, firstDay, lastDay, rand, today, converting){
+  for(var i = 0; i < n; i++){
+    var c = batch.codes[i], d = firstDay + Math.floor(rand() * (lastDay - firstDay + 1));
+    c.status = 'aktywowany'; c.activatedDay = d; c.accessUntil = batch.model === 'dostep' ? d + batch.accessDays : null;
+    c.lastActiveDay = Math.min(today, d + Math.floor(rand() * 40));
+    c.converted = !!converting && d + batch.accessDays <= today && rand() < 0.4;
+  }
+}
+function createDemo(){
+  var rand = mulberry32(20261208), today = 60, state = createState();
+  var b1 = addBatch(state, { name: 'Pakiet Start (przykład)', model: 'dostep', count: 100, activateWindowDays: 60, accessDays: 30, today: 10 }, rand).batch;
+  seedActivations(state, b1, 41, 14, 57, rand, today, true);
+  var b2 = addBatch(state, { name: 'Wejściówka Klub Przykład', model: 'kupon', count: 60, activateWindowDays: 60, today: 30 }, rand).batch;
+  seedActivations(state, b2, 18, 32, 59, rand, today, false);
+  var b3 = addBatch(state, { name: 'Partia testowa (mała)', model: 'dostep', count: 8, activateWindowDays: 30, accessDays: 30, today: 50 }, rand).batch;
+  seedActivations(state, b3, 3, 52, 58, rand, today, false);
+  var aff = createAffiliate(); aff.rej = 23; aff.akt = 14; aff.pl = 7; aff.rozl = 3;
+  return { today: today, state: state, aff: aff, barter: createBarter(), window: 28, rand: rand };
+}
+/*LOGIC-END*/
+</script>
+
+<script id="ui">
+(function(){
+var demo = createDemo(), role = 'wlasciciel', tab = 'kody', avatar = { item: 'koszulka', scene: 'szafa' }, flash = {}, toolsOpen = false;
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+function demoTag(key){ var m = DD_MAP[key]; return '<span class="demo" data-dd="' + esc(m.dd.join(',')) + '" title="Wartość demo. Zależy od: ' + esc(m.dd.join(', ') || m.zrodlo) + '">DEMO ' + esc(m.dd.join('·')) + '</span>'; }
+function cnt(m){ return m.ukryte ? '<span class="sup" title="Poniżej progu k = ' + K_MIN + '">' + esc(m.tekst) + '</span>' : esc(m.tekst); }
+var TABS = { kody:'Kody', afiliacja:'Afiliacja', barter:'Barter', awatar:'Awatar marki', statystyki:'Statystyki', zalozenia:'Założenia' };
+
+function topHtml(){
+  return '<div class="bar"><span class="chip">Dzień demo: <b>' + demo.today + '</b></span>' +
+   '<button class="sm" data-act="day" data-n="7">+7 dni</button><button class="sm" data-act="day" data-n="30">+30 dni</button><button class="sm" data-act="day" data-n="0">Reset dnia</button>' +
+   '<span style="flex:1"></span><label style="margin:0">Rola&nbsp;</label><select id="role" style="width:auto">' +
+   ['wlasciciel','operator','analityk'].map(function(r){ return '<option value="' + r + '"' + (r === role ? ' selected' : '') + '>' + esc(ROLES[r].label) + '</option>'; }).join('') + '</select></div>' +
+   '<div class="bar"><span class="chip priv">Partner nie widzi: graczy, zdrowia, planów ani położenia</span><span class="chip priv">Statystyki tylko przy k ≥ ' + K_MIN + ' (DD-184)</span></div>';
+}
+function navHtml(){
+  var tabs = allowedTabs(role).concat(['zalozenia']);
+  if(tabs.indexOf(tab) < 0) tab = tabs[0];
+  return tabs.map(function(t){ return '<button class="' + (t === tab ? 'on' : '') + '" data-act="tab" data-t="' + t + '">' + TABS[t] + '</button>'; }).join('');
+}
+function priv(){ return '<ul class="rules never"><li>imion, zdjęć, wieku, wyników, wagi, lokalizacji ani meldunków</li><li>listy kont, rankingu graczy ani wiadomości do graczy</li><li>czy gracz jest niepełnoletni</li></ul>'; }
+
+/* ---- Kody ---- */
+function viewKody(v){
+  if(!v.kody) return '<div class="card">Brak dostępu.</div>';
+  var h = '';
+  if(v.kody.tryb === 'kasa'){
+    h += '<div class="card"><h2>Realizacja kuponu (kasa)</h2><p class="sub">Wpisz kod z telefonu klienta. Zobaczysz tylko: ważny, zużyty albo wygasły. Bez danych gracza.</p>' +
+      '<label for="kasaKod">Kod kuponu</label><div class="row"><input id="kasaKod" autocomplete="off" placeholder="MI-XXXX-XXXX-XXXX" style="flex:1 1 180px;width:auto"><button class="pri" data-act="kasa">Zrealizuj</button></div>' + (flash.kasa || '') + '</div>';
+    return h + '<div class="card"><h3>Czego ta rola nie widzi</h3>' + priv() + '</div>';
+  }
+  var own = role === 'wlasciciel';
+  h += '<div class="card"><h2>Zamów partię kodów</h2><p class="sub">Kody generuje Mirror; partner dostaje je zamaskowane. Formularz nie ma ceny. Modele afiliacji i barteru są na osobnych ekranach.' + demoTag('modele') + '</p>' +
+   '<div class="form"><div><label for="gName">Nazwa kampanii</label><input id="gName" value="Nowa kampania (przykład)" maxlength="60"></div>' +
+   '<div><label for="gModel">Model</label><select id="gModel"><option value="dostep">Dostęp w pakiecie</option><option value="kupon">Kupon</option></select></div>' +
+   '<div><label for="gCount">Liczba kodów (maks. ' + MAX_BATCH_DEMO + ')' + demoTag('limit-partii') + '</label><input id="gCount" type="number" min="1" max="' + MAX_BATCH_DEMO + '" value="20"></div>' +
+   '<div><label for="gWin">Termin aktywacji, dni od wydania' + demoTag('termin-aktywacji') + '</label><input id="gWin" type="number" min="1" value="30"></div>' +
+   '<div><label for="gAcc">Okres dostępu po aktywacji, dni (tylko dostęp)' + demoTag('okres-dostepu') + '</label><input id="gAcc" type="number" min="1" value="30"></div></div>' +
+   '<div class="row" style="margin-top:10px"><button class="pri" data-act="gen">Zamów partię</button></div>' + (flash.gen || '') +
+   '<p class="sub" style="margin-top:8px">Aktywacja jest po stronie serwera, atomowa i jednorazowa; limit ' + ATTEMPT_LIMIT + ' błędnych prób. Sposób wydania dostępu wobec sklepów jest nierozstrzygnięty.' + demoTag('sciezka') + '</p></div>';
+  h += '<h3>Partie</h3><div class="grid two">';
+  v.kody.partie.forEach(function(p){
+    h += '<div class="card"><h2>' + esc(p.nazwa) + '</h2><div class="row"><span class="chip">' + esc(p.modelEtykieta) + '</span><span class="chip">wydano: dzień ' + p.dzienWydania + '</span>' +
+      (p.wstrzymana ? '<span class="chip" style="color:var(--warn)">wstrzymana</span>' : '') + (p.wyciekZgloszony ? '<span class="chip" style="color:var(--bad)">wyciek zgłoszony do Mirror</span>' : '') + '</div>' +
+      '<div class="tiles" style="margin-top:8px"><div class="tile"><b>' + p.wydane + '</b><span>wydane</span></div><div class="tile"><b>' + cnt(p.aktywowane) + '</b><span>aktywowane</span></div>' +
+      '<div class="tile"><b>' + cnt(p.wygasle) + '</b><span>wygasłe</span></div><div class="tile"><b>' + cnt(p.procentAktywacji) + '</b><span>% aktywacji</span></div></div>' +
+      '<p class="sub" style="margin-top:8px">Termin aktywacji: dzień ' + p.terminAktywacji + demoTag('termin-aktywacji') + (p.okresDostepu ? ' · dostęp: ' + p.okresDostepu + ' dni' + demoTag('okres-dostepu') : '') + '</p>' +
+      '<details><summary>Przykładowe kody (maskowane)</summary><div>' + p.probkaKodow.map(function(c){ return '<code>' + esc(c) + '</code> '; }).join('') + '</div></details>' +
+      '<div class="row" style="margin-top:8px"><button class="sm" data-act="pause" data-id="' + p.id + '" data-v="' + (p.wstrzymana ? 0 : 1) + '">' + (p.wstrzymana ? 'Wznów' : 'Wstrzymaj') + '</button>' +
+      '<button class="sm" data-act="leak" data-id="' + p.id + '"' + (p.wyciekZgloszony ? ' disabled' : '') + '>Zgłoś wyciek</button><button class="sm" disabled title="Tylko Mirror">Unieważnij (tylko Mirror)</button></div></div>';
+  });
+  return h + '</div><div class="card"><h3>Czego partner nie widzi</h3>' + priv() + '</div>';
+}
+
+/* ---- Afiliacja ---- */
+function viewAfiliacja(v){
+  var a = v.afiliacja, h = '<div class="card"><h2>Afiliacja</h2><p class="sub">Kod polecający partnera: <code>' + esc(a.kod) + '</code> · tylko liczniki zbiorcze, bez osób.</p><div class="funnel">';
+  a.etapy.forEach(function(e){ var w = e.n.ukryte ? 8 : Math.max(6, Math.round(100 * e.n.value / Math.max(1, e.max))); h += '<div class="f"><span style="flex:0 0 150px">' + esc(e.nazwa) + '</span><i class="' + (e.n.ukryte ? 's' : '') + '" style="width:' + w * 1.4 + 'px"></i><b>' + cnt(e.n) + '</b></div>'; });
+  h += '</div><p class="sub">Okno rozliczeniowe: ' + a.oknoZwrotuDni + ' dni' + demoTag('okno-zwrotu') + ' · Prowizja: <b>' + esc(a.prowizja.tekst) + '</b>' + demoTag('prowizja') + ' · Kto finansuje: do ustalenia' + demoTag('finansowanie') + '</p></div>';
+  h += '<div class="card"><h3>Granice</h3><ul class="rules"><li>Jeden poziom: partner nie ma sub-afiliantów.</li><li>Prowizja po fakcie (po płatności i oknie zwrotu), bez gotówki dla graczy.</li><li>Partner nie kieruje komunikacji do osób poniżej 18 lat.' + demoTag('niepelnoletni') + '</li><li>Własne polecenie partnera nie liczy się (ochrona przed samopolecaniem).</li></ul></div>';
+  return h;
+}
+
+/* ---- Barter ---- */
+var LIC = { wazna: 'ważna', wygasa: 'wygasa wkrótce', wygasla: 'wygasła: przedmioty bez znaku' };
+function viewBarter(v){
+  var b = v.barter, h = '<div class="card"><h2>Barter: ' + esc(b.partner) + '</h2><p class="sub">Wymiana bez przepływu pieniędzy: widoczność marki za towar lub usługę. Wycena: <b>' + esc(b.wycena.tekst) + '</b>' + demoTag('wycena-barteru') + ' · finansowanie: do ustalenia' + demoTag('finansowanie') + '</p>' +
+   '<div class="row"><span class="chip">Licencja znaku: <b>' + LIC[b.licencja.stan] + '</b> (do dnia demo ' + b.licencja.dzien + ')</span>' + demoTag('licencja') + '</div>' +
+   '<table style="margin-top:8px"><tr><th>Przedmiot</th><th>Etykieta</th><th>Ma</th><th>Nosi</th></tr>' +
+   b.przedmioty.map(function(p){ return '<tr><td>' + esc(p.nazwa) + '</td><td>' + esc(p.etykieta) + '</td><td>' + cnt(p.posiada) + '</td><td>' + cnt(p.nosi) + '</td></tr>'; }).join('') + '</table></div>';
+  return h + '<div class="card"><h3>Zasady</h3><ul class="rules"><li>Przedmiot partnera nie daje przewagi, punktów ani znaków statusu; gra jest kompletna bez marki.</li><li>Strój nie naśladuje znaku statusu.</li><li>Po wygaśnięciu licencji przedmioty zostają w szafach, bez znaku partnera.</li><li>Brak komunikacji reklamowej do osób poniżej 18 lat.' + demoTag('niepelnoletni') + '</li></ul></div>';
+}
+
+/* ---- Awatar ---- */
+function avatarSvg(av){
+  var scene = avatar.scene, logo = av.wariant === 'ze_znakiem', shirt = avatar.item === 'koszulka' ? '#0891b2' : '#475569';
+  var s = '<svg viewBox="0 0 200 250" width="100%" style="max-width:260px;background:#0b0e14;border-radius:14px" role="img" aria-label="Podgląd awatara z przedmiotem partnera">';
+  if(scene === 'szafa') s += '<rect x="10" y="40" width="180" height="4" fill="#334155"/><rect x="10" y="120" width="180" height="4" fill="#334155"/><rect x="10" y="200" width="180" height="4" fill="#334155"/>';
+  else s += '<rect x="0" y="205" width="200" height="45" fill="#1e293b"/><rect x="130" y="25" width="55" height="75" rx="4" fill="#1f2937" stroke="#475569"/><text x="157" y="66" font-size="8" fill="#94a3b8" text-anchor="middle">plakat klubu</text><text x="157" y="77" font-size="7" fill="#94a3b8" text-anchor="middle">(przykład)</text>';
+  s += '<circle cx="90" cy="70" r="24" fill="#cbd5e1"/>' + (avatar.item === 'czapka' ? '<path d="M64 66 Q90 38 116 66 Z" fill="#0891b2"/><rect x="64" y="64" width="34" height="5" fill="#0891b2"/>' : '') +
+     '<rect x="62" y="98" width="56" height="80" rx="12" fill="' + shirt + '"/><rect x="68" y="176" width="20" height="56" rx="6" fill="#334155"/><rect x="92" y="176" width="20" height="56" rx="6" fill="#334155"/>';
+  if(logo) s += '<polygon points="90,112 100,118 100,130 90,136 80,130 80,118" fill="#fff" opacity=".92"/><text x="90" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">P</text>';
+  return s + '</svg>';
+}
+function viewAwatar(v){
+  var a = v.awatar, h = '<div class="card"><h2>Branding awatara (podgląd)</h2><p class="sub">Partner tylko ogląda. Grafikę rysuje Mirror według szablonu; zmiany zgłasza się do Mirror.</p><div class="grid two"><div>' + avatarSvg(a) + '<p class="sub"><span class="chip">od partnera</span> ' + (a.wariant === 'ze_znakiem' ? 'wariant ze znakiem partnera' : 'wariant bez znaku (licencja wygasła)') + '</p></div><div>' +
+   '<label>Przedmiot</label><div class="row">' + a.przedmioty.map(function(p){ return '<button class="' + (avatar.item === p.id ? 'on' : '') + '" data-act="item" data-v="' + p.id + '">' + esc(p.nazwa.split(' ')[0]) + '</button>'; }).join('') + '</div>' +
+   '<label style="margin-top:10px">Scena</label><div class="row"><button class="' + (avatar.scene === 'szafa' ? 'on' : '') + '" data-act="scene" data-v="szafa">Szafa</button><button class="' + (avatar.scene === 'klub' ? 'on' : '') + '" data-act="scene" data-v="klub">Scena klubu</button></div>' +
+   '<p class="sub" style="margin-top:10px">Licencja znaku: <b>' + LIC[a.licencja] + '</b>' + demoTag('licencja') + '. Aby zobaczyć wariant bez znaku, przesuń dzień demo za dzień 75.</p>' +
+   '<div class="row"><button class="sm" data-act="zglos">Zgłoś zmianę do Mirror</button></div>' + (flash.zglos || '') + '</div></div></div>';
+  return h;
+}
+
+/* ---- Statystyki ---- */
+function viewStat(v){
+  var s = v.statystyki, k = s.kafle, h = '<div class="card"><h2>Statystyki zbiorcze</h2><p class="sub">Liczby poniżej progu k = ' + K_MIN + ' są ukryte (&lt; ' + K_MIN + '). Zero list osób.</p>' +
+   '<div class="row"><span class="chip">Okno „aktywni”:</span><button class="sm ' + (s.okno === 7 ? 'on' : '') + '" data-act="win" data-n="7">7 dni</button><button class="sm ' + (s.okno === 28 ? 'on' : '') + '" data-act="win" data-n="28">28 dni</button>' + demoTag('aktywny') + '</div>' +
+   '<div class="tiles" style="margin-top:8px"><div class="tile"><b>' + k.wydane + '</b><span>kody wydane</span></div><div class="tile"><b>' + cnt(k.aktywowane) + '</b><span>aktywowane</span></div><div class="tile"><b>' + cnt(k.wygasle) + '</b><span>wygasłe</span></div><div class="tile"><b>' + cnt(k.aktywni) + '</b><span>aktywni w oknie</span></div></div>' +
+   '<p class="sub" style="margin-top:8px">Przejścia na własny abonament (dostęp w pakiecie): <b>' + cnt(s.przejsciaNaWlasnyAbonament.n) + '</b> (' + cnt(s.przejsciaNaWlasnyAbonament.procent) + ')</p></div>';
+  var mx = Math.max.apply(null, s.aktywacjeTygodniami.map(function(w){ return w.max; }).concat([1]));
+  h += '<div class="card"><h3>Aktywacje tygodniami</h3><svg viewBox="0 0 320 130" width="100%" role="img" aria-label="Aktywacje tygodniami"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#475569"/></pattern></defs>';
+  s.aktywacjeTygodniami.forEach(function(w, i){
+    var x = 8 + i * 39, hh = w.n.ukryte ? 14 : Math.max(2, Math.round(85 * w.max / mx)), y = 100 - hh;
+    h += '<rect x="' + x + '" y="' + y + '" width="28" height="' + hh + '" rx="3" fill="' + (w.n.ukryte ? 'url(#hatch)' : '#00e5ff') + '" opacity="' + (w.n.ukryte ? 1 : .8) + '"/><text x="' + (x + 14) + '" y="' + (y - 4) + '" font-size="10" fill="#f1f5f9" text-anchor="middle">' + esc(w.n.tekst) + '</text><text x="' + (x + 14) + '" y="116" font-size="9" fill="#94a3b8" text-anchor="middle">' + esc(w.tydzien) + '</text>';
+  });
+  return h + '</svg></div>';
+}
+
+/* ---- Założenia ---- */
+function viewZalozenia(){
+  var h = '<div class="card"><h2>Niezmienniki prywatności (DD-184)</h2><ul class="rules"><li>Partner nie widzi graczy, danych zdrowotnych, planów ani położenia.</li><li>Statystyki wyłącznie zbiorcze, tylko przy k ≥ ' + K_MIN + '.</li><li>Obecność gracza w klubie: domyślnie wyłączona, bez bieżącego położenia.</li><li>Program Mirrora nigdy nie zależy od umowy z partnerem.</li><li>Partner nie wysyła wiadomości w aplikacji.</li></ul>' +
+    '<p class="sub">Założenie demo: próg k ≥ ' + K_MIN + ' z DD-184 jest zastosowany do wszystkich statystyk panelu (rozszerzenie względem obecności w klubie).</p></div>' +
+    '<div class="card"><h2>Miejsca zależne od otwartych decyzji</h2><p class="sub">Wszystkie kwoty, ceny i okresy w demie to wartości demo, bez wyglądu decyzji.</p><table><tr><th>Miejsce</th><th>Wartość demo</th><th>Zależy od</th></tr>';
+  Object.keys(DD_MAP).forEach(function(k){ var m = DD_MAP[k]; h += '<tr><td>' + esc(m.miejsce) + '</td><td>' + esc(m.wartosc) + '</td><td>' + esc(m.dd.join(', ') || m.zrodlo) + '</td></tr>'; });
+  return h + '</table></div>';
+}
+
+function toolsHtml(){
+  var opts = demo.state.batches.map(function(b){ return '<option value="' + b.id + '">' + esc(b.name) + '</option>'; }).join('');
+  return '<details id="tools" class="card"' + (toolsOpen ? ' open' : '') + '><summary>Narzędzia demonstratora (poza panelem partnera)</summary>' +
+   '<h3>Symulacja serwera: aktywacja kodu przez gracza</h3><div class="row"><select id="simBatch" style="flex:1 1 160px;width:auto">' + opts + '</select><button class="sm" data-act="simfill">Wstaw nieużyty kod</button></div>' +
+   '<div class="row" style="margin-top:6px"><input id="simKod" autocomplete="off" placeholder="MI-XXXX-XXXX-XXXX" style="flex:1 1 180px;width:auto"><button class="sm pri" data-act="simuse">Aktywuj</button><button class="sm" data-act="simreset">Zeruj próby (' + demo.state.attempts + '/' + ATTEMPT_LIMIT + ')</button></div>' + (flash.sim || '') +
+   '<h3>Symulacja zdarzeń afiliacji</h3><div class="row"><button class="sm" data-act="aff" data-t="rej">+ zapis</button><button class="sm" data-act="aff" data-t="akt">+ aktywność</button><button class="sm" data-act="aff" data-t="pl">+ płatność</button><button class="sm" data-act="aff" data-t="rozl">+ rozliczenie</button><button class="sm" data-act="aff" data-t="rej" data-self="1">samopolecanie</button></div>' + (flash.aff || '') + '</details>';
+}
+
+function msg(ok, t){ return '<div class="msg ' + (ok ? 'ok' : 'no') + '" role="status">' + esc(t) + '</div>'; }
+
+function render(keepFlash){
+  $('top').innerHTML = topHtml(); $('nav').innerHTML = navHtml();
+  var v = buildPartnerViews(demo, role), h = '';
+  if(tab === 'kody') h = viewKody(v); else if(tab === 'afiliacja') h = viewAfiliacja(v); else if(tab === 'barter') h = viewBarter(v);
+  else if(tab === 'awatar') h = viewAwatar(v); else if(tab === 'statystyki') h = viewStat(v); else h = viewZalozenia();
+  $('main').innerHTML = h + toolsHtml();
+  if(!keepFlash) flash = {};
+}
+
+document.addEventListener('toggle', function(e){ if(e.target.id === 'tools') toolsOpen = e.target.open; }, true);
+document.addEventListener('change', function(e){ if(e.target.id === 'role'){ role = e.target.value; flash = {}; render(); } });
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]'); if(!b || b.disabled) return;
+  var a = b.getAttribute('data-act'), d = b.dataset, val = function(id){ var el = $(id); return el ? el.value : ''; };
+  flash = {};
+  if(a === 'tab') tab = d.t;
+  else if(a === 'day') demo.today = d.n === '0' ? 60 : demo.today + Number(d.n);
+  else if(a === 'win') demo.window = Number(d.n);
+  else if(a === 'item') avatar.item = d.v;
+  else if(a === 'scene') avatar.scene = d.v;
+  else if(a === 'zglos') flash.zglos = msg(true, 'Zgłoszenie do Mirror zapisane (atrapa).');
+  else if(a === 'gen'){
+    var r = addBatch(demo.state, { name: val('gName'), model: val('gModel'), count: Number(val('gCount')), activateWindowDays: Number(val('gWin')), accessDays: Number(val('gAcc')), today: demo.today }, demo.rand, role);
+    flash.gen = r.ok ? msg(true, 'Partia „' + r.batch.name + '” zamówiona (' + r.batch.codes.length + ' kodów).') : msg(false, 'Błędne pole: ' + r.error);
+  }
+  else if(a === 'pause') pauseBatch(demo.state, d.id, role, d.v === '1');
+  else if(a === 'leak'){ reportLeak(demo.state, d.id, role); }
+  else if(a === 'kasa'){ var k = useCode(demo.state, val('kasaKod'), demo.today, 'kasa'); flash.kasa = msg(k.ok, k.ok ? 'Ważny: kupon zrealizowany.' : REASON_TEXT[k.reason]); }
+  else if(a === 'simfill'){
+    var bt = demo.state.batches.filter(function(x){ return x.id === val('simBatch'); })[0], c = bt && bt.codes.filter(function(x){ return x.status === 'wydany'; })[0];
+    if(!c) flash.sim = msg(false, 'Brak nieużytych kodów w tej partii.');
+    render(true); if(c){ $('simBatch').value = bt.id; $('simKod').value = demo.state.plain[c.hash]; } return;
+  }
+  else if(a === 'simuse'){ var u = useCode(demo.state, val('simKod'), demo.today, 'gracz'); flash.sim = msg(u.ok, REASON_TEXT[u.reason]); }
+  else if(a === 'simreset') resetAttempts(demo.state);
+  else if(a === 'aff'){ var r2 = attribute(demo.aff, d.t, { samopolecanie: !!d.self }); flash.aff = msg(r2.ok, r2.ok ? 'Zdarzenie dodane.' : 'Odrzucone: ' + r2.reason); }
+  render(true);
+});
+render();
+})();
+</script>
+</body>
+</html>

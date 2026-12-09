@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:etapy:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirror · Droga (12 etapów) · demonstrator gamer-019</title>
+<style>
+:root{--bg:#0a0a0f;--ac:#00e5ff;--tx:#e5e7eb;--mu:#94a3b8;--card:#12131a;--ln:#252838;--ok:#4ade80;--rb:#fbbf24;--cur:#00e5ff}
+*{box-sizing:border-box}
+html{background:#05050a}
+body{margin:0 auto;max-width:360px;min-height:100vh;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 12px 40px}
+h1{font-size:19px;margin:14px 0 2px}
+h2{font-size:15px;margin:0 0 6px}
+p{margin:4px 0}
+small,.mu{color:var(--mu);font-size:13px}
+button{font:inherit;color:inherit;background:#1a1c27;border:1px solid var(--ln);border-radius:10px;min-height:44px;padding:6px 10px;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.demo{background:#1c1a0d;border:1px solid #5b4b10;color:var(--rb);border-radius:10px;padding:6px 10px;font-size:13px;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0}
+.cur{border-color:var(--ac)}
+.row{display:flex;gap:8px;align-items:center}
+.sp{justify-content:space-between}
+.bar{height:8px;background:#222536;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ac)}
+ul{list-style:none;margin:6px 0;padding:0}
+li{padding:5px 0;display:flex;gap:8px;align-items:flex-start}
+li b.m{min-width:20px;text-align:center}
+.ok{color:var(--ok)}
+.z{display:inline-block;font-size:11px;color:var(--ac);border:1px solid #1d5560;border-radius:6px;padding:0 4px;margin-left:3px;text-decoration:none;vertical-align:1px}
+.rb{display:inline-block;font-size:11px;font-weight:700;color:#1a1400;background:var(--rb);border-radius:6px;padding:0 5px;margin-left:4px}
+.lab{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin:10px 0 2px}
+.node{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin:4px 0;min-height:48px}
+.node .n{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;font-weight:700;font-size:13px}
+.node.done .n{border-color:var(--ok);color:var(--ok)}
+.node.current .n{border-color:var(--cur);color:var(--cur);background:#06222a}
+.node.sel{box-shadow:0 0 0 2px #335}
+.node .t{flex:1;min-width:0}
+.node .t b{display:block}
+.st{font-size:12px;color:var(--mu)}
+.strip{display:flex;gap:2px;margin:8px 0 2px}
+.strip div{flex:1;height:34px;border-radius:5px;font-size:10px;display:grid;place-items:center;color:#05050a;font-weight:700;position:relative}
+.strip div.now{outline:2px solid #fff;outline-offset:1px}
+.g-start{background:#7dd3fc}.g-p1{background:#a5b4fc}.g-pr{background:#c4b5fd}.g-na{background:#fcd34d}.g-po{background:#86efac}
+details{background:var(--card);border:1px solid var(--ln);border-radius:14px;margin:10px 0}
+summary{cursor:pointer;padding:12px;min-height:44px;font-weight:600}
+details>div{padding:0 12px 12px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border:1px solid var(--ln);padding:4px;text-align:left;vertical-align:top}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center}
+.ctl label{display:flex;gap:8px;align-items:center;min-height:36px}
+.ctl input[type=checkbox]{width:20px;height:20px}
+.seg{display:flex;gap:6px;margin:6px 0}.seg button{flex:1}
+.seg button[aria-pressed=true]{border-color:var(--ac);background:#06222a}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pre button{flex:1 1 30%;font-size:13px}
+.grp{margin:8px 0}
+.pm{color:var(--ok)}.mn{color:#fca5a5}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+
+<h1>Twoja Droga</h1>
+<p class="mu">12 etapów · demonstrator gamer-019</p>
+<div class="demo" role="note">DEMO · dane przykładowe, nic nie jest zapisywane. Oznaczenie <span class="rb">ROBOCZE</span> = brak decyzji Dawida, rozwiązanie jest propozycją agenta. Odnośniki <a class="z" href="#zr-Z1">Z1</a> prowadzą do tabeli źródeł na dole.</div>
+
+<section id="karta" aria-live="polite"></section>
+
+<h2 style="margin-top:16px">Mapa etapów</h2>
+<div class="seg" role="group" aria-label="Układ mapy (wariant roboczy)">
+  <button id="uA" aria-pressed="true">Wariant A · ścieżka 12</button>
+  <button id="uB" aria-pressed="false">Wariant B · 5 grup</button>
+</div>
+<div id="mapa"></div>
+
+<h2 style="margin-top:16px">Tydzień programu a etapy</h2>
+<div id="tyg"></div>
+
+<h2 style="margin-top:16px">Wybrany etap</h2>
+<div id="detal"></div>
+
+<details id="sym"><summary>Symulator stanu gracza (demo)</summary><div>
+  <p class="mu">Ustaw tydzień i warunki. Etap bieżący liczy funkcja <code>wylicz()</code>.</p>
+  <div class="pre" id="pre"></div>
+  <div class="ctl" id="ctl"></div>
+</div></details>
+
+<details id="war"><summary>Warianty robocze: plusy i minusy</summary><div id="warTxt"></div></details>
+
+<details id="zr"><summary>Tabela źródeł</summary><div id="zrTxt"></div></details>
+
+<script>
+/*LOGIKA-START*/
+var PROG_RYTM = 3; // Z4: "minimum 3 misje w 7 dni" (ROBOCZE, patrz tabela braków)
+var T_MAX = 13;    // 13 = "koniec etapu" (Z8, ETP: a:13)
+
+var ETAPY = [
+ {nr:1, id:'swiat',     nazwa:'Zwyczajny Świat',       grupa:'start', wOd:0,  wDo:0,  proto:null,                      war:['konto'],      opis:'Dzień przed Drogą: jak jest teraz, zanim cokolwiek się zmieni.', nagroda:null, expo:'poza aplikacją (marketing, landing)', zrW:['Z4'], zrN:[], zrE:['Z6','Z7'], luka:'Krok poza aplikacją (Z7). Brak decyzji, czy gracz go w ogóle widzi; w demie jest spełniony kontem.'},
+ {nr:2, id:'wezwanie',  nazwa:'Wezwanie',              grupa:'start', wOd:0,  wDo:0,  proto:'Wezwanie i Kalibracja',    war:['cel'],        opis:'Wybierasz, po co idziesz tą drogą.', nagroda:null, expo:'E5 Onboarding (krok Cel)', zrW:['Z1','Z4'], zrN:[], zrE:['Z1','Z6'], luka:'Brak nagrody w źródłach.'},
+ {nr:3, id:'sprzeciw',  nazwa:'Sprzeciwienie',         grupa:'start', wOd:0,  wDo:0,  proto:null,                      war:null,           opis:'Pierwsze wahanie: „czy dam radę?”. Droga ma je oswoić, nie pomijać.', nagroda:null, expo:'brak w E1–E12', zrW:[], zrN:[], zrE:['Z6'], luka:'Brak w Z1, Z4, Z8. Warunek zależy od wariantu roboczego (sekcja Warianty).'},
+ {nr:4, id:'mentor',    nazwa:'Spotkanie z Mentorem',  grupa:'start', wOd:0,  wDo:0,  proto:'Wezwanie i Kalibracja',    war:['kalibracja'], opis:'Kalibracja Lustra i pierwsze spotkanie z Agentem.', nagroda:'Ranga R1 (Wtajemniczona/y)', expo:'E5 Onboarding (Kalibracja) + E9 Agent Lustra', zrW:['Z1','Z4','Z8'], zrN:['Z4','Z8'], zrE:['Z7'], luka:'Dwa zestawy nazw R1: „Przebudzony” (Z4) i „Wtajemniczona/y” (Z8). Demo używa Z8.'},
+ {nr:5, id:'prog',      nazwa:'Przekroczenie Progu',   grupa:'proba1',wOd:1,  wDo:1,  proto:'Próby Rytmu (start)',      war:['pierwszyLog'],opis:'Pierwsza misja i pierwszy log. Od teraz jesteś w grze.', nagroda:null, expo:'E7 Misja dnia + Klamra', zrW:['Z1'], zrN:[], zrE:['Z1','Z7'], luka:'Nagroda: brak decyzji.'},
+ {nr:6, id:'sprawdziany',nazwa:'Sprawdziany i sojusznicy',grupa:'proby',wOd:1, wDo:4,  proto:'Próby Rytmu',              war:['tyg4','rytm'],opis:'Tygodnie 1–4: ruchy wchodzą w nawyk, dochodzą checkpointy tygodniowe i lekkie wsparcie.', nagroda:'Odsłonięte: Energia, Rytm, Tarcze zdrowia', expo:'E8 Tarcza, E9 punkty, E10 checkpoint tygodniowy', zrW:['Z2','Z4','Z8'], zrN:['Z1','Z8'], zrE:['Z1','Z2'], luka:'Próg rytmu (3 misje/7 dni) pochodzi z reguły R2 w Z4; w Z8 R2 jest przy zamknięciu etapu. Roboczo.'},
+ {nr:7, id:'zblizenie', nazwa:'Zbliżenie do Groty',    grupa:'proby', wOd:4,  wDo:4,  proto:'Pomiar 1 (Odkrywca Prawdy)',war:['pomiar1'],   opis:'Koniec tygodnia 4: test siły i pomiary. Pierwsze liczby.', nagroda:'Odsłonięte: Siła, Skład ciała', expo:'brak w E1–E12 (E11 ma tylko log wagi)', zrW:['Z8'], zrN:['Z8'], zrE:['Z7','Z8'], luka:'Pomiar 1 nie ma etapu w planie Expo.'},
+ {nr:8, id:'proba',     nazwa:'Próba',                 grupa:'proby', wOd:5,  wDo:8,  proto:'Próba Zasadnicza (zwrot w tyg. 7)',war:['tyg8'],  opis:'Tygodnie 5–8: ciężar rośnie stopniowo. W tygodniu 7 plan dokłada bodźca.', nagroda:'Odsłonięte: Serce i kondycja', expo:'E10 Checkpoint tygodniowy (Checkpoint Etapowy: V1.1)', zrW:['Z2','Z8'], zrN:['Z8'], zrE:['Z6','Z8'], luka:'Serce i kondycja: kod ETP odsłania w tyg. 5–8, wpis zmian prototypu mówi o Teście końcowym. Demo: kod.'},
+ {nr:9, id:'nagroda',   nazwa:'Nagroda',               grupa:'nagroda',wOd:9, wDo:10, proto:'Transformacja (tyg. 9–10)',war:['tyg10'],     opis:'Tygodnie 9–10: najmocniejsze obciążenie etapu i widoczny efekt.', nagroda:'Checkpoint z interpretacją danych i widoczny postęp', expo:'E10 Checkpoint (rangi i status: poza MVP)', zrW:['Z2','Z8'], zrN:['Z1','Z2'], zrE:['Z6','Z8'], luka:'Konkretna nagroda: brak decyzji. Z1 podaje tylko rodzaje (checkpoint, postęp, status, odblokowanie).'},
+ {nr:10,id:'powrot',    nazwa:'Droga Powrotna',        grupa:'powrot',wOd:11, wDo:11, proto:'Droga Powrotna (tydzień utrwalenia)',war:['tyg11'],opis:'Tydzień 11: połowa objętości. Ciało utrwala zmiany. To też postęp.', nagroda:null, expo:'E10 (return_after_break)', zrW:['Z8'], zrN:[], zrE:['Z1','Z4','Z8'], luka:'Nagroda: brak decyzji.'},
+ {nr:11,id:'odrodzenie',nazwa:'Odrodzenie',            grupa:'powrot',wOd:12, wDo:12, proto:'Odrodzenie Potencjału (Test końcowy)',war:['test'],opis:'Tydzień 12: ten sam test co na starcie. Porównujesz się ze sobą.', nagroda:null, expo:'brak w E1–E12', zrW:['Z8'], zrN:[], zrE:['Z6','Z8'], luka:'Nagroda: brak decyzji. Test końcowy poza planem Expo.'},
+ {nr:12,id:'eliksir',   nazwa:'Powrót z Eliksirem',    grupa:'powrot',wOd:13, wDo:13, proto:'Powrót z Eliksirem (Podsumowanie)',war:['podsum'],opis:'Podsumowanie etapu: co zyskałeś poza celem. Nowy, wyższy Punkt Startu.', nagroda:'Ranga R2, nowa roślina w Ogrodzie drogi, wyższy Punkt Startu', expo:'brak w E1–E12 (Checkpoint Etapowy: V1.1)', zrW:['Z8'], zrN:['Z8'], zrE:['Z1','Z6','Z8'], luka:''}
+];
+
+var GRUPY = [
+ {id:'start',  nazwa:'Start',               nrs:[1,2,3,4], zr:['Z1']},
+ {id:'proba1', nazwa:'Pierwsza próba',      nrs:[5],       zr:['Z1']},
+ {id:'proby',  nazwa:'Próby i sojusznicy',  nrs:[6,7,8],   zr:['Z1']},
+ {id:'nagroda',nazwa:'Nagroda',             nrs:[9],       zr:['Z1']},
+ {id:'powrot', nazwa:'Powrót',              nrs:[10,11,12],zr:['Z1']}
+];
+
+var WARUNKI_T = {
+ konto:'Konto założone', cel:'Cel wybrany', kalibracja:'Kalibracja Lustra zakończona',
+ termin:'Wybrany termin pierwszego treningu', pierwszyLog:'Pierwsza misja i pierwszy log',
+ rytm:'Rytm: min. '+PROG_RYTM+' misje w ostatnich 7 dniach', tyg4:'Zamknięty tydzień 4',
+ pomiar1:'Pomiar 1 zapisany', tyg8:'Zamknięty tydzień 8 (checkpoint)', tyg10:'Zamknięty tydzień 10 (checkpoint)',
+ tyg11:'Zamknięty tydzień 11 (utrwalenie)', test:'Test końcowy zapisany (tydzień 12)', podsum:'Podsumowanie etapu odebrane'
+};
+
+function poKoncuTygodnia(s, w){ return s.tydzien > w || (s.tydzien === w && !!s.koniec); }
+
+var WARUNKI = {
+ konto:function(s){ return !!s.konto; },
+ cel:function(s){ return !!s.cel; },
+ kalibracja:function(s){ return !!s.kalibracja; },
+ termin:function(s){ return !!s.termin; },
+ pierwszyLog:function(s){ return !!s.pierwszyLog; },
+ rytm:function(s){ return (+s.misje7 || 0) >= PROG_RYTM; },
+ tyg4:function(s){ return poKoncuTygodnia(s, 4); },
+ pomiar1:function(s){ return !!s.pomiar1; },
+ tyg8:function(s){ return poKoncuTygodnia(s, 8); },
+ tyg10:function(s){ return poKoncuTygodnia(s, 10); },
+ tyg11:function(s){ return poKoncuTygodnia(s, 11); },
+ test:function(s){ return !!s.testKoncowy && s.tydzien >= 12; },
+ podsum:function(s){ return !!s.podsumowanie && s.tydzien >= T_MAX; }
+};
+
+function normalizuj(stan){
+ var s = {}; for (var k in stan) s[k] = stan[k];
+ var t = Math.floor(+s.tydzien); if (!isFinite(t)) t = 0;
+ s.tydzien = Math.max(0, Math.min(T_MAX, t));
+ var m = Math.floor(+s.misje7); if (!isFinite(m)) m = 0;
+ s.misje7 = Math.max(0, m);
+ return s;
+}
+
+// Warunek etapu 3 zależy od wariantu roboczego: 'auto' (krok bez zadania) albo 'termin'.
+function kluczeWarunku(etap, opcje){
+ if (etap.nr === 3) return (opcje && opcje.sprzeciw === 'termin') ? ['termin'] : ['cel'];
+ return etap.war;
+}
+
+function czesciEtapu(etap, stan, opcje){
+ var s = normalizuj(stan);
+ return kluczeWarunku(etap, opcje).map(function(k){ return {k:k, t:WARUNKI_T[k], ok:WARUNKI[k](s)}; });
+}
+
+// Etap wg kalendarza (tylko tydzień programu); null w dniu 0, bo tam kolejność zależy od warunków.
+function etapWgKalendarza(tydzien, koniec){
+ var t = Math.max(0, Math.min(T_MAX, Math.floor(+tydzien) || 0));
+ if (t === 0) return null;
+ if (t <= 3) return 6;
+ if (t === 4) return koniec ? 7 : 6;
+ if (t <= 8) return 8;
+ if (t <= 10) return 9;
+ if (t === 11) return 10;
+ if (t === 12) return 11;
+ return 12;
+}
+
+// Etapy idą po kolei: pierwszy z niespełnionym warunkiem jest bieżący, wcześniejsze zamknięte, dalsze przed Tobą.
+function wylicz(stan, opcje){
+ var s = normalizuj(stan), biez = null, zam = 0;
+ var lista = ETAPY.map(function(e){
+  var cz = czesciEtapu(e, s, opcje);
+  var wszystkie = cz.every(function(c){ return c.ok; });
+  var status;
+  if (biez === null && wszystkie) { status = 'done'; zam++; }
+  else if (biez === null) { status = 'current'; biez = e.nr; }
+  else status = 'upcoming';
+  return {nr:e.nr, status:status, czesci:cz};
+ });
+ var kal = etapWgKalendarza(s.tydzien, s.koniec);
+ var opoz = (biez !== null && kal !== null) ? Math.max(0, kal - biez) : 0;
+ return {etapy:lista, biezacy:biez, zamkniete:zam, z:ETAPY.length, procent:Math.round(zam / ETAPY.length * 100), kalendarz:kal, opoznienie:opoz};
+}
+
+function biezacyEtap(stan, opcje){
+ var r = wylicz(stan, opcje);
+ if (r.biezacy === null) return {etap:null, czesci:[], brakuje:[], nastepny:null, wynik:r};
+ var e = ETAPY[r.biezacy - 1], poz = r.etapy[r.biezacy - 1];
+ return {
+  etap:e, czesci:poz.czesci,
+  brakuje:poz.czesci.filter(function(c){ return !c.ok; }).map(function(c){ return c.t; }),
+  nastepny:ETAPY[r.biezacy] || null, wynik:r
+ };
+}
+
+function nastepnyCheckpoint(tydzien, koniec){
+ var t = Math.max(0, Math.min(T_MAX, Math.floor(+tydzien) || 0));
+ if (t === 0) return {typ:'start', tydzien:0, dostepny:false, zr:['Z2']};
+ if (t >= T_MAX) return {typ:'podsumowanie', tydzien:T_MAX, dostepny:true, zr:['Z8']};
+ if (t === 4) return {typ:'pomiar1', tydzien:4, dostepny:!!koniec, zr:['Z8']};
+ if (t === 12) return {typ:'test', tydzien:12, dostepny:!!koniec, zr:['Z8']};
+ return {typ:'tygodniowy', tydzien:t, dostepny:!!koniec, zr:['Z2']};
+}
+
+function rangaDla(stan){
+ var s = normalizuj(stan);
+ if (s.podsumowanie && s.tydzien >= T_MAX) return 2;
+ return s.kalibracja ? 1 : 0;
+}
+
+function grupaPostep(stan, opcje){
+ var r = wylicz(stan, opcje);
+ return GRUPY.map(function(g){
+  var done = g.nrs.filter(function(n){ return r.etapy[n - 1].status === 'done'; }).length;
+  return {id:g.id, nazwa:g.nazwa, zamkniete:done, z:g.nrs.length, aktywna:g.nrs.indexOf(r.biezacy) >= 0};
+ });
+}
+/*LOGIKA-KONIEC*/
+
+/* ---------- warstwa widoku ---------- */
+var ZRODLA = [
+ ['Z1','05_12_ETAPOW_DROGI.md','Mirror Game/05 - DROGA BOHATERA SEZONY/','5 grup MVP: Start, Pierwsza próba, Próby i sojusznicy, Nagroda, Powrót. NIE zawiera listy 12 etapów.'],
+ ['Z2','05_MEZOCYKLE_I_CHECKPOINTY.md','Mirror Game/05 - DROGA BOHATERA SEZONY/','Rytm: dzień 0, checkpoint na koniec tygodnia, dane checkpointu. Rytm MVP to 14 dni, nie 12 tygodni.'],
+ ['Z3','mirror-mobile-mvp-etapy-aplikacji.md (plan Expo E1–E12)','kod/docs/active/mirror-mobile-mvp/','E1–E12 to etapy BUDOWY aplikacji, nie etapy gracza. Użyte tylko jako „gdzie to powstaje”. Tokeny #0a0a0f i #00e5ff z E1.'],
+ ['Z4','05_RANGI_I_STATUS_GRACZA.md','Mirror Game/05 - DROGA BOHATERA SEZONY/','Rangi MVP, zasady awansu (z zachowania, przerwa nie zabiera). Nazwy rang starsze niż w Z8.'],
+ ['Z5','05_DROGA_BOHATERA_PO_MVP.md','Mirror Game/05 - DROGA BOHATERA SEZONY/','W MVP tylko tekstowy status etapu; 12 etapów dopiero po MVP.'],
+ ['Z6','02_NOTATKI_ROZDZIALAMI.md, rozdz. #8 (Brunson)','Mirror Game/20 - KSIAZKI I ZRODLA/05 - Rassel Brunson/','Jedyna pełna lista 12 etapów (Vogler): użyta jako szkielet nazw.'],
+ ['Z7','wnioski.md (Zichermann × Campbell × Mirror)','Mirror Game/20 - KSIAZKI I ZRODLA/03 - Grywalizacja mechanika gry/02_WNIOSKI_DLA_MIRROR_MOBILE/','Tabela: które etapy Drogi odpowiadają którym elementom aplikacji.'],
+ ['Z8','Pierwsze kroki · prototyp v2.44.1-g21 (tylko odczyt)','Notatki dotyczace pracy z CC nad Mirror/01 - Raporty i audyty CC/2026-12/','Wiersze 3460–3469 (ETP: tygodnie, nazwy, odsłonięcia), 3380–3383 (rangi R1–R5), 3377 (TPLAN), 3457 (WCTX), 3553 (Ogród drogi).']
+];
+var CP_NAZWY = {start:'Kalibracja Lustra', tygodniowy:'Checkpoint tygodniowy', pomiar1:'Pomiar 1', test:'Test końcowy', podsumowanie:'Podsumowanie etapu'};
+var GRUPA_KL = {start:'g-start', proba1:'g-p1', proby:'g-pr', nagroda:'g-na', powrot:'g-po'};
+var STATUS_T = {done:'zamknięty', current:'bieżący', upcoming:'przed Tobą'};
+var MARK = {done:'✓', current:'●', upcoming:'○'};
+
+var ST, OPC = {uklad:'A', sprzeciw:'auto'}, SEL = null;
+var PRESETY = [
+ ['Dzień 0', {tydzien:0, koniec:false, konto:true}],
+ ['Tydzień 1', {tydzien:1, konto:true, cel:'redukcja', kalibracja:true, termin:true}],
+ ['Tydzień 3', {tydzien:3, konto:true, cel:'redukcja', kalibracja:true, termin:true, pierwszyLog:true, misje7:2}],
+ ['Koniec tyg. 4', {tydzien:4, koniec:true, konto:true, cel:'redukcja', kalibracja:true, termin:true, pierwszyLog:true, misje7:3}],
+ ['Po przerwie (tyg. 6)', {tydzien:6, konto:true, cel:'redukcja', kalibracja:true, termin:true, pierwszyLog:true, misje7:0, pomiar1:true}],
+ ['Tydzień 12', {tydzien:12, konto:true, cel:'redukcja', kalibracja:true, termin:true, pierwszyLog:true, misje7:3, pomiar1:true}],
+ ['Koniec etapu', {tydzien:13, konto:true, cel:'redukcja', kalibracja:true, termin:true, pierwszyLog:true, misje7:3, pomiar1:true, testKoncowy:true}]
+];
+
+function $(id){ return document.getElementById(id); }
+function tags(a){ return (a||[]).map(function(z){ return '<a class="z" href="#zr-'+z+'" aria-label="Źródło '+z+'">'+z+'</a>'; }).join(''); }
+function rob(txt){ return txt ? '<span class="rb">ROBOCZE</span>' : ''; }
+function tygTxt(t){ return t === 0 ? 'dzień 0' : t >= T_MAX ? 'koniec etapu' : 'tydzień '+t+' z 12'; }
+function zakresTxt(e){ return e.wOd === e.wDo ? (e.wOd === 0 ? 'dzień 0' : e.wOd >= T_MAX ? 'koniec etapu' : 'tydz. '+e.wOd) : 'tydz. '+e.wOd+'–'+e.wDo; }
+
+function renderKarta(){
+ var b = biezacyEtap(ST, OPC), r = b.wynik, cp = nastepnyCheckpoint(ST.tydzien, ST.koniec), h;
+ if (!b.etap){
+  h = '<div class="card cur"><h2>Etap ukończony</h2><p>Wszystkie 12 kroków zamknięte. Następny etap zacznie się od wyższego Punktu Startu.'+tags(['Z8'])+'</p>';
+ } else {
+  var e = b.etap;
+  h = '<div class="card cur"><div class="row sp"><small>Krok '+e.nr+' z 12 · '+tygTxt(ST.tydzien)+'</small><small>zamknięte '+r.zamkniete+'/12</small></div>'
+   + '<h2 style="font-size:18px;margin-top:2px">'+e.nazwa+tags(e.zrE)+'</h2>'
+   + '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="'+r.zamkniete+'" aria-label="Zamknięte etapy"><i style="width:'+r.procent+'%"></i></div>'
+   + '<p>'+e.opis+'</p>'
+   + (r.opoznienie > 0 ? '<p class="mu">Kalendarz jest o '+r.opoznienie+' '+(r.opoznienie===1?'krok':r.opoznienie<5?'kroki':'kroków')+' dalej. Przerwa nie zabiera etapów ani rangi, wracasz od tego kroku.'+tags(['Z4'])+'</p>' : '')
+   + '<div class="lab">Warunek przejścia'+tags(e.zrW)+(e.nr===3?'<span class="rb">ROBOCZE</span>':'')+'</div><ul>'
+   + b.czesci.map(function(c){ return '<li><b class="m '+(c.ok?'ok':'')+'" aria-hidden="true">'+(c.ok?'✓':'○')+'</b><span>'+c.t+' <small>('+(c.ok?'spełnione':'brakuje')+')</small></span></li>'; }).join('')
+   + '</ul>'
+   + '<div class="lab">Nagroda'+tags(e.zrN)+'</div><p>'+(e.nagroda || '<span class="mu">brak decyzji</span> <span class="rb">ROBOCZE</span>')+'</p>';
+ }
+ h += '<div class="lab">Najbliższy checkpoint'+tags(cp.zr)+'</div><p>'+CP_NAZWY[cp.typ]+(cp.typ==='start'?'':' · '+(cp.tydzien>=T_MAX?'koniec etapu':'tydzień '+cp.tydzien))+(cp.dostepny?' · <b class="ok">dostępny teraz</b>':'')+'</p>';
+ h += '<p class="mu">Ranga: '+['R0 (przed Kalibracją)','R1 Wtajemniczona/y','R2'][rangaDla(ST)]+tags(['Z8'])+'</p></div>';
+ $('karta').innerHTML = h;
+}
+
+function nodeHtml(e, p){
+ var sel = (SEL === e.nr) ? ' sel' : '';
+ return '<button class="node '+p.status+sel+'" data-nr="'+e.nr+'" aria-pressed="'+(SEL===e.nr)+'" aria-label="Krok '+e.nr+', '+e.nazwa+', '+STATUS_T[p.status]+', '+zakresTxt(e)+'">'
+  + '<span class="n" aria-hidden="true">'+(p.status==='done'?'✓':e.nr)+'</span>'
+  + '<span class="t"><b>'+e.nazwa+'</b><span class="st">'+MARK[p.status]+' '+STATUS_T[p.status]+' · '+zakresTxt(e)+'</span></span></button>';
+}
+
+function renderMapa(){
+ var r = wylicz(ST, OPC), h = '';
+ if (OPC.uklad === 'A'){
+  h = '<p class="mu">Wariant A <span class="rb">ROBOCZE</span> · pełna ścieżka 12 kroków'+tags(['Z6','Z8'])+'</p>' + ETAPY.map(function(e){ return nodeHtml(e, r.etapy[e.nr-1]); }).join('');
+ } else {
+  var gp = grupaPostep(ST, OPC);
+  h = '<p class="mu">Wariant B <span class="rb">ROBOCZE</span> · 5 grup MVP, rozwinięte 12 kroków'+tags(['Z1'])+'</p>'
+   + GRUPY.map(function(g, i){
+     var gi = gp[i];
+     return '<details class="grp" '+(gi.aktywna?'open':'')+'><summary>'+g.nazwa+' · '+gi.zamkniete+'/'+gi.z+(gi.aktywna?' · tu jesteś':'')+'</summary><div>'
+      + g.nrs.map(function(n){ return nodeHtml(ETAPY[n-1], r.etapy[n-1]); }).join('') + '</div></details>';
+    }).join('');
+ }
+ $('mapa').innerHTML = h;
+}
+
+function renderTyg(){
+ var r = wylicz(ST, OPC), cells = '';
+ for (var w = 0; w <= T_MAX; w++){
+  var nr = etapWgKalendarza(w, false) || 4, e = ETAPY[nr-1];
+  var cp = nastepnyCheckpoint(w, false).typ, lab = cp==='pomiar1' ? 'P1' : cp==='test' ? 'T' : w===T_MAX ? 'K' : String(w);
+  cells += '<div class="'+GRUPA_KL[e.grupa]+(w===ST.tydzien?' now':'')+'" aria-hidden="true">'+lab+'</div>';
+ }
+ var kal = r.kalendarz, txtK = kal ? 'Kalendarz wskazuje krok '+kal+' (' + ETAPY[kal-1].nazwa + ').' : 'Dzień 0: kolejność kroków zależy od warunków, nie od kalendarza.';
+ $('tyg').innerHTML = '<div class="card"><div class="strip" role="img" aria-label="Pas tygodni programu: dzień 0, tygodnie 1 do 12, koniec etapu. Zaznaczony: '+tygTxt(ST.tydzien)+'">'+cells+'</div>'
+  + '<small>0 = dzień 0 · 1–12 = tygodnie · P1 = Pomiar 1 · T = Test końcowy · K = koniec etapu. Obwódka = Twój tydzień.'+tags(['Z8','Z2'])+'</small>'
+  + '<p>Jesteś w: <b>'+tygTxt(ST.tydzien)+'</b>. '+txtK+(r.biezacy?' Wg warunków: krok '+r.biezacy+'.':'')+'</p></div>';
+}
+
+function renderDetal(){
+ var r = wylicz(ST, OPC), nr = SEL || r.biezacy || 12, e = ETAPY[nr-1], p = r.etapy[nr-1];
+ $('detal').innerHTML = '<div class="card"><div class="row sp"><b>'+e.nr+'. '+e.nazwa+'</b><small>'+MARK[p.status]+' '+STATUS_T[p.status]+'</small></div>'
+  + '<p>'+e.opis+'</p>'
+  + '<div class="lab">Tydzień programu</div><p>'+zakresTxt(e)+tags(['Z8'])+'</p>'
+  + '<div class="lab">Nazwa w prototypie (ETP)'+tags(['Z8'])+'</div><p>'+(e.proto || '<span class="mu">brak odpowiednika w prototypie</span> <span class="rb">ROBOCZE</span>')+'</p>'
+  + '<div class="lab">Warunek przejścia'+tags(e.zrW)+'</div><ul>'+p.czesci.map(function(c){ return '<li><b class="m '+(c.ok?'ok':'')+'" aria-hidden="true">'+(c.ok?'✓':'○')+'</b><span>'+c.t+'</span></li>'; }).join('')+'</ul>'
+  + '<div class="lab">Nagroda'+tags(e.zrN)+'</div><p>'+(e.nagroda || '<span class="mu">brak decyzji</span>')+'</p>'
+  + '<div class="lab">Gdzie powstaje w aplikacji (plan Expo)'+tags(['Z3'])+'</div><p>'+e.expo+'</p>'
+  + (e.luka ? '<div class="lab">Luka / rozbieżność</div><p><span class="rb">ROBOCZE</span> '+e.luka+'</p>' : '')
+  + '</div>';
+}
+
+function renderSym(){
+ $('pre').innerHTML = PRESETY.map(function(p, i){ return '<button data-pre="'+i+'">'+p[0]+'</button>'; }).join('');
+ var f = function(k, t){ return '<label for="f_'+k+'">'+t+'</label><input type="checkbox" id="f_'+k+'" data-f="'+k+'" '+(ST[k]?'checked':'')+'>'; };
+ $('ctl').innerHTML =
+  '<label>Tydzień programu (0–13)</label><div class="row"><button data-d="tydzien" data-v="-1" aria-label="Tydzień wstecz">−</button><b aria-live="polite">'+ST.tydzien+'</b><button data-d="tydzien" data-v="1" aria-label="Tydzień dalej">+</button></div>'
+  + f('koniec','Koniec tygodnia (checkpoint dostępny)')
+  + '<label>Misje w ostatnich 7 dniach</label><div class="row"><button data-d="misje7" data-v="-1" aria-label="Mniej misji">−</button><b aria-live="polite">'+ST.misje7+'</b><button data-d="misje7" data-v="1" aria-label="Więcej misji">+</button></div>'
+  + f('konto','Konto')+f('cel','Cel wybrany')+f('kalibracja','Kalibracja Lustra')+f('termin','Termin pierwszego treningu')
+  + f('pierwszyLog','Pierwszy log')+f('pomiar1','Pomiar 1 zapisany')+f('testKoncowy','Test końcowy zapisany')+f('podsumowanie','Podsumowanie odebrane');
+}
+
+function renderWar(){
+ $('warTxt').innerHTML =
+  '<p><b>1. Układ mapy</b> <span class="rb">ROBOCZE</span> — brak decyzji; źródła podają 5 grup (Z1) i 12 etapów (Z6, Z8).</p>'
+  + '<table><tr><th></th><th>Plusy</th><th>Minusy</th></tr>'
+  + '<tr><td><b>A</b> ścieżka 12</td><td>Widać całą Drogę i każdy warunek; zgodne z Z6.</td><td>Długa lista na 360 px; na starcie 11 z 12 kroków jest „przed Tobą”, co może przytłaczać.</td></tr>'
+  + '<tr><td><b>B</b> 5 grup</td><td>Zgodne z minimum MVP (Z1); krócej; rozwija się tylko bieżąca grupa.</td><td>Ukrywa kroki, więc trudniej o poczucie „jest tego dużo”; wymaga stałego przypisania kroków do grup.</td></tr></table>'
+  + '<p style="margin-top:12px"><b>2. Krok 3 „Sprzeciwienie”</b> <span class="rb">ROBOCZE</span> — żadne źródło nie określa warunku.</p>'
+  + '<div class="seg" role="group" aria-label="Wariant kroku 3"><button id="s_auto" aria-pressed="'+(OPC.sprzeciw==='auto')+'">Wariant 1 · automatyczny</button><button id="s_term" aria-pressed="'+(OPC.sprzeciw==='termin')+'">Wariant 2 · wybór terminu</button></div>'
+  + '<table><tr><th></th><th>Plusy</th><th>Minusy</th></tr>'
+  + '<tr><td><b>1</b> przechodzi sam po wyborze celu</td><td>Zero tarcia w onboardingu.</td><td>Krok istnieje tylko na mapie; gracz nic przy nim nie robi.</td></tr>'
+  + '<tr><td><b>2</b> wybór terminu pierwszego treningu</td><td>Oswaja wahanie; pasuje do zasady „misja ratunkowa utrzymuje drogę” (Z4).</td><td>Dodatkowy ekran w onboardingu; to już decyzja o przepływie, nie tylko o mapie.</td></tr></table>';
+}
+
+function renderZr(){
+ $('zrTxt').innerHTML = '<table><tr><th>Kod</th><th>Plik i ścieżka</th><th>Użycie / uwaga</th></tr>'
+  + ZRODLA.map(function(z){ return '<tr id="zr-'+z[0]+'"><td><b>'+z[0]+'</b></td><td>'+z[1]+'<br><small>'+z[2]+'</small></td><td>'+z[3]+'</td></tr>'; }).join('') + '</table>'
+  + '<p class="lab">Braki i rozbieżności</p><ul>'
+  + ['Z1 nie wymienia 12 etapów: lista z Z6 (Vogler), mapowanie na ETP w Z8 jest propozycją agenta.',
+     'Z5: w MVP tylko tekstowy status etapu; ten ekran to koncepcja po MVP.',
+     'Rangi: Z4 (Przebudzony, Adept Rytmu, Nosiciel Śladu) vs Z8 (Wtajemniczona/y … Filar). Demo: Z8.',
+     'Z2 mówi o teście 14 dni; Z8 o etapie 12 tygodni. Demo: 12 tygodni.',
+     'ETP w Z8 oznacza etapy „E6–E12”, co myli się z Expo E1–E12 (Z3). W demie nie używam tych oznaczeń.',
+     'Brak nagród dla kroków 1, 2, 3, 5, 10, 11 i konkretnej nagrody dla kroku 9.',
+     'Kroki 7, 11, 12 nie mają odpowiednika w planie Expo E1–E12.'].map(function(t){ return '<li><b class="m mn" aria-hidden="true">!</b><span>'+t+'</span></li>'; }).join('') + '</ul>';
+}
+
+function renderAll(){ renderKarta(); renderMapa(); renderTyg(); renderDetal(); renderSym(); renderWar(); }
+
+function setSel(nr){ SEL = nr; renderMapa(); renderDetal(); }
+
+document.addEventListener('click', function(ev){
+ var t = ev.target.closest ? ev.target.closest('button,a') : null;
+ if (!t) return;
+ if (t.tagName === 'A' && t.classList.contains('z')){ $('zr').open = true; return; }
+ if (t.dataset.nr){ setSel(+t.dataset.nr); return; }
+ if (t.dataset.pre){ ST = Object.assign({tydzien:0, koniec:false, misje7:0}, PRESETY[+t.dataset.pre][1]); SEL = null; renderAll(); $('sym').open = true; return; }
+ if (t.dataset.d){ ST[t.dataset.d] = Math.max(0, Math.min(t.dataset.d==='tydzien'?T_MAX:99, (+ST[t.dataset.d]||0) + (+t.dataset.v))); SEL = null; renderAll(); $('sym').open = true; return; }
+ if (t.id === 'uA' || t.id === 'uB'){ OPC.uklad = t.id === 'uA' ? 'A' : 'B'; $('uA').setAttribute('aria-pressed', OPC.uklad==='A'); $('uB').setAttribute('aria-pressed', OPC.uklad==='B'); renderMapa(); return; }
+ if (t.id === 's_auto' || t.id === 's_term'){ OPC.sprzeciw = t.id === 's_auto' ? 'auto' : 'termin'; SEL = null; renderAll(); $('war').open = true; return; }
+});
+document.addEventListener('change', function(ev){
+ var k = ev.target.dataset && ev.target.dataset.f; if (!k) return;
+ ST[k] = ev.target.checked; if (k === 'cel') ST.cel = ev.target.checked ? 'redukcja' : null;
+ SEL = null; renderAll(); $('sym').open = true;
+});
+
+ST = Object.assign({tydzien:0, koniec:false, misje7:0}, PRESETY[1][1]);
+renderZr(); renderAll();
+</script>
+</body>
+</html>
