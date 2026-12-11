@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:od-kiedy:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makieta: pole „od kiedy trenujesz”, wariant kafla m0 (gamer-060)</title>
+<style>
+:root{--bg:#000;--tx:#fff;--mut:#a6a6a6;--line:#5a5a5a}
+*{box-sizing:border-box}
+html{background:#000}
+body{margin:0;background:#000;color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{width:100%;max-width:480px;margin:0 auto;padding:12px 16px 40px}
+h1{font-size:22px;line-height:1.25;margin:14px 0 6px;font-weight:700}
+h2{font-size:17px;margin:20px 0 6px;font-weight:700}
+p{margin:6px 0}
+.mut{color:var(--mut);font-size:14px}
+.banner{border:1px dashed #777;border-radius:8px;padding:6px 10px;font-size:12px;color:#cfcfcf;margin:0 0 8px}
+button{font:inherit;color:var(--tx);background:transparent;border:1px solid var(--line);border-radius:10px;min-height:48px;padding:10px 14px;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button[aria-pressed="true"]{border:2px solid #fff;background:#1a1a1a}
+button[aria-disabled="true"]{color:#8a8a8a;border-style:dashed;cursor:not-allowed}
+.primary{display:block;width:100%;background:#fff;color:#000;border-color:#fff;font-weight:700;text-align:center;margin-top:16px}
+.primary[aria-disabled="true"]{background:transparent;color:#8a8a8a;border:1px dashed #777}
+.seg{display:flex;gap:6px}
+.seg>button{flex:1 1 0;text-align:center;font-size:14px;padding:8px 6px}
+.card{border:1px solid #3a3a3a;border-radius:12px;padding:12px 14px;margin:10px 0}
+.screen{border:1px solid #3a3a3a;border-radius:12px;padding:6px 14px 14px;margin:10px 0}
+.screen h3{font-size:20px;line-height:1.25;margin:10px 0 4px}
+.tiles{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.tiles>button{width:100%}
+.tiles>button.nowy{border-style:dashed}
+.chip{display:inline-block;border:1px solid #777;border-radius:999px;padding:2px 9px;font-size:12px;margin:3px 4px 3px 0;color:#e0e0e0}
+.chip.prep{border-style:dashed;color:#d0d0d0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 3px;border-bottom:1px solid #2e2e2e;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:500}
+.tr{border-left:2px solid #fff;padding-left:10px;margin:12px 0}
+ul{padding-left:20px;margin:6px 0}
+li{margin:6px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="poziom-metoda">
+/* gamer-060: poziom() i metoda(): czyste funkcje (bez DOM, bez czasu, bez losowosci).
+   poziom(wywiad)  -> kategoria uzytkownika: 'poczatkujacy' albo 'trenujacy' (+ flaga 'do sprawdzenia')
+   metoda(cel, poziom) -> metoda startowa (DD-557 redukcja, DD-592 modelowanie)
+   Kazdy prog ma zrodlo w tabeli PROGI (plik, sekcja, cytat <= 15 slow) i status: 'WG ZRODLA' albo 'ROBOCZO'.
+   Zasada ostroznosci: gdy dane sa sprzeczne albo brakuje danych, wynik = strona ostrozna (poczatkujacy)
+   + flaga 'do sprawdzenia'. Kategoria jest wewnetrzna: uzytkownik nie widzi nazwy strefy ani jednostek. */
+
+var FLAGA = 'do sprawdzenia';
+var MIN_POWT = 18; /* DD-557 (10.12): minimum prawidlowych powtorzen w serii czasowej */
+
+var PROGI = {
+  'P-RAZY': { wartosc: 2, jednostka: 'treningi w tygodniu (najmniej)', status: 'WG ŹRÓDŁA',
+    opis: 'Regularnie = co najmniej 2 razy w tygodniu.',
+    zrodlo: { plik: 'mirror-rot-training-mentor/references/strefa-startowa.md', sekcja: 'Przypisanie odpowiedzi',
+      cytat: 'Regularność oznacza co najmniej 2 razy w tygodniu od ponad 3 miesięcy (DEC-071)' },
+    dodatkowo: 'DD-592 (Dawid, 11.12 13:19): „…osobą trenującą na przykład tam dwa razy w tygodniu to jest jakby klucz…” (zapis w projekt.md urywa się w tym miejscu)' },
+  'P-MIES': { wartosc: 3, jednostka: 'miesiące regularnego treningu (więcej niż)', status: 'WG ŹRÓDŁA',
+    opis: 'Trenujący = regularnie ponad 3 miesiące (kafel „Ponad 3 miesiące”, m4).',
+    zrodlo: { plik: 'mirror-rot-training-mentor/references/strefa-startowa.md', sekcja: 'Przypisanie odpowiedzi',
+      cytat: 'co najmniej 2 razy w tygodniu od ponad 3 miesięcy (DEC-071)' } },
+  'P-NIE': { wartosc: 'nie trenuję', jednostka: 'odpowiedź F-3', status: 'WG ŹRÓDŁA',
+    opis: 'Nie trenuję = początkujący.',
+    zrodlo: { plik: 'mirror-rot-training-mentor/references/strefa-startowa.md', sekcja: 'Co mówią źródła (Strefa 1)',
+      cytat: 'Osoba początkująca, nigdy nie trenowała albo przerwa ponad 2-3 lata' } },
+  'P-NIEREG': { wartosc: 'nieregularnie', jednostka: 'odpowiedź F-3', status: 'WG ŹRÓDŁA',
+    opis: 'Nieregularnie = początkujący, bez względu na „od kiedy” i liczbę treningów.',
+    zrodlo: { plik: 'mirror-rot-training-mentor/references/strefa-startowa.md', sekcja: 'Przypisanie odpowiedzi',
+      cytat: 'Nieregularność daje rozchwiany bodziec, dlatego start jest niższy' } },
+  'P-M1': { wartosc: 1, jednostka: 'miesiące (poniżej)', status: 'ROBOCZO',
+    opis: 'Regularnie, ale poniżej 1 miesiąca (kafel m1) = początkujący. Próg 1 miesiąca to podział kafli prototypu, nie reguła ze szkolenia.',
+    zrodlo: { plik: 'mirror-rot-training-mentor/references/strefa-startowa.md', sekcja: 'Przypisanie odpowiedzi',
+      cytat: 'od ponad 3 miesięcy (DEC-071)' },
+    dodatkowo: 'Poniżej 3 miesięcy nie spełnia „regularnie” z DEC-071, więc strona ostrożna.' },
+  'P-M3': { wartosc: '1-3', jednostka: 'miesiące (przedział)', status: 'ROBOCZO',
+    opis: 'Regularnie 1-3 miesiące (kafel m3) = początkujący z flagą „do sprawdzenia”: źródła są tu sprzeczne.',
+    zrodlo: { plik: 'mirror-rot-training-mentor/references/strefa-startowa.md', sekcja: 'Co mówią źródła (Strefa 2)',
+      cytat: 'Osoba aktywna, po „ruszeniu”, także kilka miesięcy doświadczenia' },
+    dodatkowo: 'Strefa 2 dopuszcza „kilka miesięcy”, a DEC-071 wymaga ponad 3 miesięcy. Rozstrzyga Dawid.' },
+  'P-M0': { wartosc: 'przerwa > 1 rok', jednostka: 'kafel m0 (WARIANT do decyzji)', status: 'ROBOCZO',
+    opis: 'Wariant: kafel „Wracam po przerwie dłuższej niż rok” = początkujący z flagą „do sprawdzenia”.',
+    zrodlo: { plik: 'mirror-rot-training-mentor/references/strefa-startowa.md', sekcja: 'Co mówią źródła (Strefa 1)',
+      cytat: 'przerwa ponad 2-3 lata' },
+    dodatkowo: 'Źródło zna próg 2-3 lat; przerwa 1-2 lat nie ma w nim reguły. prowadzenie-i-korekta.md § Powrót po przerwie: „Przerwa to nie reset”.' },
+  'P-DD557': { wartosc: MIN_POWT, jednostka: 'prawidłowe powtórzenia w serii czasowej (najmniej)', status: 'WG ŹRÓDŁA',
+    opis: 'Redukcja zawsze startuje od serii czasowych albo serii po 20 powtórzeń; ciężar tak, by zrobić min. 18 powtórzeń.',
+    zrodlo: { plik: 'projekt.md', sekcja: 'Rozstrzygnięte przez Dawida: DD-557 (10.12 14:52)',
+      cytat: 'Redukcja: zaczynamy od serii czasowych lub serii po 20 powtórzeń' },
+    dodatkowo: '„Przy serii czasowej ciężar dobieramy tak, aby wykonać minimum 18 prawidłowych powtórzeń w określonym czasie. Więcej można, mniej nie.”' },
+  'P-MOD': { wartosc: 'początkujący: serie czasowe lub 20 powt.; trenujący: progresywna', jednostka: 'modelowanie', status: 'ROBOCZO',
+    opis: 'Modelowanie: o metodzie decyduje kategoria z wywiadu. Reguła z treści zadania gamer-048 (ROBOCZE).',
+    zrodlo: { plik: 'projekt.md', sekcja: 'Rozstrzygnięte przez Dawida: DD-592 (11.12 13:19)',
+      cytat: 'ten ekran będzie decydował o tym jak kategoryzujemy użytkownika' },
+    dodatkowo: 'Zapis DD-592 urywa się w połowie zdania („…osobę która zaznaczy że”). Reszty reguły nie znam; nie dopowiadam jej.' },
+  'P-ROT350': { wartosc: 350, jednostka: 'jednostki ROT na tydzień (NIE UŻYWANE W WYWIADZIE)', status: 'WG ŹRÓDŁA',
+    opis: 'Początkujący ok. 350 jednostek tygodniowo: skala trenera, nie pytanie do użytkownika.',
+    zrodlo: { plik: 'mirror-rot-load-registry/SKILL.md', sekcja: '4. Function Registry (Wydolność)',
+      cytat: 'Skala tygodniowa: początkujący około 350, rekreacyjny 600-800' },
+    dodatkowo: 'Ten sam skill, § 3: narzędzie nigdy nie jest dostępne dla klienta. Dlatego nie jest kryterium wywiadu.' }
+};
+
+var ODKIEDY = { m0: 'przerwa > 1 rok (WARIANT)', m1: 'do miesiąca', m3: '1-3 miesiące', m4: 'ponad 3 miesiące' };
+var ALIAS = { none: 'none', irregular: 'irregular', regular: 'regular', 'new': 'none', back: 'irregular' };
+
+function _wynik(p, kod, ids, rob, flagi, uwagi) {
+  return { poziom: p, strefa: p === 'trenujacy' ? 2 : 1, kod: kod, zrodla: ids, roboczo: !!rob,
+    flaga: flagi.length ? FLAGA : null, uwagi: flagi.concat(uwagi || []) };
+}
+
+/* poziom({ trening:'none'|'irregular'|'regular', razy:number|null, odKiedy:'m1'|'m3'|'m4'|'m0'|null }, { m0:bool }) */
+function poziom(w, opcje) {
+  w = w || {}; opcje = opcje || {};
+  var t = ALIAS[w.trening];
+  var razy = (w.razy === null || w.razy === undefined || w.razy === '') ? null : Number(w.razy);
+  if (!t) return _wynik('poczatkujacy', 'brak-danych', [], true, ['Brak odpowiedzi o treningu albo nieznana odpowiedź.']);
+  if (t === 'none') {
+    if (w.odKiedy) return _wynik('poczatkujacy', 'nie-trenuje-sprzeczne', ['P-NIE'], true, ['„Nie trenuję”, a podano też „od kiedy trenuję”: dane sprzeczne.']);
+    return _wynik('poczatkujacy', 'nie-trenuje', ['P-NIE'], false, []);
+  }
+  if (t === 'irregular') return _wynik('poczatkujacy', 'nieregularnie', ['P-NIEREG'], false, []);
+  /* regularnie */
+  var flagi = [];
+  if (razy === null || isNaN(razy)) flagi.push('Brak liczby treningów w tygodniu.');
+  else if (razy < 2) flagi.push('„Regularnie”, ale mniej niż 2 treningi w tygodniu: dane sprzeczne.');
+  var od = w.odKiedy;
+  if (od === 'm4') {
+    if (flagi.length) return _wynik('poczatkujacy', 'regularnie-m4-niepewne', ['P-MIES', 'P-RAZY'], true, flagi);
+    return _wynik('trenujacy', 'regularnie-m4', ['P-RAZY', 'P-MIES'], false, []);
+  }
+  if (od === 'm3') { flagi.push('Regularnie od 1-3 miesięcy: źródła są tu sprzeczne (strefa 2 „kilka miesięcy”, DEC-071 ponad 3).'); return _wynik('poczatkujacy', 'regularnie-m3', ['P-MIES', 'P-M3'], true, flagi); }
+  if (od === 'm1') return _wynik('poczatkujacy', 'regularnie-m1', ['P-MIES', 'P-M1'], true, flagi);
+  if (od === 'm0' && opcje.m0) { flagi.push('Przerwa dłuższa niż rok: źródło zna próg 2-3 lat, tu jest luka.'); return _wynik('poczatkujacy', 'regularnie-m0', ['P-M0'], true, flagi); }
+  flagi.push(od ? 'Nieznana odpowiedź „od kiedy trenujesz”.' : 'Brak odpowiedzi „od kiedy trenujesz”.');
+  return _wynik('poczatkujacy', 'regularnie-brak-od', [], true, flagi);
+}
+
+/* metoda('redukcja'|'modelowanie'|'masa', wynikPoziomu | 'poczatkujacy' | 'trenujacy') */
+function metoda(cel, poz) {
+  if (typeof poz === 'string') poz = { poziom: poz, flaga: null, roboczo: false, zrodla: [], uwagi: [] };
+  poz = poz || {};
+  var flaga = poz.flaga || null, uwagi = (poz.uwagi || []).slice();
+  var p = poz.poziom;
+  if (p !== 'poczatkujacy' && p !== 'trenujacy') { p = 'poczatkujacy'; flaga = FLAGA; uwagi.push('Nieznana kategoria użytkownika: strona ostrożna.'); }
+  var base = { ok: false, cel: cel, poziom: p, metoda: null, alt20: false, minPowt: null, regula: '', zrodla: [], roboczo: !!poz.roboczo, flaga: flaga, flagaZmieniaMetode: false, uwagi: uwagi };
+  if (cel === 'redukcja') {
+    /* DD-557: zawsze start od serii czasowych (min. 18 powtorzen) albo serii po 20 powtorzen; poziom nie zmienia startu */
+    base.ok = true; base.metoda = 'czasowe'; base.alt20 = true; base.minPowt = MIN_POWT;
+    base.regula = 'DD-557: redukcja zaczyna od serii czasowych (min. ' + MIN_POWT + ' powtórzeń) albo serii po 20 powtórzeń, bez względu na poziom';
+    base.zrodla = ['P-DD557'];
+    return base;
+  }
+  if (cel === 'modelowanie') {
+    base.ok = true; base.zrodla = ['P-MOD'].concat(poz.zrodla || []); base.roboczo = true;
+    if (p === 'trenujacy') { base.metoda = 'progresywna'; base.regula = 'modelowanie, trenujący: progresywna (DD-592, ROBOCZO)'; }
+    else {
+      base.metoda = 'czasowe'; base.alt20 = true; base.minPowt = MIN_POWT; base.zrodla.push('P-DD557');
+      base.regula = 'modelowanie, początkujący: serie czasowe (min. ' + MIN_POWT + ' powtórzeń) albo serie po 20 powtórzeń (DD-592, ROBOCZO)';
+      base.flagaZmieniaMetode = !!flaga; /* flaga = mozliwe, ze to osoba trenujaca; ostrozna strona to start lzejszy */
+    }
+    return base;
+  }
+  base.uwagi.push('Cel „' + cel + '”: dobór metody w przygotowaniu.');
+  return base;
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { poziom: poziom, metoda: metoda, PROGI: PROGI, FLAGA: FLAGA, MIN_POWT: MIN_POWT, ODKIEDY: ODKIEDY };
+</script>
+<script id="makieta-core">
+/* gamer-060 (e): makieta WARIANTU do decyzji. Nie zmienia zaakceptowanego ekranu F-3b z prototypu v2.45-g22.
+   Kafle m1/m3/m4 sa z prototypu (odczyt kodu). Kafel m0 jest propozycja: nowy klucz, dotyczy przerwy powyzej roku. */
+var KAFLE = {
+  reg: { pytanie:'Od kiedy trenujesz w ten sposób?', podpis:'Dzięki temu wiem, czy ten tydzień jest u Ciebie utrwalony, czy dopiero się układa.',
+    k:[['m1','Do miesiąca'],['m3','1-3 miesiące'],['m4','Ponad 3 miesiące']], m0:'Wracam po przerwie dłuższej niż rok' },
+  nie: { pytanie:'Kiedy był ostatni taki tydzień?', podpis:'Dzięki temu wiem, czy ten tydzień jest u Ciebie utrwalony, czy dopiero się układa.',
+    k:[['m1','W tym miesiącu'],['m3','1-3 miesiące temu'],['m4','Dawniej']], m0:'Ponad rok temu' }
+};
+var KAT = { poczatkujacy:'początkujący', trenujacy:'trenujący' };
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function wynikDla(br, klucz, wariant){
+  return poziom({ trening: br === 'reg' ? 'regular' : 'irregular', razy: 2, odKiedy: klucz }, { m0: wariant === 'B' });
+}
+function row(br, klucz, etykieta, wariant){
+  var z = wynikDla(br, klucz, wariant);
+  return '<tr><td>' + esc(klucz) + '<br><span class="mut">' + esc(etykieta) + '</span></td><td>' + KAT[z.poziom] + '</td><td>' +
+    (z.roboczo ? '<span class="chip prep">ROBOCZO</span>' : '') + (z.flaga ? '<span class="chip prep">' + z.flaga + '</span>' : '') + (!z.roboczo && !z.flaga ? 'wg źródła' : '') + '</td></tr>';
+}
+function render(s){
+  var K = KAFLE[s.br], h = '<div class="banner">MAKIETA: wariant do decyzji, nie zmiana zaakceptowanego ekranu. ROBOCZE. Dane demo są wymyślone.</div>';
+  h += '<h1 tabindex="-1">Pole „od kiedy trenujesz”</h1><p class="mut">Wariant kafla „przerwa &gt; 1 rok” (klucz m0) obok m1, m3, m4 z prototypu.</p>';
+  h += '<h2>Wariant</h2><div class="seg"><button id="w-A" data-w="A" aria-pressed="' + (s.w === 'A') + '">A: jak teraz</button><button id="w-B" data-w="B" aria-pressed="' + (s.w === 'B') + '">B: z kaflem m0</button></div>';
+  h += '<h2>Odpowiedź w „Jak trenujesz teraz?”</h2><div class="seg"><button id="br-reg" data-br="reg" aria-pressed="' + (s.br === 'reg') + '">Regularnie</button><button id="br-nie" data-br="nie" aria-pressed="' + (s.br === 'nie') + '">Nieregularnie</button></div>';
+  h += '<h2>Tak widzi to użytkownik</h2><div class="screen"><h3>' + esc(K.pytanie) + '</h3><p class="mut">' + esc(K.podpis) + '</p><div class="tiles">';
+  K.k.forEach(function(x){ h += '<button id="k-' + x[0] + '" data-k="' + x[0] + '" aria-pressed="' + (s.k === x[0]) + '">' + esc(x[1]) + '</button>'; });
+  if (s.w === 'B') h += '<button id="k-m0" class="nowy" data-k="m0" aria-pressed="' + (s.k === 'm0') + '">' + esc(K.m0) + '</button>';
+  h += '</div><button id="dalej" class="primary" ' + (s.k ? 'data-dalej="1"' : 'aria-disabled="true"') + '>Dalej</button></div>';
+  h += '<div class="tr"><h2 style="margin-top:0">Dla Dawida: co z tego wynika</h2><table><tr><th>Kafel</th><th>Kategoria</th><th>Status</th></tr>';
+  K.k.forEach(function(x){ h += row(s.br, x[0], x[1], s.w); });
+  if (s.w === 'B') h += row(s.br, 'm0', K.m0, 'B');
+  h += '</table>';
+  if (s.br === 'nie') h += '<p class="mut">Przy „nieregularnie” kategoria to zawsze początkujący (strefa-startowa.md). Pole „od kiedy” nie zmienia wyniku; kafel m0 daje tu tylko informację dla trenera.</p>';
+  else h += '<p class="mut">Przy „regularnie” kafel m0 nie mówi, od kiedy trwa powrót. Dlatego wynik to początkujący z flagą „do sprawdzenia”. Rekomendacja: wariant B tylko w gałęzi „nieregularnie”. Do decyzji Dawida.</p>';
+  h += '</div>';
+  return h;
+}
+var state = { w:'B', br:'reg', k:null };
+function onClick(e){
+  var t = e.target.closest('button'); if (!t || t.getAttribute('aria-disabled') === 'true') return;
+  var y = window.scrollY, d = t.dataset;
+  if (d.w){ state.w = d.w; if (state.w === 'A' && state.k === 'm0') state.k = null; }
+  else if (d.br){ state.br = d.br; state.k = null; }
+  else if (d.k) state.k = d.k;
+  document.getElementById('app').innerHTML = render(state); window.scrollTo(0, y);
+}
+if (typeof document !== 'undefined' && document.getElementById('app')){
+  document.getElementById('app').addEventListener('click', onClick);
+  document.getElementById('app').innerHTML = render(state);
+}
+</script>
+</body>
+</html>

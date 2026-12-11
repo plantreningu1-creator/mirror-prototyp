@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:twarz-ze-zdjecia:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Makiety gamer-058: Twoje rysy (koncepcja, bez wdrażania)</title>
+<style>
+/* Czarne płaskie tło, bez gradientów. Kolor tylko w danych: cena/waluta (cyjan), ostrzeżenie o makiecie (bursztyn). */
+:root{--bg:#000;--card:#0d0d0d;--line:#2a2a2a;--ink:#f2f2f2;--muted:#a3a3a3;--cyan:#00e5ff;--warn:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;padding:0 0 24px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wrap{max-width:430px;margin:0 auto;padding:0 14px}
+.tag{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0 4px;font-size:12px;color:var(--warn)}
+.tag b{border:1px solid var(--warn);border-radius:99px;padding:1px 8px;font-weight:600;white-space:nowrap}
+h1{font-size:20px;font-weight:600;margin:6px 0 2px}
+.sub{font-size:13px;color:var(--muted);margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.card p,.note{font-size:13.5px;color:var(--muted)}
+.card strong{font-weight:600}
+.price{color:var(--cyan);font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px;width:100%;background:#fff;color:#000}
+.btn.ghost{background:none;color:var(--ink);border:1px solid #6b6b6b}
+.shelves{display:flex;gap:6px;margin:6px 0}
+.shelves span{flex:1;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--muted)}
+.shelves span.on{border-color:#fff;color:#fff}
+.face{width:88px;height:88px;border-radius:12px;background:#161616;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.face svg{width:76px;height:76px}
+.tile{display:flex;gap:12px;align-items:center}
+.tile .t{flex:1;min-width:0}
+.tile .t b{display:block;font-size:15px;font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:13.5px}
+.box{width:22px;height:22px;border:2px solid #8a8a8a;border-radius:5px;flex:none;margin-top:1px}
+.box.on{background:#fff;border-color:#fff}
+.steps{display:flex;gap:6px;font-size:12px;color:var(--muted)}
+.steps i{flex:1;height:4px;border-radius:2px;background:#2a2a2a}
+.steps i.on{background:#fff}
+.pair{display:flex;gap:10px;align-items:center;justify-content:center}
+.arrow{color:var(--muted);font-size:20px}
+.dev{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}
+.dev summary{min-height:44px;display:flex;align-items:center;font-size:13px;color:var(--muted);cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.seg button{border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;font-size:13px}
+.seg button[aria-pressed=true]{border-color:#fff;color:#fff}
+.scr{display:none}.scr.on{display:block}
+.warn{font-size:13px;color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tag"><span>Makieta koncepcji, nic nie jest kupowane</span><b>gamer-058 · ROBOCZE</b></div>
+  <div id="app"></div>
+
+  <details class="dev" open>
+    <summary>Sterowanie makietą (nie jest częścią produktu)</summary>
+    <div class="seg" role="group" aria-label="Ekran">
+      <button id="go1" aria-pressed="true">1 Sklep</button>
+      <button id="go2" aria-pressed="false">2 Zdjęcie</button>
+      <button id="go3" aria-pressed="false">3 Zgoda</button>
+      <button id="go4" aria-pressed="false">4 Oczekiwanie</button>
+      <button id="go5" aria-pressed="false">5 Efekt</button>
+      <button id="go6" aria-pressed="false">6 Cofnięcie</button>
+    </div>
+    <div class="seg" role="group" aria-label="Cena">
+      <button id="pz" aria-pressed="true">Cena: zł</button>
+      <button id="pw" aria-pressed="false">Cena: ◆</button>
+      <button id="pa" aria-pressed="false">Cena: abonament</button>
+    </div>
+    <div class="seg" role="group" aria-label="Realizacja">
+      <button id="vA" aria-pressed="false">A: od razu</button>
+      <button id="vB" aria-pressed="true">B: do 24 h</button>
+    </div>
+  </details>
+</div>
+<script id="logika">
+'use strict';
+var S={scr:1,price:'z',var_:'B'};
+var HEAD='<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="30" r="17" fill="none" stroke="#bdbdbd" stroke-width="3"/><path d="M12 76c2-18 14-26 28-26s26 8 28 26" fill="none" stroke="#bdbdbd" stroke-width="3"/></svg>';
+var HEAD2='<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="30" r="17" fill="#bdbdbd"/><path d="M12 76c2-18 14-26 28-26s26 8 28 26z" fill="#bdbdbd"/></svg>';
+function priceTxt(){
+  if(S.price==='z')return '<span class="price">29 zł</span> <span class="note">(cena przykładowa, do decyzji)</span>';
+  if(S.price==='w')return '<span class="price">80 ◆</span> <span class="note">ok. 6 tygodni drogi</span>';
+  return '<span class="price">0 zł</span> <span class="note">w Twoim abonamencie: 1 na rok</span>';
+}
+function when(){return S.var_==='A'?'od razu':'najpóźniej w ciągu 24 godzin';}
+function stepsBar(n){var h='<div class="steps" aria-label="Krok '+n+' z 4">';for(var i=1;i<=4;i++)h+='<i class="'+(i<=n?'on':'')+'"></i>';return h+'</div>';}
+var VIEW={
+1:function(){
+  var shelf=S.price==='w'?'Za drogę (◆)':'Za złotówki';
+  return '<h1>Sklep · Wygląd</h1><p class="sub">Twój awatar jest kompletny. Poniżej dodatki, jeśli chcesz.</p>'+
+  '<div class="shelves"><span class="'+(S.price==='w'?'on':'')+'">Za drogę (◆)</span><span class="'+(S.price==='z'||S.price==='a'?'on':'')+'">Za złotówki</span></div>'+
+  '<div class="card"><div class="tile"><div class="face">'+HEAD+'</div><div class="t"><b>Twoje rysy</b><span class="note">Awatar w stylu Mirror z Twoją twarzą. Opcjonalne.</span><div>'+priceTxt()+'</div></div></div>'+
+  '<p>Realizacja: '+when()+'. Bez znaków rangi i bez wpływu na punkty. Zawsze możesz wrócić do standardowej twarzy.</p>'+
+  '<button class="btn" data-go="2">Dodaj zdjęcie</button></div>'+
+  '<p class="note">Półka: '+shelf+'. Rangi i znaki nie są na sprzedaż.</p>';
+},
+2:function(){return stepsBar(1)+'<h1>Dodaj zdjęcie</h1><p class="sub">Krok 1 z 4. Wybierz zdjęcie z galerii.</p>'+
+  '<div class="card"><p><strong>Zdjęcie, które działa najlepiej:</strong> tylko Ty, twarz z przodu, dobre światło, bez okularów przeciwsłonecznych.</p>'+
+  '<p>Nie wysyłaj zdjęć innych osób. Tylko pełnoletnie konto. Sylwetki i ciała nie przetwarzamy: awatar dostaje tylko rysy twarzy.</p>'+
+  '<button class="btn" data-go="3">Wybierz z galerii</button><button class="btn ghost" data-go="1">Nie teraz</button></div>';},
+3:function(){return stepsBar(2)+'<h1>Zanim wyślemy zdjęcie</h1><p class="sub">Krok 2 z 4. Zdjęcie twarzy to dane wrażliwe. Decydujesz Ty.</p>'+
+  '<div class="card"><div class="chk"><span class="box"></span><span>Zgadzam się, żeby Mirror przetworzył moje zdjęcie wyłącznie po to, by nadać awatarowi moje rysy.</span></div>'+
+  '<div class="chk"><span class="box"></span><span>Potwierdzam, że na zdjęciu jestem tylko ja i mam 18 lat lub więcej.</span></div>'+
+  '<p><strong>Co się stanie:</strong> zdjęcie trafia do usługi generującej. Po wyniku usuwamy je w ciągu 24 godzin <span class="warn">(termin do ustalenia z prawnikiem)</span>. Nie służy do uczenia modeli. Nie widzi go nikt z Ekipy.</p>'+
+  '<p>Zgodę wycofasz w Ustawieniach, razem z przyciskiem „Usuń moje dane”.</p>'+
+  '<button class="btn" data-go="4">Wyślij zdjęcie</button><button class="btn ghost" data-go="1">Nie zgadzam się</button></div>'+
+  '<p class="note">Pola zgody są puste (bez zaznaczenia z góry). „Wyślij zdjęcie” zadziała dopiero po zaznaczeniu obu. Odmowa nic nie zabiera.</p>';},
+4:function(){return stepsBar(3)+(S.var_==='A'?
+  '<h1>Tworzymy Twoje rysy</h1><p class="sub">Krok 3 z 4. To potrwa chwilę.</p><div class="card"><div class="pair"><div class="face">'+HEAD+'</div></div><p>Zostań na ekranie. Zdjęcie jest usuwane po zakończeniu.</p><button class="btn ghost" data-go="1">Anuluj</button></div>':
+  '<h1>Zlecenie przyjęte</h1><p class="sub">Krok 3 z 4. Efekt: najpóźniej w ciągu 24 godzin.</p>'+
+  '<div class="card"><div class="pair"><div class="face">'+HEAD+'</div></div><p>Sprawdzamy wynik, zanim go zobaczysz, żeby rysy były wierne. Możesz zamknąć aplikację.</p>'+
+  '<p>Powiadomienie jest opcjonalne i jedyne: „Gotowe”. Bez przypomnień i bez odliczania.</p>'+
+  '<p><strong>Do czasu efektu</strong> do zmiany: anulujesz zlecenie. Płatność ('+(S.price==='z'?'29 zł':S.price==='w'?'80 ◆':'1 z 1 w abonamencie')+') wraca w całości.</p>'+
+  '<button class="btn" data-go="5">Pokaż efekt (symulacja)</button><button class="btn ghost" data-go="1">Anuluj zlecenie</button></div>');},
+5:function(){return stepsBar(4)+'<h1>Twoje rysy są gotowe</h1><p class="sub">Krok 4 z 4. Sprawdź i zdecyduj.</p>'+
+  '<div class="card"><div class="pair"><div class="face">'+HEAD2+'</div></div><p>To styl Mirror, nie fotografia. Nie poprawiamy ani nie zmieniamy rysów.</p>'+
+  '<button class="btn" data-go="1">Użyj tej twarzy</button><button class="btn ghost" data-go="6">Wróć do poprzedniej</button></div>'+
+  '<p class="note">Zdjęcie z galerii zostało usunięte z naszych serwerów. Stan: „usunięte”.</p>';},
+6:function(){return '<h1>Cofnięcie</h1><p class="sub">Zawsze możesz wrócić. Za darmo, bez pytań o powód.</p>'+
+  '<div class="card"><div class="tile"><div class="face">'+HEAD+'</div><div class="t"><b>Twoja poprzednia twarz</b><span class="note">Zostaje w szafie. Nic nie traci wartości.</span></div></div>'+
+  '<button class="btn" data-go="1">Przywróć poprzednią</button>'+
+  '<button class="btn ghost" data-go="1">Usuń moje rysy i dane ze zdjęcia</button></div>'+
+  '<p class="note">Zakupu nie cofamy automatycznie przy zmianie zdania po użyciu (zasady zwrotów do oceny prawnika).</p>';}
+};
+function render(){
+  document.getElementById('app').innerHTML=VIEW[S.scr]();
+  ['go1','go2','go3','go4','go5','go6'].forEach(function(id,i){document.getElementById(id).setAttribute('aria-pressed',String(S.scr===i+1));});
+  [['pz','z'],['pw','w'],['pa','a']].forEach(function(p){document.getElementById(p[0]).setAttribute('aria-pressed',String(S.price===p[1]));});
+  [['vA','A'],['vB','B']].forEach(function(p){document.getElementById(p[0]).setAttribute('aria-pressed',String(S.var_===p[1]));});
+  var bs=document.querySelectorAll('[data-go]');
+  for(var i=0;i<bs.length;i++)bs[i].onclick=function(){S.scr=+this.getAttribute('data-go');render();};
+}
+[1,2,3,4,5,6].forEach(function(n){document.getElementById('go'+n).onclick=function(){S.scr=n;render();};});
+document.getElementById('pz').onclick=function(){S.price='z';render();};
+document.getElementById('pw').onclick=function(){S.price='w';render();};
+document.getElementById('pa').onclick=function(){S.price='a';render();};
+document.getElementById('vA').onclick=function(){S.var_='A';render();};
+document.getElementById('vB').onclick=function(){S.var_='B';render();};
+render();
+</script>
+</body>
+</html>

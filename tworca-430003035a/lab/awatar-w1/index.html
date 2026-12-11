@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:awatar-w1:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demonstrator: Twój wygląd, awatar W1 (gamer-061)</title>
+<style>
+/* Tło czarne i płaskie, bez gradientów. Kolor tylko w danych: próbki kolorów włosów i oprawek z listy, znaczniki warstw w kolorze pozycji. Interfejs: szarości + jeden cyjan (CTA, zaznaczenie). */
+:root{--bg:#0a0a0f;--card:#0f1117;--card2:#161b27;--ink:#f1f5f9;--muted:#a3b0c2;--line:rgba(255,255,255,.14);--cyan:#00e5ff;--warn:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:var(--ink);font:15px/1.4 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:8px 8px 32px;min-height:100vh}
+button,input,label{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible+label{outline:2px solid var(--cyan);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.phone{position:relative;background:var(--bg);border:2px solid #232a3a;border-radius:32px;width:390px;max-width:100%;height:min(780px,calc(100dvh - 16px));min-height:560px;display:flex;flex-direction:column;overflow:hidden}
+.phone.strona{overflow-y:auto;display:block}
+.phone>.w1{flex:1;min-height:0}
+.demo{position:absolute;top:12px;right:14px;z-index:5;font-size:12px;color:var(--warn);border:1px solid var(--warn);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.demoP{width:100%;max-width:420px;margin-top:10px;font-size:13px;color:var(--muted)}
+.demoP summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ink)}
+.demoP .grp{margin:10px 0}
+.demoP .grp>span{display:block;font-size:12px;margin-bottom:4px}
+.demoP ul{margin:4px 0 0 18px;font-size:12.5px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.upl{min-width:44px;justify-content:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;font-size:13px;display:inline-flex;align-items:center}
+.seg button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.msg{font-size:13px;color:var(--warn)}
+#plik{position:absolute;opacity:0;width:1px;height:1px}
+@media (max-width:430px){body{padding:0}.phone{width:100%;border:0;border-radius:0;height:100dvh}.demoP{padding:0 12px 24px}}
+@media (prefers-reduced-motion:no-preference){.w1-sheet{transition:height .2s ease-out}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone"></div>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+<div class="demoP" id="demo"></div>
+<script id="silnik">
+// gamer-047 · Silnik składania awatara z warstw (wariant B, DD-416). Jeden plik, bez zależności:
+// działa w Node (require) i w przeglądarce (window.AwatarSilnik). Nie rysuje NIC: składa tylko pliki PNG
+// z paczki grafik (lista gamer-044, ROBOCZE). Pozycja bez pliku jest UKRYTA, nie zastępowana rysunkiem.
+//
+// Moduły: nazwy i manifest · dostępność i zasady zdobycia · składanie warstw · zapis/odczyt wyboru ·
+//         układ podpisów i HTML warstw (do demonstratora).
+(function (root, fabryka) {
+  if (typeof module === 'object' && module.exports) module.exports = fabryka();
+  else root.AwatarSilnik = fabryka();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var WERSJA_MANIFESTU = 1;
+  var WERSJA_ZAPISU = 1;
+  var KLUCZ_ZAPISU = 'mirror.awatar.v1';
+  var PRIO = { 'MVP': 1, 'Później-1': 2, 'Później-2': 3 };
+  var ZAKRESY = ['pilot', 'mvp-r1', 'mvp', 'mvp+p1', 'wszystko'];
+
+  // Wzorzec nazwy identyczny z walidatorem gamer-044 (test sprawdza zgodność znak w znak).
+  var WZORZEC_NAZWY = /^itm_([a-z0-9]+)_([a-z0-9]+)_([a-z0-9]+)_(r[1-9]|rx)_(p[1-9]|px)_([ks][1-9][0-9]?)_v([1-9][0-9]*)\.png$/;
+
+  // Grupy wyboru gracza: grupa → slot(y) warstw. „fryzura” to para przód (wlosy) + tył (wlosytyl).
+  var GRUPY = [
+    { id: 'twarz', slot: 'twarz', nazwa: 'Twarz', opcjonalna: false, zakladka: 'ja' },
+    { id: 'fryzura', slot: 'wlosy', slotTyl: 'wlosytyl', nazwa: 'Fryzura', opcjonalna: true, bez: 'Bez fryzury', zakladka: 'ja' },
+    { id: 'zarost', slot: 'zarost', nazwa: 'Zarost', opcjonalna: true, bez: 'Bez zarostu', zakladka: 'ja' },
+    { id: 'gora', slot: 'gora', nazwa: 'Góra', opcjonalna: false, zakladka: 'stroj' },
+    { id: 'wierzch', slot: 'wierzch', nazwa: 'Kurtka', opcjonalna: true, bez: 'Bez kurtki', zakladka: 'stroj' },
+    { id: 'dol', slot: 'dol', nazwa: 'Dół', opcjonalna: false, zakladka: 'stroj' },
+    { id: 'buty', slot: 'buty', nazwa: 'Buty', opcjonalna: false, zakladka: 'stroj' },
+    { id: 'okulary', slot: 'okulary', nazwa: 'Okulary', opcjonalna: true, bez: 'Bez okularów', zakladka: 'dodatki' },
+    { id: 'glowa', slot: 'glowa', nazwa: 'Na głowę', opcjonalna: true, bez: 'Bez nakrycia głowy', zakladka: 'dodatki' },
+    { id: 'nadgarstek', slot: 'nadgarstek', nazwa: 'Nadgarstek', opcjonalna: true, bez: 'Bez zegarka', zakladka: 'dodatki' },
+    { id: 'herb', slot: 'herb', nazwa: 'Herb', opcjonalna: true, bez: 'Bez herbu', zakladka: 'znaki' },
+    { id: 'ramka', slot: 'ramka', nazwa: 'Ramka portretu', opcjonalna: true, bez: 'Bez ramki', zakladka: 'znaki' },
+    { id: 'naszywka', slot: 'naszywka', nazwa: 'Naszywka roku', opcjonalna: true, bez: 'Bez naszywki', zakladka: 'znaki' },
+    { id: 'partner', slot: 'partner', nazwa: 'Znak partnera', opcjonalna: true, bez: 'Bez znaku', zakladka: 'znaki' },
+    { id: 'tlo', slot: 'tlo', nazwa: 'Tło', opcjonalna: true, bez: 'Bez tła', zakladka: 'znaki' }
+  ];
+  var ZAKLADKI = [
+    { id: 'ja', nazwa: 'Ja', podpis: ['skora', 'twarz', 'fryzura', 'zarost'] },
+    { id: 'stroj', nazwa: 'Strój', podpis: ['gora', 'wierzch', 'dol', 'buty'] },
+    { id: 'dodatki', nazwa: 'Dodatki', podpis: ['okulary', 'glowa', 'nadgarstek'] },
+    { id: 'znaki', nazwa: 'Znaki', podpis: ['herb', 'ramka', 'naszywka', 'tlo', 'partner'] }
+  ];
+  // Strój podstawowy kompletny (ZAV-2): bez tych warstw awatar nie jest pokazywany graczowi (żaden „manekin”).
+  var WYMAGANE_START = ['cialo', 'twarz', 'dol', 'buty', 'gora'];
+
+  // Reguły kolizji z gamer-044 (01-system-wygladu §2.3). Tylko czapka jest w matrycy; dwa pozostałe to założenie do Pilota 0.
+  var UKRYWAJA_PRZOD_WLOSOW = { czapka: 'matryca gamer-044', czapkazimowa: 'założenie (Pilot 0)', chusta: 'założenie (Pilot 0)' };
+
+  // Warunki zasłużonych (z lista-grafik.json: pole po_co). Silnik nie liczy rangi: dostaje ją z warstwy treningowej
+  // po Checkpoincie (guardian B-08), nigdy z czasu ani z nadprogramu (Zichermann zgodnosc: KOLIDUJE).
+  var WARUNKI_ZASLUZONYCH = {
+    'gora-rangi-bastion': { ranga: 1 }, 'gora-rangi-maverick': { ranga: 1 },
+    'wierzch-kurtka-bastion': { ranga: 2 }, 'wierzch-kurtka-maverick': { ranga: 2 },
+    'glowa-opaska-bastion': { ranga: 3 }, 'glowa-opaska-maverick': { ranga: 3 },
+    'naszywka-roku': { rokDrogi: true }
+  };
+  var DOZWOLONE_ZRODLA_ZASLUZONEGO = { 'ranga-po-checkpoincie': 1, 'rok-drogi': 1 };
+
+  // Położenie znaków 512×512 na kanwie 1024×1536 (% szerokości kanwy). PROWIZORYCZNE: gamer-044 opisuje tylko
+  // słownie (herb-przypinka, slot znaku z datą), współrzędnych nie podaje. Do potwierdzenia w Pilocie 0.
+  var ZACZEP_ZNAKOW = {
+    herb: { x: 56, y: 24, w: 16 },
+    naszywka: { x: 26, y: 33, w: 16 },
+    partner: { x: 58, y: 40, w: 16 }
+  };
+  // Tylko demonstrator znaczników: pas poziomy prostokąta (% kanwy), żeby podpisy dało się czytać.
+  var ZNACZNIK_X = {
+    wlosytyl: [20, 60], cialo: [24, 52], dol: [30, 40], buty: [30, 40], gora: [22, 56], wierzch: [18, 64],
+    twarz: [34, 32], zarost: [38, 24], wlosy: [28, 44], okulary: [36, 28], glowa: [26, 48], nadgarstek: [70, 12]
+  };
+
+  var USTAWIENIA_DOMYSLNE = { maxPrio: 'MVP', szafaAktywna: false, partnerAktywny: false };
+  function profilDomyslny() { return { frakcja: null, ranga: 0, zasluzone: [], posiadane: [] }; }
+  function ust(o) { return Object.assign({}, USTAWIENIA_DOMYSLNE, o || {}); }
+  function prof(p) { return Object.assign(profilDomyslny(), p || {}); }
+
+  // ───────────────────────── nazwy i lista ─────────────────────────
+  function parsujNazwe(nazwa) {
+    var m = WZORZEC_NAZWY.exec(nazwa);
+    if (!m) return null;
+    return { kolekcja: m[1], slot: m[2], poz: m[3], rodzina: m[4], poza: m[5], kolor: m[6], wersja: Number(m[7]) };
+  }
+  function zbudujNazwe(p) {
+    return ['itm', p.kolekcja, p.slot, p.poz, p.rodzina, p.poza, p.kolor, 'v' + (p.wersja || 1)].join('_') + '.png';
+  }
+  function kluczPliku(p) { return [p.kolekcja, p.slot, p.poz, p.rodzina, p.poza, p.kolor].join('|'); }
+  function slotDef(lista, slot) { return lista.slotyWarstwy.find(function (s) { return s.slot === slot; }); }
+  function kolorowanie(lista, poz) {
+    if (poz.kolory === 'odcienie') return lista.odcienieSkory.map(function (o) { return { kod: o.kod, nazwa: o.nazwa, hex: o.hex, prio: o.prio }; });
+    return poz.kolory;
+  }
+  function pozycjaPoId(lista, id) { return lista.pozycje.find(function (p) { return p.id === id; }) || null; }
+  function pozycjaPoNazwie(lista, p) {
+    return lista.pozycje.find(function (x) { return x.slot === p.slot && x.poz === p.poz && (x.kolekcja || 'baza') === p.kolekcja; }) || null;
+  }
+
+  // Kontrola samej nazwy: te same reguły i te same komunikaty co sprawdzPlik() w walidatorze gamer-044.
+  function sprawdzNazwe(nazwa, lista) {
+    var bledy = [];
+    var p = parsujNazwe(nazwa);
+    if (!p) {
+      var podp = 'nazwa nie pasuje do wzorca itm_<kolekcja>_<slot>_<pozycja>_<rodzina>_<poza>_<kolor>_v<n>.png';
+      if (/[A-Z]/.test(nazwa)) podp += ' (wielkie litery)'; else if (/[ąćęłńóśźż]/i.test(nazwa)) podp += ' (polskie znaki)'; else if (/\s/.test(nazwa)) podp += ' (spacje)'; else if (!/\.png$/.test(nazwa)) podp += ' (rozszerzenie musi być .png małymi literami)';
+      return { ok: false, bledy: [podp], p: null };
+    }
+    var poz = pozycjaPoNazwie(lista, p);
+    var sd = slotDef(lista, p.slot);
+    if (!sd || !poz) return { ok: false, bledy: ['nie ma takiej pozycji na liście (slot/pozycja/kolekcja): ' + p.kolekcja + '/' + p.slot + '/' + p.poz], p: p };
+    var kody = kolorowanie(lista, poz).map(function (k) { return k.kod; });
+    if (kody.indexOf(p.kolor) < 0) bledy.push('kolor ' + p.kolor + ' nie występuje przy tej pozycji (jest: ' + kody.join(', ') + ')');
+    if (sd.rodzina) {
+      if (lista.rodziny.docelowo.indexOf(p.rodzina) < 0) bledy.push('rodzina ' + p.rodzina + ' nie istnieje (jest: ' + lista.rodziny.docelowo.join(', ') + ')');
+      if (p.poza !== lista.pozy.zalezne) bledy.push('poza ' + p.poza + ': w tej wersji jest tylko ' + lista.pozy.zalezne);
+    } else {
+      if (p.rodzina !== 'rx') bledy.push('ta pozycja nie zależy od sylwetki: rodzina ma być rx, jest ' + p.rodzina);
+      if (p.poza !== lista.pozy.niezalezne) bledy.push('ta pozycja nie zależy od sylwetki: poza ma być ' + lista.pozy.niezalezne + ', jest ' + p.poza);
+    }
+    return { ok: bledy.length === 0, bledy: bledy, p: p };
+  }
+
+  // Lista oczekiwanych plików dla zakresu (ten sam algorytm co rozwinPliki() w walidatorze; test porównuje wyniki).
+  function oczekiwanePliki(lista, zakres) {
+    if (ZAKRESY.indexOf(zakres) < 0) throw new Error('nieznany zakres: ' + zakres);
+    var wynik = [];
+    lista.pozycje.forEach(function (poz) {
+      var sd = slotDef(lista, poz.slot);
+      var rodziny = sd.rodzina
+        ? (zakres === 'pilot' ? lista.rodziny.pilot : zakres === 'mvp-r1' ? ['r1'] : zakres === 'wszystko' ? lista.rodziny.docelowo : lista.rodziny.mvp)
+        : ['rx'];
+      var kol = kolorowanie(lista, poz);
+      var pilotKody = poz.pilotKolory || [kol[0].kod];
+      kol.forEach(function (k) {
+        var prio = k.prio || poz.prio;
+        var rank = PRIO[prio];
+        var wchodzi = zakres === 'pilot' ? (poz.pilot && pilotKody.indexOf(k.kod) >= 0)
+          : (zakres === 'mvp-r1' || zakres === 'mvp') ? rank <= 1
+            : zakres === 'mvp+p1' ? rank <= 2 : true;
+        if (!wchodzi) return;
+        rodziny.forEach(function (r) {
+          var p = { kolekcja: poz.kolekcja || 'baza', slot: poz.slot, poz: poz.poz, rodzina: r, poza: sd.rodzina ? lista.pozy.zalezne : lista.pozy.niezalezne, kolor: k.kod, wersja: 1 };
+          wynik.push(Object.assign({ nazwa: zbudujNazwe(p), id: poz.id }, p));
+        });
+      });
+    });
+    return wynik;
+  }
+
+  // ───────────────────────── manifest grafik ─────────────────────────
+  // Manifest = lista nazw plików, które PRZESZŁY walidator (buduj-manifest.js) albo które gracz/twórca wgrał do demonstratora.
+  // { wersja:1, paczka:'nazwa', status:'ROBOCZE|ZATWIERDZONE', tryb:'pliki|znaczniki', pliki:['itm_….png', …] }
+  // Silnik jest odporny: błędna nazwa trafia do `odrzucone`, nigdy nie przerywa składania.
+  function czytajManifest(dane, lista) {
+    var m = dane;
+    if (typeof dane === 'string') {
+      try { m = JSON.parse(dane); } catch (e) { return { ok: false, blad: 'manifest nie jest poprawnym JSON', idx: {}, pliki: [], odrzucone: [], ostrzezenia: [] }; }
+    }
+    if (!m || typeof m !== 'object' || !Array.isArray(m.pliki)) return { ok: false, blad: 'manifest bez listy "pliki"', idx: {}, pliki: [], odrzucone: [], ostrzezenia: [] };
+    if (m.wersja !== WERSJA_MANIFESTU) return { ok: false, blad: 'nieznana wersja manifestu: ' + m.wersja, idx: {}, pliki: [], odrzucone: [], ostrzezenia: [] };
+    var idx = {}, odrzucone = [], ostrzezenia = [], przyjete = [];
+    m.pliki.forEach(function (nazwa) {
+      var s = sprawdzNazwe(String(nazwa), lista);
+      if (!s.ok) { odrzucone.push({ nazwa: String(nazwa), bledy: s.bledy }); return; }
+      var k = kluczPliku(s.p);
+      var jest = idx[k];
+      if (!jest || s.p.wersja > jest.wersja) idx[k] = { nazwa: String(nazwa), wersja: s.p.wersja };
+      przyjete.push(String(nazwa));
+    });
+    if (m.status !== 'ZATWIERDZONE') ostrzezenia.push('paczka ma status ' + (m.status || 'brak') + ': nie jest decyzją Dawida');
+    return { ok: true, paczka: m.paczka || '', status: m.status || '', tryb: m.tryb || 'pliki', idx: idx, pliki: przyjete, odrzucone: odrzucone, ostrzezenia: ostrzezenia };
+  }
+  function znajdzPlik(man, lista, poz, rodzina, kolor) {
+    var sd = slotDef(lista, poz.slot);
+    var p = { kolekcja: poz.kolekcja || 'baza', slot: poz.slot, poz: poz.poz, rodzina: sd.rodzina ? rodzina : 'rx', poza: sd.rodzina ? lista.pozy.zalezne : lista.pozy.niezalezne, kolor: kolor };
+    var w = man.idx[kluczPliku(p)];
+    return w ? w.nazwa : null;
+  }
+  function raportBrakow(man, lista, zakres) {
+    var oczek = oczekiwanePliki(lista, zakres);
+    var braki = oczek.filter(function (e) { return !man.idx[kluczPliku(e)]; }).map(function (e) { return e.nazwa; });
+    var klucze = {}; oczek.forEach(function (e) { klucze[kluczPliku(e)] = 1; });
+    var nadmiar = Object.keys(man.idx).filter(function (k) { return !klucze[k]; }).map(function (k) { return man.idx[k].nazwa; });
+    return { zakres: zakres, oczekiwane: oczek.length, jest: oczek.length - braki.length, braki: braki, nadmiarowe: nadmiar };
+  }
+
+  // ───────────────────────── dostępność i zasady zdobycia ─────────────────────────
+  function frakcjaPozycji(poz) {
+    if (/bastion/.test(poz.poz)) return 'bastion';
+    if (/maverick/.test(poz.poz)) return 'maverick';
+    return null;
+  }
+  function widocznaPozycja(poz, profil, ustawienia) {
+    var p = prof(profil), u = ust(ustawienia);
+    if ((PRIO[poz.prio] || 9) > PRIO[u.maxPrio]) return false;            // MVP vs później
+    if (poz.pozyskanie === 'partner' && !u.partnerAktywny) return false;   // WSTRZYMANE (DD-246/422/255)
+    var fr = frakcjaPozycji(poz);
+    if (fr && p.frakcja !== fr) return false;                               // cudzej frakcji nie pokazujemy
+    return true;
+  }
+  // Status dla gracza. Etykiety: Masz / Znak frakcji / Zasłużona / Wkrótce / Do kupienia / Od partnera (audyt B A3).
+  // Zasłużone nigdy nie są „do kupienia”; kupowane nigdy nie wyglądają na zasłużone (ZAV-4, Z-02, Z-03).
+  function statusPozycji(poz, profil, ustawienia) {
+    var p = prof(profil), u = ust(ustawienia);
+    if (poz.pozyskanie === 'podstawa') return { kod: 'masz', etykieta: 'Masz', opis: '', mozeZapisac: true };
+    if (poz.pozyskanie === 'frakcja') return { kod: 'frakcja', etykieta: 'Znak frakcji', opis: 'Za przynależność, bez ceny.', mozeZapisac: p.frakcja === frakcjaPozycji(poz) };
+    if (poz.pozyskanie === 'zasluzone') {
+      var ma = p.zasluzone.indexOf(poz.id) >= 0;
+      var w = WARUNKI_ZASLUZONYCH[poz.id];
+      var opis = ma ? 'Zdobyta drogą.' : (w && w.ranga ? 'Zdobywasz ją drogą: ranga R' + w.ranga + '. Nie da się jej kupić.' : 'Zdobywasz ją drogą: rok drogi. Nie da się jej kupić.');
+      return { kod: ma ? 'zasluzona' : 'zasluzona-droga', etykieta: 'Zasłużona', opis: opis, mozeZapisac: ma };
+    }
+    if (poz.pozyskanie === 'waluta') {
+      if (p.posiadane.indexOf(poz.id) >= 0) return { kod: 'masz', etykieta: 'Masz', opis: '', mozeZapisac: true };
+      if (!u.szafaAktywna) return { kod: 'wkrotce', etykieta: 'Wkrótce', opis: 'Cena wkrótce.', mozeZapisac: false };
+      return { kod: 'do-kupienia', etykieta: 'Do kupienia', opis: 'Przymierzysz bez zobowiązań.', mozeZapisac: false };
+    }
+    if (poz.pozyskanie === 'partner') return { kod: 'partner', etykieta: 'Od partnera', opis: 'Znak widoczny dla innych tylko za Twoją zgodą.', mozeZapisac: false };
+    return { kod: 'nieznane', etykieta: '', opis: '', mozeZapisac: false };
+  }
+  // Nadanie zasłużonego: tylko z drogi (ranga po Checkpoincie, rok drogi). Zakup, czas i nadprogram są odrzucane.
+  function przyznajZasluzone(profil, id, zrodlo, lista) {
+    var p = prof(profil), poz = pozycjaPoId(lista, id);
+    if (!poz || poz.pozyskanie !== 'zasluzone') return { ok: false, powod: 'to nie jest pozycja zasłużona' };
+    if (!zrodlo || !DOZWOLONE_ZRODLA_ZASLUZONEGO[zrodlo.typ]) return { ok: false, powod: 'zasłużone tylko z drogi (ranga po Checkpoincie, rok drogi); źródło "' + (zrodlo && zrodlo.typ) + '" odrzucone' };
+    var w = WARUNKI_ZASLUZONYCH[id];
+    if (!w) return { ok: false, powod: 'brak warunku dla pozycji' };
+    if (frakcjaPozycji(poz) && p.frakcja !== frakcjaPozycji(poz)) return { ok: false, powod: 'inna frakcja' };
+    if (w.ranga && !(zrodlo.typ === 'ranga-po-checkpoincie' && p.ranga >= w.ranga)) return { ok: false, powod: 'wymaga rangi R' + w.ranga + ' po Checkpoincie' };
+    if (w.rokDrogi && zrodlo.typ !== 'rok-drogi') return { ok: false, powod: 'wymaga roku drogi' };
+    if (p.zasluzone.indexOf(id) >= 0) return { ok: true, profil: p, bezZmiany: true };
+    return { ok: true, profil: Object.assign({}, p, { zasluzone: p.zasluzone.concat([id]) }) };
+  }
+  // Zakup (zapis posiadania przez szafę): tylko pozycje „waluta”, tylko gdy szafa aktywna (MG-D-11). Zasłużone: nigdy.
+  function dodajZakup(profil, id, ustawienia, lista) {
+    var p = prof(profil), u = ust(ustawienia), poz = pozycjaPoId(lista, id);
+    if (!poz) return { ok: false, powod: 'nie ma takiej pozycji' };
+    if (poz.pozyskanie !== 'waluta') return { ok: false, powod: poz.pozyskanie === 'zasluzone' ? 'zasłużone nie do kupienia (ZAV-4)' : 'ta pozycja nie jest w szafie' };
+    if (!u.szafaAktywna) return { ok: false, powod: 'szafa nieaktywna (czeka na MG-D-11)' };
+    if (p.posiadane.indexOf(id) >= 0) return { ok: true, profil: p, bezZmiany: true };
+    return { ok: true, profil: Object.assign({}, p, { posiadane: p.posiadane.concat([id]) }) };
+  }
+  // Kontrola reguł z gamer-044 na samej liście (Z-02, Z-03, Z-01): zwraca listę naruszeń.
+  function sprawdzZasady(lista) {
+    var n = [];
+    lista.pozycje.forEach(function (p) {
+      if (p.pozyskanie === 'zasluzone') {
+        if (p.tier) n.push(p.id + ': zasłużone ma tier/cenę (Z-02)');
+        if (!WARUNKI_ZASLUZONYCH[p.id]) n.push(p.id + ': zasłużone bez warunku w silniku');
+      }
+      if (p.znakStatusu && p.pozyskanie === 'waluta') n.push(p.id + ': znak statusu do kupienia (Z-03)');
+      if (p.pozyskanie === 'waluta' && !p.tier) n.push(p.id + ': waluta bez tieru');
+      if (p.pozyskanie === 'waluta' && (p.krojFrakcji)) n.push(p.id + ': kupowane z krojem frakcji (Z-03)');
+      if (WARUNKI_ZASLUZONYCH[p.id] && p.pozyskanie !== 'zasluzone') n.push(p.id + ': warunek zasłużonego przy pozycji niezasłużonej');
+      if (['twarz', 'cialo'].indexOf(p.slot) >= 0 && p.pozyskanie !== 'podstawa') n.push(p.id + ': reprezentacja nie jest „podstawa” (Z-01)');
+    });
+    return n;
+  }
+  // Tabela „jak zdobyć” per pozycja, do dokumentu zasad (generowana, nie pisana ręcznie).
+  function tabelaZasad(lista) {
+    return lista.pozycje.map(function (p) {
+      var w = WARUNKI_ZASLUZONYCH[p.id];
+      var jak = p.pozyskanie === 'podstawa' ? 'od startu, dla każdego'
+        : p.pozyskanie === 'frakcja' ? 'za przynależność do frakcji (bez ceny)'
+          : p.pozyskanie === 'zasluzone' ? (w && w.ranga ? 'ranga R' + w.ranga + ' po Checkpoincie, nigdy do kupienia' : 'rok drogi, nigdy do kupienia')
+            : p.pozyskanie === 'waluta' ? 'szafa (tier ' + p.tier + '), po decyzji MG-D-11'
+              : 'kod partnera, wstrzymane (DD-246/422/255)';
+      return { id: p.id, nazwa: p.nazwa, slot: p.slot, etap: p.prio, pozyskanie: p.pozyskanie, jak: jak, wymaga: (p.wymaga || []).join(', ') };
+    });
+  }
+
+  // ───────────────────────── opcje wyboru (UI) ─────────────────────────
+  function grupaPoId(id) { return GRUPY.find(function (g) { return g.id === id; }) || null; }
+  function kolorySPlikiem(man, lista, poz, rodzina, skora) {
+    var wyn = [];
+    kolorowanie(lista, poz).forEach(function (k) {
+      var kod = poz.kolory === 'odcienie' ? skora : k.kod;
+      if (poz.kolory === 'odcienie' && k.kod !== skora) return;
+      var plik = znajdzPlik(man, lista, poz, rodzina, kod);
+      if (plik) wyn.push({ kod: kod, nazwa: k.nazwa, hex: k.hex || null, plik: plik });
+    });
+    return wyn;
+  }
+  // Odcienie skóry, dla których jest plik ciała w rodzinie (bez pliku = brak opcji).
+  function opcjeSkory(man, lista, rodzina) {
+    var cialo = lista.pozycje.find(function (p) { return p.slot === 'cialo'; });
+    return lista.odcienieSkory.filter(function (o) { return znajdzPlik(man, lista, cialo, rodzina, o.kod); })
+      .map(function (o) { return { kod: o.kod, nazwa: o.nazwa, hex: o.hex }; });
+  }
+  function opcjeGrupy(man, lista, grupaId, stan, profil, ustawienia) {
+    var g = grupaPoId(grupaId), p = prof(profil), u = ust(ustawienia);
+    var opcje = [], ukryteBrak = 0;
+    lista.pozycje.filter(function (x) { return x.slot === g.slot; }).forEach(function (poz) {
+      if (!widocznaPozycja(poz, p, u)) return;
+      var kol = kolorySPlikiem(man, lista, poz, stan.rodzina, stan.skora);
+      if (!kol.length) { ukryteBrak++; return; }     // pozycja bez grafiki = ukryta, bez zastępczego rysunku
+      opcje.push({ id: poz.id, nazwa: poz.nazwa, slot: poz.slot, status: statusPozycji(poz, p, u), kolory: kol, ma: poz.kolory === 'odcienie' ? 'skora' : 'kolor' });
+    });
+    return { grupa: g.id, nazwa: g.nazwa, opcjonalna: g.opcjonalna, bez: g.bez || null, opcje: opcje, ukryteBrakPliku: ukryteBrak };
+  }
+
+  // ───────────────────────── stan gracza ─────────────────────────
+  function wybierzDomyslnie(man, lista, grupaId, stan, p, u) {
+    var o = opcjeGrupy(man, lista, grupaId, stan, p, u);
+    var m = o.opcje.find(function (x) { return x.status.mozeZapisac; });
+    if (!m) return null;
+    return grupaId === 'twarz' ? { id: m.id } : { id: m.id, kolor: m.kolory[0].kod };
+  }
+  function stanStartowy(man, lista, profil, ustawienia) {
+    var p = prof(profil), u = ust(ustawienia);
+    var cialo = lista.pozycje.find(function (x) { return x.slot === 'cialo'; });
+    var rodzina = lista.rodziny.docelowo.find(function (r) { return opcjeSkory(man, lista, r).length > 0; }) || lista.rodziny.docelowo[0];
+    var skory = opcjeSkory(man, lista, rodzina);
+    var stan = { v: WERSJA_ZAPISU, rodzina: rodzina, skora: skory.length ? skory[0].kod : lista.odcienieSkory[0].kod, wybor: {}, znakiWidoczne: false };
+    // Kolejność ustalona (nie zależy od kolejności plików): twarz, fryzura, strój podstawowy; reszta pusta.
+    ['twarz', 'fryzura', 'gora', 'dol', 'buty'].forEach(function (id) { var w = wybierzDomyslnie(man, lista, id, stan, p, u); if (w) stan.wybor[id] = w; });
+    void cialo;
+    return stan;
+  }
+  // Doprowadza stan do poprawnego: usuwa to, czego gracz nie ma albo co nie istnieje. Nic poza tym nie znika (Z-04).
+  function naprawStan(stan, man, lista, profil, ustawienia) {
+    var p = prof(profil), u = ust(ustawienia), zdjete = [];
+    var s = { v: WERSJA_ZAPISU, rodzina: stan && stan.rodzina, skora: stan && stan.skora, wybor: {}, znakiWidoczne: !!(stan && stan.znakiWidoczne === true) };
+    if (lista.rodziny.docelowo.indexOf(s.rodzina) < 0) { s.rodzina = stanStartowy(man, lista, p, u).rodzina; zdjete.push({ grupa: 'rodzina', powod: 'nieznana rodzina' }); }
+    var skory = opcjeSkory(man, lista, s.rodzina);
+    if (!skory.some(function (o) { return o.kod === s.skora; })) {
+      var nowa = skory.length ? skory[0].kod : lista.odcienieSkory[0].kod;
+      if (lista.odcienieSkory.some(function (o) { return o.kod === s.skora; })) zdjete.push({ grupa: 'skora', id: s.skora, powod: 'brak grafiki ciała' });
+      s.skora = nowa;
+    }
+    var wej = (stan && stan.wybor) || {};
+    GRUPY.forEach(function (g) {
+      var w = wej[g.id];
+      if (!w || typeof w !== 'object') return;
+      var poz = pozycjaPoId(lista, w.id);
+      if (!poz || poz.slot !== g.slot) { zdjete.push({ grupa: g.id, id: w.id, powod: 'nieznana pozycja' }); return; }
+      if (!widocznaPozycja(poz, p, u)) { zdjete.push({ grupa: g.id, id: w.id, powod: 'niedostępna teraz' }); return; }
+      if (!statusPozycji(poz, p, u).mozeZapisac) { zdjete.push({ grupa: g.id, id: w.id, powod: 'nie masz tej pozycji' }); return; }
+      var kody = kolorowanie(lista, poz).map(function (k) { return k.kod; });
+      var wynik = { id: poz.id };
+      if (g.id !== 'twarz') wynik.kolor = kody.indexOf(w.kolor) >= 0 ? w.kolor : kody[0];
+      s.wybor[g.id] = wynik;
+    });
+    GRUPY.forEach(function (g) {      // pola wymagane nie mogą zostać puste, jeśli jest z czego wybrać
+      if (!g.opcjonalna && !s.wybor[g.id]) { var d = wybierzDomyslnie(man, lista, g.id, s, p, u); if (d) s.wybor[g.id] = d; }
+    });
+    return { stan: s, zdjete: zdjete };
+  }
+  function kopia(o) { return JSON.parse(JSON.stringify(o)); }
+  // Zmiana wyboru bez mutacji. id=null → „bez” (tylko pola opcjonalne). Przymiarka rzeczy, których gracz nie ma, jest dozwolona;
+  // do zapisu dopuszcza ją dopiero ocenWybor().
+  function wybierz(stan, grupaId, id, kolor, man, lista, profil, ustawienia) {
+    var g = grupaPoId(grupaId);
+    if (!g) return { stan: stan, ok: false, powod: 'nieznana grupa' };
+    var s = kopia(stan);
+    if (id == null) {
+      if (!g.opcjonalna) return { stan: stan, ok: false, powod: 'pole wymagane' };
+      delete s.wybor[g.id];
+      return { stan: s, ok: true };
+    }
+    var o = opcjeGrupy(man, lista, grupaId, stan, profil, ustawienia).opcje.find(function (x) { return x.id === id; });
+    if (!o) return { stan: stan, ok: false, powod: 'pozycja ukryta (brak grafiki albo niedostępna)' };
+    if (g.id === 'twarz') s.wybor.twarz = { id: id };
+    else s.wybor[g.id] = { id: id, kolor: (kolor && o.kolory.some(function (k) { return k.kod === kolor; })) ? kolor : o.kolory[0].kod };
+    return { stan: s, ok: true };
+  }
+  // Zmiana odcienia skóry; twarz dopasowuje się do odcienia, jeśli dla starej nie ma pliku (bez pliku = ukryta, nie zamieniana na rysunek).
+  function ustawSkore(stan, kod, man, lista, profil, ustawienia) {
+    if (!opcjeSkory(man, lista, stan.rodzina).some(function (o) { return o.kod === kod; })) return { stan: stan, ok: false, powod: 'brak grafiki ciała w tym odcieniu' };
+    var s = kopia(stan); s.skora = kod;
+    var op = opcjeGrupy(man, lista, 'twarz', s, profil, ustawienia).opcje;
+    var w = s.wybor.twarz;
+    if (!w || !op.some(function (x) { return x.id === w.id; })) { if (op.length) s.wybor.twarz = { id: op[0].id }; else delete s.wybor.twarz; }
+    return { stan: s, ok: true };
+  }
+  function ocenWybor(stan, lista, profil, ustawienia) {
+    var p = prof(profil), u = ust(ustawienia), niedostepne = [];
+    GRUPY.forEach(function (g) {
+      var w = stan.wybor[g.id]; if (!w) return;
+      var poz = pozycjaPoId(lista, w.id); if (!poz) return;
+      var st = statusPozycji(poz, p, u);
+      if (!st.mozeZapisac) niedostepne.push({ grupa: g.id, id: poz.id, nazwa: poz.nazwa, status: st.kod });
+    });
+    return { mozeZapisac: niedostepne.length === 0, niedostepne: niedostepne };
+  }
+
+  // ───────────────────────── składanie warstw ─────────────────────────
+  // Zwraca warstwy od spodu do góry. Ta sama wejściowa trójka (stan, manifest, lista) daje ten sam wynik (podpis).
+  function zloz(stan, man, lista, opcje) {
+    var o = opcje || {};
+    var warstwy = [], ukryte = [], ostrzezenia = [];
+    var sloty = lista.slotyWarstwy.slice().sort(function (a, b) { return a.z - b.z || (a.slot < b.slot ? -1 : 1); });
+    var wyb = stan.wybor || {};
+    var cz = wyb.glowa ? pozycjaPoId(lista, wyb.glowa.id) : null;
+    var czapkaUkrywa = !!(cz && UKRYWAJA_PRZOD_WLOSOW[cz.poz]);
+    function dodaj(sd, poz, kolor) {
+      var plik = znajdzPlik(man, lista, poz, stan.rodzina, kolor);
+      if (!plik) { ukryte.push({ slot: sd.slot, id: poz.id, kolor: kolor, powod: 'brak-pliku' }); return; }
+      warstwy.push({ slot: sd.slot, warstwa: sd.warstwa, z: sd.z, format: sd.format, pelnaKanwa: !!sd.pelnaKanwa, id: poz.id, kolor: kolor, plik: plik, strefa: sd.strefa, zaczep: sd.zaczep });
+    }
+    sloty.forEach(function (sd) {
+      var poz = null, kolor = null;
+      if (sd.slot === 'cialo') { poz = lista.pozycje.find(function (x) { return x.slot === 'cialo'; }); kolor = stan.skora; }
+      else {
+        var g = GRUPY.find(function (x) { return x.slot === sd.slot || x.slotTyl === sd.slot; });
+        var w = g && wyb[g.id];
+        if (!w) return;
+        var front = pozycjaPoId(lista, w.id);
+        if (!front) return;
+        if (sd.slot === 'twarz') { poz = front; kolor = stan.skora; }
+        else if (g.slotTyl === sd.slot) {          // tył fryzury: ta sama „poz”, slot wlosytyl; brak pozycji tyłu to nie błąd
+          poz = lista.pozycje.find(function (x) { return x.slot === sd.slot && x.poz === front.poz; });
+          kolor = w.kolor;
+          if (!poz) return;
+        } else { poz = front; kolor = w.kolor; }
+      }
+      if (sd.slot === 'wlosy' && czapkaUkrywa) { ukryte.push({ slot: 'wlosy', id: poz.id, kolor: kolor, powod: 'pod-nakryciem-glowy' }); return; }
+      if (o.dlaInnych && !stan.znakiWidoczne && ['herb', 'ramka', 'naszywka', 'partner'].indexOf(sd.slot) >= 0) { ukryte.push({ slot: sd.slot, id: poz.id, kolor: kolor, powod: 'prywatne' }); return; }
+      dodaj(sd, poz, kolor);
+    });
+    var jest = {}; warstwy.forEach(function (w) { jest[w.slot] = 1; });
+    var brakujace = WYMAGANE_START.filter(function (s) { return !jest[s]; });
+    if (brakujace.length) ostrzezenia.push('brak wymaganych warstw: ' + brakujace.join(', '));
+    ukryte.filter(function (u) { return u.powod === 'brak-pliku'; }).forEach(function (u) { ostrzezenia.push('ukryte (brak pliku): ' + u.slot + '/' + u.id + '/' + u.kolor); });
+    return {
+      rodzina: stan.rodzina, warstwy: warstwy, ukryte: ukryte, ostrzezenia: ostrzezenia,
+      gotowy: brakujace.length === 0, brakujaceWymagane: brakujace,
+      podpis: warstwy.map(function (w) { return w.plik; }).join('|')
+    };
+  }
+
+  // ───────────────────────── zapis i odczyt wyboru ─────────────────────────
+  // Zapis lokalny (przeglądarka/aplikacja), bez znaczników czasu: ten sam stan = ten sam tekst.
+  function serializuj(stan) {
+    var wybor = {};
+    GRUPY.forEach(function (g) { if (stan.wybor && stan.wybor[g.id]) wybor[g.id] = stan.wybor[g.id].kolor ? { id: stan.wybor[g.id].id, kolor: stan.wybor[g.id].kolor } : { id: stan.wybor[g.id].id }; });
+    return JSON.stringify({ v: WERSJA_ZAPISU, rodzina: stan.rodzina, skora: stan.skora, wybor: wybor, znakiWidoczne: stan.znakiWidoczne === true });
+  }
+  // Wczytanie nigdy nie rzuca wyjątku: uszkodzony zapis daje stan startowy i zdjęcie z informacją.
+  function wczytaj(tekst, man, lista, profil, ustawienia) {
+    var surowy = null, zdj = [];
+    try { surowy = JSON.parse(tekst); } catch (e) { surowy = null; }
+    if (!surowy || typeof surowy !== 'object' || surowy.v !== WERSJA_ZAPISU) {
+      var s0 = stanStartowy(man, lista, profil, ustawienia);
+      return { stan: s0, zdjete: [{ grupa: 'zapis', powod: tekst == null ? 'brak zapisu' : 'zapis uszkodzony albo z innej wersji' }], zZapisu: false };
+    }
+    var n = naprawStan(surowy, man, lista, profil, ustawienia);
+    zdj = n.zdjete;
+    return { stan: n.stan, zdjete: zdj, zZapisu: true };
+  }
+  function zapiszDoStorage(storage, stan, klucz) {
+    try { storage.setItem(klucz || KLUCZ_ZAPISU, serializuj(stan)); return { ok: true }; }
+    catch (e) { return { ok: false, blad: 'zapis niedostępny w tym środowisku' }; }
+  }
+  function odczytajZeStorage(storage, man, lista, profil, ustawienia, klucz) {
+    var t = null;
+    try { t = storage.getItem(klucz || KLUCZ_ZAPISU); } catch (e) { t = null; }
+    return wczytaj(t, man, lista, profil, ustawienia);
+  }
+
+  // ───────────────────────── układ i HTML (demonstrator) ─────────────────────────
+  // Układ podpisów w kolumnie: każdy podpis jedna linia, bez nakładania, najbliżej strefy swojej warstwy.
+  function ukladPodpisow(y0Px, wysokoscPx, liniaPx) {
+    var n = y0Px.length, ord = y0Px.map(function (y, i) { return i; }).sort(function (a, b) { return y0Px[a] - y0Px[b] || a - b; });
+    var top = new Array(n), prev = -Infinity;
+    ord.forEach(function (i) { top[i] = Math.max(y0Px[i], prev + liniaPx); prev = top[i]; });
+    var limit = wysokoscPx - liniaPx;
+    for (var k = ord.length - 1, maks = limit; k >= 0; k--) { var i2 = ord[k]; if (top[i2] > maks) top[i2] = maks; maks = top[i2] - liniaPx; }
+    return top.map(function (t) { return Math.max(0, Math.round(t)); });
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Prostokąt warstwy (% kanwy). Znaki 512×512 stoją w ZACZEP_ZNAKOW; reszta w pasie strefy.
+  function geometria(w) {
+    if (w.pelnaKanwa || w.format === 'kanwa' && !ZNACZNIK_X[w.slot]) return { l: 0, t: 0, w: 100, h: 100 };
+    if (w.format === 'znak') { var z = ZACZEP_ZNAKOW[w.slot] || { x: 40, y: 40, w: 16 }; return { l: z.x, t: z.y, w: z.w, h: z.w * 2 / 3 }; }
+    var x = ZNACZNIK_X[w.slot] || [25, 50];
+    return { l: x[0], t: w.strefa[0], w: x[1], h: w.strefa[1] - w.strefa[0] };
+  }
+  // tryb 'znaczniki': neutralne prostokąty (TYLKO test układu). tryb 'pliki': <img> z prawdziwego PNG na pełnej kanwie.
+  function warstwyHTML(zl, opcje) {
+    var o = opcje || {}, tryb = o.tryb || 'znaczniki';
+    return zl.warstwy.map(function (w, i) {
+      var z = i + 1;
+      if (tryb === 'pliki') {
+        var src = o.url ? o.url(w.plik) : w.plik;
+        var g = w.format === 'znak' ? geometria(w) : { l: 0, t: 0, w: 100, h: 100 };
+        var st = w.format === 'znak' ? 'left:' + g.l + '%;top:' + g.t + '%;width:' + g.w + '%;height:auto;aspect-ratio:1' : 'left:0;top:0;width:100%;height:100%';
+        return '<img class="wr" data-slot="' + esc(w.slot) + '" data-plik="' + esc(w.plik) + '" alt="" src="' + esc(src) + '" style="z-index:' + z + ';' + st + '">';
+      }
+      var m = geometria(w);
+      return '<div class="wr zn" data-slot="' + esc(w.slot) + '" data-warstwa="' + esc(w.warstwa) + '" data-plik="' + esc(w.plik) + '" style="z-index:' + z + ';left:' + m.l + '%;top:' + m.t + '%;width:' + m.w + '%;height:' + m.h + '%"></div>';
+    }).join('');
+  }
+
+  return {
+    WERSJA_MANIFESTU: WERSJA_MANIFESTU, WERSJA_ZAPISU: WERSJA_ZAPISU, KLUCZ_ZAPISU: KLUCZ_ZAPISU, PRIO: PRIO, ZAKRESY: ZAKRESY,
+    WZORZEC_NAZWY: WZORZEC_NAZWY, GRUPY: GRUPY, ZAKLADKI: ZAKLADKI, WYMAGANE_START: WYMAGANE_START,
+    UKRYWAJA_PRZOD_WLOSOW: UKRYWAJA_PRZOD_WLOSOW, WARUNKI_ZASLUZONYCH: WARUNKI_ZASLUZONYCH, ZACZEP_ZNAKOW: ZACZEP_ZNAKOW, ZNACZNIK_X: ZNACZNIK_X,
+    profilDomyslny: profilDomyslny, parsujNazwe: parsujNazwe, zbudujNazwe: zbudujNazwe, kluczPliku: kluczPliku,
+    sprawdzNazwe: sprawdzNazwe, oczekiwanePliki: oczekiwanePliki, czytajManifest: czytajManifest, znajdzPlik: znajdzPlik, raportBrakow: raportBrakow,
+    pozycjaPoId: pozycjaPoId, statusPozycji: statusPozycji, widocznaPozycja: widocznaPozycja, przyznajZasluzone: przyznajZasluzone, dodajZakup: dodajZakup,
+    sprawdzZasady: sprawdzZasady, tabelaZasad: tabelaZasad,
+    opcjeSkory: opcjeSkory, opcjeGrupy: opcjeGrupy, stanStartowy: stanStartowy, naprawStan: naprawStan, ocenWybor: ocenWybor, wybierz: wybierz, ustawSkore: ustawSkore,
+    zloz: zloz, serializuj: serializuj, wczytaj: wczytaj, zapiszDoStorage: zapiszDoStorage, odczytajZeStorage: odczytajZeStorage,
+    ukladPodpisow: ukladPodpisow, geometria: geometria, warstwyHTML: warstwyHTML, esc: esc
+  };
+});
+
+</script>
+<script id="modul-w1">
+// gamer-061 · Awatar W1: okulary, fryzury, kolory włosów. Logika na silniku warstw gamer-047 (nie rysuje NIC, składa pliki PNG).
+// Działa w Node (require) i w przeglądarce (window.AwatarW1, po window.AwatarSilnik). Bez zależności od sieci.
+//
+// Co dokłada ponad silnik:
+//  - zakres W1 = pozycje „podstawa”, etap MVP, w slotach wlosy / wlosytyl / okulary (okulary za walutę czekają na MG-D-11: nie ma ich w W1);
+//  - fryzura jest dostępna w kolorze tylko wtedy, gdy są OBA pliki (przód i tył, jeśli fryzura ma tył): brak połowy fryzury nie może dać połowy głowy;
+//  - kolor włosów to osobny wybór (jedna zmiana dotyczy fryzury i jej tyłu); zmiana fryzury zachowuje kolor, o ile fryzura go ma;
+//  - sprawdzenie kolizji warstw (kolejność z, brak duplikatów slotów, ten sam kolor przodu i tyłu);
+//  - lista brakujących plików do zlecenia w GPT.
+(function (root, fabryka) {
+  if (typeof module === 'object' && module.exports) module.exports = fabryka(require('./zrodla.js').silnik());
+  else root.AwatarW1 = fabryka(root.AwatarSilnik);
+})(typeof self !== 'undefined' ? self : this, function (AS) {
+  'use strict';
+
+  var RODZINA = 'r1';
+  var SLOT_PRZOD = 'wlosy', SLOT_TYL = 'wlosytyl', SLOT_OKULARY = 'okulary';
+  var PODKLAD = ['cialo', 'twarz', 'gora', 'dol', 'buty'];   // bez nich awatar nie jest pokazywany (ZAV-2, bramka gotowości silnika)
+
+  // Nazwy dla gracza (krótkie, bez „(przód)” z listy twórcy). Brak wpisu → nazwa z listy bez nawiasu.
+  var NAZWY = {
+    'wlosy-krotka': 'Krótka', 'wlosy-krecona': 'Krótka, kręcona', 'wlosy-kucyk': 'Kucyk', 'wlosy-srednia': 'Do ramion',
+    'okulary-okragle': 'Okrągłe', 'okulary-prostokatne': 'Prostokątne'
+  };
+  function nazwaGracza(poz) {
+    if (!poz) return '';
+    return NAZWY[poz.id] || String(poz.nazwa).replace(/\s*\((przód|tył)\)\s*/g, '').replace(/^(Fryzura|Okulary)\s+/i, function (m) { return ''; });
+  }
+  function nazwaKoloru(poz, kod) {
+    var k = (Array.isArray(poz.kolory) ? poz.kolory : []).find(function (x) { return x.kod === kod; });
+    return k ? String(k.nazwa).replace(/^oprawki\s+/i, '') : kod;
+  }
+
+  // ───────── zakres W1 ─────────
+  function wZakresie(p) { return [SLOT_PRZOD, SLOT_TYL, SLOT_OKULARY].indexOf(p.slot) >= 0 && p.prio === 'MVP' && p.pozyskanie === 'podstawa'; }
+  function pozycjeW1(lista) { return lista.pozycje.filter(wZakresie); }
+  function tylDla(lista, front) { return lista.pozycje.find(function (x) { return x.slot === SLOT_TYL && x.poz === front.poz && wZakresie(x); }) || null; }
+
+  function plikDla(lista, poz, rodzina, kod) {
+    var sd = lista.slotyWarstwy.find(function (s) { return s.slot === poz.slot; });
+    var p = { kolekcja: poz.kolekcja || 'baza', slot: poz.slot, poz: poz.poz, rodzina: sd.rodzina ? rodzina : 'rx', poza: sd.rodzina ? lista.pozy.zalezne : lista.pozy.niezalezne, kolor: kod, wersja: 1 };
+    return AS.zbudujNazwe(p);
+  }
+  var NAZWA_GRUPY = { wlosy: 'Fryzura (przód)', wlosytyl: 'Fryzura (tył)', okulary: 'Okulary' };
+  // Pliki W1 dla rodziny: wszystkie kolory każdej pozycji z zakresu.
+  function plikiW1(lista, rodzina) {
+    rodzina = rodzina || RODZINA;
+    var pilot = {};
+    AS.oczekiwanePliki(lista, 'pilot').forEach(function (e) { pilot[e.nazwa] = 1; });
+    var wynik = [];
+    pozycjeW1(lista).forEach(function (poz) {
+      poz.kolory.forEach(function (k) {
+        var nazwa = plikDla(lista, poz, rodzina, k.kod);
+        wynik.push({ nazwa: nazwa, id: poz.id, slot: poz.slot, poz: poz.poz, kolor: k.kod, kolorNazwa: k.nazwa, hex: k.hex || '', grupa: NAZWA_GRUPY[poz.slot], opis: poz.uwaga || '', po_co: poz.po_co || '', pilot: !!pilot[nazwa] });
+      });
+    });
+    return wynik;
+  }
+  // Podkład potrzebny, żeby awatar w ogóle się pokazał: pozycje „podstawa” oznaczone w gamer-044 jako Pilot 0, jeden kolor (pierwszy z pilotKolory).
+  function plikiPodkladu(lista, rodzina) {
+    rodzina = rodzina || RODZINA;
+    var pilot = {};
+    AS.oczekiwanePliki(lista, 'pilot').forEach(function (e) { pilot[e.nazwa] = 1; });
+    var wynik = [];
+    lista.pozycje.filter(function (p) { return PODKLAD.indexOf(p.slot) >= 0 && p.pilot === true && p.pozyskanie === 'podstawa'; }).forEach(function (poz) {
+      var kod = (poz.pilotKolory && poz.pilotKolory[0]) || (poz.kolory === 'odcienie' ? lista.odcienieSkory[0].kod : poz.kolory[0].kod);
+      var nazwa = plikDla(lista, poz, rodzina, kod);
+      wynik.push({ nazwa: nazwa, id: poz.id, slot: poz.slot, poz: poz.poz, kolor: kod, grupa: 'Podkład', opis: poz.uwaga || '', po_co: poz.po_co || '', pilot: !!pilot[nazwa] });
+    });
+    return wynik;
+  }
+  // Podkład „różnorodny”: reszta odcieni skóry i typów twarzy z gamer-044 (MVP, podstawa). Poza W1, ale bez niego wszystkie testerki widzą jedną twarz.
+  function plikiPodkladuRozszerzonego(lista, rodzina) {
+    rodzina = rodzina || RODZINA;
+    var maja = {}; plikiPodkladu(lista, rodzina).forEach(function (p) { maja[p.nazwa] = 1; });
+    var wynik = [];
+    lista.pozycje.filter(function (p) { return (p.slot === 'cialo' || p.slot === 'twarz') && p.prio === 'MVP' && p.pozyskanie === 'podstawa'; }).forEach(function (poz) {
+      lista.odcienieSkory.filter(function (o) { return o.prio === 'MVP'; }).forEach(function (o) {
+        var nazwa = plikDla(lista, poz, rodzina, o.kod);
+        if (!maja[nazwa]) wynik.push({ nazwa: nazwa, id: poz.id, slot: poz.slot, poz: poz.poz, kolor: o.kod, grupa: 'Podkład różnorodny', opis: poz.uwaga || '', po_co: poz.po_co || '', pilot: false });
+      });
+    });
+    return wynik;
+  }
+  // Manifest testowy (same nazwy). opcje: { rodzina, bez: [nazwy], bezPodkladu: bool, paczka, tylko: 'pilot' }
+  function manifestW1(lista, opcje) {
+    var o = opcje || {}, rodzina = o.rodzina || RODZINA, bez = {};
+    (o.bez || []).forEach(function (n) { bez[n] = 1; });
+    var nazwy = o.tylko === 'pilot'
+      ? AS.oczekiwanePliki(lista, 'pilot').map(function (e) { return e.nazwa; })
+      : plikiW1(lista, rodzina).concat(o.bezPodkladu ? [] : plikiPodkladu(lista, rodzina)).map(function (e) { return e.nazwa; });
+    nazwy = nazwy.filter(function (n) { return !bez[n]; }).filter(function (n, i, a) { return a.indexOf(n) === i; });
+    return { wersja: 1, paczka: o.paczka || 'znaczniki-w1', status: 'ROBOCZE', tryb: 'znaczniki', zakres: 'w1', pliki: nazwy.sort() };
+  }
+
+  // ───────── opcje dla gracza ─────────
+  function kolorowanie(poz) { return Array.isArray(poz.kolory) ? poz.kolory : []; }
+  // Fryzury: kolor jest dostępny tylko, gdy jest plik przodu i (jeśli fryzura ma tył) plik tyłu.
+  function opcjeFryzur(man, lista, rodzina) {
+    rodzina = rodzina || RODZINA;
+    var wynik = [], ukryte = [];
+    lista.pozycje.filter(function (p) { return p.slot === SLOT_PRZOD && wZakresie(p); }).forEach(function (poz) {
+      var tyl = tylDla(lista, poz);
+      var kol = kolorowanie(poz).filter(function (k) {
+        return AS.znajdzPlik(man, lista, poz, rodzina, k.kod) && (!tyl || AS.znajdzPlik(man, lista, tyl, rodzina, k.kod));
+      }).map(function (k) { return { kod: k.kod, nazwa: k.nazwa, hex: k.hex }; });
+      if (!kol.length) { ukryte.push(poz.id); return; }
+      wynik.push({ id: poz.id, nazwa: nazwaGracza(poz), kolory: kol, maTyl: !!tyl });
+    });
+    return { opcje: wynik, ukryte: ukryte };
+  }
+  function opcjeOkularow(man, lista, rodzina) {
+    rodzina = rodzina || RODZINA;
+    var wynik = [], ukryte = [];
+    lista.pozycje.filter(function (p) { return p.slot === SLOT_OKULARY && wZakresie(p); }).forEach(function (poz) {
+      var kol = kolorowanie(poz).filter(function (k) { return AS.znajdzPlik(man, lista, poz, rodzina, k.kod); })
+        .map(function (k) { return { kod: k.kod, nazwa: nazwaKoloru(poz, k.kod), hex: k.hex }; });
+      if (!kol.length) { ukryte.push(poz.id); return; }
+      wynik.push({ id: poz.id, nazwa: nazwaGracza(poz), kolory: kol });
+    });
+    return { opcje: wynik, ukryte: ukryte };
+  }
+
+  function kopia(o) { return JSON.parse(JSON.stringify(o)); }
+  // Ustawienia nie mutują stanu. Zwracają { stan, ok, powod?, uwaga? }.
+  function ustawFryzure(stan, id, man, lista, kolorPreferowany) {
+    var s = kopia(stan);
+    if (id == null) { delete s.wybor.fryzura; return { stan: s, ok: true }; }
+    var o = opcjeFryzur(man, lista, stan.rodzina).opcje.find(function (x) { return x.id === id; });
+    if (!o) return { stan: stan, ok: false, powod: 'fryzura niedostępna (brak plików)' };
+    var chciany = kolorPreferowany || (stan.wybor.fryzura && stan.wybor.fryzura.kolor);
+    var ma = o.kolory.some(function (k) { return k.kod === chciany; });
+    var kod = ma ? chciany : o.kolory[0].kod;
+    s.wybor.fryzura = { id: id, kolor: kod };
+    var wynik = { stan: s, ok: true };
+    if (chciany && !ma) wynik.uwaga = 'Ta fryzura nie ma tego koloru. Ustawiono: ' + o.kolory[0].nazwa + '.';
+    return wynik;
+  }
+  function ustawKolorWlosow(stan, kod, man, lista) {
+    var w = stan.wybor.fryzura;
+    if (!w) return { stan: stan, ok: false, powod: 'najpierw wybierz fryzurę' };
+    var o = opcjeFryzur(man, lista, stan.rodzina).opcje.find(function (x) { return x.id === w.id; });
+    if (!o || !o.kolory.some(function (k) { return k.kod === kod; })) return { stan: stan, ok: false, powod: 'ta fryzura nie ma tego koloru' };
+    var s = kopia(stan); s.wybor.fryzura = { id: w.id, kolor: kod };
+    return { stan: s, ok: true };
+  }
+  function ustawOkulary(stan, id, man, lista) {
+    var s = kopia(stan);
+    if (id == null) { delete s.wybor.okulary; return { stan: s, ok: true }; }
+    var o = opcjeOkularow(man, lista, stan.rodzina).opcje.find(function (x) { return x.id === id; });
+    if (!o) return { stan: stan, ok: false, powod: 'okulary niedostępne (brak plików)' };
+    var chciany = stan.wybor.okulary && stan.wybor.okulary.kolor;
+    s.wybor.okulary = { id: id, kolor: o.kolory.some(function (k) { return k.kod === chciany; }) ? chciany : o.kolory[0].kod };
+    return { stan: s, ok: true };
+  }
+  function ustawOprawki(stan, kod, man, lista) {
+    var w = stan.wybor.okulary;
+    if (!w) return { stan: stan, ok: false, powod: 'najpierw wybierz okulary' };
+    var o = opcjeOkularow(man, lista, stan.rodzina).opcje.find(function (x) { return x.id === w.id; });
+    if (!o || !o.kolory.some(function (k) { return k.kod === kod; })) return { stan: stan, ok: false, powod: 'te okulary nie mają takiego koloru' };
+    var s = kopia(stan); s.wybor.okulary = { id: w.id, kolor: kod };
+    return { stan: s, ok: true };
+  }
+  // Doprowadza stan do tego, co da się pokazać: fryzura/okulary bez kompletu plików są zdejmowane, kolor poza ofertą dostaje pierwszy dostępny.
+  function naprawW1(stan, man, lista) {
+    var s = kopia(stan), zdjete = [];
+    var f = s.wybor.fryzura;
+    if (f) {
+      var of = opcjeFryzur(man, lista, s.rodzina).opcje.find(function (x) { return x.id === f.id; });
+      if (!of) { delete s.wybor.fryzura; zdjete.push({ grupa: 'fryzura', id: f.id, powod: 'brak plików' }); }
+      else if (!of.kolory.some(function (k) { return k.kod === f.kolor; })) { s.wybor.fryzura = { id: f.id, kolor: of.kolory[0].kod }; zdjete.push({ grupa: 'kolor-wlosow', id: f.kolor, powod: 'brak plików w tym kolorze' }); }
+    }
+    var ok = s.wybor.okulary;
+    if (ok) {
+      var oo = opcjeOkularow(man, lista, s.rodzina).opcje.find(function (x) { return x.id === ok.id; });
+      if (!oo) { delete s.wybor.okulary; zdjete.push({ grupa: 'okulary', id: ok.id, powod: 'brak plików' }); }
+      else if (!oo.kolory.some(function (k) { return k.kod === ok.kolor; })) { s.wybor.okulary = { id: ok.id, kolor: oo.kolory[0].kod }; zdjete.push({ grupa: 'oprawki', id: ok.kolor, powod: 'brak plików w tym kolorze' }); }
+    }
+    return { stan: s, zdjete: zdjete };
+  }
+
+  // ───────── składanie i kontrola kolizji ─────────
+  function zlozW1(stan, man, lista) { return AS.zloz(stan, man, lista, {}); }
+  // Zwraca listę problemów (pusta = brak kolizji): duplikaty slotów, kolejność z, ukryte warstwy, rozjazd koloru przodu i tyłu włosów,
+  // okulary/fryzura bez wyboru, nieznany plik.
+  function kolizje(zl, stan, lista) {
+    var p = [], widziane = {};
+    zl.warstwy.forEach(function (w, i) {
+      if (widziane[w.slot]) p.push('duplikat slotu ' + w.slot);
+      widziane[w.slot] = 1;
+      if (i > 0 && !(zl.warstwy[i - 1].z < w.z)) p.push('kolejność z: ' + zl.warstwy[i - 1].slot + ' ≥ ' + w.slot);
+      if (!AS.parsujNazwe(w.plik)) p.push('nazwa pliku poza wzorcem: ' + w.plik);
+    });
+    if (zl.ukryte.length) p.push('ukryte warstwy: ' + zl.ukryte.map(function (u) { return u.slot + '(' + u.powod + ')'; }).join(', '));
+    if (!zl.gotowy) p.push('start niekompletny: ' + zl.brakujaceWymagane.join(', '));
+    var idx = function (s) { return zl.warstwy.findIndex(function (w) { return w.slot === s; }); };
+    var f = stan.wybor.fryzura, o = stan.wybor.okulary;
+    if (f) {
+      if (idx(SLOT_PRZOD) < 0) p.push('wybrana fryzura nie ma warstwy przodu');
+      else if (idx('twarz') >= 0 && idx(SLOT_PRZOD) < idx('twarz')) p.push('przód fryzury pod twarzą');
+      var front = AS.pozycjaPoId(lista, f.id), tyl = front && tylDla(lista, front);
+      if (tyl) {
+        if (idx(SLOT_TYL) < 0) p.push('fryzura z tyłem bez warstwy tyłu');
+        else if (idx('cialo') >= 0 && idx(SLOT_TYL) > idx('cialo')) p.push('tył fryzury nad ciałem');
+        var a = zl.warstwy.find(function (w) { return w.slot === SLOT_PRZOD; }), b = zl.warstwy.find(function (w) { return w.slot === SLOT_TYL; });
+        if (a && b && a.kolor !== b.kolor) p.push('kolor przodu i tyłu włosów różny: ' + a.kolor + ' / ' + b.kolor);
+      } else if (idx(SLOT_TYL) >= 0) p.push('warstwa tyłu bez fryzury z tyłem');
+    } else if (idx(SLOT_PRZOD) >= 0 || idx(SLOT_TYL) >= 0) p.push('warstwy włosów bez wybranej fryzury');
+    if (o) { if (idx(SLOT_OKULARY) < 0) p.push('wybrane okulary bez warstwy'); else if (idx(SLOT_PRZOD) >= 0 && idx(SLOT_OKULARY) < idx(SLOT_PRZOD)) p.push('okulary pod fryzurą'); }
+    else if (idx(SLOT_OKULARY) >= 0) p.push('warstwa okularów bez wyboru');
+    return p;
+  }
+  // Wszystkie kombinacje: fryzura (bez + każda z oferty) × kolor włosów × okulary (bez + każde × kolor oprawek). Zwraca stany.
+  function wszystkieKombinacje(stanBazowy, man, lista) {
+    var wynik = [], F = opcjeFryzur(man, lista, stanBazowy.rodzina).opcje, O = opcjeOkularow(man, lista, stanBazowy.rodzina).opcje;
+    var okul = [null];
+    O.forEach(function (o) { o.kolory.forEach(function (k) { okul.push({ id: o.id, kolor: k.kod }); }); });
+    var fry = [null];
+    F.forEach(function (f) { f.kolory.forEach(function (k) { fry.push({ id: f.id, kolor: k.kod }); }); });
+    fry.forEach(function (f) {
+      okul.forEach(function (o) {
+        var s = kopia(stanBazowy); delete s.wybor.fryzura; delete s.wybor.okulary;
+        if (f) s.wybor.fryzura = { id: f.id, kolor: f.kolor };
+        if (o) s.wybor.okulary = { id: o.id, kolor: o.kolor };
+        wynik.push(s);
+      });
+    });
+    return wynik;
+  }
+
+  // ───────── raport braków i lista do GPT ─────────
+  function raportBrakowW1(man, lista, rodzina) {
+    rodzina = rodzina || RODZINA;
+    var w1 = plikiW1(lista, rodzina), pod = plikiPodkladu(lista, rodzina);
+    var brak = function (e) { return !man.idx[AS.kluczPliku(AS.parsujNazwe(e.nazwa))]; };
+    return { w1: w1.length, podklad: pod.length, brakujaceW1: w1.filter(brak).map(function (e) { return e.nazwa; }), brakujacyPodklad: pod.filter(brak).map(function (e) { return e.nazwa; }) };
+  }
+  function tabela(wiersze) {
+    return wiersze.map(function (e, i) {
+      return '| ' + (i + 1) + ' | `' + e.nazwa + '` | ' + e.grupa + ' | ' + (e.kolorNazwa ? e.kolorNazwa + ' (' + e.hex + ')' : e.kolor) + ' | ' + (e.pilot ? 'tak' : 'nie') + ' | ' + (e.opis || '–').replace(/\|/g, '/') + ' |';
+    }).join('\n');
+  }
+  // Tekst pliku „brakujące grafiki” (generowany; test porównuje go z plikiem na dysku).
+  function listaBrakujacych(lista, inwentarz) {
+    var w1 = plikiW1(lista, RODZINA), pod = plikiPodkladu(lista, RODZINA), roz = plikiPodkladuRozszerzonego(lista, RODZINA);
+    var wPilocie = w1.concat(pod).filter(function (e) { return e.pilot; }).length;
+    var szablon = {}; lista.slotyWarstwy.forEach(function (s) { szablon[s.slot] = s; });
+    var inw = inwentarz || { okulary: 0, warstwy: 0 };
+    return [
+      '# Brakujące grafiki do zlecenia w GPT: awatar W1 (okulary, fryzury, kolory włosów)',
+      '',
+      'Plik generuje `zbuduj.js` z listy gamer-044 (ROBOCZE) i silnika gamer-047 (ROBOCZE); nie edytować ręcznie. Status: **ROBOCZE, do oceny Dawida**. To lista plików do zamówienia, nie obrazy: **żadnej grafiki nie rysowałem kodem**.',
+      '',
+      '## Skąd wiadomo, że brakuje (inwentarz gamer-025)',
+      '',
+      'Inwentarz prototypu v2.44.1 (gamer-025, ROBOCZE, `inwentarz-awatarow.md`, tabela „zasób → liczba w prototypie”): okulary jako zasób: **' + inw.okulary + '**; warstwy niezależne od sylwetki (L00–L14, punkty mocowania, manifest): **' + inw.warstwy + '**. Inwentarz potwierdza S-13 §2.3: strój, ciało i twarz są jednym obrazem postaci, więc osobnych fryzur też nie ma (osobnego wiersza „fryzury” inwentarz nie zawiera; to wniosek z braku warstw). **Wszystkie pliki poniżej są do zamówienia**; w prototypie nic nie nadaje się do ponownego użycia.',
+      '',
+      '## Zasady wspólne',
+      '',
+      '- Format: PNG z przezroczystym tłem (RGBA 8 bit), kanwa **' + lista.kanwy.kanwa.szer + '×' + lista.kanwy.kanwa.wys + '** (wszystkie warstwy postaci mają to samo ułożenie postaci; silnik nakłada je w punkcie 0,0).',
+      '- Nazwa pliku dokładnie jak w tabeli (małe litery, bez polskich znaków). Poprawka = ta sama nazwa z wyższym `v`.',
+      '- Rodzina sylwetki: **r1** (neutralny kod; która z 13 postaci jest bazą r1, rozstrzyga DD-562 pkt 1, którego treść nie była mi dostępna). Dla r2 zamień w nazwach `r1` na `r2` (ta sama lista, ' + (w1.length + pod.length) + ' plików).',
+      '- Każdy kolor to **osobny render** (masek kolorów nie ma; decyzja po Pilocie 0). Docelowy kolor w tabeli jest celem, nie wymogiem co do piksela.',
+      '- Tył fryzury (kucyk, do ramion) to osobny plik **pod ciałem**; przód i tył muszą mieć ten sam kolor i pasować do siebie na szwie.',
+      '- Okulary leżą **nad fryzurą** (warstwa L09a nad L08c): oprawki mają przykrywać skronie i pasma, nie chować się pod włosami. Szkła przezroczyste, refleks półprzezroczysty.',
+      '- Bez napisów, bez logo, bez cen i statusów w obrazie (nieTeraz: gamer-044).',
+      '- Prompty: załączniki A (postać bazowa) i S (styl) oraz szablony z gamer-044 (`03-szablony-promptow.md`, pole `szablon` poniżej). Treści szablonów nie mam w materiałach tego zadania, więc ich nie przepisuję.',
+      '',
+      '## A. Fryzury i okulary W1: ' + w1.length + ' plików dla r1 (' + w1.filter(function (e) { return e.pilot; }).length + ' z nich jest w Pilocie 0)',
+      '',
+      '| # | Nazwa pliku | Warstwa | Kolor docelowy | W Pilocie 0 | Uwaga z listy |',
+      '|---|---|---|---|---|---|',
+      tabela(w1),
+      '',
+      'Szablony (pole `szablon` z gamer-044): fryzury ' + szablon.wlosy.szablon + ', okulary ' + szablon.okulary.szablon + '. Strefa głowy w % kanwy: włosy przód ' + szablon.wlosy.strefa.join('–') + ', tył ' + szablon.wlosytyl.strefa.join('–') + ', okulary ' + szablon.okulary.strefa.join('–') + '.',
+      '',
+      '## B. Podkład potrzebny, żeby awatar w ogóle się pokazał: ' + pod.length + ' plików dla r1 (' + pod.filter(function (e) { return e.pilot; }).length + ' w Pilocie 0)',
+      '',
+      'Bez ciała, twarzy, góry, dołu i butów silnik nie pokazuje awatara (ZAV-2: żadnego „manekina”). To ten sam podkład co w Pilocie 0.',
+      '',
+      '| # | Nazwa pliku | Warstwa | Kolor | W Pilocie 0 | Uwaga z listy |',
+      '|---|---|---|---|---|---|',
+      tabela(pod),
+      '',
+      '## C. Do rozważenia przed testerkami (poza W1, z gamer-044): podkład różnorodny, ' + roz.length + ' plików dla r1',
+      '',
+      'W1 z samym podkładem B pokaże każdej osobie ten sam odcień skóry i tę samą twarz. Test „czy osoba spoza zespołu widzi tu siebie” (AG-3) wymaga co najmniej reszty odcieni skóry i typów twarzy. Lista (nie wchodzi do liczby W1):',
+      '',
+      '| # | Nazwa pliku | Warstwa | Kolor | W Pilocie 0 | Uwaga z listy |',
+      '|---|---|---|---|---|---|',
+      tabela(roz),
+      '',
+      '## Podsumowanie liczb (r1)',
+      '',
+      '- W1 (A): ' + w1.length + ' · podkład (B): ' + pod.length + ' · razem do zlecenia: ' + (w1.length + pod.length) + ' · z tego w Pilocie 0: ' + wPilocie + ' · do zamówienia po Pilocie: ' + (w1.length + pod.length - wPilocie) + '.',
+      '- Podkład różnorodny (C), poza W1: ' + roz.length + ' · dla r2 wszystko podwójnie.',
+      '- Poza W1 (wg listy gamer-044): okulary sportowe, przyciemnione, kocie (za walutę, czekają na MG-D-11 albo etap Później), fryzury warkocze, długa, kok, afro (etap Później). Afro i długa wymagają osobnego sprawdzenia z okularami (pasma i objętość przy skroniach).',
+      ''
+    ].join('\n');
+  }
+
+  return {
+    RODZINA: RODZINA, PODKLAD: PODKLAD, SLOT_PRZOD: SLOT_PRZOD, SLOT_TYL: SLOT_TYL, SLOT_OKULARY: SLOT_OKULARY,
+    nazwaGracza: nazwaGracza, nazwaKoloru: nazwaKoloru, pozycjeW1: pozycjeW1, tylDla: tylDla,
+    plikiW1: plikiW1, plikiPodkladu: plikiPodkladu, plikiPodkladuRozszerzonego: plikiPodkladuRozszerzonego, manifestW1: manifestW1,
+    opcjeFryzur: opcjeFryzur, opcjeOkularow: opcjeOkularow,
+    ustawFryzure: ustawFryzure, ustawKolorWlosow: ustawKolorWlosow, ustawOkulary: ustawOkulary, ustawOprawki: ustawOprawki, naprawW1: naprawW1,
+    zlozW1: zlozW1, kolizje: kolizje, wszystkieKombinacje: wszystkieKombinacje,
+    raportBrakowW1: raportBrakowW1, listaBrakujacych: listaBrakujacych
+  };
+});
+
+</script>
+<script id="modul-ui">
+// gamer-061 · Interfejs „Twój wygląd” (W1): fryzura, kolor włosów, okulary. Jeden moduł dla demonstratora i dla łatki prototypu.
+// Kontroler nie dotyka DOM: html() zwraca tekst, akcja() zmienia stan. Dzięki temu test (Node) sprawdza ten sam kod, który działa w telefonie.
+// Zasady ekranu (karta skilli w 00-raport.md): jeden główny przycisk „Zapisz wygląd” (GUX-01); „Cofnij” tylko jako ghost;
+// po zapisie jawne domknięcie bez nowego zadania (GUX-07, GUX-11); brak cen, odliczań i porównań (ZAV-4, ZAV-5, ZAV-6);
+// każda zmiana jest dobrowolna i odwracalna („Bez fryzury”, „Bez okularów”, „Cofnij”).
+(function (root, fabryka) {
+  if (typeof module === 'object' && module.exports) { var z = require('./zrodla.js'); module.exports = fabryka(z.silnik(), require('./awatar-w1.js')); }
+  else root.AwatarW1UI = fabryka(root.AwatarSilnik, root.AwatarW1);
+})(typeof self !== 'undefined' ? self : this, function (AS, W1) {
+  'use strict';
+
+  // Teksty widoczne dla gracza (test sprawdza je pod kątem zakazanych słów).
+  var T = {
+    eyebrow: 'Twoja postać',
+    tytul: 'Twój wygląd',
+    subZapisany: 'Zapisany wygląd. To tylko styl.',
+    subZmiany: 'Zmiany niezapisane',
+    zakladki: { fryzura: 'Fryzura', kolor: 'Kolor włosów', okulary: 'Okulary' },
+    bezFryzury: 'Bez fryzury', bezOkularow: 'Bez okularów', bezKoloru: 'Bez fryzury nie ma koloru włosów',
+    wybierzFryzure: 'Wybierz fryzurę, a pokażemy jej kolory.',
+    oprawki: 'Oprawki', wybrane: 'Wybrane',
+    zapisz: 'Zapisz wygląd', cofnij: 'Cofnij', wroc: 'Wróć do Lustra',
+    zapisano: 'Zapisano. Tak wyglądasz w grze.', zapisanoSesja: 'Zapisano do końca tej sesji (pamięć przeglądarki jest niedostępna).',
+    cofnieto: 'Wrócono do zapisanego wyglądu.',
+    wPrzygotowaniu: 'Twój wygląd jest w przygotowaniu.',
+    brakFryzur: 'Fryzury są w przygotowaniu.', brakOkularow: 'Okulary są w przygotowaniu.',
+    uwagaKolor: function (nazwa) { return 'Ta fryzura nie ma tego koloru. Ustawiono: ' + nazwa + '.'; }
+  };
+
+  var CSS = [
+    '.w1{--w1-bg:#0a0a0f;--w1-card:#0f1117;--w1-card2:#161b27;--w1-ink:#f1f5f9;--w1-muted:#a3b0c2;--w1-line:rgba(255,255,255,.14);--w1-cyan:#00e5ff;--w1-warn:#f59e0b;--w1-green:#4ade80;color:var(--w1-ink);font:15px/1.4 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;display:flex;flex-direction:column;min-height:0}',
+    '.w1 *{box-sizing:border-box}',
+    '.w1 button{font:inherit;color:inherit;cursor:pointer}',
+    '.w1 button:focus-visible{outline:2px solid var(--w1-cyan);outline-offset:2px}',
+    '.w1-arkusz{height:100%}',
+    '.w1-hd{padding:10px 14px 2px}',
+    '.w1-eyebrow{color:var(--w1-cyan);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}',
+    '.w1-hd h2{font-size:20px;font-weight:600;margin-top:1px}',
+    '.w1-sub{font-size:13px;color:var(--w1-muted);margin-top:1px}',
+    '.w1-sub.dirty{color:var(--w1-warn)}',
+    '.w1-stage{position:relative;flex:1;min-height:170px;margin:4px 14px;background:var(--w1-bg);overflow:hidden}',
+    '.w1-strona .w1-stage{flex:none;height:min(46vh,340px)}',
+    '.w1-fig{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:2/3;max-width:100%;outline:1px dotted rgba(255,255,255,.3)}',
+    '.w1 .wr{position:absolute;display:block}',
+    '.w1 .zn{border:1px solid rgba(255,255,255,.75)}',
+    '.w1-caps{position:absolute;inset:0;pointer-events:none}',
+    '.w1-cap{position:absolute;font-size:12px;line-height:16px;height:16px;background:rgba(5,5,10,.72);color:var(--w1-ink);border-radius:3px;padding:0 3px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}',
+    '.w1-nogo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px;color:var(--w1-muted);font-size:14px}',
+    '.w1-sheet{background:var(--w1-card);border-top:1px solid rgba(0,229,255,.3);border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;flex:none}',
+    '.w1-arkusz .w1-sheet.open{height:min(58%,calc(100% - 250px));min-height:300px}',
+    '.w1-strona .w1-sheet{border-radius:16px;margin:6px 8px 0}',
+    '.w1-grab{background:none;border:0;padding:0;display:grid;place-items:center;min-height:44px;width:100%}',
+    '.w1-grab i{width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}',
+    '.w1-chips{display:flex;gap:6px;padding:6px 12px}',
+    '.w1-chips button{flex:1 1 0;min-width:0;background:var(--w1-card2);border:1px solid var(--w1-line);border-radius:12px;padding:4px 6px;min-height:48px;text-align:left;display:flex;flex-direction:column}',
+    '.w1-chips button b{font-size:13px;font-weight:600}',
+    '.w1-chips button small{font-size:12px;color:var(--w1-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.w1-chips button.on{border-color:var(--w1-cyan)}',
+    '.w1-chips button.on b{color:var(--w1-cyan)}',
+    '.w1-list{overflow-y:auto;padding:2px 12px 24px;scroll-padding-bottom:24px;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}',
+    '.w1-strona .w1-list{overflow:visible}',
+    '.w1-list h3{font-size:12px;font-weight:600;color:var(--w1-muted);letter-spacing:.05em;text-transform:uppercase;margin-top:6px}',
+    '.w1-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:var(--w1-card2);border:1px solid var(--w1-line);border-radius:12px;padding:6px 12px;text-align:left}',
+    '.w1-row[aria-pressed=true]{border-color:var(--w1-cyan)}',
+    '.w1-row b{font-size:14px;font-weight:600;flex:1}',
+    '.w1-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}',
+    '.w1-cell{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:52px}',
+    '.w1-cell b{flex:none}',
+    '.w1-cell small,.w1-col small{font-size:12px;color:var(--w1-cyan);font-weight:600;min-height:16px}',
+    '.w1-cols{display:flex;gap:6px}',
+    '.w1-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--w1-card2);border:1px solid var(--w1-line);border-radius:12px;padding:6px 4px;min-height:72px}',
+    '.w1-col[aria-pressed=true]{border-color:var(--w1-cyan)}',
+    '.w1-col b{font-size:13px;font-weight:600;text-align:center}',
+    '.w1-sw{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:block}',
+    '.w1-puste{font-size:13px;color:var(--w1-muted);padding:6px 2px}',
+    '.w1-foot{padding:8px 12px 12px;border-top:1px solid var(--w1-line);display:flex;flex-direction:column;gap:6px}',
+    '.w1-msg{font-size:13px;color:var(--w1-warn)}',
+    '.w1-msg:empty{display:none}',
+    '.w1-msg.good{color:var(--w1-green)}',
+    '.w1-btns{display:flex;gap:8px}',
+    '.w1-btn{background:var(--w1-cyan);color:#0a0a0f;border:0;border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px;min-height:46px;flex:1}',
+    '.w1-btn.ghost{background:none;color:var(--w1-cyan);border:1px solid var(--w1-cyan)}',
+    '.w1-btn[disabled]{background:#2a3140;color:#c3cddb;border:0;cursor:not-allowed}',
+    '.w1-btn.ghost[disabled]{background:none;color:#8794a8;border:1px solid #3a4558}'
+  ].join('\n');
+
+  var ETYKIETY = { cialo: 'ciało', twarz: 'twarz', gora: 'góra', dol: 'dół', buty: 'buty', wlosy: 'włosy', wlosytyl: 'włosy (tył)', okulary: 'okulary' };
+
+  function kopia(o) { return JSON.parse(JSON.stringify(o)); }
+  function esc(s) { return AS.esc(s); }
+  function rgba(hex, a) {
+    var m = /^#([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return 'rgba(255,255,255,.12)';
+    var n = parseInt(m[1], 16);
+    return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+
+  function utworz(o) {
+    var C = {
+      lista: o.lista, store: o.store || { getItem: function () { return null; }, setItem: function () { }, removeItem: function () { } },
+      profil: o.profil || AS.profilDomyslny(), ust: o.ust || { maxPrio: 'MVP', szafaAktywna: false, partnerAktywny: false },
+      uklad: o.uklad || 'arkusz', tryb: 'znaczniki', urlMap: {}, zakladka: 'fryzura', otwarty: true, msg: '', msgDobra: false,
+      kolorMem: null, man: null, stan: null, szkic: null, zdjete: [], zl: null, ogloszenie: ''
+    };
+    var rodzina = o.rodzina || W1.RODZINA;
+
+    function laduj() {
+      var w = AS.odczytajZeStorage(C.store, C.man, C.lista, C.profil, C.ust);
+      var n = W1.naprawW1(w.stan, C.man, C.lista);
+      C.stan = n.stan; C.szkic = kopia(n.stan); C.zdjete = w.zdjete.concat(n.zdjete);
+      if (C.szkic.wybor.fryzura) C.kolorMem = C.szkic.wybor.fryzura.kolor;
+    }
+    function ustawManifest(dane) {
+      C.man = AS.czytajManifest(dane, C.lista);
+      if (!C.man.ok) throw new Error(C.man.blad);
+      if (!C.stan) { laduj(); return; }
+      var a = W1.naprawW1(C.szkic, C.man, C.lista), b = W1.naprawW1(C.stan, C.man, C.lista);
+      C.szkic = a.stan; C.stan = b.stan; C.zdjete = a.zdjete;
+    }
+    function dirty() { return AS.serializuj(C.szkic) !== AS.serializuj(C.stan); }
+    function zloz() { C.zl = W1.zlozW1(C.szkic, C.man, C.lista); return C.zl; }
+    function ocena() { return AS.ocenWybor(C.szkic, C.lista, C.profil, C.ust); }
+    function mozeZapisac() { var z = C.zl || zloz(); return dirty() && z.gotowy && ocena().mozeZapisac; }
+
+    function opF() { return W1.opcjeFryzur(C.man, C.lista, C.szkic.rodzina || rodzina).opcje; }
+    function opO() { return W1.opcjeOkularow(C.man, C.lista, C.szkic.rodzina || rodzina).opcje; }
+    function wybranaF() { var w = C.szkic.wybor.fryzura; return w ? opF().find(function (x) { return x.id === w.id; }) : null; }
+    function wybraneO() { var w = C.szkic.wybor.okulary; return w ? opO().find(function (x) { return x.id === w.id; }) : null; }
+
+    function podsumowanie(z) {
+      var f = wybranaF(), ok = wybraneO(), w = C.szkic.wybor;
+      if (z === 'fryzura') return f ? f.nazwa : T.bezFryzury;
+      if (z === 'kolor') { if (!f) return '–'; var k = f.kolory.find(function (x) { return x.kod === w.fryzura.kolor; }); return k ? k.nazwa : '–'; }
+      return ok ? ok.nazwa : T.bezOkularow;
+    }
+    function zakladkaBrudna(z) {
+      var a = C.szkic.wybor, b = C.stan.wybor, j = JSON.stringify;
+      if (z === 'fryzura') return (a.fryzura && a.fryzura.id) !== (b.fryzura && b.fryzura.id);
+      if (z === 'kolor') return j(a.fryzura && a.fryzura.kolor || null) !== j(b.fryzura && b.fryzura.kolor || null);
+      return j(a.okulary || null) !== j(b.okulary || null);
+    }
+
+    // Opcje stylu w siatce 2 kolumn (mieści się bez przewijania), kolory w jednym rzędzie. Wybór widać tekstem „Wybrane”, nie tylko ramką.
+    function wierszStylu(akcja, id, nazwa, wybrany) {
+      return '<button class="w1-row w1-cell" data-w1="' + akcja + '" data-id="' + esc(id) + '" aria-pressed="' + wybrany + '"><b>' + esc(nazwa) + '</b><small>' + (wybrany ? T.wybrane : '&nbsp;') + '</small></button>';
+    }
+    function wierszKoloru(akcja, kolor, wybrany) {
+      return '<button class="w1-col" data-w1="' + akcja + '" data-id="' + esc(kolor.kod) + '" aria-pressed="' + wybrany + '"><i class="w1-sw" style="background:' + esc(kolor.hex || 'transparent') + '"></i><b>' + esc(kolor.nazwa) + '</b><small>' + (wybrany ? T.wybrane : '&nbsp;') + '</small></button>';
+    }
+    function lista() {
+      var w = C.szkic.wybor, h = '', f, ok;
+      if (C.zakladka === 'fryzura') {
+        var F = opF();
+        if (!F.length) return '<p class="w1-puste">' + T.brakFryzur + '</p>';
+        h += '<div class="w1-grid">' + wierszStylu('fryzura', 'bez', T.bezFryzury, !w.fryzura);
+        F.forEach(function (x) { h += wierszStylu('fryzura', x.id, x.nazwa, !!(w.fryzura && w.fryzura.id === x.id)); });
+        h += '</div>';
+      } else if (C.zakladka === 'kolor') {
+        f = wybranaF();
+        if (!f) return '<p class="w1-puste">' + T.bezKoloru + '. ' + T.wybierzFryzure + '</p>';
+        h += '<div class="w1-cols">';
+        f.kolory.forEach(function (k) { h += wierszKoloru('kolorW', k, w.fryzura.kolor === k.kod); });
+        h += '</div>';
+      } else {
+        var O = opO();
+        if (!O.length) return '<p class="w1-puste">' + T.brakOkularow + '</p>';
+        h += '<div class="w1-grid">' + wierszStylu('okulary', 'bez', T.bezOkularow, !w.okulary);
+        O.forEach(function (x) { h += wierszStylu('okulary', x.id, x.nazwa, !!(w.okulary && w.okulary.id === x.id)); });
+        h += '</div>';
+        ok = wybraneO();
+        if (ok && ok.kolory.length > 1) { h += '<h3>' + T.oprawki + '</h3><div class="w1-cols">'; ok.kolory.forEach(function (k) { h += wierszKoloru('oprawki', k, w.okulary.kolor === k.kod); }); h += '</div>'; }
+      }
+      return h;
+    }
+
+    function hexWarstwy(w) {
+      var poz = AS.pozycjaPoId(C.lista, w.id);
+      if (!poz) return '';
+      if (w.slot === 'cialo' || w.slot === 'twarz') { var s = C.lista.odcienieSkory.find(function (x) { return x.kod === w.kolor; }); return s ? s.hex : ''; }
+      var k = Array.isArray(poz.kolory) ? poz.kolory.find(function (x) { return x.kod === w.kolor; }) : null;
+      return (k && k.hex) || '';
+    }
+    function etykietaWarstwy(w) {
+      var poz = AS.pozycjaPoId(C.lista, w.id), baza = ETYKIETY[w.slot] || w.slot;
+      if (w.slot === 'wlosy' || w.slot === 'wlosytyl' || w.slot === 'okulary') return baza + ' · ' + W1.nazwaGracza(poz).toLowerCase() + ', ' + W1.nazwaKoloru(poz, w.kolor);
+      return baza;
+    }
+    function znaczniki(zl) {
+      return zl.warstwy.map(function (w, i) {
+        var g = AS.geometria(w), hex = hexWarstwy(w), mocny = w.slot === 'wlosy' || w.slot === 'wlosytyl' || w.slot === 'okulary';
+        return '<div class="wr zn" data-slot="' + esc(w.slot) + '" data-plik="' + esc(w.plik) + '" style="z-index:' + (i + 1) + ';left:' + g.l + '%;top:' + g.t + '%;width:' + g.w + '%;height:' + g.h + '%;background:' + rgba(hex, mocny ? 0.9 : 0.5) + '"></div>';
+      }).join('');
+    }
+
+    function html(opt) {
+      opt = opt || {};
+      var naglowek = opt.naglowek !== false, stopka = opt.stopka !== false;
+      var zl = zloz(), brudny = dirty(), strona = C.uklad === 'strona';
+      var scena = zl.gotowy
+        ? '<div class="w1-fig" id="w1-fig">' + (C.tryb === 'pliki' ? AS.warstwyHTML(zl, { tryb: 'pliki', url: function (n) { return C.urlMap[n] || n; } }) : znaczniki(zl)) + '</div><div class="w1-caps" id="w1-caps"></div>'
+        : '<div class="w1-nogo">' + T.wPrzygotowaniu + '</div>';
+      var chips = Object.keys(T.zakladki).map(function (id) {
+        return '<button data-w1="zakladka" data-id="' + id + '" aria-pressed="' + (C.zakladka === id) + '" class="' + (C.zakladka === id ? 'on' : '') + '"><b>' + T.zakladki[id] + '</b><small>' + esc(podsumowanie(id)) + '</small></button>';
+      }).join('');
+      var otwarty = strona || C.otwarty;
+      var stopkaHtml = '<div class="w1-foot"><div class="w1-msg' + (C.msgDobra ? ' good' : '') + '" id="w1-msg">' + esc(C.msg) + '</div><div class="w1-btns"><button class="w1-btn ghost" data-w1="cofnij"' + (brudny ? '' : ' disabled') + '>' + T.cofnij + '</button><button class="w1-btn" data-w1="zapisz"' + (mozeZapisac() ? '' : ' disabled') + '>' + T.zapisz + '</button></div></div>';
+      return '<div class="w1 ' + (strona ? 'w1-strona' : 'w1-arkusz') + '">' +
+        (naglowek ? '<div class="w1-hd"><div class="w1-eyebrow">' + T.eyebrow + '</div><h2>' + T.tytul + '</h2><div class="w1-sub' + (brudny ? ' dirty' : '') + '">' + (brudny ? T.subZmiany : T.subZapisany) + '</div>' + (stopka ? '' : '<div class="w1-msg' + (C.msgDobra ? ' good' : '') + '" id="w1-msg">' + esc(C.msg) + '</div>') + '</div>' : '') +
+        '<div class="w1-stage" id="w1-stage">' + scena + '</div>' +
+        '<div class="w1-sheet ' + (otwarty ? 'open' : 'min') + '" id="w1-sheet">' +
+        (strona ? '' : '<button class="w1-grab" data-w1="uchwyt" aria-expanded="' + otwarty + '" aria-label="' + (otwarty ? 'Zwiń listę' : 'Rozwiń listę') + '"><i></i></button>') +
+        (otwarty ? '<div class="w1-chips">' + chips + '</div><div class="w1-list" id="w1-lista">' + lista() + '</div>' : '') +
+        (stopka ? stopkaHtml : '') + '</div></div>';
+    }
+
+    // Po wstawieniu html do DOM: podpisy znaczników bez nakładania (tylko tryb znaczników, tylko demonstrator).
+    function poRenderze(dokument) {
+      var fig = dokument.getElementById('w1-fig'), caps = dokument.getElementById('w1-caps'), zl = C.zl;
+      if (!fig || !caps || !zl) return;
+      if (C.tryb !== 'znaczniki') { caps.innerHTML = ''; return; }
+      var H = fig.clientHeight, st = dokument.getElementById('w1-stage');
+      var off = (fig.getBoundingClientRect && st && st.getBoundingClientRect) ? Math.max(0, fig.getBoundingClientRect().left - st.getBoundingClientRect().left) : 0;
+      var y0 = zl.warstwy.map(function (w) { return AS.geometria(w).t / 100 * H; });
+      var tops = AS.ukladPodpisow(y0, H, 18);
+      caps.innerHTML = zl.warstwy.map(function (w, i) { return '<span class="w1-cap" style="top:' + tops[i] + 'px;left:' + off + 'px;max-width:calc(100% - ' + off + 'px)">' + esc(etykietaWarstwy(w)) + '</span>'; }).join('');
+    }
+
+    function zapisz() {
+      if (!mozeZapisac()) return false;
+      C.stan = kopia(C.szkic);
+      var r = AS.zapiszDoStorage(C.store, C.stan);
+      C.otwarty = false; C.msg = r.ok ? T.zapisano : T.zapisanoSesja; C.msgDobra = r.ok;
+      return true;
+    }
+    function cofnij() { C.szkic = kopia(C.stan); C.msg = T.cofnieto; C.msgDobra = true; if (C.szkic.wybor.fryzura) C.kolorMem = C.szkic.wybor.fryzura.kolor; }
+
+    function akcja(a, id) {
+      var r;
+      C.msg = ''; C.msgDobra = false;
+      if (a === 'zakladka') C.zakladka = id;
+      else if (a === 'uchwyt') C.otwarty = !C.otwarty;
+      else if (a === 'fryzura') {
+        r = W1.ustawFryzure(C.szkic, id === 'bez' ? null : id, C.man, C.lista, C.kolorMem);
+        if (r.ok) { C.szkic = r.stan; if (r.stan.wybor.fryzura) C.kolorMem = r.stan.wybor.fryzura.kolor; if (r.uwaga) C.msg = r.uwaga; }
+      } else if (a === 'kolorW') {
+        r = W1.ustawKolorWlosow(C.szkic, id, C.man, C.lista);
+        if (r.ok) { C.szkic = r.stan; C.kolorMem = id; }
+      } else if (a === 'okulary') {
+        r = W1.ustawOkulary(C.szkic, id === 'bez' ? null : id, C.man, C.lista);
+        if (r.ok) C.szkic = r.stan;
+      } else if (a === 'oprawki') {
+        r = W1.ustawOprawki(C.szkic, id, C.man, C.lista);
+        if (r.ok) C.szkic = r.stan;
+      } else if (a === 'cofnij') cofnij();
+      else if (a === 'zapisz') { zapisz(); C.ogloszenie = C.msg; return; }
+      C.ogloszenie = C.msg;
+    }
+    ustawManifest(o.manifest);
+    C.man.dane = o.manifest;
+    return {
+      stan: C, html: html, akcja: akcja, poRenderze: poRenderze, dirty: dirty, mozeZapisac: mozeZapisac, zapisz: zapisz, cofnij: cofnij,
+      zloz: zloz, ustawManifest: function (d) { C.man = AS.czytajManifest(d, C.lista); if (!C.man.ok) throw new Error(C.man.blad); C.man.dane = d; var a = W1.naprawW1(C.szkic, C.man, C.lista), b = W1.naprawW1(C.stan, C.man, C.lista); C.szkic = a.stan; C.stan = b.stan; C.zdjete = a.zdjete; },
+      resetuj: function () { try { C.store.removeItem && C.store.removeItem(AS.KLUCZ_ZAPISU); } catch (e) { /* pamięć niedostępna */ } var d = C.man.dane; C.stan = null; C.man = AS.czytajManifest(d, C.lista); C.man.dane = d; laduj(); C.otwarty = true; C.msg = 'Zapis wyzerowany.'; C.msgDobra = false; },
+      ustawTryb: function (t, mapa) { C.tryb = t; if (mapa) C.urlMap = mapa; }, ustawUklad: function (u) { C.uklad = u; },
+      etykietaWarstwy: etykietaWarstwy, ogloszenie: function () { return C.ogloszenie; }
+    };
+  }
+
+  return { T: T, CSS: CSS, utworz: utworz, rgba: rgba };
+});
+
+</script>
+<script id="dane">
+var LISTA = {"meta":{"zadanie":"gamer-044","data":"2026-12-09","status":"ROBOCZE (do oceny Dawida; nic nie jest decyzją)","uwaga":"Jedno źródło treści: z tego pliku generuje się 02-lista-do-stworzenia.md i lista-plikow.csv, a walidator bierze z niego oczekiwane pliki. Liczby (wymiary, strefy, pokrycie) to PROPOZYCJE do skalibrowania w Pilocie 0."},"kanwy":{"kanwa":{"szer":1024,"wys":1536,"opis":"kanwa postaci 2:3 (DD-161, S-13 §11.2); wszystkie warstwy zależne od sylwetki mają ten sam rozmiar i to samo ułożenie postaci"},"znak":{"szer":512,"wys":512,"opis":"znaki, herby, naszywki: kwadrat, obiekt wyśrodkowany, margines min. 8%"}},"rodziny":{"pilot":["r1"],"mvp":["r1","r2"],"docelowo":["r1","r2","r3","r4"],"uwaga":"Kody rodzin są neutralne (ZAV-1, S-13 §11.2). Ile rodzin i jak wyglądają, decyduje Dawid po obejrzeniu Pilota 0 (DD-161). r1/r2 to miejsca na dwie rodziny, nie oceny ciała."},"pozy":{"zalezne":"p1","niezalezne":"px","uwaga":"jedna poza na start (DD-159: inna poza po etapie odłożona)"},"odcienieSkory":[{"kod":"s1","nazwa":"odcień 1 (najjaśniejszy)","hex":"#F2D6C0","prio":"MVP"},{"kod":"s2","nazwa":"odcień 2","hex":"#DDB08C","prio":"MVP"},{"kod":"s3","nazwa":"odcień 3","hex":"#B27A52","prio":"MVP"},{"kod":"s4","nazwa":"odcień 4","hex":"#7A4B2E","prio":"MVP"},{"kod":"s5","nazwa":"odcień 5","hex":"#C99A74","prio":"Później-1"},{"kod":"s6","nazwa":"odcień 6 (najciemniejszy)","hex":"#4B2E1E","prio":"Później-1"}],"barwyStatusu":{"uwaga":"Barwy znaków statusu. Przedmioty niezasłużone nie mogą ich naśladować (S-13 §11.6 pkt 5, DD-224). Wartości robocze: DD-223 (kość/patyna) i P7c w prototypie v2.45 (lew/sokół) są ze sobą sprzeczne, dlatego sprawdzamy oba zestawy.","chromatyczne":["#00A8A0","#026F6A","#7FB3A8","#2F5E57","#00E5FF"],"neutralne":["#B0B6C1","#6D727C","#EDE3D1","#6B5E4B"],"progDeltaE76":25,"progChroma":12,"zakazMetali":"złoto, srebro, platyna: metal rang jest zarezerwowany (DD-241, DEC-102 złoto = osiągnięcie)"},"parametry":{"POSTAC_BAZOWA":"Załącznik A: obraz postaci bazowej wybranej rodziny (z Pilota 0). Dołącz do KAŻDEGO promptu.","STYL_WZORZEC":"Załącznik S: 3 obecne portrety z prototypu jako wzorzec stylu (kreska, poziom detali, paleta). Dołącz do KAŻDEGO promptu.","KANWA":"1024 x 1536 px (pion, 2:3)","ZNAK_KANWA":"512 x 512 px (kwadrat)","RODZINA":"kod rodziny z listy (r1, r2, ...)","ODCIEN_SKORY":"kod i opis odcienia skóry z tabeli (s1...s6)","KOLOR_NAZWA":"nazwa koloru przedmiotu z listy","KOLOR_HEX":"kod koloru przedmiotu z listy (cel, nie wymóg co do piksela)","POZYCJA_NAZWA":"nazwa przedmiotu z listy","POZYCJA_OPIS":"opis kroju z listy (kolumna Uwagi)","PLIK":"docelowa nazwa pliku z listy","BASTION_GLOWNY":"robocza barwa Bastionu: DO USTALENIA (DD-223); parametr, nie wartość","MAVERICK_GLOWNY":"robocza barwa Mavericka: DO USTALENIA (DD-223); parametr, nie wartość","FRAKCJA_KROJ":"krój frakcji z DD-224 (Bastion: stójka i pas poziomy; Maverick: zamek asymetryczny i linia ukośna)","WARIANT_ZMIANA":"jedyna zmiana względem zatwierdzonego obrazu (np. kolor)"},"slotyWarstwy":[{"slot":"tlo","warstwa":"L00","z":10,"kategoria":"Tło i oprawa","rodzina":false,"format":"kanwa","alfa":false,"pelnaKanwa":true,"strefa":[0,100],"pokrycie":[60,100],"szablon":"T-TLO","zaczep":"cała kanwa"},{"slot":"wlosytyl","warstwa":"L02t","z":30,"kategoria":"Fryzury","rodzina":true,"format":"kanwa","alfa":true,"strefa":[4,62],"pokrycie":[0.2,8],"szablon":"T-WLOSY","zaczep":"za głową i ramionami; pod ciałem (L02)"},{"slot":"cialo","warstwa":"L02+L03","z":40,"kategoria":"Sylwetka i ciało","rodzina":true,"format":"kanwa","alfa":true,"strefa":[5,97],"pokrycie":[6,35],"szablon":"T-CIALO","zaczep":"od szyi w dół, dłonie i stopy; stopy na stałej linii (punkt odniesienia rodziny)"},{"slot":"dol","warstwa":"L04","z":50,"kategoria":"Dół","rodzina":true,"format":"kanwa","alfa":true,"strefa":[44,88],"pokrycie":[1,14],"szablon":"T-UBIOR","zaczep":"talia do uda lub kostki; w pełni zakrywa podkład ciała"},{"slot":"buty","warstwa":"L05","z":60,"kategoria":"Buty","rodzina":true,"format":"kanwa","alfa":true,"strefa":[84,98],"pokrycie":[0.3,4],"szablon":"T-BUTY","zaczep":"stopy"},{"slot":"gora","warstwa":"L06","z":70,"kategoria":"Góra (koszulki, bluzy, kurtki)","rodzina":true,"format":"kanwa","alfa":true,"strefa":[16,58],"pokrycie":[1.5,15],"szablon":"T-UBIOR","zaczep":"szyja do bioder; rękawy do nadgarstka lub łokcia"},{"slot":"wierzch","warstwa":"L07","z":80,"kategoria":"Góra (koszulki, bluzy, kurtki)","rodzina":true,"format":"kanwa","alfa":true,"strefa":[16,62],"pokrycie":[2,18],"szablon":"T-UBIOR","zaczep":"nakłada się na L06; kołnierz kończy się pod linią żuchwy"},{"slot":"twarz","warstwa":"L08","z":90,"kategoria":"Twarz","rodzina":true,"format":"kanwa","alfa":true,"strefa":[4,22],"pokrycie":[0.4,5],"szablon":"T-TWARZ","zaczep":"głowa kończy się na linii żuchwy; szyja należy do ciała"},{"slot":"zarost","warstwa":"L08b","z":100,"kategoria":"Zarost","rodzina":true,"format":"kanwa","alfa":true,"strefa":[10,22],"pokrycie":[0.05,1.5],"szablon":"T-ZAROST","zaczep":"dolna połowa twarzy, nad L08"},{"slot":"wlosy","warstwa":"L08c","z":110,"kategoria":"Fryzury","rodzina":true,"format":"kanwa","alfa":true,"strefa":[2,24],"pokrycie":[0.2,5],"szablon":"T-WLOSY","zaczep":"czoło i czubek głowy, nad L08"},{"slot":"okulary","warstwa":"L09a","z":120,"kategoria":"Okulary","rodzina":true,"format":"kanwa","alfa":true,"strefa":[8,20],"pokrycie":[0.03,0.8],"szablon":"T-OKULARY","zaczep":"nasada nosa i uszy (punkty mocowania głowy)"},{"slot":"glowa","warstwa":"L09b","z":130,"kategoria":"Akcesoria","rodzina":true,"format":"kanwa","alfa":true,"strefa":[1,22],"pokrycie":[0.1,3],"szablon":"T-AKCESORIA","zaczep":"głowa (czapka, opaska, słuchawki)"},{"slot":"nadgarstek","warstwa":"L09c","z":135,"kategoria":"Akcesoria","rodzina":true,"format":"kanwa","alfa":true,"strefa":[40,62],"pokrycie":[0.02,0.5],"szablon":"T-AKCESORIA","zaczep":"nadgarstek (punkt mocowania)"},{"slot":"partner","warstwa":"L10","z":140,"kategoria":"Znaki frakcji i tożsamości","rodzina":false,"format":"znak","alfa":true,"strefa":[0,100],"pokrycie":[5,80],"szablon":"T-ZNAK","zaczep":"slot partnera na stroju (DD-246/DD-422/DD-255 otwarte)"},{"slot":"herb","warstwa":"L12","z":160,"kategoria":"Znaki frakcji i tożsamości","rodzina":false,"format":"znak","alfa":true,"strefa":[0,100],"pokrycie":[5,80],"szablon":"T-ZNAK","zaczep":"herb-przypinka w stałym slocie (DD-158 V-1)"},{"slot":"naszywka","warstwa":"L11","z":150,"kategoria":"Znaki frakcji i tożsamości","rodzina":false,"format":"znak","alfa":true,"strefa":[0,100],"pokrycie":[5,80],"szablon":"T-ZNAK","zaczep":"slot znaku z datą; cyfr i liter nie ma w obrazie (rok dodaje aplikacja)"},{"slot":"ramka","warstwa":"L14","z":180,"kategoria":"Znaki frakcji i tożsamości","rodzina":false,"format":"kanwa","alfa":true,"pelnaKanwa":true,"strefa":[0,100],"pokrycie":[2,30],"szablon":"T-RAMKA","zaczep":"obwiedzie kanwę; środek przezroczysty"}],"pozycje":[{"id":"cialo-bazowe","slot":"cialo","poz":"bazowe","nazwa":"Ciało bazowe (podkład)","prio":"MVP","pilot":true,"pozyskanie":"podstawa","po_co":"Graczka widzi siebie, a nie „wersję do ulepszenia”: ciało i odcień skóry są zawsze w komplecie.","kolory":[{"kod":"s1","nazwa":"odcień 1"},{"kod":"s2","nazwa":"odcień 2"},{"kod":"s3","nazwa":"odcień 3"},{"kod":"s4","nazwa":"odcień 4"},{"kod":"s5","nazwa":"odcień 5","prio":"Później-1"},{"kod":"s6","nazwa":"odcień 6","prio":"Później-1"}],"pilotKolory":["s1"],"uwaga":"Od szyi w dół. Neutralny dopasowany podkład (bez rękawów, do połowy uda) w szarości maski; każdy przedmiot L04/L06 musi go w pełni zakrywać. Ramiona lekko odsunięte od tułowia. Bez oceny budowy.","wymaga":["DD-161"]},{"id":"twarz-1","slot":"twarz","poz":"twarz1","nazwa":"Twarz typ 1","prio":"MVP","pilot":true,"pozyskanie":"podstawa","po_co":"Rozpoznanie siebie: pierwszy z trzech typów twarzy.","kolory":"odcienie","pilotKolory":["s1"],"uwaga":"Głowa do linii żuchwy, uszy, neutralny spokojny wyraz, bez makijażu scenicznego.","wymaga":[]},{"id":"twarz-2","slot":"twarz","poz":"twarz2","nazwa":"Twarz typ 2","prio":"MVP","pozyskanie":"podstawa","po_co":"Rozpoznanie siebie: drugi typ twarzy.","kolory":"odcienie","uwaga":"Jak typ 1, inna budowa twarzy.","wymaga":[]},{"id":"twarz-3","slot":"twarz","poz":"twarz3","nazwa":"Twarz typ 3 (dojrzała)","prio":"MVP","pozyskanie":"podstawa","po_co":"Kobieta 45+ i mężczyzna 50+ widzą siebie w grze (AG-3), bez „młodszej wersji”.","kolory":"odcienie","uwaga":"Naturalne zmarszczki mimiczne, bez retuszu „na młodo”.","wymaga":[]},{"id":"wlosy-krotka","slot":"wlosy","poz":"krotka","nazwa":"Fryzura krótka","prio":"MVP","pozyskanie":"podstawa","po_co":"Podstawowa fryzura: wygląd własny nie jest towarem.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k2","nazwa":"jasny blond","hex":"#B98C52"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"uwaga":"Krótka praktyczna, bez tyłu.","wymaga":[]},{"id":"wlosy-krecona","slot":"wlosy","poz":"krecona","nazwa":"Fryzura krótka kręcona","prio":"MVP","pozyskanie":"podstawa","po_co":"Włosy kręcone i naturalnie skręcone są w grze od startu (ZAV-8).","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k2","nazwa":"jasny blond","hex":"#B98C52"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"uwaga":"Krótkie loki, bez tyłu.","wymaga":[]},{"id":"wlosy-kucyk","slot":"wlosy","poz":"kucyk","nazwa":"Kucyk (przód)","prio":"MVP","pilot":true,"pozyskanie":"podstawa","po_co":"Fryzura do treningu; para z tyłem kucyka.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k2","nazwa":"jasny blond","hex":"#B98C52"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"pilotKolory":["k1"],"uwaga":"Włosy zebrane w kucyk, widać gumkę i linię włosów. Ogon kucyka jest w osobnym pliku (tył).","wymaga":[]},{"id":"wlosy-srednia","slot":"wlosy","poz":"srednia","nazwa":"Fryzura do ramion (przód)","prio":"MVP","pozyskanie":"podstawa","po_co":"Najczęstsza długość włosów, para z tyłem.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k2","nazwa":"jasny blond","hex":"#B98C52"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"uwaga":"Do ramion, prosta lub lekko falowana.","wymaga":[]},{"id":"wlosytyl-kucyk","slot":"wlosytyl","poz":"kucyk","nazwa":"Kucyk (tył)","prio":"MVP","pilot":true,"pozyskanie":"podstawa","po_co":"Ogon kucyka za ramieniem: sprawdza warstwę pod ciałem.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k2","nazwa":"jasny blond","hex":"#B98C52"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"pilotKolory":["k1"],"uwaga":"Tylko część, która jest ZA ciałem (ogon, pasma za ramionami).","wymaga":[]},{"id":"wlosytyl-srednia","slot":"wlosytyl","poz":"srednia","nazwa":"Włosy do ramion (tył)","prio":"MVP","pozyskanie":"podstawa","po_co":"Tył fryzury do ramion, za szyją i barkami.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k2","nazwa":"jasny blond","hex":"#B98C52"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"uwaga":"Tylko część za ciałem.","wymaga":[]},{"id":"zarost-kilkudniowy","slot":"zarost","poz":"kilkudniowy","nazwa":"Zarost kilkudniowy","prio":"MVP","pozyskanie":"podstawa","po_co":"Podstawowy zarost jest dostępny każdemu bez względu na płeć i rodzinę.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k2","nazwa":"jasny blond","hex":"#B98C52"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"uwaga":"Cień zarostu na żuchwie i brodzie.","wymaga":[]},{"id":"zarost-krotki","slot":"zarost","poz":"krotki","nazwa":"Broda krótka","prio":"MVP","pozyskanie":"podstawa","po_co":"Drugi, wyraźniejszy wariant zarostu.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k2","nazwa":"jasny blond","hex":"#B98C52"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"uwaga":"Krótka, równo przycięta, z wąsami.","wymaga":[]},{"id":"okulary-okragle","slot":"okulary","poz":"okragle","nazwa":"Okulary okrągłe","prio":"MVP","pilot":true,"pozyskanie":"podstawa","po_co":"Osoby noszące okulary na co dzień widzą siebie od startu; test najdokładniejszego dopasowania.","kolory":[{"kod":"k1","nazwa":"oprawki czarne","hex":"#1A1A1F"},{"kod":"k2","nazwa":"oprawki brązowe","hex":"#5A3A24"}],"pilotKolory":["k1"],"uwaga":"Cienkie okrągłe oprawki, szkła przezroczyste (półprzezroczysty refleks).","wymaga":[]},{"id":"okulary-prostokatne","slot":"okulary","poz":"prostokatne","nazwa":"Okulary prostokątne","prio":"MVP","pozyskanie":"podstawa","po_co":"Drugi kształt oprawek na co dzień.","kolory":[{"kod":"k1","nazwa":"oprawki czarne","hex":"#1A1A1F"},{"kod":"k2","nazwa":"oprawki brązowe","hex":"#5A3A24"}],"uwaga":"Średnio szerokie, lekko zaokrąglone narożniki.","wymaga":[]},{"id":"okulary-sportowe","slot":"okulary","poz":"sportowe","nazwa":"Okulary sportowe","prio":"MVP","pozyskanie":"waluta","tier":"drobne","po_co":"Styl treningowy: drobny dodatek do szafy (ujście waluty, MG-D-11).","kolory":[{"kod":"k1","nazwa":"grafit z granatowym akcentem","hex":"#3D5A9E"}],"uwaga":"Opływowe, jedno szkło wyprofilowane. Bez metalicznych wykończeń.","wymaga":["MG-D-11"]},{"id":"okulary-przyciemnione","slot":"okulary","poz":"przyciemnione","nazwa":"Okulary przyciemnione","prio":"Później-1","pozyskanie":"waluta","tier":"drobne","po_co":"Wariant sportowy do biegania na zewnątrz.","kolory":[{"kod":"k1","nazwa":"grafit","hex":"#2B2F3A"}],"uwaga":"Szkła przyciemnione, oczy nadal lekko widoczne.","wymaga":["MG-D-11"]},{"id":"okulary-kocie","slot":"okulary","poz":"kocie","nazwa":"Okulary kocie","prio":"Później-2","pozyskanie":"waluta","tier":"drobne","po_co":"Kolejny kształt oprawek (pomysł do sprawdzenia u testerek).","kolory":[{"kod":"k1","nazwa":"oprawki ciemne","hex":"#4A2F5E"}],"uwaga":"Lekko skośne górne krawędzie.","wymaga":["MG-D-11"]},{"id":"gora-podstawowa","slot":"gora","poz":"podstawowa","nazwa":"Koszulka podstawowa","prio":"MVP","pilot":true,"pozyskanie":"podstawa","po_co":"Strój podstawowy jest kompletny i godny (ZAV-2); trzy kolory dają wybór bez płacenia.","kolory":[{"kod":"k1","nazwa":"grafit","hex":"#2B2F3A"},{"kod":"k2","nazwa":"granat","hex":"#1F3A5F"},{"kod":"k3","nazwa":"śliwkowy","hex":"#4A2F5E"}],"pilotKolory":["k1","k2"],"uwaga":"Prosty T-shirt z krótkim rękawem, luźny, matowy materiał. k2 w Pilocie sprawdza zmianę koloru bez zmiany kroju.","wymaga":[]},{"id":"gora-bluza","slot":"gora","poz":"bluza","nazwa":"Bluza z kapturem","prio":"MVP","pozyskanie":"waluta","tier":"zwykle","po_co":"Duży element szafy, na który warto odkładać walutę (MG-D-11).","kolory":[{"kod":"k1","nazwa":"piaskowy","hex":"#B8A07A"},{"kod":"k2","nazwa":"kasztanowy","hex":"#5C3A2E"}],"uwaga":"Kaptur opuszczony na plecy, rękawy do nadgarstka, kieszeń z przodu.","wymaga":["MG-D-11"]},{"id":"gora-top","slot":"gora","poz":"top","nazwa":"Top sportowy","prio":"Później-1","pozyskanie":"waluta","tier":"drobne","po_co":"Opcja bez rękawów na lato.","kolory":[{"kod":"k1","nazwa":"grafit","hex":"#2B2F3A"}],"uwaga":"Dopasowany, szeroki dekolt, nie odsłania podkładu ciała.","wymaga":["MG-D-11"]},{"id":"gora-dlugirekaw","slot":"gora","poz":"dlugirekaw","nazwa":"Koszulka z długim rękawem","prio":"Później-1","pozyskanie":"waluta","tier":"drobne","po_co":"Opcja na chłodniejsze dni.","kolory":[{"kod":"k1","nazwa":"granat","hex":"#1F3A5F"}],"uwaga":"Rękaw do nadgarstka.","wymaga":["MG-D-11"]},{"id":"gora-rangi-bastion","slot":"gora","poz":"rangibastion","nazwa":"Koszulka rangi (Bastion)","prio":"MVP","kolekcja":"frakcje","pozyskanie":"zasluzone","znakStatusu":true,"krojFrakcji":true,"po_co":"Zasłużony znak drogi (R1 w Bastionie): nigdy do kupienia (ZAV-4, DD-224).","kolory":[{"kod":"k1","nazwa":"barwa frakcji (parametr)","param":"BASTION_GLOWNY"}],"uwaga":"Krój z DD-224 (stójka, pas poziomy). Miejsce na znak z datą jest puste (data z aplikacji). Wymaga barw: DD-223.","wymaga":["DD-224","DD-223","DD-417"]},{"id":"gora-rangi-maverick","slot":"gora","poz":"rangimaverick","nazwa":"Koszulka rangi (Maverick)","prio":"MVP","kolekcja":"frakcje","pozyskanie":"zasluzone","znakStatusu":true,"krojFrakcji":true,"po_co":"Zasłużony znak drogi (R1 w Maverick).","kolory":[{"kod":"k1","nazwa":"barwa frakcji (parametr)","param":"MAVERICK_GLOWNY"}],"uwaga":"Krój z DD-224 (zamek asymetryczny, linia ukośna). Wymaga barw: DD-223.","wymaga":["DD-224","DD-223","DD-417"]},{"id":"wierzch-kurtka-bastion","slot":"wierzch","poz":"kurtkabastion","nazwa":"Kurtka treningowa (Bastion)","prio":"MVP","kolekcja":"frakcje","pozyskanie":"zasluzone","znakStatusu":true,"krojFrakcji":true,"po_co":"Zasłużona kurtka R2 (DD-224); stan „zasłużone, bez ceny”.","kolory":[{"kod":"k1","nazwa":"barwa frakcji (parametr)","param":"BASTION_GLOWNY"}],"uwaga":"Stójka i pas poziomy. Widoczność w szafie: DD-417.","wymaga":["DD-224","DD-223","DD-417"]},{"id":"wierzch-kurtka-maverick","slot":"wierzch","poz":"kurtkamaverick","nazwa":"Kurtka treningowa (Maverick)","prio":"MVP","kolekcja":"frakcje","pozyskanie":"zasluzone","znakStatusu":true,"krojFrakcji":true,"po_co":"Zasłużona kurtka R2 (DD-224).","kolory":[{"kod":"k1","nazwa":"barwa frakcji (parametr)","param":"MAVERICK_GLOWNY"}],"uwaga":"Zamek asymetryczny i linia ukośna.","wymaga":["DD-224","DD-223","DD-417"]},{"id":"wierzch-przeciwdeszczowa","slot":"wierzch","poz":"przeciwdeszczowa","nazwa":"Kurtka przeciwdeszczowa","prio":"Później-1","pozyskanie":"waluta","tier":"zwykle","po_co":"Bieganie w deszczu bez znaków statusu.","kolory":[{"kod":"k1","nazwa":"kasztanowy","hex":"#5C3A2E"}],"uwaga":"Lekka, z kapturem opuszczonym. Bez stójki i bez poziomego pasa (to krój frakcji).","wymaga":["MG-D-11"]},{"id":"wierzch-kamizelka","slot":"wierzch","poz":"kamizelka","nazwa":"Kamizelka","prio":"Później-2","pozyskanie":"waluta","tier":"drobne","po_co":"Warstwa pośrednia (pomysł do sprawdzenia).","kolory":[{"kod":"k1","nazwa":"granat","hex":"#1F3A5F"}],"uwaga":"Bez rękawów.","wymaga":["MG-D-11"]},{"id":"dol-podstawowy","slot":"dol","poz":"podstawowy","nazwa":"Spodenki podstawowe","prio":"MVP","pilot":true,"pozyskanie":"podstawa","po_co":"Strój podstawowy, dół kompletny.","kolory":[{"kod":"k1","nazwa":"czarno-granatowy","hex":"#1E2430"},{"kod":"k2","nazwa":"grafit","hex":"#3B3F46"}],"pilotKolory":["k1"],"uwaga":"Do połowy uda, luźne, matowe.","wymaga":[]},{"id":"dol-dresowe","slot":"dol","poz":"dresowe","nazwa":"Spodnie dresowe","prio":"MVP","pozyskanie":"waluta","tier":"zwykle","po_co":"Element szafy za walutę (MG-D-11).","kolory":[{"kod":"k1","nazwa":"szary jasny","hex":"#7A7F8A"},{"kod":"k2","nazwa":"grafit","hex":"#2F3238"}],"uwaga":"Do kostek, ściągacz przy kostce.","wymaga":["MG-D-11"]},{"id":"dol-legginsy","slot":"dol","poz":"legginsy","nazwa":"Legginsy","prio":"MVP","pozyskanie":"waluta","tier":"zwykle","po_co":"Popularny strój do treningu, dopasowany; wybór dla osób, które tak trenują.","kolory":[{"kod":"k1","nazwa":"czarny","hex":"#1B1B22"},{"kod":"k2","nazwa":"ciemny fiolet","hex":"#3C2A55"}],"uwaga":"Do kostek, dopasowane, nie podkreślają ciała ponad kształt ubrania.","wymaga":["MG-D-11"]},{"id":"dol-krotkie-legginsy","slot":"dol","poz":"krotkielegginsy","nazwa":"Legginsy krótkie","prio":"Później-1","pozyskanie":"waluta","tier":"drobne","po_co":"Wersja letnia legginsów na ciepłe dni.","kolory":[{"kod":"k1","nazwa":"czarny","hex":"#1B1B22"}],"uwaga":"Do kolan.","wymaga":["MG-D-11"]},{"id":"dol-spodniczka","slot":"dol","poz":"spodniczka","nazwa":"Spódniczka sportowa","prio":"Później-1","pozyskanie":"waluta","tier":"zwykle","po_co":"Opcja dla osób, które tak chcą trenować (bez przypisania do płci).","kolory":[{"kod":"k1","nazwa":"granat","hex":"#1F3A5F"}],"uwaga":"Do połowy uda, z wewnętrznymi spodenkami (nie widać podkładu).","wymaga":["MG-D-11"]},{"id":"dol-joggery","slot":"dol","poz":"joggery","nazwa":"Joggery","prio":"Później-2","pozyskanie":"waluta","tier":"zwykle","po_co":"Dodatkowy kształt spodni.","kolory":[{"kod":"k1","nazwa":"kasztanowy","hex":"#5C3A2E"}],"uwaga":"Zwężane do kostek.","wymaga":["MG-D-11"]},{"id":"buty-podstawowe","slot":"buty","poz":"podstawowe","nazwa":"Buty podstawowe","prio":"MVP","pilot":true,"pozyskanie":"podstawa","po_co":"Strój podstawowy jest kompletny: ma buty.","kolory":[{"kod":"k1","nazwa":"złamana biel","hex":"#D9D6CF"},{"kod":"k2","nazwa":"czarny","hex":"#20242C"}],"pilotKolory":["k1"],"uwaga":"Niskie sportowe buty bez wyraźnych znaków firmowych.","wymaga":[]},{"id":"buty-biegowe","slot":"buty","poz":"biegowe","nazwa":"Buty biegowe","prio":"MVP","pozyskanie":"waluta","tier":"drobne","po_co":"Styl treningowy (MG-D-11).","kolory":[{"kod":"k1","nazwa":"niebieski","hex":"#3D5A9E"}],"uwaga":"Profilowana podeszwa, bez logo.","wymaga":["MG-D-11"]},{"id":"buty-silowe","slot":"buty","poz":"silowe","nazwa":"Buty płaskie do siłowni","prio":"Później-1","pozyskanie":"waluta","tier":"drobne","po_co":"Opcja dla osób trenujących z ciężarami.","kolory":[{"kod":"k1","nazwa":"czarny","hex":"#20242C"}],"uwaga":"Płaska podeszwa.","wymaga":["MG-D-11"]},{"id":"buty-trampki","slot":"buty","poz":"trampki","nazwa":"Trampki","prio":"Później-2","pozyskanie":"waluta","tier":"drobne","po_co":"Strój codzienny (pomysł do sprawdzenia).","kolory":[{"kod":"k1","nazwa":"granat","hex":"#1F3A5F"}],"uwaga":"Płócienne, wysoka kostka.","wymaga":["MG-D-11"]},{"id":"glowa-opaska","slot":"glowa","poz":"opaska","nazwa":"Opaska na włosy","prio":"MVP","pozyskanie":"podstawa","po_co":"Drobiazg treningowy dostępny każdemu.","kolory":[{"kod":"k1","nazwa":"śliwkowy róż","hex":"#8A3F5F"},{"kod":"k2","nazwa":"granatowoszary","hex":"#39465E"}],"uwaga":"Szeroka materiałowa, na czole.","wymaga":[]},{"id":"glowa-czapka","slot":"glowa","poz":"czapka","nazwa":"Czapka z daszkiem","prio":"MVP","pilot":true,"pozyskanie":"waluta","tier":"drobne","po_co":"Sprawdza regułę „czapka ukrywa fryzurę” w Pilocie; drobny dodatek za walutę (MG-D-11).","kolory":[{"kod":"k1","nazwa":"brązowy","hex":"#6B4A2B"},{"kod":"k2","nazwa":"granat","hex":"#1F2A44"}],"pilotKolory":["k1"],"uwaga":"Daszek do przodu, bez logo. Włosy pod czapką ukrywa aplikacja (reguła matrycy).","wymaga":["MG-D-11"]},{"id":"glowa-opaska-bastion","slot":"glowa","poz":"opaskabastion","nazwa":"Opaska rangi (Bastion)","prio":"MVP","kolekcja":"frakcje","pozyskanie":"zasluzone","znakStatusu":true,"krojFrakcji":true,"po_co":"Zasłużona opaska R3 (DD-224).","kolory":[{"kod":"k1","nazwa":"barwa frakcji (parametr)","param":"BASTION_GLOWNY"}],"uwaga":"Miejsce na znak z datą puste.","wymaga":["DD-224","DD-223"]},{"id":"glowa-opaska-maverick","slot":"glowa","poz":"opaskamaverick","nazwa":"Opaska rangi (Maverick)","prio":"MVP","kolekcja":"frakcje","pozyskanie":"zasluzone","znakStatusu":true,"krojFrakcji":true,"po_co":"Zasłużona opaska R3 (DD-224).","kolory":[{"kod":"k1","nazwa":"barwa frakcji (parametr)","param":"MAVERICK_GLOWNY"}],"uwaga":"Miejsce na znak z datą puste.","wymaga":["DD-224","DD-223"]},{"id":"glowa-sluchawki","slot":"glowa","poz":"sluchawki","nazwa":"Słuchawki nauszne","prio":"Później-1","pozyskanie":"waluta","tier":"drobne","po_co":"Popularny dodatek treningowy.","kolory":[{"kod":"k1","nazwa":"grafit","hex":"#2B2F3A"}],"uwaga":"Bez logo producenta.","wymaga":["MG-D-11"]},{"id":"glowa-czapka-zimowa","slot":"glowa","poz":"czapkazimowa","nazwa":"Czapka zimowa","prio":"Później-2","pozyskanie":"waluta","tier":"drobne","po_co":"Sezonowy dodatek, bez presji czasu (ZAV-5).","kolory":[{"kod":"k1","nazwa":"szary ciemny","hex":"#3B3F46"}],"uwaga":"Dzianinowa.","wymaga":["MG-D-11"]},{"id":"glowa-chusta","slot":"glowa","poz":"chusta","nazwa":"Chusta na głowę","prio":"Później-2","pozyskanie":"waluta","tier":"drobne","po_co":"Opcja dla osób, które tak się noszą.","kolory":[{"kod":"k1","nazwa":"granat","hex":"#1F3A5F"}],"uwaga":"Neutralna, bez wzoru religijnego ani politycznego.","wymaga":["MG-D-11"]},{"id":"nadgarstek-zegarek","slot":"nadgarstek","poz":"zegarek","nazwa":"Zegarek sportowy","prio":"Później-1","pozyskanie":"waluta","tier":"drobne","po_co":"Dodatek na nadgarstek (miejsce na znak „używam” PK-3 bez logo).","kolory":[{"kod":"k1","nazwa":"czarny","hex":"#1B1B22"}],"uwaga":"Pusta tarcza (bez cyfr), bez logo.","wymaga":["MG-D-11","DD-162"]},{"id":"herb-bastion","slot":"herb","poz":"bastion","nazwa":"Herb-przypinka Bastion","prio":"MVP","kolekcja":"frakcje","pozyskanie":"frakcja","znakStatusu":true,"po_co":"Znak przynależności, darmowy dla członków (DD-158 V-1); nośnik frakcji niezależny od stroju.","kolory":[{"kod":"k1","nazwa":"barwa frakcji (parametr)","param":"BASTION_GLOWNY"}],"uwaga":"Frakcję niesie kształt (punkt), nie tylko kolor (DD-223).","wymaga":["DD-158","DD-223","DD-165"]},{"id":"herb-maverick","slot":"herb","poz":"maverick","nazwa":"Herb-przypinka Maverick","prio":"MVP","kolekcja":"frakcje","pozyskanie":"frakcja","znakStatusu":true,"po_co":"Znak przynależności, darmowy dla członków.","kolory":[{"kod":"k1","nazwa":"barwa frakcji (parametr)","param":"MAVERICK_GLOWNY"}],"uwaga":"Frakcję niesie kształt (linia).","wymaga":["DD-158","DD-223","DD-165"]},{"id":"herb-wedrowiec","slot":"herb","poz":"wedrowiec","nazwa":"Herb-przypinka Wędrowiec","prio":"MVP","kolekcja":"frakcje","pozyskanie":"podstawa","znakStatusu":false,"po_co":"Gra bez frakcji jest pełna (DD-165): neutralny znak dla osób, które nie wybrały frakcji.","kolory":[{"kod":"k1","nazwa":"szary neutralny","hex":"#94A3B8"}],"uwaga":"Neutralny znak.","wymaga":["DD-158"]},{"id":"ramka-bastion","slot":"ramka","poz":"bastion","nazwa":"Ramka portretu Bastion","prio":"Później-1","kolekcja":"frakcje","pozyskanie":"frakcja","znakStatusu":true,"po_co":"Drugi nośnik frakcji (DD-158 V-3), bez zmiany stroju.","kolory":[{"kod":"k1","nazwa":"barwa frakcji (parametr)","param":"BASTION_GLOWNY"}],"uwaga":"Środek przezroczysty.","wymaga":["DD-158","DD-223"]},{"id":"ramka-maverick","slot":"ramka","poz":"maverick","nazwa":"Ramka portretu Maverick","prio":"Później-1","kolekcja":"frakcje","pozyskanie":"frakcja","znakStatusu":true,"po_co":"Drugi nośnik frakcji.","kolory":[{"kod":"k1","nazwa":"barwa frakcji (parametr)","param":"MAVERICK_GLOWNY"}],"uwaga":"Środek przezroczysty.","wymaga":["DD-158","DD-223"]},{"id":"ramka-wedrowiec","slot":"ramka","poz":"wedrowiec","nazwa":"Ramka portretu Wędrowiec","prio":"Później-1","kolekcja":"frakcje","pozyskanie":"podstawa","znakStatusu":false,"po_co":"Ramka dla osób bez frakcji.","kolory":[{"kod":"k1","nazwa":"szary neutralny","hex":"#94A3B8"}],"uwaga":"Środek przezroczysty.","wymaga":["DD-158"]},{"id":"naszywka-roku","slot":"naszywka","poz":"roku","nazwa":"Naszywka roku drogi","prio":"Później-1","kolekcja":"frakcje","pozyskanie":"zasluzone","znakStatusu":true,"po_co":"Najtańszy dorobek wieloletni (DD-159 R-2); bez cyfr w obrazie, rok dodaje aplikacja.","kolory":[{"kod":"k1","nazwa":"neutralny haft","hex":"#94A3B8"}],"uwaga":"Kształt łatki z pustym polem. Przerwa niczego nie cofa (DEC-130).","wymaga":["DD-159"]},{"id":"tlo-neutralne","slot":"tlo","poz":"neutralne","nazwa":"Tło neutralne","prio":"Później-1","pozyskanie":"podstawa","po_co":"Spokojna przestrzeń za postacią (niezależna od sylwetki).","kolory":[{"kod":"k1","nazwa":"płaskie ciemne","hex":"#0A0A0F"}],"uwaga":"Jednolite, bez gradientów.","wymaga":[]},{"id":"partner-znak","slot":"partner","poz":"znak","nazwa":"Slot znaku partnera (pusty)","prio":"Później-2","kolekcja":"partner","pozyskanie":"partner","znakStatusu":false,"po_co":"Miejsce na znak partnera; widoczny dla innych tylko za zgodą gracza (ZAV-10).","kolory":[{"kod":"k1","nazwa":"neutralny","hex":"#94A3B8"}],"uwaga":"WSTRZYMANE do DD-246, DD-422, DD-255.","wymaga":["DD-246","DD-422","DD-255"]},{"id":"wlosytyl-warkocze","slot":"wlosytyl","poz":"warkocze","nazwa":"Warkocze (tył)","prio":"Później-2","pozyskanie":"podstawa","po_co":"Kolejna fryzura podstawowa (ZAV-8).","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"}],"uwaga":"Tylko część za ciałem.","wymaga":[]},{"id":"wlosy-warkocze","slot":"wlosy","poz":"warkocze","nazwa":"Warkocze (przód)","prio":"Później-2","pozyskanie":"podstawa","po_co":"Kolejna fryzura podstawowa (ZAV-8).","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"}],"uwaga":"Przedziałek i początek warkoczy.","wymaga":[]},{"id":"wlosy-dluga","slot":"wlosy","poz":"dluga","nazwa":"Fryzura długa (przód)","prio":"Później-1","pozyskanie":"podstawa","po_co":"Długie włosy to jedna z najczęstszych fryzur.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k2","nazwa":"jasny blond","hex":"#B98C52"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"uwaga":"Pasma po obu stronach twarzy.","wymaga":[]},{"id":"wlosytyl-dluga","slot":"wlosytyl","poz":"dluga","nazwa":"Fryzura długa (tył)","prio":"Później-1","pozyskanie":"podstawa","po_co":"Tył długich włosów.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k2","nazwa":"jasny blond","hex":"#B98C52"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"uwaga":"Tylko część za ciałem.","wymaga":[]},{"id":"wlosy-kok","slot":"wlosy","poz":"kok","nazwa":"Kok","prio":"Później-1","pozyskanie":"podstawa","po_co":"Kolejna fryzura do treningu.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k2","nazwa":"jasny blond","hex":"#B98C52"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"uwaga":"Kok na czubku głowy, bez tyłu.","wymaga":[]},{"id":"wlosy-afro","slot":"wlosy","poz":"afro","nazwa":"Włosy naturalne puszyste","prio":"Później-1","pozyskanie":"podstawa","po_co":"Pełniejsza reprezentacja włosów (ZAV-8).","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"uwaga":"Objętość wokół głowy; sprawdzić zgodność z czapką i słuchawkami.","wymaga":[]},{"id":"zarost-pelny","slot":"zarost","poz":"pelny","nazwa":"Broda pełna","prio":"Później-1","pozyskanie":"podstawa","po_co":"Trzeci wariant zarostu.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"},{"kod":"k3","nazwa":"siwy","hex":"#C9CCD1"}],"uwaga":"Pełna, średniej długości.","wymaga":[]},{"id":"zarost-wasy","slot":"zarost","poz":"wasy","nazwa":"Wąsy","prio":"Później-2","pozyskanie":"podstawa","po_co":"Pojedynczy element zarostu.","kolory":[{"kod":"k1","nazwa":"ciemny brąz","hex":"#2A1D16"}],"uwaga":"Same wąsy.","wymaga":[]}],"nieTeraz":[{"co":"Druga poza lub animacja postaci","powod":"mnoży koszt (DD-159); najpierw wynik Pilota 0","zrodlo":"DD-159, S-13 §10.4 pkt 4, Game Thinking GT-8 (pułap jakości)"},{"co":"Zmiana sylwetki lub rodziny od punktów, pomiarów i treningu","powod":"awatar to kierunek i droga, nie odbicie ciała","zrodlo":"ZAV-1, ZAV-7 (R-10), DD-159"},{"co":"Rzadkość, cena, status albo napis w samym obrazie","powod":"to robi interfejs; napisy i cyfry w obrazie psują się przy zmianie decyzji","zrodlo":"DD-241 (rzadkość = kolor + obwódki w interfejsie)"},{"co":"Losowe skrzynie, sklep z odliczaniem, ograniczone edycje","powod":"FOMO i losowa nagroda za pieniądze są wykluczone","zrodlo":"ZAV-5, Zichermann zgodnosc (zakazy 1–6), AG-4"},{"co":"Awatar generowany ze zdjęcia użytkownika","powod":"dane o ciele i prywatność; V2+","zrodlo":"mirror-feature-scope-rules (AI avatar generation V2+), ZAV-10"},{"co":"Pupil na postaci (kot, panda) i warstwa L13","powod":"osobne zadanie; pies i drzewko mają już 13 wariantów w T-1","zrodlo":"inwentarz gamer-025"},{"co":"Światło tła (L01)","powod":"LATER bez decyzji","zrodlo":"DEC-125 (S-13 §11.3)"},{"co":"Stroje z logo partnera i znak widoczny domyślnie","powod":"decyzje partnerskie otwarte; znak za zgodą gracza","zrodlo":"DD-246, DD-422, DD-255, ZAV-10"}]};
+var PACZKI = {"w1-komplet":{"wersja":1,"paczka":"znaczniki-w1-komplet","status":"ROBOCZE","tryb":"znaczniki","zakres":"w1","pliki":["itm_baza_buty_podstawowe_r1_p1_k1_v1.png","itm_baza_cialo_bazowe_r1_p1_s1_v1.png","itm_baza_dol_podstawowy_r1_p1_k1_v1.png","itm_baza_gora_podstawowa_r1_p1_k1_v1.png","itm_baza_okulary_okragle_r1_p1_k1_v1.png","itm_baza_okulary_okragle_r1_p1_k2_v1.png","itm_baza_okulary_prostokatne_r1_p1_k1_v1.png","itm_baza_okulary_prostokatne_r1_p1_k2_v1.png","itm_baza_twarz_twarz1_r1_p1_s1_v1.png","itm_baza_wlosy_krecona_r1_p1_k1_v1.png","itm_baza_wlosy_krecona_r1_p1_k2_v1.png","itm_baza_wlosy_krecona_r1_p1_k3_v1.png","itm_baza_wlosy_krotka_r1_p1_k1_v1.png","itm_baza_wlosy_krotka_r1_p1_k2_v1.png","itm_baza_wlosy_krotka_r1_p1_k3_v1.png","itm_baza_wlosy_kucyk_r1_p1_k1_v1.png","itm_baza_wlosy_kucyk_r1_p1_k2_v1.png","itm_baza_wlosy_kucyk_r1_p1_k3_v1.png","itm_baza_wlosy_srednia_r1_p1_k1_v1.png","itm_baza_wlosy_srednia_r1_p1_k2_v1.png","itm_baza_wlosy_srednia_r1_p1_k3_v1.png","itm_baza_wlosytyl_kucyk_r1_p1_k1_v1.png","itm_baza_wlosytyl_kucyk_r1_p1_k2_v1.png","itm_baza_wlosytyl_kucyk_r1_p1_k3_v1.png","itm_baza_wlosytyl_srednia_r1_p1_k1_v1.png","itm_baza_wlosytyl_srednia_r1_p1_k2_v1.png","itm_baza_wlosytyl_srednia_r1_p1_k3_v1.png"]},"pilot":{"wersja":1,"paczka":"znaczniki-pilot","status":"ROBOCZE","tryb":"znaczniki","zakres":"w1","pliki":["itm_baza_buty_podstawowe_r1_p1_k1_v1.png","itm_baza_cialo_bazowe_r1_p1_s1_v1.png","itm_baza_dol_podstawowy_r1_p1_k1_v1.png","itm_baza_glowa_czapka_r1_p1_k1_v1.png","itm_baza_gora_podstawowa_r1_p1_k1_v1.png","itm_baza_gora_podstawowa_r1_p1_k2_v1.png","itm_baza_okulary_okragle_r1_p1_k1_v1.png","itm_baza_twarz_twarz1_r1_p1_s1_v1.png","itm_baza_wlosy_kucyk_r1_p1_k1_v1.png","itm_baza_wlosytyl_kucyk_r1_p1_k1_v1.png"]},"w1-luki":{"wersja":1,"paczka":"znaczniki-w1-z-lukami","status":"ROBOCZE","tryb":"znaczniki","zakres":"w1","pliki":["itm_baza_buty_podstawowe_r1_p1_k1_v1.png","itm_baza_cialo_bazowe_r1_p1_s1_v1.png","itm_baza_dol_podstawowy_r1_p1_k1_v1.png","itm_baza_gora_podstawowa_r1_p1_k1_v1.png","itm_baza_okulary_okragle_r1_p1_k1_v1.png","itm_baza_twarz_twarz1_r1_p1_s1_v1.png","itm_baza_wlosy_krecona_r1_p1_k1_v1.png","itm_baza_wlosy_krecona_r1_p1_k3_v1.png","itm_baza_wlosy_krotka_r1_p1_k1_v1.png","itm_baza_wlosy_krotka_r1_p1_k2_v1.png","itm_baza_wlosy_krotka_r1_p1_k3_v1.png","itm_baza_wlosy_kucyk_r1_p1_k1_v1.png","itm_baza_wlosy_kucyk_r1_p1_k2_v1.png","itm_baza_wlosy_kucyk_r1_p1_k3_v1.png","itm_baza_wlosy_srednia_r1_p1_k1_v1.png","itm_baza_wlosy_srednia_r1_p1_k2_v1.png","itm_baza_wlosy_srednia_r1_p1_k3_v1.png","itm_baza_wlosytyl_kucyk_r1_p1_k1_v1.png","itm_baza_wlosytyl_kucyk_r1_p1_k3_v1.png","itm_baza_wlosytyl_srednia_r1_p1_k1_v1.png","itm_baza_wlosytyl_srednia_r1_p1_k2_v1.png"]},"bez-podkladu":{"wersja":1,"paczka":"znaczniki-bez-dolu","status":"ROBOCZE","tryb":"znaczniki","zakres":"w1","pliki":["itm_baza_buty_podstawowe_r1_p1_k1_v1.png","itm_baza_cialo_bazowe_r1_p1_s1_v1.png","itm_baza_gora_podstawowa_r1_p1_k1_v1.png","itm_baza_okulary_okragle_r1_p1_k1_v1.png","itm_baza_okulary_okragle_r1_p1_k2_v1.png","itm_baza_okulary_prostokatne_r1_p1_k1_v1.png","itm_baza_okulary_prostokatne_r1_p1_k2_v1.png","itm_baza_twarz_twarz1_r1_p1_s1_v1.png","itm_baza_wlosy_krecona_r1_p1_k1_v1.png","itm_baza_wlosy_krecona_r1_p1_k2_v1.png","itm_baza_wlosy_krecona_r1_p1_k3_v1.png","itm_baza_wlosy_krotka_r1_p1_k1_v1.png","itm_baza_wlosy_krotka_r1_p1_k2_v1.png","itm_baza_wlosy_krotka_r1_p1_k3_v1.png","itm_baza_wlosy_kucyk_r1_p1_k1_v1.png","itm_baza_wlosy_kucyk_r1_p1_k2_v1.png","itm_baza_wlosy_kucyk_r1_p1_k3_v1.png","itm_baza_wlosy_srednia_r1_p1_k1_v1.png","itm_baza_wlosy_srednia_r1_p1_k2_v1.png","itm_baza_wlosy_srednia_r1_p1_k3_v1.png","itm_baza_wlosytyl_kucyk_r1_p1_k1_v1.png","itm_baza_wlosytyl_kucyk_r1_p1_k2_v1.png","itm_baza_wlosytyl_kucyk_r1_p1_k3_v1.png","itm_baza_wlosytyl_srednia_r1_p1_k1_v1.png","itm_baza_wlosytyl_srednia_r1_p1_k2_v1.png","itm_baza_wlosytyl_srednia_r1_p1_k3_v1.png"]}};
+</script>
+<script id="logika">
+'use strict';
+var AS = window.AwatarSilnik, W1 = window.AwatarW1, UI = window.AwatarW1UI;
+var st = document.createElement('style'); st.textContent = UI.CSS; document.head.appendChild(st);
+var PACZKI_OPISY = {
+  'w1-komplet': 'W1 komplet, rodzina r1',
+  'pilot': 'Pilot 0 (10 plików)',
+  'w1-luki': 'W1 z lukami (brakuje 6 plików)',
+  'bez-podkladu': 'Start niekompletny (bez spodenek)'
+};
+var mem = {}, store = { getItem: function (k) { return k in mem ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; } };
+try { if (window.localStorage) { window.localStorage.setItem('mirror.awatar.test', '1'); window.localStorage.removeItem('mirror.awatar.test'); store = window.localStorage; } } catch (e) { /* tryb prywatny: pamięć sesji */ }
+var D = { paczka: 'w1-komplet', wgrane: null, wgraneRaport: '', uklad: 'arkusz', tryb: 'znaczniki' };
+var K = UI.utworz({ lista: LISTA, manifest: PACZKI[D.paczka], store: store, uklad: D.uklad });
+function $(id) { return document.getElementById(id); }
+function ogl(t) { $('live').textContent = ''; setTimeout(function () { $('live').textContent = t; }, 30); }
+
+function render() {
+  var ph = $('phone');
+  ph.className = 'phone' + (D.uklad === 'strona' ? ' strona' : '');
+  ph.innerHTML = '<span class="demo">' + (D.tryb === 'pliki' ? 'DEMO · pliki' : 'DEMO · bez grafik') + '</span>' + K.html({ naglowek: true, stopka: true });
+  K.poRenderze(document);
+  renderDemo();
+}
+function renderDemo() {
+  var el = $('demo'), open = el.querySelector('details') && el.querySelector('details').open;
+  var man = K.stan.man, rb = W1.raportBrakowW1(man, LISTA), zl = K.zloz();
+  var F = W1.opcjeFryzur(man, LISTA), O = W1.opcjeOkularow(man, LISTA);
+  function seg(klucz, opcje, akt) { return '<div class="seg">' + opcje.map(function (o) { return '<button data-demo="' + klucz + '" data-v="' + o[0] + '" aria-pressed="' + (String(akt) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
+  var brak = rb.brakujaceW1.concat(rb.brakujacyPodklad);
+  el.innerHTML = '<details' + (open ? ' open' : '') + '><summary>Dla twórcy grafik (nie dla gracza)</summary>' +
+    '<p>Kolorowe prostokąty z opisem to <b>znaczniki</b> układu i kolejności warstw, nie grafiki awatara. Właściwe pliki PNG z ChatGPT wgrywa się poniżej; ocena wyglądu postaci jest możliwa dopiero na nich.</p>' +
+    '<div class="grp"><span>Paczka testowa (same nazwy plików, bez obrazów)</span>' + seg('paczka', Object.keys(PACZKI_OPISY).map(function (k) { return [k, PACZKI_OPISY[k]]; }), D.wgrane ? '' : D.paczka) + '</div>' +
+    '<div class="grp"><span>Układ ekranu</span>' + seg('uklad', [['arkusz', 'Arkusz (demonstrator)'], ['strona', 'Strona (jak w prototypie)']], D.uklad) + '</div>' +
+    '<div class="grp"><span>Prawdziwe pliki PNG</span><input id="plik" type="file" accept="image/png" multiple><label class="upl" for="plik">Wgraj PNG z ChatGPT (tylko w tej karcie, nic nie wychodzi z telefonu)</label>' +
+    (D.wgrane ? '<div class="seg" style="margin-top:6px"><button data-demo="tryb" data-v="pliki" aria-pressed="' + (D.tryb === 'pliki') + '">Pokaż pliki</button><button data-demo="tryb" data-v="znaczniki" aria-pressed="' + (D.tryb === 'znaczniki') + '">Pokaż znaczniki</button><button data-demo="zdejmij">Wróć do paczki testowej</button></div>' : '') + '</div>' +
+    '<div class="grp"><span>Raport paczki</span><div>Przyjęte nazwy: ' + man.pliki.length + ', odrzucone: ' + man.odrzucone.length + '. Wg zakresu W1 brakuje: ' + brak.length + ' z ' + (rb.w1 + rb.podklad) + '. Oferta: fryzur ' + F.opcje.length + ', okularów ' + O.opcje.length + '. Start kompletny: ' + (zl.gotowy ? 'tak' : 'NIE (' + zl.brakujaceWymagane.join(', ') + ')') + '.</div>' +
+    (brak.length ? '<ul>' + brak.slice(0, 4).map(function (x) { return '<li>' + AS.esc(x) + '</li>'; }).join('') + (brak.length > 4 ? '<li>… i ' + (brak.length - 4) + ' więcej</li>' : '') + '</ul>' : '') +
+    (D.wgraneRaport ? '<div class="msg">' + AS.esc(D.wgraneRaport) + '</div>' : '') + '</div>' +
+    '<div class="grp"><button class="upl" data-demo="reset">Wyzeruj zapis demonstratora</button></div></details>';
+}
+function akcjaDemo(b) {
+  var a = b.getAttribute('data-demo'), v = b.getAttribute('data-v');
+  if (a === 'paczka') { D.paczka = v; D.wgrane = null; D.wgraneRaport = ''; D.tryb = 'znaczniki'; K.ustawTryb('znaczniki'); K.ustawManifest(PACZKI[v]); }
+  else if (a === 'uklad') { D.uklad = v; K.ustawUklad(v); }
+  else if (a === 'tryb') { D.tryb = v; K.ustawTryb(v); }
+  else if (a === 'zdejmij') { D.wgrane = null; D.wgraneRaport = ''; D.tryb = 'znaczniki'; K.ustawTryb('znaczniki'); K.ustawManifest(PACZKI[D.paczka]); }
+  else if (a === 'reset') { K.resetuj(); }
+}
+function wgrajPliki(fl) {
+  var pliki = Array.prototype.slice.call(fl), mapa = {}, rozm = [], oczek = 0, pominiete = 0;
+  pliki.forEach(function (f) { mapa[f.name] = URL.createObjectURL(f); });
+  pliki.forEach(function (f) {
+    var s = AS.sprawdzNazwe(f.name, LISTA); if (!s.ok) { pominiete++; return; }
+    var sd = LISTA.slotyWarstwy.find(function (x) { return x.slot === s.p.slot; }), kan = LISTA.kanwy[sd.format]; oczek++;
+    var im = new Image();
+    im.onload = function () { if (im.naturalWidth !== kan.szer || im.naturalHeight !== kan.wys) rozm.push(f.name + ': ' + im.naturalWidth + '×' + im.naturalHeight + ' zamiast ' + kan.szer + '×' + kan.wys); if (--oczek === 0) zakoncz(); };
+    im.onerror = function () { rozm.push(f.name + ': nie da się odczytać jako obraz'); if (--oczek === 0) zakoncz(); };
+    im.src = mapa[f.name];
+  });
+  function zakoncz() { D.wgraneRaport = rozm.length ? 'Rozmiar do poprawy: ' + rozm.slice(0, 3).join('; ') : 'Rozmiary zgodne z listą.'; render(); }
+  D.wgrane = { wersja: 1, paczka: 'wgrane-w-przegladarce', status: 'ROBOCZE', tryb: 'pliki', pliki: pliki.map(function (f) { return f.name; }) };
+  D.tryb = 'pliki'; K.ustawTryb('pliki', mapa); K.ustawManifest(D.wgrane);
+  D.wgraneRaport = pominiete ? 'Pominięte (zła nazwa): ' + pominiete : 'Sprawdzam rozmiary…';
+  if (!oczek) zakoncz(); else render();
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-w1]');
+  if (b) { K.akcja(b.getAttribute('data-w1'), b.getAttribute('data-id')); render(); if (b.getAttribute('data-w1') === 'zapisz' || b.getAttribute('data-w1') === 'cofnij') ogl(K.ogloszenie()); return; }
+  var d = e.target.closest('[data-demo]');
+  if (d) { akcjaDemo(d); render(); }
+});
+document.addEventListener('change', function (e) { if (e.target && e.target.id === 'plik' && e.target.files.length) wgrajPliki(e.target.files); });
+window.addEventListener('resize', function () { render(); });
+render();
+</script>
+</body>
+</html>

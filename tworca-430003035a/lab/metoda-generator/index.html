@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:metoda-generator:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: metoda dobrana przez generator, plan pod nadzorem trenera (gamer-048)</title>
+<style>
+:root{--bg:#000;--tx:#fff;--mut:#a6a6a6;--line:#5a5a5a;--c-prog:#5bb8ff;--c-czas:#ffb547}
+*{box-sizing:border-box}
+html{background:#000}
+body{margin:0;background:#000;color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{width:100%;max-width:480px;margin:0 auto;padding:12px 16px 40px}
+h1{font-size:22px;line-height:1.25;margin:14px 0 6px;font-weight:700}
+h1:focus{outline:none}
+h2{font-size:17px;margin:20px 0 6px;font-weight:700}
+h3{font-size:16px;margin:0 0 2px}
+p{margin:6px 0}
+.mut{color:var(--mut);font-size:14px}
+.banner{border:1px dashed #777;border-radius:8px;padding:6px 10px;font-size:12px;color:#cfcfcf;margin:0 0 8px}
+button{font:inherit;color:var(--tx);background:transparent;border:1px solid var(--line);border-radius:10px;min-height:48px;padding:10px 14px;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button[aria-pressed="true"]{border:2px solid #fff;background:#1a1a1a}
+button[aria-disabled="true"]{color:#8a8a8a;border-style:dashed;cursor:not-allowed}
+.primary{display:block;width:100%;background:#fff;color:#000;border-color:#fff;font-weight:700;text-align:center;margin-top:16px}
+.primary[aria-disabled="true"]{background:transparent;color:#8a8a8a;border:1px dashed #777}
+.secondary{display:block;width:100%;text-align:center;margin-top:10px}
+.back{min-height:44px;margin:0 0 4px;padding:6px 10px;border-color:transparent;color:#d6d6d6}
+.seg{display:flex;gap:6px}
+.seg>button{flex:1 1 0;text-align:center;font-size:14px;padding:8px 6px}
+.col>button,.list>button{display:block;width:100%;margin-bottom:8px}
+.card{border:1px solid #3a3a3a;border-radius:12px;padding:12px 14px;margin:10px 0}
+.card.prep{border-style:dashed;border-color:#6a6a6a}
+.method{display:flex;gap:12px;align-items:stretch;border:1px solid #3a3a3a;border-radius:12px;padding:12px 14px 12px 12px;margin:10px 0}
+.method .bar{flex:0 0 6px;border-radius:3px}
+.method h2{margin:0 0 4px;font-size:20px}
+.method p{margin:4px 0}
+.status{border-radius:12px;padding:10px 14px;margin:10px 0}
+.status.wait{border:1px dashed #9a9a9a}
+.status.done{border:2px solid #fff}
+.status b{display:block}
+.chip{display:inline-block;border:1px solid #777;border-radius:999px;padding:2px 9px;font-size:12px;margin:3px 4px 3px 0;color:#e0e0e0}
+.chip.prep{border-style:dashed;color:#d0d0d0}
+.demo{border:1px solid #3a3a3a;border-radius:12px;padding:10px 12px;margin:18px 0 6px}
+.demo .mut{font-size:13px}
+ul{padding-left:20px;margin:6px 0}
+li{margin:6px 0}
+.why li b{color:#fff}
+.strip{display:flex;gap:2px;margin:10px 0 4px}
+.strip i{flex:1 1 0;height:16px;display:block;border-radius:3px;background:transparent;border:1px dashed #666}
+.strip i.on{border:0}
+.strip i.test{border:0;background:#fff}
+.strip i b{display:block;height:100%}
+.wk{display:block;width:100%;margin-bottom:8px;padding:8px 12px 8px 10px;min-height:56px}
+.wk .in{display:flex;gap:10px;align-items:stretch}
+.mk{flex:0 0 7px;display:flex;flex-direction:column;gap:2px;border-radius:3px;overflow:hidden;border:1px dashed #666}
+.mk.on{border:0}
+.mk i{flex:1 1 0;display:block}
+.wk .tx{flex:1 1 auto;min-width:0}
+.wk .top{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.wk .sub{color:var(--mut);font-size:14px;margin-top:1px}
+.legend span{display:inline-flex;align-items:center;gap:6px;margin-right:12px;font-size:13px;color:#d6d6d6}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:5px 2px;border-bottom:1px solid #2e2e2e;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:500}
+.otbar{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}
+.otbar span.l{flex:0 0 64px;color:var(--mut)}
+.otbar span.b{flex:1 1 auto;height:10px}
+.otbar span.b i{display:block;height:10px;border-radius:2px}
+.otbar span.v{flex:0 0 78px;text-align:right;font-variant-numeric:tabular-nums}
+.tr{border-left:2px solid #fff;padding-left:10px;margin:12px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<!-- Dane Engine (engine-025, serie czasowe; ROBOCZE) wstawione jako JSON, wartosci bez zmian: wycina je budowa.js z kopii gamer-046. Nie edytuj recznie. -->
+<script id="engine-data" type="application/json">{"zrodla":{"engine025":"engine-025 (Mirror Engine, ROBOCZE): engine/biblioteka-12tyg/programy/*.wariant-generator.json, wyniki/obciazenia-rot.json (kopia z gamer-046/demo.html)"},"programs":{"RED-S1-3":{"czasowe":{"id":"RED-S1-3","variant":"wariant-generator","status":"PROJEKT","matrix_cell":"R-S1-3","audience":{"goal":"redukcja","strefa":1,"trainings_declared":3,"place":"silownia_pelna","provenance":"derived","rule":"R-010, R-014, R-002"},"weeks":[{"week":1,"phase":"F1","kind":"trening","variant":null,"sets_per_exercise":2,"sets_range":[2,2],"seconds":20,"pcm_plan":0.3,"volume_factor":1,"days":["S1","S2","S3"],"tests":["T-cooper"],"provenance":"source","rule":"DEC-124 pkt 3; R-063; R-056"},{"week":2,"phase":"F1","kind":"trening","variant":null,"sets_per_exercise":3,"sets_range":[3,3],"seconds":20,"pcm_plan":0.3,"volume_factor":1,"days":["S1","S2","S3"],"tests":["T-seria-czasowa"],"provenance":"source","rule":"DEC-124 pkt 3; R-063; R-050"},{"week":3,"phase":"F1","kind":"trening","variant":null,"sets_per_exercise":4,"sets_range":[4,4],"seconds":20,"pcm_plan":0.3,"volume_factor":1,"days":["S1","S2","S3"],"tests":[],"provenance":"source","rule":"DEC-124 pkt 3; R-063"},{"week":4,"phase":"F1","kind":"trening","variant":null,"sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.3,"volume_factor":1,"days":["S1","S2","S3"],"tests":["T-max5","T-lt","T-aero"],"tests_placement":"po F1 (koniec tyg. 4); miejsce: DD-302 (2)","provenance":"source","rule":"DEC-124 pkt 3; R-063; R-050; R-052"},{"week":5,"phase":"F2","kind":"trening","variant":"A","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3"],"tests":[],"provenance":"derived","rule":"R-063: po osiagnieciu 5 serii zmienia sie dopiero czas (cykl 2); seria bez zmiany","note":"tyg. 5-12: 5 serii utrzymane (derived, brak zapisu generatora po tyg. 4: DD-302 (1))"},{"week":6,"phase":"F2","kind":"trening","variant":"B","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":7,"phase":"F2","kind":"trening","variant":"A","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":8,"phase":"F2","kind":"trening","variant":"B","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":9,"phase":"F2","kind":"trening","variant":"A","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":10,"phase":"F2","kind":"trening","variant":"B","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":11,"phase":"F2","kind":"trening","variant":"A","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3"],"tests":[],"provenance":"derived","rule":"R-063","volume_factor_alt":{"id":"B-odnowa-po-10","value":0.5,"dd":"DD-415"}},{"week":12,"phase":"F2","kind":"trening","variant":"B","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":13,"phase":null,"kind":"test","variant":null,"sets_per_exercise":null,"sets_range":null,"seconds":null,"pcm_plan":null,"volume_factor":null,"days":[],"tests":["T-odm","T-aero","T-obw"],"provenance":"source","rule":"R-053"},{"week":14,"phase":null,"kind":"przejsciowy","variant":null,"sets_per_exercise":null,"sets_range":null,"seconds":null,"pcm_plan":null,"volume_factor":null,"days":[],"tests":[],"provenance":"missing","braki_id":"B-13","ask":"DD-84 / R-047, R-078"}],"braki":[{"id":"B-01","what":"Nazwy cwiczen dnia S1 na pelnej silowni (podane tylko cwiczenia odniesienia z programu testerskiego, siłownia domowa)","needed_for":"lista cwiczen i sprzet","ask":"R-004 / DEC-148: wybiera Dawid"},{"id":"B-02","what":"Lista cwiczen dni S2 i S3 oraz czy dni roznia sie od S1 (zrodlo nie podaje)","needed_for":"pelna lista dni","ask":"R-004 / DEC-148; case-b-ormasystem-k-rt-s1-ormastick.md (poza widokiem agenta)"},{"id":"B-03","what":"Tresc tygodni A i B w Fazie 2 (czym sie roznia); w pliku tyg. A i B maja te same sloty ROT","needed_for":"Faza 2","ask":"weryfikacja z case-b-...md (warunek odbioru (a) macierzy)"},{"id":"B-04","what":"Dokladne minuty klamry per tydzien (zrodlo: zakresy 10-20 / 15-30 / 1-2 min)","needed_for":"czas sesji","ask":"DD-413"},{"id":"B-05","what":"Case B: blok silowy 4-6 cwiczen, szablon R-022 daje 7; rozbieznosc","needed_for":"liczba cwiczen dnia","ask":"pytanie 2 w raporcie"},{"id":"B-06","what":"Dozowanie brzucha: przyjeto ten sam slot serii czasowych co reszta bloku (nie potwierdzone w case-b-...md); alternatywa 3x12 bez progresji to rozwiazanie indywidualne (A0)","needed_for":"ROT brzucha","ask":"weryfikacja z case-b-...md"},{"id":"B-07","what":"Miejsce tygodnia 50% (R-071 po 10 tyg.) wobec 12 tygodni bez odnowy (R-041); zapisane oba w structure.deload_alternatives","needed_for":"tydzien 11-12","ask":"DD-415 pkt 2"},{"id":"B-08","what":"Serie w tyg. 5-12: generator opisuje tylko tyg. 1-4; 5 serii utrzymane (derived z R-063)","needed_for":"ROT tyg. 5-12","ask":"DD-302 (1); DD-415 pkt 1"},{"id":"B-09","what":"Dlugosc Adaptacji (2 tyg. programy / 3-4 tyg. szkolenie) i moment testow po F1: w pliku test po F1 = koniec tyg. 4, pcm 0.30 -> 0.40 od tyg. 5","needed_for":"tyg. 1-5","ask":"DD-302 (2); R-044"},{"id":"B-10","what":"Czas sesji (nominalny i limit uzytkownika)","needed_for":"pole time","ask":"DD-413"},{"id":"B-11","what":"Kcal bloku silowego, aerobu i deficytu","needed_for":"pole kcal","ask":"DD-413"},{"id":"B-12","what":"Warunek dodania serii zamiast kilogramow","needed_for":"progresja","ask":"L-12 (ustala Dawid)"},{"id":"B-13","what":"Tresc tygodnia przejsciowego (14) i dni w tygodniu testowym (13)","needed_for":"tyg. 13-14","ask":"DD-84; R-047, R-078"},{"id":"B-14","what":"Czy OTC liczy 12 czy 13 tygodni (format: 12, 'tydzien testowy liczy jak zwykly')","needed_for":"rot_input.mesocycle_weeks","ask":"DD-160 pkt 1; zgodnie z formatem przyjeto 12"},{"id":"B-15","what":"Miara 'tydzien wykonany' przy 3 treningach","needed_for":"sledzenie wykonania","ask":"DD-363 (biblioteka jej nie obiecuje)"}],"variant_dd":"DD-415","days":[{"id":"S1","dow":"Pon","exercises":[{"id":"S1-1","group":"chest","equipment_function":"wyciskanie poziome","braki_id":"B-01"},{"id":"S1-2","group":"back","equipment_function":"wioslowanie poziome","braki_id":"B-01"},{"id":"S1-3","group":"back","equipment_function":"wioslowanie w opadzie","braki_id":"B-01"},{"id":"S1-4","group":"arms","equipment_function":"uginanie przedramion","braki_id":"B-01"},{"id":"S1-5","group":"shoulderGirdle","equipment_function":"wyciskanie nad glowe","braki_id":"B-01"},{"id":"S1-6","group":"legs","equipment_function":"wyprosty nog","braki_id":"B-01"},{"id":"S1-7","group":"core","equipment_function":"spiecia brzucha","braki_id":"B-01"}]},{"id":"S2","dow":"Sr","exercises":[{"id":"S2-1","group":"chest","equipment_function":null,"braki_id":"B-02"},{"id":"S2-2","group":"back","equipment_function":null,"braki_id":"B-02"},{"id":"S2-3","group":"back","equipment_function":null,"braki_id":"B-02"},{"id":"S2-4","group":"arms","equipment_function":null,"braki_id":"B-02"},{"id":"S2-5","group":"shoulderGirdle","equipment_function":null,"braki_id":"B-02"},{"id":"S2-6","group":"legs","equipment_function":null,"braki_id":"B-02"},{"id":"S2-7","group":"core","equipment_function":null,"braki_id":"B-02"}]},{"id":"S3","dow":"Pt","exercises":[{"id":"S3-1","group":"chest","equipment_function":null,"braki_id":"B-02"},{"id":"S3-2","group":"back","equipment_function":null,"braki_id":"B-02"},{"id":"S3-3","group":"back","equipment_function":null,"braki_id":"B-02"},{"id":"S3-4","group":"arms","equipment_function":null,"braki_id":"B-02"},{"id":"S3-5","group":"shoulderGirdle","equipment_function":null,"braki_id":"B-02"},{"id":"S3-6","group":"legs","equipment_function":null,"braki_id":"B-02"},{"id":"S3-7","group":"core","equipment_function":null,"braki_id":"B-02"}]}]}},"RED-S1-4":{"czasowe":{"id":"RED-S1-4","variant":"wariant-generator","status":"PROJEKT","matrix_cell":"R-S1-4","audience":{"goal":"redukcja","strefa":1,"trainings_declared":4,"place":"silownia_pelna","provenance":"derived","rule":"R-010, R-014, R-002"},"weeks":[{"week":1,"phase":"F1","kind":"trening","variant":null,"sets_per_exercise":2,"sets_range":[2,2],"seconds":20,"pcm_plan":0.3,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":["T-cooper"],"provenance":"source","rule":"DEC-124 pkt 3; R-063; R-056"},{"week":2,"phase":"F1","kind":"trening","variant":null,"sets_per_exercise":3,"sets_range":[3,3],"seconds":20,"pcm_plan":0.3,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":["T-seria-czasowa"],"provenance":"source","rule":"DEC-124 pkt 3; R-063; R-050"},{"week":3,"phase":"F1","kind":"trening","variant":null,"sets_per_exercise":4,"sets_range":[4,4],"seconds":20,"pcm_plan":0.3,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":[],"provenance":"source","rule":"DEC-124 pkt 3; R-063"},{"week":4,"phase":"F1","kind":"trening","variant":null,"sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.3,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":["T-max5","T-lt","T-aero"],"tests_placement":"po F1 (koniec tyg. 4); miejsce: DD-302 (2)","provenance":"source","rule":"DEC-124 pkt 3; R-063; R-050; R-052"},{"week":5,"phase":"F2","kind":"trening","variant":"A","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":[],"provenance":"derived","rule":"R-063: po osiagnieciu 5 serii zmienia sie dopiero czas (cykl 2); seria bez zmiany","note":"tyg. 5-12: 5 serii utrzymane (derived, brak zapisu generatora po tyg. 4: DD-302 (1))"},{"week":6,"phase":"F2","kind":"trening","variant":"B","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":7,"phase":"F2","kind":"trening","variant":"A","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":8,"phase":"F2","kind":"trening","variant":"B","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":9,"phase":"F2","kind":"trening","variant":"A","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":10,"phase":"F2","kind":"trening","variant":"B","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":11,"phase":"F2","kind":"trening","variant":"A","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":[],"provenance":"derived","rule":"R-063","volume_factor_alt":{"id":"B-odnowa-po-10","value":0.5,"dd":"DD-415"}},{"week":12,"phase":"F2","kind":"trening","variant":"B","sets_per_exercise":5,"sets_range":[5,5],"seconds":20,"pcm_plan":0.4,"volume_factor":1,"days":["S1","S2","S3","U1"],"tests":[],"provenance":"derived","rule":"R-063"},{"week":13,"phase":null,"kind":"test","variant":null,"sets_per_exercise":null,"sets_range":null,"seconds":null,"pcm_plan":null,"volume_factor":null,"days":[],"tests":["T-odm","T-aero","T-obw"],"provenance":"source","rule":"R-053"},{"week":14,"phase":null,"kind":"przejsciowy","variant":null,"sets_per_exercise":null,"sets_range":null,"seconds":null,"pcm_plan":null,"volume_factor":null,"days":[],"tests":[],"provenance":"missing","braki_id":"B-13","ask":"DD-84 / R-047, R-078"}],"braki":[{"id":"B-01","what":"Nazwy cwiczen dnia S1 na pelnej silowni (podane tylko cwiczenia odniesienia z programu testerskiego, siłownia domowa)","needed_for":"lista cwiczen i sprzet","ask":"R-004 / DEC-148: wybiera Dawid"},{"id":"B-02","what":"Lista cwiczen dni S2 i S3 oraz czy dni roznia sie od S1 (zrodlo nie podaje)","needed_for":"pelna lista dni","ask":"R-004 / DEC-148; case-b-ormasystem-k-rt-s1-ormastick.md (poza widokiem agenta)"},{"id":"B-03","what":"Tresc tygodni A i B w Fazie 2 (czym sie roznia); w pliku tyg. A i B maja te same sloty ROT","needed_for":"Faza 2","ask":"weryfikacja z case-b-...md (warunek odbioru (a) macierzy)"},{"id":"B-04","what":"Dokladne minuty klamry per tydzien (zrodlo: zakresy 10-20 / 15-30 / 1-2 min)","needed_for":"czas sesji","ask":"DD-413"},{"id":"B-05","what":"Case B: blok silowy 4-6 cwiczen, szablon R-022 daje 7; rozbieznosc","needed_for":"liczba cwiczen dnia","ask":"pytanie 2 w raporcie"},{"id":"B-06","what":"Dozowanie brzucha: przyjeto ten sam slot serii czasowych co reszta bloku (nie potwierdzone w case-b-...md); alternatywa 3x12 bez progresji to rozwiazanie indywidualne (A0)","needed_for":"ROT brzucha","ask":"weryfikacja z case-b-...md"},{"id":"B-07","what":"Miejsce tygodnia 50% (R-071 po 10 tyg.) wobec 12 tygodni bez odnowy (R-041); zapisane oba w structure.deload_alternatives","needed_for":"tydzien 11-12","ask":"DD-415 pkt 2"},{"id":"B-08","what":"Serie w tyg. 5-12: generator opisuje tylko tyg. 1-4; 5 serii utrzymane (derived z R-063)","needed_for":"ROT tyg. 5-12","ask":"DD-302 (1); DD-415 pkt 1"},{"id":"B-09","what":"Dlugosc Adaptacji (2 tyg. programy / 3-4 tyg. szkolenie) i moment testow po F1: w pliku test po F1 = koniec tyg. 4, pcm 0.30 -> 0.40 od tyg. 5","needed_for":"tyg. 1-5","ask":"DD-302 (2); R-044"},{"id":"B-10","what":"Czas sesji (nominalny i limit uzytkownika)","needed_for":"pole time","ask":"DD-413"},{"id":"B-11","what":"Kcal bloku silowego, aerobu, uzupelniajacego i deficytu","needed_for":"pole kcal","ask":"DD-413"},{"id":"B-12","what":"Warunek dodania serii zamiast kilogramow","needed_for":"progresja","ask":"L-12 (ustala Dawid)"},{"id":"B-13","what":"Tresc tygodnia przejsciowego (14) i dni w tygodniu testowym (13), w tym czy U1 w tyg. 13","needed_for":"tyg. 13-14","ask":"DD-84; R-047, R-078"},{"id":"B-14","what":"Czy OTC liczy 12 czy 13 tygodni (format: 12, 'tydzien testowy liczy jak zwykly')","needed_for":"rot_input.mesocycle_weeks","ask":"DD-160 pkt 1; zgodnie z formatem przyjeto 12"},{"id":"B-15","what":"Miara 'tydzien wykonany' przy 4 treningach (3 glowne + 1 uzupelniajacy opcjonalny)","needed_for":"sledzenie wykonania","ask":"DD-363 (biblioteka jej nie obiecuje)"},{"id":"B-16","what":"Uzupelniajacy U1: Case B ma 2 uzupelniajace (3+2), deklaracja 4 daje 1 (R-014); dzien Sob wg R-015; w F2 odcinki P4-P5 dotycza klamry, nie U1","needed_for":"U1","ask":"R-014: podzial roboczy, Dawid moze przesunac po pierwszych planach"}],"variant_dd":"DD-415","days":[{"id":"S1","dow":"Pon","kind":"glowny","exercises":[{"id":"S1-1","group":"chest","equipment_function":"wyciskanie poziome","braki_id":"B-01"},{"id":"S1-2","group":"back","equipment_function":"wioslowanie poziome","braki_id":"B-01"},{"id":"S1-3","group":"back","equipment_function":"wioslowanie w opadzie","braki_id":"B-01"},{"id":"S1-4","group":"arms","equipment_function":"uginanie przedramion","braki_id":"B-01"},{"id":"S1-5","group":"shoulderGirdle","equipment_function":"wyciskanie nad glowe","braki_id":"B-01"},{"id":"S1-6","group":"legs","equipment_function":"wyprosty nog","braki_id":"B-01"},{"id":"S1-7","group":"core","equipment_function":"spiecia brzucha","braki_id":"B-01"}]},{"id":"S2","dow":"Sr","kind":"glowny","exercises":[{"id":"S2-1","group":"chest","equipment_function":null,"braki_id":"B-02"},{"id":"S2-2","group":"back","equipment_function":null,"braki_id":"B-02"},{"id":"S2-3","group":"back","equipment_function":null,"braki_id":"B-02"},{"id":"S2-4","group":"arms","equipment_function":null,"braki_id":"B-02"},{"id":"S2-5","group":"shoulderGirdle","equipment_function":null,"braki_id":"B-02"},{"id":"S2-6","group":"legs","equipment_function":null,"braki_id":"B-02"},{"id":"S2-7","group":"core","equipment_function":null,"braki_id":"B-02"}]},{"id":"S3","dow":"Pt","kind":"glowny","exercises":[{"id":"S3-1","group":"chest","equipment_function":null,"braki_id":"B-02"},{"id":"S3-2","group":"back","equipment_function":null,"braki_id":"B-02"},{"id":"S3-3","group":"back","equipment_function":null,"braki_id":"B-02"},{"id":"S3-4","group":"arms","equipment_function":null,"braki_id":"B-02"},{"id":"S3-5","group":"shoulderGirdle","equipment_function":null,"braki_id":"B-02"},{"id":"S3-6","group":"legs","equipment_function":null,"braki_id":"B-02"},{"id":"S3-7","group":"core","equipment_function":null,"braki_id":"B-02"}]},{"id":"U1","dow":"Sob","kind":"uzupelniajacy"}]}}},"obc":{"RED-S1-3.czasowe":{"przejscia":[],"ostrzezenia":[],"tygodnie":[{"week":1,"method":null,"low":{"ot":43.549},"high":{"ot":43.549}},{"week":2,"method":null,"low":{"ot":62.058},"high":{"ot":62.058}},{"week":3,"method":null,"low":{"ot":84.75},"high":{"ot":84.75}},{"week":4,"method":null,"low":{"ot":113.618},"high":{"ot":113.618}},{"week":5,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":6,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":7,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":8,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":9,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":10,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":11,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":12,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}}]},"RED-S1-4.czasowe":{"przejscia":[],"ostrzezenia":[],"tygodnie":[{"week":1,"method":null,"low":{"ot":43.549},"high":{"ot":43.549}},{"week":2,"method":null,"low":{"ot":62.058},"high":{"ot":62.058}},{"week":3,"method":null,"low":{"ot":84.75},"high":{"ot":84.75}},{"week":4,"method":null,"low":{"ot":113.618},"high":{"ot":113.618}},{"week":5,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":6,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":7,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":8,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":9,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":10,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":11,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}},{"week":12,"method":null,"low":{"ot":164.577},"high":{"ot":164.577}}]}}}</script>
+<script id="demo-core">
+/* gamer-048: jeden docelowy ekran. Generator dobiera metode (DD-579, 10.12) wedlug celu, doswiadczenia, wywiadu i testu;
+   uzytkownik metody nie wybiera. Poczatkowo decyzje generatora nadzoruje trener Dawid (stan "czeka na zatwierdzenie" i "zatwierdzony").
+   Reguly startu: DD-557 (10.12) + polecenie gamer-048 dla modelowania. Kod nie liczy obciazen: plan 12 tygodni to dane Engine. */
+var DEMO_ROBOCZE = 'ROBOCZE: dobór metody według decyzji z 10.12 czeka na odbiór Dawida. Dane planu z Engine (engine-025). Dane demo są wymyślone.';
+var DATA = null;
+
+var NAZWA = { 'serie-czasowe':'serie czasowe', 'progresywna':'progresywna' };
+var KOLOR = { 'serie-czasowe':'var(--c-czas)', 'progresywna':'var(--c-prog)' };
+var GROUP_PL = { chest:'klatka', back:'grzbiet', arms:'ramiona', shoulderGirdle:'obręcz barkowa', legs:'nogi', core:'brzuch' };
+var DOW_PL = { Pon:'Pon', Sr:'Śr', Pt:'Pt', Sob:'Sob' };
+var EX_PL = { 'wyciskanie poziome':'wyciskanie poziome', 'wioslowanie poziome':'wiosłowanie poziome', 'wioslowanie w opadzie':'wiosłowanie w opadzie',
+  'uginanie przedramion':'uginanie przedramion', 'wyciskanie nad glowe':'wyciskanie nad głowę', 'wyprosty nog':'wyprosty nóg', 'spiecia brzucha':'spięcia brzucha' };
+var TEST_PL = {
+  'T-cooper':'test kondycji ogólnej (Cooper)',
+  'T-odm-start':'pomiar startowy: ile powtórzeń zrobisz w jednej serii',
+  'T-seria-czasowa':'test serii czasowej: ile powtórzeń zrobisz w 20 sekund',
+  'T-max5':'próba największego ciężaru na 5 powtórzeń',
+  'T-lt':'test progu: 40 minut, mierzymy średnie tętno',
+  'T-aero':'5 minut spokojnego ruchu w swoim zakresie tętna',
+  'T-odm':'powtórzenie pomiaru: ten sam ciężar, ćwiczenie do odmowy',
+  'T-obw':'obwody ciała i zdjęcia sylwetki'
+};
+var MIN_POWT = 18; /* DD-557, 10.12: minimum prawidłowych powtórzeń w serii czasowej */
+
+/* ---- opisy metod prostym językiem (copywriting; liczby podaje kod z danych, nie ten tekst) ---- */
+var METODY = {
+  'czasowe': { id:'czasowe', nazwa:'Serie czasowe', metoda:'serie-czasowe', cell:true,
+    krotko:'Krótkie serie na czas, w stałym rytmie.',
+    opis:'Każde ćwiczenie robisz przez ustalony czas, krótko odpoczywasz i powtarzasz. Z tygodnia na tydzień przybywa serii.',
+    znaczy:'Seria kończy się po zegarze. Liczą się prawidłowe powtórzenia.' },
+  'progresywna': { id:'progresywna', nazwa:'Progresywna', metoda:'progresywna', cell:false,
+    krotko:'Dokładasz po trochu, tydzień po tygodniu.',
+    opis:'W każdym ćwiczeniu robisz kilka serii z ustalonym ciężarem, a ostatnią do maksimum, z dobrą techniką.',
+    znaczy:'Każdy tydzień ma jedną jasną serię, w której sprawdzasz swoje możliwości.' }
+};
+var CELE = { redukcja:'redukcja', modelowanie:'modelowanie', masa:'masa' };
+var DOSW = { poczatkujacy:'Dopiero zaczynam', doswiadczenie:'Mam doświadczenie' };
+var TESTY = { brak:'Jeszcze nie zrobiony', min18:'18 lub więcej', ponizej:'Mniej niż 18' };
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pl(n, d){ return Number(n).toFixed(d == null ? 0 : d).replace('.', ','); }
+function ascii(s){ return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').toLowerCase(); }
+function exPl(s){ var k = ascii(s); return EX_PL[k] || s; }
+function uniq(a){ var o = []; a.forEach(function(x){ if (o.indexOf(x) < 0) o.push(x); }); return o; }
+
+/* ---- DOBOR METODY (DD-579 + DD-557). Czysta funkcja: ten sam profil = ta sama metoda i te same powody ---- */
+function dobierz(f){
+  var r = { ok:false, metoda:null, powody:[], regula:'', alt20:false };
+  var cel = f.cel, dosw = f.dosw, n = f.treningi, test = f.test;
+  if (cel !== 'redukcja' && cel !== 'modelowanie') return r;
+  if (cel === 'redukcja'){
+    r.metoda = 'czasowe'; r.alt20 = true; r.regula = 'DD-557: redukcja zaczyna od serii czasowych lub serii po 20 powtórzeń';
+  } else if (dosw === 'doswiadczenie'){
+    r.metoda = 'progresywna'; r.regula = 'modelowanie z doświadczeniem: obowiązkowo od progresywnej (gamer-048)';
+  } else {
+    r.metoda = 'czasowe'; r.alt20 = true; r.regula = 'modelowanie, całkowicie początkujący: serie czasowe lub serie po 20 powtórzeń (gamer-048)';
+  }
+  r.ok = true;
+  /* cel */
+  r.powody.push({ k:'Cel', t: cel === 'redukcja'
+    ? 'redukcja. Ten cel zaczyna się od serii czasowych.'
+    : 'modelowanie. Przy tym celu start zależy od doświadczenia.' });
+  /* doswiadczenie (z wywiadu) */
+  var dtxt = dosw === 'doswiadczenie' ? 'masz doświadczenie' : 'dopiero zaczynasz';
+  r.powody.push({ k:'Doświadczenie', t: dtxt + '. ' + (cel === 'redukcja'
+    ? 'W redukcji start jest ten sam bez względu na doświadczenie.'
+    : (r.metoda === 'progresywna' ? 'Z doświadczeniem zaczynasz od progresywnej.' : 'Dopiero zaczynasz, więc zaczynasz od serii czasowych.')) });
+  /* wywiad */
+  r.powody.push({ k:'Wywiad', t: n + ' treningi w tygodniu. Tyle treningów ma Twój plan.' });
+  /* test */
+  var tt;
+  if (r.metoda === 'czasowe'){
+    if (test === 'min18') tt = MIN_POWT + ' lub więcej prawidłowych powtórzeń w serii czasowej. Ciężar zostaje taki, jaki jest.';
+    else if (test === 'ponizej') tt = 'mniej niż ' + MIN_POWT + ' prawidłowych powtórzeń w serii czasowej. Dobierzemy lżejszy ciężar i powtórzymy test.';
+    else tt = 'jeszcze przed Tobą. Ciężar dobierzemy tak, aby zrobić minimum ' + MIN_POWT + ' prawidłowych powtórzeń w serii czasowej.';
+  } else tt = 'ciężar dobierzemy po teście startowym. Zasady testu dla progresywnej: w przygotowaniu.';
+  r.powody.push({ k:'Test', t: tt });
+  return r;
+}
+
+/* ---- dostep do danych Engine (serie czasowe, tylko redukcja) ---- */
+function cellFor(f){
+  if (f.cel !== 'redukcja') return null;
+  var cells = Object.keys(DATA.programs);
+  for (var i = 0; i < cells.length; i++){
+    var a = DATA.programs[cells[i]].czasowe.audience;
+    if (a.goal === f.cel && String(a.trainings_declared) === String(f.treningi)) return cells[i];
+  }
+  return null;
+}
+function weekRow(prog, w){ return prog.weeks.filter(function(x){ return x.week === w; })[0] || null; }
+function rowMethods(row){
+  if (!row || row.kind !== 'trening') return [];
+  if (row.seconds != null) return ['serie-czasowe'];
+  return [];
+}
+function methodsLabel(ms){ return ms.map(function(m){ return NAZWA[m]; }).join(' + '); }
+
+function describeRow(row){
+  var d = { summary:'', lines:[] };
+  if (!row) return d;
+  if (row.kind === 'test'){ d.summary = 'tydzień testowy'; d.lines.push('Tydzień testowy: odczyt tego, jak ciało odpowiada na plan. To nie egzamin.'); return d; }
+  if (row.kind === 'przejsciowy'){ d.summary = 'w przygotowaniu'; d.lines.push('Tydzień przejściowy: treść w przygotowaniu.'); return d; }
+  if (row.seconds != null){
+    var ns = row.sets_per_exercise, sl = ns === 1 ? 'seria' : (ns < 5 ? 'serie' : 'serii');
+    d.summary = ns + ' ' + sl + ' po ' + row.seconds + ' s';
+    d.lines.push('W każdym ćwiczeniu: ' + ns + ' ' + sl + ' po ' + row.seconds + ' sekund, krótka przerwa między seriami.');
+    d.lines.push('Ciężar: taki, przy którym zrobisz minimum ' + MIN_POWT + ' prawidłowych powtórzeń w serii. Więcej można, mniej nie.');
+  }
+  return d;
+}
+function testsText(row){ return (row && row.tests || []).map(function(t){ return TEST_PL[t] || t; }); }
+
+/* ---- plan 12 tygodni z danych (serie czasowe) ---- */
+function buildPlan(cell){
+  var prog = DATA.programs[cell].czasowe, out = [];
+  for (var w = 1; w <= 14; w++){
+    var row = weekRow(prog, w), st;
+    if (w <= 12) st = row ? 'dane' : 'prep';
+    else if (w === 13) st = row && row.kind === 'test' ? 'test' : 'prep';
+    else st = 'prep';
+    out.push({ week:w, row: st === 'prep' ? null : row, state:st, methods: rowMethods(row) });
+  }
+  return { cell:cell, prog:prog, weeks:out };
+}
+
+/* ---- elementy widoku ---- */
+function btn(label, attrs, pressed, cls, id){
+  return '<button ' + (id ? 'id="' + id + '" ' : '') + (cls ? 'class="' + cls + '" ' : '') + attrs + (pressed === undefined ? '' : ' aria-pressed="' + (pressed ? 'true' : 'false') + '"') + '>' + label + '</button>';
+}
+function chip(t, prep){ return '<span class="chip' + (prep ? ' prep' : '') + '">' + esc(t) + '</span>'; }
+function colorBars(ms){
+  if (!ms || !ms.length) return '<span class="mk"></span>';
+  return '<span class="mk on" aria-hidden="true">' + ms.map(function(m){ return '<i style="background:' + KOLOR[m] + '"></i>'; }).join('') + '</span>';
+}
+function stripHtml(plan){
+  var h = '<div class="strip" role="img" aria-label="Przegląd 14 tygodni planu">';
+  plan.weeks.forEach(function(x){
+    if (x.state === 'dane') h += '<i class="on">' + x.methods.map(function(m){ return '<b style="background:' + KOLOR[m] + ';height:' + (100 / x.methods.length) + '%"></b>'; }).join('') + '</i>';
+    else if (x.state === 'test') h += '<i class="test"></i>';
+    else h += '<i></i>';
+  });
+  return h + '</div><div class="mut" style="display:flex;justify-content:space-between;font-size:12px"><span>tydzień 1</span><span>12</span><span>13 test</span></div>';
+}
+function legendHtml(){
+  return '<div class="legend" style="margin:8px 0"><span><i style="background:' + KOLOR['serie-czasowe'] + '"></i>serie czasowe</span><span><i style="background:#fff"></i>test</span><span><i style="border:1px dashed #888"></i>w przygotowaniu</span></div>';
+}
+function backBtn(label, to){ return '<button class="back" data-go="' + to + '">← ' + esc(label) + '</button>'; }
+function trainerToggle(state){ return btn(state.trainer ? 'Ukryj widok trenera' : 'Pokaż widok trenera', 'data-trainer="1"', state.trainer, 'secondary', 'tr-toggle'); }
+function statusBlock(s){
+  if (s.zatw) return '<div class="status done" id="status"><b>✓ Plan zatwierdzony przez trenera Dawida</b><span class="mut">Dawid sprawdził metodę dobraną dla Twojego profilu.</span></div>';
+  return '<div class="status wait" id="status"><b>Plan czeka na zatwierdzenie trenera Dawida</b><span class="mut">Na początku Dawid sprawdza każdą dobraną metodę. Do tego czasu plan jest podglądem.</span></div>';
+}
+function stateSwitch(s){
+  return '<div class="demo"><div class="mut">Stan demo: decyzja trenera</div><div class="seg" style="margin-top:6px">' +
+    btn('Czeka na zatwierdzenie', 'data-zatw="0"', !s.zatw, '', 'z-0') + btn('Zatwierdzony', 'data-zatw="1"', s.zatw, '', 'z-1') + '</div></div>';
+}
+
+/* ---- ekrany ---- */
+function renderProfil(s){
+  var f = s.form, d = dobierz(f);
+  var h = '<h1 tabindex="-1">Profil</h1><p class="mut">Odpowiedz na cztery pytania. Metodę dobierze generator, a plan sprawdzi trener Dawid.</p>';
+  h += '<h2>Cel</h2><div class="seg">' + [['redukcja','Redukcja'],['modelowanie','Modelowanie'],['masa','Masa']].map(function(c){ return btn(c[1], 'data-cel="' + c[0] + '"', f.cel === c[0], '', 'cel-' + c[0]); }).join('') + '</div>';
+  h += '<h2>Doświadczenie</h2><div class="seg">' + Object.keys(DOSW).map(function(k){ return btn(DOSW[k], 'data-dosw="' + k + '"', f.dosw === k, '', 'dosw-' + k); }).join('') + '</div>';
+  h += '<h2>Treningi w tygodniu</h2><div class="seg">' + [['3','3 treningi'],['4','4 treningi']].map(function(c){ return btn(c[1], 'data-n="' + c[0] + '"', f.treningi === c[0], '', 'n-' + c[0]); }).join('') + '</div>';
+  h += '<h2>Test serii czasowej</h2><p class="mut">Ile prawidłowych powtórzeń zrobisz w serii na czas (20 sekund)?</p><div class="seg">' + Object.keys(TESTY).map(function(k){ return btn(TESTY[k], 'data-test="' + k + '"', f.test === k, '', 'test-' + k); }).join('') + '</div>';
+  if (!d.ok) h += '<div class="card prep"><b>Dobór metody dla tego celu: w przygotowaniu.</b></div>';
+  h += '<button id="go-metoda" class="primary" ' + (d.ok ? 'data-go="metoda"' : 'aria-disabled="true"') + '>Pokaż dobraną metodę</button>';
+  return h;
+}
+function trainerMetodaPanel(s, d){
+  var h = '<div class="tr"><h2 style="margin-top:0">Dla trenera</h2>';
+  h += '<p class="mut">Zasada doboru: ' + esc(d.regula) + '.</p>';
+  h += '<ul><li>DD-579 (10.12): generator dobiera metodę według celu, doświadczenia, wywiadu i testów. Dawid nadzoruje decyzje na początku.</li>' +
+    '<li>DD-557 (10.12): ciężar w serii czasowej tak, aby zrobić minimum ' + MIN_POWT + ' prawidłowych powtórzeń. Więcej można, mniej nie.</li>';
+  if (d.alt20) h += '<li>Serie po 20 powtórzeń są dozwolonym startem. Reguła wyboru między nimi a serią czasową: w przygotowaniu. Demo wskazuje serie czasowe, bo tylko dla nich Engine ma dane planu.</li>';
+  h += '<li>Do zatwierdzenia: metoda, ciężar po teście, liczba treningów (' + esc(s.form.treningi) + ').</li></ul></div>';
+  return h;
+}
+function renderMetoda(s){
+  var d = dobierz(s.form), m = METODY[d.metoda], cell = cellFor(s.form);
+  var h = backBtn('Profil', 'profil') + '<h1 tabindex="-1">Metoda dla Ciebie</h1>';
+  h += '<p class="mut">' + esc(CELE[s.form.cel].charAt(0).toUpperCase() + CELE[s.form.cel].slice(1)) + ' · ' + s.form.treningi + ' treningi w tygodniu</p>';
+  h += '<div class="method" id="metoda"><span class="bar" style="background:' + KOLOR[m.metoda] + '"></span><div><h2>' + esc(m.nazwa) + '</h2><p>' + esc(m.opis) + '</p><p class="mut">' + esc(m.znaczy) + '</p></div></div>';
+  h += statusBlock(s);
+  h += '<h2>Dlaczego ta metoda</h2><ul class="why">' + d.powody.map(function(p){ return '<li><b>' + esc(p.k) + ':</b> ' + esc(p.t) + '</li>'; }).join('') + '</ul>';
+  if (cell){
+    var first = describeRow(buildPlan(cell).weeks[0].row);
+    if (s.zatw) h += '<p>Tydzień 1: ' + esc(first.summary) + '.</p>';
+    h += '<button id="go-plan" class="primary" data-go="plan">' + (s.zatw ? 'Pokaż plan 12 tygodni' : 'Pokaż podgląd planu') + '</button>';
+  } else {
+    h += '<div class="card prep"><b>Plan 12 tygodni dla tej metody: w przygotowaniu.</b></div>';
+  }
+  h += trainerToggle(s);
+  if (s.trainer) h += trainerMetodaPanel(s, d);
+  h += stateSwitch(s);
+  return h;
+}
+function trainerPlanPanel(plan, cell){
+  var prog = plan.prog, od = DATA.obc[cell + '.czasowe'];
+  var h = '<div class="tr"><h2 style="margin-top:0">Dla trenera</h2>';
+  h += '<p class="mut">Status: ' + esc(prog.status || 'ROBOCZE') + ' · program ' + esc(prog.id) + (prog.variant ? ' / ' + esc(prog.variant) : '') + '</p>';
+  var mx = Math.max.apply(null, od.tygodnie.map(function(t){ return t.high.ot; }));
+  h += '<h3>Obciążenie tygodniowe OT (jednostki ROT, narzędzie trenera)</h3>';
+  plan.weeks.forEach(function(x){
+    if (x.state !== 'dane') return;
+    var t = od.tygodnie.filter(function(y){ return y.week === x.week; })[0]; if (!t) return;
+    h += '<div class="otbar"><span class="l">tydz. ' + x.week + '</span><span class="b"><i style="width:' + Math.round(t.high.ot / mx * 100) + '%;background:' + KOLOR['serie-czasowe'] + '"></i></span><span class="v">' + pl(t.low.ot, 1) + '–' + pl(t.high.ot, 1) + '</span></div>';
+  });
+  var br = prog.braki || [];
+  if (br.length) h += '<h3>Braki w danych (' + br.length + ')</h3><ul>' + br.map(function(b){ return '<li><b>' + esc(b.id || b) + '</b>' + (b.what ? ': ' + esc(b.what) : '') + '</li>'; }).join('') + '</ul>';
+  return h + '</div>';
+}
+function renderPlan(s){
+  var cell = cellFor(s.form), plan = buildPlan(cell);
+  var h = backBtn('Metoda', 'metoda') + '<h1 tabindex="-1">Plan 12 tygodni</h1><p class="mut">Serie czasowe · redukcja · ' + s.form.treningi + ' treningi w tygodniu</p>';
+  h += s.zatw ? '<div>' + chip('✓ zatwierdzony przez trenera Dawida', false) + '</div>' : '<div>' + chip('podgląd: czeka na zatwierdzenie trenera Dawida', true) + '</div>';
+  h += stripHtml(plan) + legendHtml();
+  h += '<h2>Tygodnie</h2><div class="list">';
+  plan.weeks.forEach(function(x){
+    var d = describeRow(x.row);
+    if (x.state === 'prep'){ h += '<button id="wk-' + x.week + '" class="wk" data-w="' + x.week + '"><span class="in">' + colorBars([]) + '<span class="tx"><span class="top"><span>Tydzień ' + x.week + '</span></span><span class="sub">' + chip('w przygotowaniu', true) + '</span></span></span></button>'; return; }
+    h += '<button id="wk-' + x.week + '" class="wk" data-w="' + x.week + '"><span class="in">' + colorBars(x.state === 'test' ? [] : x.methods) + '<span class="tx"><span class="top"><span>Tydzień ' + x.week + '</span></span><span class="sub">' +
+      (x.state === 'test' ? 'tydzień testowy' : esc(methodsLabel(x.methods)) + ' · ' + esc(d.summary)) + '</span></span></span></button>';
+  });
+  h += '</div>';
+  h += trainerToggle(s);
+  if (s.trainer) h += trainerPlanPanel(plan, cell);
+  return h;
+}
+function renderTydzien(s){
+  var cell = cellFor(s.form), plan = buildPlan(cell), x = plan.weeks[s.week - 1], row = x.row, d = describeRow(row);
+  var h = backBtn('Plan', 'plan') + '<h1 tabindex="-1">Tydzień ' + s.week + '</h1>';
+  h += '<p class="mut">' + (x.state === 'prep' ? 'w przygotowaniu' : (x.state === 'test' ? 'tydzień testowy' : methodsLabel(x.methods))) + (s.zatw ? '' : ' · podgląd, czeka na zatwierdzenie trenera Dawida') + '</p>';
+  if (x.state === 'prep'){
+    h += '<div class="card prep"><b>Ten tydzień jest w przygotowaniu.</b><div class="mut">Engine nie ma jeszcze zapisanej treści tego tygodnia.</div></div>';
+    h += trainerToggle(s);
+    return h;
+  }
+  h += '<h2>Co robisz</h2><div class="card"><ul style="margin:0;padding-left:18px">' + d.lines.map(function(l){ return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>';
+  var tests = testsText(row);
+  if (tests.length) h += '<h2>Testy w tym tygodniu</h2><ul>' + tests.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+  var days = plan.prog.days, main = days.filter(function(dd){ return dd.kind === 'glowny' || dd.kind == null; });
+  if (x.state === 'dane' && main.length && main[0].exercises){
+    h += '<h2>Treningi w tygodniu</h2><p class="mut">' + main.map(function(dd){ return (DOW_PL[dd.dow] || dd.dow); }).join(' · ') + '</p>';
+    h += '<p class="mut">Ćwiczenia, trening 1 (nazwy konkretnych ćwiczeń: w przygotowaniu):</p><ul>' + main[0].exercises.map(function(e){ return '<li>' + esc(GROUP_PL[e.group] || e.group) + ': ' + esc(exPl(e.equipment_function)) + '</li>'; }).join('') + '</ul><p class="mut">Pozostałe treningi: lista w przygotowaniu.</p>';
+  }
+  h += trainerToggle(s);
+  if (s.trainer){
+    var od = DATA.obc[cell + '.czasowe'], t = od.tygodnie.filter(function(y){ return y.week === s.week; })[0];
+    h += '<div class="tr"><h2 style="margin-top:0">Dla trenera</h2><table>' +
+      (row.provenance ? '<tr><th>Pochodzenie</th><td>' + esc(row.provenance) + '</td></tr>' : '') +
+      (row.rule ? '<tr><th>Reguły</th><td>' + esc(row.rule) + '</td></tr>' : '') +
+      (row.pcm_plan != null ? '<tr><th>%CM (plan)</th><td>' + Math.round(row.pcm_plan * 100) + '%</td></tr>' : '') +
+      (t ? '<tr><th>OT (j. ROT)</th><td>' + pl(t.low.ot, 1) + '–' + pl(t.high.ot, 1) + '</td></tr>' : '') + '</table></div>';
+  }
+  return h;
+}
+function renderScreen(s){
+  var h = '<div class="banner">' + DEMO_ROBOCZE + '</div>';
+  if (s.screen !== 'profil' && !dobierz(s.form).ok) s = Object.assign({}, s, { screen:'profil' });
+  if ((s.screen === 'plan' || s.screen === 'tydzien') && !cellFor(s.form)) s = Object.assign({}, s, { screen:'metoda' });
+  switch (s.screen){
+    case 'profil': return h + renderProfil(s);
+    case 'metoda': return h + renderMetoda(s);
+    case 'plan': return h + renderPlan(s);
+    case 'tydzien': return h + renderTydzien(s);
+  }
+  return h;
+}
+
+/* ---- stan i zdarzenia ---- */
+function initState(){ return { screen:'profil', form:{ cel:'redukcja', dosw:'poczatkujacy', treningi:'3', test:'brak' }, zatw:false, trainer:false, week:1 }; }
+var state = initState();
+function reduce(s, d){
+  if (d.cel) s.form.cel = d.cel;
+  else if (d.dosw) s.form.dosw = d.dosw;
+  else if (d.n) s.form.treningi = d.n;
+  else if (d.test) s.form.test = d.test;
+  else if (d.go) s.screen = d.go;
+  else if (d.zatw != null) s.zatw = d.zatw === '1';
+  else if (d.w){ s.week = +d.w; s.screen = 'tydzien'; }
+  else if (d.trainer) s.trainer = !s.trainer;
+  return s;
+}
+function render(){
+  var app = document.getElementById('app');
+  app.innerHTML = renderScreen(state);
+  var h1 = app.querySelector('h1'); if (h1 && h1.focus) h1.focus({ preventScroll:true });
+}
+function onClick(e){
+  var t = e.target.closest('button'); if (!t || t.getAttribute('aria-disabled') === 'true') return;
+  var scroll = !!(t.dataset.go || t.dataset.w);
+  var y = window.scrollY;
+  reduce(state, t.dataset); render();
+  window.scrollTo(0, scroll ? 0 : y);
+}
+if (typeof document !== 'undefined' && document.getElementById('app')){
+  DATA = JSON.parse(document.getElementById('engine-data').textContent);
+  document.getElementById('app').addEventListener('click', onClick);
+  render();
+}
+</script>
+</body>
+</html>

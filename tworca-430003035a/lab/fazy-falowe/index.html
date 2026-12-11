@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>/* Laboratorium Mirror: osobna przestrzeń zapisu tego demonstratora; zapis prototypu i postęp testera są poza zasięgiem */(function(){try{var P='lab:fazy-falowe:',SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,k=SP.key,L=Object.getOwnPropertyDescriptor(SP,'length').get;function own(st){var a=[],n=L.call(st);for(var i=0;i<n;i++){var x=k.call(st,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}SP.getItem=function(x){return g.call(this,P+x)};SP.setItem=function(x,v){return s.call(this,P+x,v)};SP.removeItem=function(x){return r.call(this,P+x)};SP.key=function(i){var a=own(this);return i>=0&&i<a.length?a[i]:null};SP.clear=function(){var a=own(this);for(var i=0;i<a.length;i++)r.call(this,P+a[i])};Object.defineProperty(SP,'length',{configurable:true,get:function(){return own(this).length}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demonstrator: fale obciążenia w ekranie tygodnia i na osi etapów (gamer-049)</title>
+<style>
+/* Czarne płaskie tło, jednolite wypełnienia. Kolor tylko w danych (pierścień Tarczy, słupki osi, punkty fali). Dane przykładowe: Paweł z engine-043 (ROBOCZE). */
+:root{--bg:#000;--card:#0b0d12;--ink:#f1f5f9;--muted:#a3afc2;--line:rgba(255,255,255,.14);--cyan:#00e5ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:var(--ink);font:15px/1.4 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:8px 8px 32px;gap:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.phone{background:#000;border:2px solid #232a3a;border-radius:28px;width:390px;max-width:100%;height:min(720px,calc(100dvh - 16px));min-height:560px;display:flex;flex-direction:column;overflow:hidden}
+.main{flex:1;overflow-y:auto;padding:10px 14px 8px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.eyebrow{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.demo{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap;text-transform:none;letter-spacing:0;font-weight:400}
+h1{font-size:21px;font-weight:600;line-height:1.25}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card p{font-size:14px;color:var(--ink)}
+.card small{font-size:13px;color:var(--muted)}
+.ring{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0}
+.ring svg{width:124px;height:124px}
+.ring .t{font-size:13px;color:var(--muted);text-align:center}
+.btn{background:var(--cyan);color:#000;border:0;border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px;min-height:48px;width:100%}
+.btn[disabled]{background:transparent;color:var(--ink);border:1px solid var(--line);cursor:default}
+.dock{padding:6px 14px 6px;background:#000}
+.nav{display:flex;border-top:1px solid var(--line)}
+.nav button{flex:1;background:none;border:0;min-height:48px;font-size:14px;color:var(--muted)}
+.nav button[aria-current=page]{color:var(--cyan);font-weight:600;box-shadow:inset 0 2px 0 var(--cyan)}
+/* oś A: lista */
+.er{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;text-align:left;width:100%;min-height:58px}
+.er.on{border-color:var(--cyan)}
+.er .en{font-size:13px;font-weight:600}
+.er .el{font-size:13px;line-height:1.3;display:block;margin-bottom:5px}
+.trk{display:block;height:8px;border-radius:4px;background:#1b2130;overflow:hidden}
+.fil{display:block;height:100%;background:var(--cyan);border-radius:4px}
+.fut .fil{background:transparent;border:1px solid var(--cyan)}
+/* oś B: fala */
+.wave{width:100%;height:auto;display:block}
+.lg{font-size:12px;color:var(--muted)}
+.step{display:flex;gap:8px}
+.step button{flex:1;background:none;border:1px solid var(--line);border-radius:12px;min-height:44px;font-size:13px;padding:4px 8px}
+.step button[disabled]{opacity:.4;cursor:default}
+.row3{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px}
+.row3 b{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding-top:1px}
+.row3 span{font-size:13.5px}
+.row3.on{border-color:var(--cyan)}
+/* panel demonstratora */
+.panel{width:390px;max-width:100%;border:1px dashed var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.panel h2{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.grp{display:flex;flex-direction:column;gap:4px}
+.grp>span{font-size:12px;color:var(--muted)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;background:none;border:1px solid var(--line);border-radius:10px;min-height:44px;font-size:13px;padding:4px 8px}
+.seg button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);font-weight:600}
+</style>
+</head>
+<body>
+<div class="phone" id="phone" aria-live="polite"></div>
+<div class="panel" id="panel"></div>
+
+<script id="logika">
+'use strict';
+/* ---------- dane: Paweł, OT m1–m9 z engine-043 (ROBOCZE). Liczby NIE trafiają do widoku użytkownika (E-Load/OT to wewnętrzna logika ROT). ---------- */
+var OT_PAWEL = [196.17, 267.32, 331.32, 178.89, 271.98, 198.17, 326.99, 284.88, 319.88];
+var OT_PRZYKLAD = 365; // etap 10: przykład ponad dotychczasowy szczyt 331,32 (nie pochodzi z danych Pawła)
+var PLAN_MISJI = 3;     // demo: tyle misji w tygodniu, w każdym rodzaju tygodnia
+
+/* Klasyfikator faz: port fazy.js (engine-043, klasyfikujFazy); test sprawdza zgodność z oryginałem. Klucze bez polskich znaków. */
+function klasyfikuj(s) {
+  var tol = 0.02, out = [], fala = false;
+  for (var n = 0; n < s.length; n++) {
+    var v = s[n], f = 'START', flaga = false;
+    if (n > 0) {
+      var prev = s[n - 1], peak = Math.max.apply(null, s.slice(0, n)), gP = v / prev - 1, naSz = prev >= peak * (1 - tol);
+      if (Math.abs(gP) <= tol) f = naSz ? 'SZCZYT' : out[n - 1].faza;
+      else if (gP < 0) f = 'OBNIZENIE';
+      else if (v > peak * (1 + tol)) f = fala ? 'PRZEKROCZENIE' : 'BUDOWANIE';
+      else f = naSz ? 'BUDOWANIE' : 'POWROT';
+      if (f === 'OBNIZENIE' || f === 'SZCZYT') fala = true;
+      flaga = f === 'PRZEKROCZENIE' || (f === 'BUDOWANIE' && gP > 0.30);
+    }
+    out.push({ n: n + 1, faza: f, wartosc: v, doOcenyTrenera: flaga });
+  }
+  return out;
+}
+
+/* ---------- teksty. Nazwa lżejszego etapu to osobny wybór (GUX-22 „konsolidacja” vs prosty język z polecenia Dawida 10.12). ---------- */
+function etykieta(faza, o) {
+  var kons = o.nazwa === 'konsolidacja', tyg = o.poziom === 'tydzien';
+  switch (faza) {
+    case 'START': return 'Pierwszy etap – budujemy rytm';
+    case 'BUDOWANIE': return 'Budujemy – plan rośnie krok po kroku';
+    case 'SZCZYT': return 'Szczyt – utrzymujemy poziom';
+    case 'OBNIZENIE': return kons ? 'Konsolidacja – ciało przetwarza' : (tyg ? 'Tydzień lżejszy – tak ma być' : 'Etap lżejszy – tak ma być');
+    case 'POWROT': return 'Wracamy do poziomu, który już był w planie';
+    case 'PRZEKROCZENIE': return 'Nowy poziom – ocenia trener';
+    case 'WEJSCIE': return kons ? 'Wejście w etap – ciało się przygotowuje' : 'Tydzień wejścia – zaczynamy łagodnie, tak ma być';
+  }
+  return '';
+}
+function powod(faza, o) {
+  var kons = o.nazwa === 'konsolidacja';
+  switch (faza) {
+    case 'START': return 'Pierwszy etap uczy rytmu. Wystarczy robić misje z planu.';
+    case 'BUDOWANIE': return 'Plan podnosi poziom stopniowo. Wystarczy rytm z planu, nic ponad plan nie jest potrzebne.';
+    case 'SZCZYT': return 'Plan utrzymuje najwyższy dotąd poziom. Utrzymanie jest częścią metody.';
+    case 'OBNIZENIE': return (kons ? 'To zaplanowana konsolidacja: plan celowo zmniejsza obciążenie, a potem wraca wyżej. ' : 'To zaplanowany krok metody: po wyższym poziomie plan celowo zmniejsza obciążenie, a potem wraca wyżej. ') + 'Dla Ciebie to znaczy: robisz misje z planu, a tydzień zamyka się tak samo jak zawsze.';
+    case 'POWROT': return 'Plan wraca do poziomu, który już był wykonany. Ten krok jest zaplanowany, a rytm z planu wystarczy.';
+    case 'PRZEKROCZENIE': return 'Ten poziom jest wyższy niż dotychczasowy szczyt. Zanim plan ruszy, ocenia go trener, a do tego czasu obowiązuje bieżący plan.';
+    case 'WEJSCIE': return 'Pierwszy tydzień etapu ma około połowy zwykłej objętości. Tak plan wprowadza w nowy etap, a tydzień zamyka się tak samo jak zawsze.';
+  }
+  return '';
+}
+function opisFali(o) {
+  return o.nazwa === 'konsolidacja' ? 'Plan faluje: wzrost, konsolidacja, powrót wyżej. Taki kształt jest zamierzony.' : 'Plan faluje: wyżej, potem celowo mniej, potem znów wyżej. Taki kształt jest zamierzony.';
+}
+
+/* Tarcza: wyłącznie wykonane / zaplanowane w tym tygodniu. Nie zna wielkości obciążenia, więc lżejszy tydzień i tydzień wejścia nie obniżają jej (G-03). Nadprogramu nie liczy (DEC-152). */
+function tarcza(done, plan) {
+  var d = Math.max(0, Math.min(done, plan));
+  var pelna = d === plan;
+  return { pct: d / plan, done: d, plan: plan, pelna: pelna, podpis: d + ' z ' + plan + ' misji w tym tygodniu', stan: pelna ? 'Tarcza pełna – tydzień zamknięty' : 'Do zamknięcia tygodnia: ' + (plan - d) + ' z ' + plan };
+}
+
+function serie(S) { return S.dane === 'przyklad' ? OT_PAWEL.concat([OT_PRZYKLAD]) : OT_PAWEL; }
+function status(i, etap) { return i + 1 < etap ? 'było' : i + 1 === etap ? 'teraz' : 'dalej'; }
+function dalejTekst(F, etap, o) {
+  if (etap >= F.length) return 'To ostatni etap w obecnym planie.';
+  return 'Etap ' + (etap + 1) + ': ' + etykieta(F[etap].faza, { nazwa: o.nazwa, poziom: 'etap' });
+}
+
+/* ---------- widok (czyste funkcje zwracające HTML; test przechodzi po wszystkich stanach) ---------- */
+function pierscien(t) {
+  var C = 2 * Math.PI * 44, dash = (t.pct * C).toFixed(1);
+  return '<div class="ring"><svg viewBox="0 0 124 124" role="img" aria-label="Tarcza tygodnia: ' + t.podpis + '"><circle cx="62" cy="62" r="44" fill="none" stroke="#1b2130" stroke-width="12"/><circle cx="62" cy="62" r="44" fill="none" stroke="#00e5ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + dash + ' ' + C.toFixed(1) + '" transform="rotate(-90 62 62)"/><text x="62" y="70" text-anchor="middle" font-size="24" font-weight="600" fill="#f1f5f9">' + t.done + ' z ' + t.plan + '</text></svg><div class="t">' + t.podpis + '</div></div>';
+}
+function widokTydzien(S) {
+  var F = klasyfikuj(serie(S)), e = F[S.etap - 1], o = { nazwa: S.nazwa, poziom: 'tydzien' };
+  var faza = S.wejscie ? 'WEJSCIE' : e.faza, t = tarcza(S.done, PLAN_MISJI);
+  var tydz = S.wejscie ? 'tydzień wejścia' : 'tydzień 2';
+  var h = '<div class="eyebrow"><span>Etap ' + S.etap + ' · ' + tydz + '</span><span class="demo">demo</span></div>';
+  h += '<h1>' + etykieta(faza, o) + '</h1>';
+  h += pierscien(t);
+  h += '<div class="card"><p>' + powod(faza, o) + '</p>';
+  if (e.doOcenyTrenera && !S.wejscie && e.faza === 'PRZEKROCZENIE') h += '<small>Czeka na decyzję trenera. Bez punktów i bez odznak za sam poziom.</small>';
+  h += '<small>Dalej – ' + dalejTekst(F, S.etap, o) + '</small></div>';
+  var cta = t.pelna ? '<button class="btn" disabled>Tydzień zamknięty ✓</button>' : '<button class="btn" data-a="misja">Rozpocznij misję</button>';
+  return { main: h + cta + '<p class="sr">' + t.stan + '</p>', dock: '' };
+}
+function widokOsA(S) {
+  var s = serie(S), F = klasyfikuj(s), max = Math.max.apply(null, s), o = { nazwa: S.nazwa, poziom: 'etap' };
+  var h = '<div class="eyebrow"><span>Oś planu · ' + s.length + ' etapów</span><span class="demo">demo</span></div><p class="lg">' + opisFali(o) + '</p>';
+  for (var i = 0; i < F.length; i++) {
+    var st = status(i, S.etap), w = Math.round(s[i] / max * 100);
+    h += '<button class="er' + (st === 'teraz' ? ' on' : '') + (st === 'dalej' ? ' fut' : '') + '" data-a="etap" data-n="' + (i + 1) + '" aria-pressed="' + (st === 'teraz') + '"><span class="en">Etap ' + (i + 1) + '</span><span><span class="el">' + etykieta(F[i].faza, o) + (st === 'teraz' ? ' · teraz' : '') + '</span><span class="trk" aria-hidden="true"><span class="fil" style="width:' + w + '%"></span></span></span></button>';
+  }
+  return { main: h, dock: '' };
+}
+function widokOsB(S) {
+  var s = serie(S), F = klasyfikuj(s), max = Math.max.apply(null, s), N = s.length, o = { nazwa: S.nazwa, poziom: 'etap' };
+  var pts = [], circ = '';
+  for (var i = 0; i < N; i++) {
+    var x = 16 + i * (288 / (N - 1)), y = 92 - s[i] / max * 78; pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+    var st = status(i, S.etap), lz = F[i].faza === 'OBNIZENIE';
+    circ += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (st === 'teraz' ? 8 : 5) + '" fill="' + (lz ? '#000' : '#00e5ff') + '" stroke="#00e5ff" stroke-width="2"' + (st === 'dalej' ? ' opacity=".6"' : '') + '/>' + (st === 'teraz' ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="12" fill="none" stroke="#f1f5f9" stroke-width="1.5"/>' : '');
+  }
+  var opis = 'Fala planu, ' + N + ' etapów. Aktualny etap ' + S.etap + ': ' + etykieta(F[S.etap - 1].faza, o) + '.';
+  var h = '<div class="eyebrow"><span>Oś planu · etap ' + S.etap + ' z ' + N + '</span><span class="demo">demo</span></div>';
+  h += '<div class="card"><svg class="wave" viewBox="0 0 320 104" role="img" aria-label="' + opis + '"><polyline points="' + pts.join(' ') + '" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linejoin="round"/>' + circ + '</svg><p class="lg">○ ' + (o.nazwa === 'konsolidacja' ? 'etap konsolidacji' : 'etap lżejszy') + ' (zaplanowany) · ● pozostałe</p><p>' + opisFali(o) + '</p></div>';
+  h += '<div class="step"><button data-a="etapMinus"' + (S.etap <= 1 ? ' disabled' : '') + '>‹ Wcześniejszy etap</button><button data-a="etapPlus"' + (S.etap >= N ? ' disabled' : '') + '>Następny etap ›</button></div>';
+  var rz = [['Było', S.etap - 1], ['Teraz', S.etap], ['Dalej', S.etap + 1]];
+  for (var k = 0; k < rz.length; k++) {
+    var n = rz[k][1];
+    h += '<div class="row3' + (k === 1 ? ' on' : '') + '"><b>' + rz[k][0] + '</b><span>' + (n < 1 ? 'To początek planu.' : n > N ? 'To koniec obecnego planu.' : 'Etap ' + n + ': ' + etykieta(F[n - 1].faza, o)) + '</span></div>';
+  }
+  if (F[S.etap - 1].doOcenyTrenera && F[S.etap - 1].faza === 'PRZEKROCZENIE') h += '<div class="card"><p>' + powod('PRZEKROCZENIE', o) + '</p></div>';
+  return { main: h, dock: '' };
+}
+function widok(S) {
+  var w = S.tab === 'tyg' ? widokTydzien(S) : (S.uklad === 'A' ? widokOsA(S) : widokOsB(S));
+  var nav = '<nav class="nav" aria-label="Widoki"><button data-a="tab" data-v="tyg"' + (S.tab === 'tyg' ? ' aria-current="page"' : '') + '>Tydzień</button><button data-a="tab" data-v="os"' + (S.tab === 'os' ? ' aria-current="page"' : '') + '>Oś etapów</button></nav>';
+  return '<div class="main">' + w.main + '</div>' + (w.dock ? '<div class="dock">' + w.dock + '</div>' : '') + nav;
+}
+function seg(id, etyk, opcje, akt) {
+  var h = '<div class="grp"><span>' + etyk + '</span><div class="seg">';
+  for (var i = 0; i < opcje.length; i++) h += '<button data-a="' + id + '" data-v="' + opcje[i][0] + '" id="' + id + '-' + opcje[i][0] + '" aria-pressed="' + (akt === opcje[i][0]) + '">' + opcje[i][1] + '</button>';
+  return h + '</div></div>';
+}
+function panel(S) {
+  return '<h2>Panel demonstratora (nie część aplikacji)</h2>' +
+    seg('uklad', 'Oś etapów: układ', [['A', 'A Lista'], ['B', 'B Fala']], S.uklad) +
+    seg('nazwa', 'Nazwa lżejszego etapu', [['prosto', 'Prosto'], ['konsolidacja', 'Konsolidacja']], S.nazwa) +
+    seg('dane', 'Dane', [['pawel', 'Paweł, 9 etapów'], ['przyklad', '+ etap 10 (przykład)']], S.dane) +
+    seg('wej', 'Rodzaj tygodnia', [['0', 'Zwykły'], ['1', 'Wejścia']], S.wejscie ? '1' : '0') +
+    '<div class="step"><button data-a="etapMinus"' + (S.etap <= 1 ? ' disabled' : '') + ' id="pe-minus">‹ Etap</button><button data-a="etapPlus"' + (S.etap >= serie(S).length ? ' disabled' : '') + ' id="pe-plus">Etap ›</button></div>';
+}
+function nowyStan() { return { uklad: 'A', nazwa: 'prosto', dane: 'pawel', wejscie: false, etap: 4, tab: 'tyg', done: 2 }; }
+function akcja(S, a, v, n) {
+  switch (a) {
+    case 'misja': S.done = Math.min(PLAN_MISJI, S.done + 1); break;
+    case 'tab': S.tab = v; break;
+    case 'uklad': S.uklad = v; S.tab = 'os'; break;
+    case 'nazwa': S.nazwa = v; break;
+    case 'dane': S.dane = v; if (S.etap > serie(S).length) S.etap = serie(S).length; break;
+    case 'wej': S.wejscie = v === '1'; S.tab = 'tyg'; S.done = 2; break;
+    case 'etap': S.etap = +n; S.done = 2; S.wejscie = false; S.tab = 'tyg'; break;
+    case 'etapMinus': S.etap = Math.max(1, S.etap - 1); S.done = 2; break;
+    case 'etapPlus': S.etap = Math.min(serie(S).length, S.etap + 1); S.done = 2; break;
+  }
+  return S;
+}
+</script>
+<script id="ui">
+(function () {
+  var S = nowyStan();
+  function render() { document.getElementById('phone').innerHTML = widok(S); document.getElementById('panel').innerHTML = panel(S); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-a]') : null;
+    if (!b || b.disabled) return;
+    akcja(S, b.getAttribute('data-a'), b.getAttribute('data-v'), b.getAttribute('data-n'));
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

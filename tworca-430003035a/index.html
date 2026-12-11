@@ -722,26 +722,9 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   </div>
   <aside class="notes" hidden><h3 id="noteT"></h3><p id="noteB"></p><div id="noteS"></div><button id="back" hidden></button><button id="reset" hidden></button><div id="jump" hidden></div></aside>
 </div>
-<script>/*MG-G-13:moduly*/
-/* Mirror Game System v0.2.1: silnik reguł (prototyp koncepcyjny; v0.2 z 18.11.2026, korekta techniczna 19.11.2026)
- *
- * Status reguł (oznaczony w kodzie): ZATWIERDZONE (wzory rejestru dr. Jacka, DEC-100/103/151),
- * WARIANT (reguła niezatwierdzona, przełączalna w OPTIONS), DEMO (wartość przykładowa).
- * Silnik jest czysty (bez DOM): window.MGE w przeglądarce, require() w node.
- * Nie wymyślamy współczynników treningowych. Progów istotności i stagnacji NIE ustalamy: są wariantami.
- *
- * Korekta v0.2.1 (szczegóły: L_REJESTR_POPRAWEK_v0.2.1.md):
- *  - trening łączony: część siłowa i blok cardio rozliczane niezależnie, blok cardio liczony raz, wynik niezależny od kolejności synchronizacji (ingest + settle)
- *  - pomiary: trzy poziomy (zapisana różnica / zaobserwowana poprawa / odkrycie z oceną 'grade'); różnica mniejsza niż dokładność zapisu nie jest zmianą
- *
- * Zmiany względem v0.1 (szczegóły: J_REJESTR_ZMIAN_v0.2.md):
- *  - brak warunków pomiaru NIE oznacza porównywalności (conditions_unknown)
- *  - cztery warianty skali punktów Siły przez granicę testu (strengthScale)
- *  - ochrona przed podwójnym naliczeniem także dla Siły (odcisk sesji, nakładanie się czasów) i dla Kondycji (także to samo źródło)
- *  - Sygnał wybiera najlepszy dowód ze wszystkich źródeł (pickSignal)
- *  - Odkrycia (bez punktów) z prawdziwej poprawy w porównywalnych warunkach (detectDiscoveries)
- *  - dwa modele rang (kamienie milowe, proces i kompetencje) obok wariantów v0.1
- */
+<script> 
+
+
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.MGE = factory();
@@ -751,28 +734,28 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   const STATUS = { APPROVED: 'ZATWIERDZONE', VARIANT: 'WARIANT (do decyzji)', DEMO: 'DANE DEMONSTRACYJNE' };
 
   const OPTIONS = {
-    // skala punktów Siły przez granicę testu: 'AC_step' (v0.1, skok), 'AA' (sama objętość), 'AC_est' (AC z szacunkiem %CM przed testem), 'AC_bridge' (AC x współczynnik ciągłości)
+     
     strengthScale: 'AC_bridge',
-    confirmation: 'two_consecutive',   // 'single' | 'two_consecutive'
-    rankModel: 'milestone',            // 'milestone' | 'process' | 'event' (v0.1) | 'time' (v2.00, kontrola błędu)
-    rankMFair: false,                  // model kamieni: awans także przez 6 tygodni regularności, gdy brak odkryć (WARIANT sprawiedliwości)
-    signalRank: 'certainty_first',     // 'certainty_first' | 'confirmation_first'
-    stallN: 3,                         // DEMO, ustala Dawid z dr. Jackiem
+    confirmation: 'two_consecutive',    
+    rankModel: 'milestone',             
+    rankMFair: false,                   
+    signalRank: 'certainty_first',      
+    stallN: 3,                          
     sladRule: 'any_session',
-    // v0.2.1: 'resolution' = odkrycie od różnicy >= dokładność zapisu (grade observed/confirmed); 'repeat' = tylko różnica powtórzona w >= 2 pomiarach (grade confirmed). Progu istotności fizjologicznej NIE ma w źródłach, więc go nie wprowadzamy.
+     
     discoveryRule: 'resolution',
     heartZonesModerate: [2, 3, 4],
     returnRule: 'DEC151',
-    regularThreshold: 0.75,            // DEMO: tydzień regularny, gdy >= 75% planu obu osi
-    regularWeeksR2: 4, regularWeeksR3: 10, // DEMO
-    masteryN: 3,                       // DEMO: ile sesji z docelowymi powtórzeniami przy tym samym ciężarze = ćwiczenie opanowane
-    competenciesR2: 1, competenciesR3: 3 // DEMO
+    regularThreshold: 0.75,             
+    regularWeeksR2: 4, regularWeeksR3: 10,  
+    masteryN: 3,                        
+    competenciesR2: 1, competenciesR3: 3  
   };
 
-  const ZW = [0, 1, 1.5, 2.85, 4.6, 7, 11.5]; // ZATWIERDZONE
+  const ZW = [0, 1, 1.5, 2.85, 4.6, 7, 11.5];  
   const round = (x, n) => { const k = Math.pow(10, n == null ? 1 : n); return Math.round(x * k) / k; };
 
-  /* ---------- 1. Rejestr ROT (ZATWIERDZONE, parytet z Excelem) ---------- */
+   
   function enduranceUnits(min) { let u = 0; for (let z = 1; z <= 6; z++) u += ((min && min[z]) || 0) * ZW[z]; return round(u, 2); }
   function sLoad(pcm, sets) { return Math.pow(1 + pcm, sets); }
   function slotS(slot) {
@@ -789,9 +772,9 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return { aa: aaN / den, ac: acN / den, den };
   }
 
-  /* ---------- 2. Punkty z pracy (warstwa A), z wariantami skali Siły ---------- */
+   
 
-  // Współczynnik ciągłości: AA/AC pierwszej sesji po teście. Zamraża skalę, żeby zmiana sposobu liczenia nie wyglądała na skok możliwości.
+   
   function bridgeFactor(events) {
     const first = events.find(e => e.type === 'strength' && !e.preTest && e.pts && e.pts.raw);
     return first ? first.pts.raw.aa / first.pts.raw.ac : null;
@@ -813,7 +796,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
         if (ev.preTest) { pts = r.aa; basis = 'AA'; note = 'Przed testem liczymy objętość.'; }
         else { const k = (ctx && ctx.bridgeK) || (r.aa / r.ac); pts = r.ac * k; basis = 'AC x k'; note = 'Po teście ciężar się liczy, ale skala jest ciągła (współczynnik ' + round(k, 3) + ').'; }
         status = STATUS.VARIANT;
-      } else { // AC_step (v0.1)
+      } else {  
         pts = ev.preTest ? r.aa : r.ac; basis = ev.preTest ? 'AA' : 'AC'; note = ev.preTest ? '' : 'Skala skokowo zmienia się względem AA.'; status = STATUS.VARIANT;
       }
       return { axis: 'strength', points: round(pts, 1), basis, raw, note, status, hasPcm };
@@ -822,14 +805,14 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return { axis: 'none', points: 0, basis: '-', status: STATUS.APPROVED };
   }
 
-  /* ---------- 3. Ochrona przed podwójnym naliczeniem (Siła i Kondycja) ---------- */
+   
 
   function overlapRatio(a, b) {
     const s = Math.max(a[0], b[0]), e = Math.min(a[1], b[1]);
     const shorter = Math.min(a[1] - a[0], b[1] - b[0]);
     return shorter <= 0 ? 0 : Math.max(0, e - s) / shorter;
   }
-  // Odcisk sesji siłowej: tydzień + podpis serii; dublet = ten sam odcisk i start w odstępie <= 30 min (np. ponowny import tej samej sesji).
+   
   function fingerprint(ev) {
     if (ev.type !== 'strength' || ev.startedAt == null) return null;
     const sig = ev.slots.map(s => [s.exerciseCount, s.sets, s.reps, s.pcm == null ? 'x' : s.pcm, s.loadMode].join(':')).join('|');
@@ -837,11 +820,11 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   }
   const intervalOf = ev => ev.interval || (ev.startedAt != null ? [ev.startedAt, ev.endedAt != null ? ev.endedAt : ev.startedAt + (ev.durationMin || 45) * 60000] : null);
 
-  // Trening łączony (v0.2.1, DEC-122: kardio w sesji siłowej liczy się do Kondycji jak osobny trening, ale raz).
-  // Sesja siłowa niesie opcjonalny blok cardio: ev.cardio = { interval, min } (minuty w strefach) albo starsze ev.cardioInterval (sam przedział).
-  // Część siłowa jest rozliczana zawsze osobno. Blok z minutami staje się osobnym wpisem Kondycji (source 'strength_block', id = <sesja>#cardio).
-  // Nakładanie rozstrzyga settle(): kolejność przyjścia danych nie ma znaczenia.
-  const CARDIO_PRIORITY = { watch: 0, strength_block: 1, manual: 2 }; // zegarek (zapis tętna) > blok z sesji (zapis w aplikacji) > wpis ręczny
+   
+   
+   
+   
+  const CARDIO_PRIORITY = { watch: 0, strength_block: 1, manual: 2 };  
   const cardioRank = e => (CARDIO_PRIORITY[e.source] != null ? CARDIO_PRIORITY[e.source] : 3);
   const cmpStr = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
   function cardioBlockOf(ev) {
@@ -850,7 +833,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     if (ev.cardioInterval) return { interval: ev.cardioInterval };
     return null;
   }
-  // Długość części przedziału iv pokrytej sumą innych przedziałów (bez podwójnego liczenia, obsługuje częściowe nakładanie).
+   
   function coveredLength(iv, others) {
     const cl = others.map(o => [Math.max(o[0], iv[0]), Math.min(o[1], iv[1])]).filter(x => x[1] > x[0]).sort((p, q) => p[0] - q[0]);
     let total = 0, cur = null;
@@ -858,9 +841,9 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     if (cur) total += cur[1] - cur[0];
     return total;
   }
-  // Rozlicza wpisy Kondycji z przedziałem: każdy liczy się tylko za część czasu, której nie pokrył wpis o wyższym priorytecie.
-  // Wynik zależy wyłącznie od zbioru wpisów (nie od kolejności), więc dwie kolejności synchronizacji dają ten sam wynik.
-  // Założenie: minuty w strefach rozłożone równomiernie w przedziale (ograniczenie, patrz rejestr poprawek).
+   
+   
+   
   function settle(events) {
     const endo = events.filter(e => e.type === 'endurance' && e.interval);
     const order = endo.slice().sort((p, q) => cardioRank(p) - cardioRank(q) || p.interval[0] - q.interval[0] || p.interval[1] - q.interval[1] || cmpStr(p.id, q.id));
@@ -881,8 +864,8 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     });
   }
 
-  // Zwraca {accepted, reason, events, notes}. Powody odrzucenia: duplicate_id, duplicate_fingerprint, duplicate_interval, overlap_same_source, overlap_strength.
-  // Nakładanie bloku cardio NIE odrzuca sesji siłowej (v0.1/v0.2: duplicate_cardio_block, błąd zależny od kolejności).
+   
+   
   function ingest(events, ev, opts) {
     if (events.some(e => e.id === ev.id)) return { accepted: false, reason: 'duplicate_id', events };
     const fp = fingerprint(ev);
@@ -890,7 +873,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     const iv = intervalOf(ev);
     const notes = [];
     if (iv) {
-      // wpisy 'strength_block' są rozliczane przez settle(), nie przez odrzucanie
+       
       const same = events.find(e => e.source !== 'strength_block' && e.type === ev.type && intervalOf(e) && overlapRatio(intervalOf(e), iv) >= 0.5);
       if (same) return { accepted: false, reason: ev.type === 'endurance' ? (same.source !== ev.source ? 'duplicate_interval' : 'overlap_same_source') : 'overlap_strength', with: same.id, events };
     }
@@ -910,7 +893,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return { accepted: true, reason: 'ok', events: settle(next), notes };
   }
 
-  /* ---------- 4. Tydzień, Ślad, Rytm ---------- */
+   
   function weekSummary(events, week, plan) {
     const ev = events.filter(e => e.week === week);
     const sum = ax => round(ev.filter(e => e.pts && e.pts.axis === ax).reduce((s, e) => s + e.pts.points, 0), 1);
@@ -937,15 +920,15 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     const d = new Set(events.filter(e => e.week === week && e.planned).map(e => e.dow));
     return [0, 1, 2, 3, 4, 5, 6].map(i => d.has(i));
   }
-  // Tydzień regularny: oba cele >= próg (WARIANT/DEMO). Odnowa liczona względem planu odnowy.
+   
   function regularWeeks(weeks, thr) {
     const t = thr == null ? OPTIONS.regularThreshold : thr;
     return weeks.filter(w => (w.goalStrength == null || w.goalStrength >= t) && (w.goalEndurance == null || w.goalEndurance >= t) && w.sessions >= 1).length;
   }
 
-  /* ---------- 5. Dowody (warstwa B): warunki znane i takie same, inaczej brak porównania ---------- */
-  // res = dokładność zapisu: najmniejszy krok pola wpisu w aplikacji (TECHNICZNA, nie fizjologiczna; nie jest progiem istotności ani błędem pomiaru).
-  // Różnica mniejsza niż res nie jest zapisem zmiany. Wartości = kroki steppera w prototypie (world.js MDEF); do potwierdzenia przy specyfikacji pól.
+   
+   
+   
   const EPS = 1e-9;
   const METRICS = {
     strength_test: { label: 'Siła (test)', unit: 'powt.', conds: ['exercise', 'weight'], goal: 'up', kind: 'test', res: 1 },
@@ -984,9 +967,9 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return Object.assign(base, { status: confirmed ? 'confirmed' : 'direction', direction: dir, towardGoal: m.goal === dir, start: first.value, now: last.value, delta });
   }
 
-  /* ---------- 6. Sygnał: najlepszy dostępny dowód ze wszystkich źródeł ---------- */
+   
   const SIGNAL_METRICS = ['strength_test', 'aerobic_hr', 'cooper', 'strength_log', 'aerobic_log', 'waist'];
-  // Kolejność nie jest oceną fizjologiczną: ranguje pewność dowodu (test w stałych warunkach > wpis z dziennika) i potwierdzenie. WARIANT signalRank.
+   
   function pickSignal(meas, opts) {
     const o = Object.assign({}, OPTIONS, opts || {});
     const cands = SIGNAL_METRICS.map(id => {
@@ -1005,13 +988,13 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return cands.length ? Object.assign({ has: true, all: cands }, cands[0]) : { has: false, all: [] };
   }
 
-  /* ---------- 7. Odkrycia (bez punktów): nowy najlepszy wynik w porównywalnych warunkach ---------- */
-  // Trzy poziomy (v0.2.1), nie są równoważne:
-  //  1. zapisana różnica: dowolna różnica liczbowa (evaluateEvidence.delta); sama nie jest ani wydarzeniem, ani kierunkiem
-  //  2. zaobserwowana poprawa: ta sama znana metoda i różnica >= dokładność zapisu (res) w stronę celu (grade 'observed')
-  //  3. różnica powtórzona: co najmniej dwa porównywalne pomiary lepsze od startu o >= res (grade 'confirmed')
-  // Odkrycie = poziom 2 lub 3 (OPTIONS.discoveryRule 'resolution') albo tylko poziom 3 ('repeat'). Progu istotności fizjologicznej nie ma w źródłach, więc go nie wymyślamy.
-  // Nowy najlepszy wynik wymaga przewagi >= res nad poprzednim najlepszym, więc seria drobnych kroków (87,00 → 86,99 → 86,98) nie tworzy kaskady nagród.
+   
+   
+   
+   
+   
+   
+   
   function detectDiscoveries(meas, opts) {
     const o = Object.assign({}, OPTIONS, opts || {});
     const out = [];
@@ -1038,8 +1021,8 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return out.sort((a, b) => a.week - b.week);
   }
 
-  /* ---------- 8. Kompetencje (opanowane ćwiczenia) i rangi ---------- */
-  // ćwiczenie opanowane: >= N sesji z docelową liczbą powtórzeń (ostatnia seria) przy tym samym ciężarze (DEC-119: target = zalecone powtórzenia)
+   
+   
   function masteredExercises(logs, n) {
     const N = n == null ? OPTIONS.masteryN : n;
     return (logs || []).filter(ex => {
@@ -1051,7 +1034,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
 
   const RANKS = ['Przebudzona', 'Adept Rytmu', 'Nosiciel Śladu'];
 
-  // v0.1 / v2.00 (zachowane do porównania)
+   
   function rankState(ctx, opts) {
     const o = Object.assign({}, OPTIONS, opts || {});
     const rule = o.rankRule || o.rankModel;
@@ -1061,7 +1044,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return { idx, name: RANKS[idx], because, rule };
   }
 
-  // Model A: kamienie milowe i rozwój. Pomiar jest kamieniem, ale sam nie awansuje: potrzebne jest też realne odkrycie.
+   
   function rankMilestone(ctx, opts) {
     const o = Object.assign({}, OPTIONS, opts || {});
     const disc = detectDiscoveries(ctx.meas, o), metrics = new Set(disc.map(d => d.metric));
@@ -1085,7 +1068,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     const next = idx === 0 ? crit.filter(x => !x.done).slice(0, 2).map(x => x.label) : idx === 1 ? crit.filter(x => !x.done && /Test|dwóch/.test(x.label)).map(x => x.label) : [];
     return { model: 'milestone', idx, name: RANKS[idx], because: idx === 0 ? 'Start drogi.' : idx === 1 ? 'Kamień (Pomiar 1) i realne odkrycie.' : 'Test końcowy i odkrycia w dwóch pomiarach.', criteria: crit, next, discoveries: disc.length };
   }
-  // Model B: proces, regularność, kompetencje. Nie zależy od wyniku pomiaru, więc nie karze osób, którym wyniki przychodzą wolniej.
+   
   function rankProcess(ctx, opts) {
     const o = Object.assign({}, OPTIONS, opts || {});
     const reg = regularWeeks(ctx.weeks || [], o.regularThreshold);
@@ -1112,7 +1095,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return all[o.rankModel] || all.milestone;
   }
 
-  /* ---------- 9. Zatrzymanie progresji, powrót, tarcze ---------- */
+   
   function detectStall(sessions, ctx) {
     const o = Object.assign({}, OPTIONS, ctx && ctx.opts);
     if (ctx && ctx.weekType === 'odnowa') return { state: 'regeneration', note: 'Tydzień odnowy: nie oceniamy zatrzymania.' };
@@ -1120,7 +1103,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     const win = sessions.slice(-o.stallN);
     const sameWeight = win.every(s => s.weight === win[0].weight);
     const last = win[win.length - 1];
-    const extra = (last.lastSet - last.target) / 2; // DEC-119
+    const extra = (last.lastSet - last.target) / 2;  
     const step = (ctx && ctx.step) || 2.5;
     const growing = win.some((s, i) => i > 0 && s.lastSet > win[i - 1].lastSet);
     if (!sameWeight) return { state: 'progressing', extraKg: round(Math.max(0, extra), 1) };
@@ -1144,7 +1127,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   }
   function returnPlan(gapDays, opts) { const o = Object.assign({}, OPTIONS, opts || {}); return o.returnRule === 'DEC130' ? returnPlanDEC130(gapDays) : returnPlanDEC151(gapDays); }
   function whatRemains(state) { return { slad: state.slad, rank: state.rank, history: true, weightsHistory: true, testsHistory: true }; }
-  // Przesunięcie pomiaru: bez skutków (Ślad, ranga, kamienie i odkrycia zostają)
+   
   function postponeMeasurement(plan, metric, toWeek) { return { plan: Object.assign({}, plan, { [metric]: toWeek }), penalty: 0, keeps: ['slad', 'rank', 'milestones', 'discoveries'] }; }
 
   function heartMinutes(min, opts) {
@@ -1158,8 +1141,8 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return { muscles: { weeks: muscleWeeks, need: 4, state: st(muscleWeeks, 4, 28) }, heart: { weeks: heartWeeks, need: 3, state: st(heartWeeks, 3, 14) } };
   }
 
-  /* ---------- 10. Postać: wizualizacja wykonanej pracy (nie ciała) ---------- */
-  // Skład światła = udział sesji siłowych i wydolnościowych (liczby sesji, nie punkty, więc skala punktów nie ma znaczenia). Etap = Ślad / 4.
+   
+   
   function characterHalo(events, slad) {
     const s = events.filter(e => e.type === 'strength').length;
     const en = events.filter(e => e.type === 'endurance' && e.pts && e.pts.points > 0).length;
@@ -1167,7 +1150,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return { strengthShare: s / tot, enduranceShare: en / tot, stage: Math.min(3, Math.floor((slad || 0) / 4)), sessions: s, segments: en };
   }
 
-  /* ---------- 11. Lint tekstów ---------- */
+   
   const FORBIDDEN_ADAPTATION = [
     /urosł[aey]/i, /zwiększył[aey]?\s+się\s+(siła|kondycja)/i, /ciało\s+(się\s+)?zmieniło/i,
     /schudł/i, /jesteś\s+chroniona/i, /gwarancj/i, /na\s+pewno\s+zobaczysz/i, /po\s+\d+\s+tygodni(ach)?\s+zobaczysz/i,
@@ -1192,9 +1175,8 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   };
 });
 
-/* Mirror Game System v0.2: scenariusze demonstracyjne (DANE DEMONSTRACYJNE, nie rzeczywisty plan ani wyniki).
- * Punkty liczy silnik z przykładowych serii i minut. build(spec, opts) pozwala przeliczyć scenariusz po zmianie wariantu skali Siły.
- */
+
+
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./engine.js'));
   else root.SCN = factory(root.MGE);
@@ -1203,12 +1185,12 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
 
   const REST = { shortCount: 8, shortMin: 1, longCount: 3, longMin: 2 };
   const slots = (pcm, sets) => [{ exerciseCount: 4, sets, reps: 12, loadMode: 'constant_percent_cm', pcm }];
-  const pcmFor = w => Math.round((0.40 + 0.02 * (w - 1)) * 100) / 100;       // DEMO: stopniowy wzrost % ciężaru
+  const pcmFor = w => Math.round((0.40 + 0.02 * (w - 1)) * 100) / 100;        
   const kind = w => (w === 11 ? 'odnowa' : w === 12 ? 'test' : 'build');
   const dowsFor = n => ({ 0: [], 1: [1], 2: [0, 3], 3: [0, 2, 4] }[n] || [0, 2, 4]);
-  const TEST_WEEK = 2; // do tygodnia 2 włącznie: przed testem siły (DEMO)
+  const TEST_WEEK = 2;  
 
-  // współczynnik ciągłości dla planu: AA/AC pierwszej sesji po teście (tydzień 3)
+   
   const kRef = (() => { const r = E.strengthSession(slots(pcmFor(TEST_WEEK + 1), 3), REST); return r.aa / r.ac; })();
   const ctxFor = () => ({ bridgeK: kRef });
 
@@ -1238,7 +1220,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   const CP = { mode: 'bieg', place: 'bieżnia A' };
   const AL = { mode: 'rower', hrWindow: 'P2-P3' };
 
-  // dziennik ćwiczeń do kompetencji: 'mastered' ćwiczeń ma >= 3 sesji z docelowymi powtórzeniami przy tym samym ciężarze
+   
   function logs(mastered, hasAny) {
     if (!hasAny) return [];
     const names = [['Przysiad', 40], ['Wyciskanie na maszynie', 20], ['Wiosłowanie', 30]];
@@ -1319,18 +1301,8 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   return { SCENARIOS, SPECS, rebuild, all, REST, slots, weekPlan, pcmFor, kind, PW, PT, SQ, CP, AL, TEST_WEEK, kRef };
 });
 
-/* Mirror Gamer v0.3.2: kontrakt zdarzenia treningowego `WorkoutRecorded` i wspólny rejestr (MG-G-01).
- * Czysty moduł (bez DOM), przeznaczony do wbudowania w jeden prototyp HTML i do późniejszego przeniesienia do Expo.
- *
- * ZASADA: Mirror Mobile jest źródłem faktu treningowego i właścicielem dziennika ROT. Mirror World (miasto, Echa, Przystań)
- * TYLKO CZYTA potwierdzone zdarzenia i nigdy ich nie tworzy.
- *
- *   MOBILE (Sim)                                  KONTRAKT                              WORLD
- *   zapis treningu → dziennik ROT (E.ingest)  →   WorkoutRecorded (zapieczętowane)  →   Registry.accept() → Ślad, Echa, powrót
- *
- * Pieczęć (`seal`) w prototypie to suma kontrolna oddzielająca strony; NIE jest zabezpieczeniem kryptograficznym.
- * W produkcie potwierdzenie ma wystawiać serwer/aplikacja (podpis), a World weryfikować je po stronie serwera.
- */
+
+
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./lib/engine.js'), require('./lib/scenarios.js'));
   else root.MGContract = factory(root.MGE, root.SCN);
@@ -1343,7 +1315,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   const unitRe = /^(\d+):(\d+)$/;
   const isInt = n => typeof n === 'number' && Number.isInteger(n);
 
-  /* ---------- strona Mobile: dziennik ROT (kolejność niezależna: stały porządek) ---------- */
+   
   const srcRank = e => (e.type === 'strength' ? 0 : (e.source === 'watch' ? 1 : 2));
   const minsOf = e => Object.values(e.min || (e.cardio && e.cardio.min) || {}).reduce((x, y) => x + y, 0);
   function canonicalIngest(raw, opts) {
@@ -1351,9 +1323,9 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     let ev = []; sorted.forEach(x => { ev = E.ingest(ev, x, opts || {}).events; }); return ev;
   }
 
-  /* ---------- kontrakt ---------- */
+   
   function seal(ev) { return Object.assign({}, ev, { seal: sealOf(ev) }); }
-  // weryfikacja kształtu i pieczęci (strona World). Zwraca { ok, reason }
+   
   function verify(ev) {
     if (!ev || typeof ev !== 'object') return { ok: false, reason: 'not_an_event' };
     if (ev.type !== 'WorkoutRecorded') return { ok: false, reason: 'wrong_type' };
@@ -1365,19 +1337,19 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     if (ev.plannedUnitId !== null) {
       const m = typeof ev.plannedUnitId === 'string' && unitRe.exec(ev.plannedUnitId);
       if (!m) return { ok: false, reason: 'bad_unit' };
-      if (+m[1] !== ev.planWeek) return { ok: false, reason: 'unit_week_mismatch' };          // jednostka z planu musi należeć do tego samego tygodnia
+      if (+m[1] !== ev.planWeek) return { ok: false, reason: 'unit_week_mismatch' };           
     }
-    if (ev.seal !== sealOf(ev)) return { ok: false, reason: 'bad_seal' };                       // zmiana dowolnego pola po potwierdzeniu unieważnia pieczęć
+    if (ev.seal !== sealOf(ev)) return { ok: false, reason: 'bad_seal' };                        
     return { ok: true };
   }
 
-  /* ---------- rejestr po stronie World: tylko potwierdzone zdarzenia ---------- */
+   
   const freshRegistry = () => ({ events: [], ids: {}, units: {} });
   function accept(reg, ev, ctx) {
     const v = verify(ev); if (!v.ok) return { ok: false, reason: v.reason, reg };
     if (ctx && ctx.currentWeek != null && ev.planWeek !== ctx.currentWeek) return { ok: false, reason: 'week_not_current', reg };
     if (reg.ids[ev.eventId]) return { ok: false, reason: 'duplicate_event', reg };
-    if (ev.plannedUnitId !== null && reg.units[ev.plannedUnitId]) return { ok: false, reason: 'unit_already_used', reg };   // jedna jednostka planu = jedno zdarzenie
+    if (ev.plannedUnitId !== null && reg.units[ev.plannedUnitId]) return { ok: false, reason: 'unit_already_used', reg };    
     if (reg.events.some(e => Math.abs(e.startedAt - ev.startedAt) < FINGERPRINT_MS && e.placeId === ev.placeId)) return { ok: false, reason: 'duplicate_fingerprint', reg };
     const next = { events: reg.events.concat([ev]), ids: Object.assign({}, reg.ids, { [ev.eventId]: true }), units: Object.assign({}, reg.units) };
     if (ev.plannedUnitId !== null) next.units[ev.plannedUnitId] = ev.eventId;
@@ -1385,10 +1357,9 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   }
   const has = (reg, eventId) => !!(reg && reg.ids && reg.ids[eventId]);
 
-  /* ---------- SYMULATOR strony Mobile (tylko demonstracja): potwierdza trening i prowadzi dziennik ROT ----------
-   * Tu, i tylko tu, powstają zdarzenia. Moduły World (city, world, haven) nigdy nie wywołują Sim.
-   * st = stan miasta: { raw: dziennik ROT (strona Mobile), reg: rejestr (strona World), ... } */
-  function doneUnits(st, sc) {          // jednostki planu bieżącego tygodnia już zajęte (historia scenariusza + rejestr)
+  
+
+  function doneUnits(st, sc) {           
     const used = {}; const done = sc.cur ? sc.cur.sessions : 0;
     for (let i = 0; i < done; i++) used[sc.week + ':' + i] = true;
     Object.keys((st.reg && st.reg.units) || {}).forEach(k => { used[k] = true; });
@@ -1398,18 +1369,18 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     if (!req || typeof req.id !== 'string' || !req.id || typeof req.placeId !== 'string' || typeof req.startedAt !== 'number') return { ok: false, reason: 'invalid_request', st };
     const plan = sc.planNow || { sessions: 3, sets: 3 };
     const used = doneUnits(st, sc); let unit = null;
-    for (let i = 0; i < plan.sessions; i++) if (!used[sc.week + ':' + i]) { unit = sc.week + ':' + i; break; }    // „z planu” ustala Mobile na podstawie planu
+    for (let i = 0; i < plan.sessions; i++) if (!used[sc.week + ':' + i]) { unit = sc.week + ':' + i; break; }     
     const rot = { id: req.id, type: 'strength', week: sc.week, planned: unit !== null, dow: (req.dow == null ? 3 : req.dow), startedAt: req.startedAt, durationMin: req.durationMin || 50,
       slots: SCN.slots(SCN.pcmFor(sc.week), plan.sets || 3), rest: SCN.REST, preTest: sc.week <= SCN.TEST_WEEK, pcmEstimate: sc.week <= SCN.TEST_WEEK, placeId: req.placeId };
     const before = canonicalIngest((st.raw || []).slice());
     const r = E.ingest(before, rot, {});
-    if (!r.accepted) return { ok: false, reason: r.reason, st };                                                // duplikat po stronie ROT
+    if (!r.accepted) return { ok: false, reason: r.reason, st };                                                 
     const next = JSON.parse(JSON.stringify(st)); next.raw = (st.raw || []).concat([rot]);
     const event = seal({ type: 'WorkoutRecorded', version: VERSION, eventId: req.id, plannedUnitId: unit, planWeek: sc.week, source: SOURCE, startedAt: req.startedAt,
       durationMin: rot.durationMin, kind: 'strength', placeId: req.placeId });
     return { ok: true, st: next, event };
   }
-  // pełna ścieżka demonstracyjna: Mobile potwierdza → World przyjmuje (accept wstrzykiwane przez wywołującego). Atomowo: błąd po którejkolwiek stronie nie zmienia stanu.
+   
   function workout(st, sc, req, worldAccept) {
     const m = confirm(st, sc, req); if (!m.ok) return { ok: false, reason: m.reason, st };
     const w = worldAccept(m.st, sc, m.event); if (!w.ok) return { ok: false, reason: w.reason, st };
@@ -1419,21 +1390,8 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   return { VERSION, SOURCE, seal, sealOf, verify, freshRegistry, accept, has, canonicalIngest, Sim: { confirm, workout, doneUnits } };
 });
 
-/* Mirror Gamer MG-G-13 (spike, wersja 2 po audycie GPT): dziennik wykonanych treningów. Czysty moduł (bez DOM), window.MGJ / require().
- *
- * ZASADY
- *  - Dziennik zapisuje FAKTY o wykonanym treningu, nie punkty. Niczego nie wymyśla: pola, których interfejs nie zbiera
- *    (ciężar maksymalny, faktyczne powtórzenia, partia), zostają puste, a wpis jawnie wylicza braki (`rotMissing`).
- *  - INWARIANT (P0-A): trening siłowy powstaje tylko z co najmniej jedną wykonaną serią. Pusty „trening” (np. samo otwarcie ekranu
- *    podsumowania) jest odrzucany przy zapisie, a view() nigdy nie zrobi z niego WorkoutRecorded (nawet ze starych danych).
- *  - BRAK ≠ ZERO ≠ CIĘŻAR CIAŁA (P0-B): każde ćwiczenie ma jawne `load` ('weighted' | 'bodyweight' | 'band'); ciężar ciała jest
- *    deklarowany przez źródło (plan), nigdy wnioskowany z braku danych. Kilogramy: liczba > 0 albo null („nie podano”). 0 nie istnieje.
- *  - Stały porządek (startedAt, id): wynik nie zależy od kolejności przyjścia. Idempotencja: to samo id, ten sam trening w 30 min
- *    (to samo miejsce) albo identyczna treść tego samego dnia i miejsca nie dodaje się drugi raz.
- *  - Niemutowalność: każda operacja zwraca nowy dziennik; odmowa zwraca ten sam obiekt.
- *  - „Z planu” wynika z chronologii tygodnia (reguła 6 MG-G-06). Zgodność z kontraktem `WorkoutRecorded` v1 (contract.js).
- *  - Czas: `startedAt` to dziś moment POTWIERDZENIA ukończenia (`startKnown:false`), dopóki interfejs nie zapisuje prawdziwego startu.
- */
+
+
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.MGJ = factory();
@@ -1451,15 +1409,15 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
 
   const hasWork = e => Array.isArray(e.ex) && e.ex.some(x => x.setsDone > 0);
 
-  /* ---------- walidacja ---------- */
+   
   function validExercise(e) {
     if (!e || typeof e !== 'object' || typeof e.n !== 'string' || !e.n) return false;
-    if (LOADS.indexOf(e.load) < 0) return false;                                           // rodzaj obciążenia musi być jawny
+    if (LOADS.indexOf(e.load) < 0) return false;                                            
     if (!isInt(e.setsDone) || e.setsDone < 0 || e.setsDone > 20) return false;
     if (e.planSets != null && (!isInt(e.planSets) || e.planSets < 0 || e.planSets > 20)) return false;
     if (!Array.isArray(e.kg) || e.kg.length > 20) return false;
-    if (e.load === 'weighted') { if (!e.kg.every(k => k === null || (isNum(k) && k > 0 && k <= 1000))) return false; }   // null = nie podano; 0 nie istnieje
-    else if (!e.kg.every(k => k === null)) return false;                                  // ciężar ciała / guma nie mają kilogramów
+    if (e.load === 'weighted') { if (!e.kg.every(k => k === null || (isNum(k) && k > 0 && k <= 1000))) return false; }    
+    else if (!e.kg.every(k => k === null)) return false;                                   
     if (e.p != null && typeof e.p !== 'string') return false;
     if (e.cmKg != null && !(isNum(e.cmKg) && e.cmKg > 0)) return false;
     if (e.reps != null && !(Array.isArray(e.reps) && e.reps.every(r => isInt(r) && r >= 0 && r <= 500))) return false;
@@ -1478,36 +1436,36 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     if (!isInt(x.planSessions) || x.planSessions < 0 || x.planSessions > 7) return 'bad_plan_sessions';
     if (!Array.isArray(x.ex) || !x.ex.every(validExercise)) return 'bad_exercises';
     if (x.legacyAward != null && !isNum(x.legacyAward)) return 'bad_legacy';
-    if (x.kind === 'strength' && !hasWork(x)) return 'no_sets_done';                       // P0-A
+    if (x.kind === 'strength' && !hasWork(x)) return 'no_sets_done';                        
     return null;
   }
 
-  /* ---------- czego brakuje do ROT (jawnie, bez zgadywania) ---------- */
+   
   function missingFor(e) {
     if (e.kind !== 'strength') return ['not_a_strength_session'];
     const done = e.ex.filter(x => x.setsDone > 0);
     if (!done.length) return ['no_sets_done'];
     const m = {};
     done.forEach(x => {
-      if (x.load === 'band') m.load_not_quantified = 1;                                    // guma: ROT nie ma dla niej wzoru S (do dr. Jacka)
+      if (x.load === 'band') m.load_not_quantified = 1;                                     
       if (x.load === 'weighted') {
         const known = Array.from({ length: x.setsDone }, (_, i) => x.kg[i]).every(k => isNum(k) && k > 0);
-        if (!known) m.kg_per_set = 1;                                                      // brak ≠ 0 kg
-        if (!x.cmKg) m.cm_per_loaded_exercise = 1;                                         // DD-41: %CM = kg / CM
+        if (!known) m.kg_per_set = 1;                                                       
+        if (!x.cmKg) m.cm_per_loaded_exercise = 1;                                          
       }
       if (!(x.reps && x.reps.length >= x.setsDone)) m.reps_done_per_set = 1;
-      if (!x.p) m.muscle_group = 1;                                                        // potrzebne dla komponentów i OT (DD-42), nie dla AA/AC
+      if (!x.p) m.muscle_group = 1;                                                         
     });
     const order = ['load_not_quantified', 'kg_per_set', 'cm_per_loaded_exercise', 'reps_done_per_set', 'muscle_group'];
     return order.filter(k => m[k]);
   }
   const normalize = e => Object.assign({}, e, { rotMissing: missingFor(e) });
 
-  // odcisk treści treningu (do wykrycia ponownego zapisu tego samego treningu pod nowym id)
+   
   const contentKey = e => hash([e.day, e.placeId, e.planWeek, e.kind].concat((e.ex || []).map(x => [x.n, x.load, x.setsDone, (x.kg || []).join(',')].join(':'))).join('|'));
 
-  /* ---------- zapis ---------- */
-  // Zwraca { ok, journal, entry?, reason? }. Przy odmowie dziennik jest TEN SAM obiekt.
+   
+   
   function record(journal, input) {
     const j = journal || empty();
     const bad = validEntry(input); if (bad) return { ok: false, reason: bad === 'no_sets_done' ? 'no_sets_done' : 'invalid_request:' + bad, journal: j };
@@ -1521,7 +1479,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return { ok: true, journal: { v: VERSION, items: j.items.concat([entry]).sort(byTime) }, entry };
   }
 
-  // Łączenie dzienników (drugie urządzenie, odzyskiwanie z kopii). Ten sam id: wygrywa mniejszy zapis JSON (deterministycznie).
+   
   function merge(a, b) {
     const map = {}; let conflicts = 0;
     a.items.concat(b.items).forEach(x => {
@@ -1537,7 +1495,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return { journal: { v: VERSION, items: kept }, conflicts, dropped: dropped.map(x => x.id) };
   }
 
-  /* ---------- trwałość ---------- */
+   
   const serialize = j => JSON.stringify({ v: VERSION, items: j.items });
   function parse(str) {
     const errors = [];
@@ -1550,11 +1508,11 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return { journal: j, errors };
   }
 
-  /* ---------- widok kanoniczny: zdarzenia WorkoutRecorded (kontrakt v1) ---------- */
+   
   function view(journal, opts) {
     const C = opts && opts.contract;
     const all = journal.items.filter(x => x.kind === 'strength').slice().sort(byTime);
-    const strength = all.filter(hasWork), skipped = all.filter(x => !hasWork(x)).map(x => x.id);   // P0-A: bez serii nie ma zdarzenia (także ze starych danych)
+    const strength = all.filter(hasWork), skipped = all.filter(x => !hasWork(x)).map(x => x.id);    
     const weekPlan = {}; strength.forEach(x => { weekPlan[x.planWeek] = Math.max(weekPlan[x.planWeek] || 0, x.planSessions); });
     const seen = {}; let reg = C ? C.freshRegistry() : null; const events = [], rejected = [];
     strength.forEach(x => {
@@ -1574,20 +1532,20 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     };
   }
 
-  /* ---------- wejście dla silnika ROT: tylko z kompletu danych ---------- */
-  // Struktura przerw wg wykładu dr. Jacka: krótkie = Σ ćwiczenia × (serie − 1), długie = ćwiczenia − 1. Czasy nominalne 1 i 2 min (DD-44).
+   
+   
   function restOf(done) {
     const short = done.reduce((s, x) => s + Math.max(0, x.setsDone - 1), 0);
     return { shortCount: short, shortMin: 1, longCount: Math.max(0, done.length - 1), longMin: 2 };
   }
   function rotInput(entry) {
-    const miss = missingFor(entry);                                    // zawsze z danych, nie z zapamiętanego pola
+    const miss = missingFor(entry);                                     
     const need = miss.filter(m => m !== 'muscle_group');
     if (need.length) return { ok: false, missing: miss };
     const done = entry.ex.filter(x => x.setsDone > 0);
     const slots = done.map(x => {
       const reps = x.reps.slice(0, x.setsDone), mean = reps.reduce((a, b) => a + b, 0) / x.setsDone;
-      if (x.load === 'bodyweight') return { exerciseCount: 1, sets: x.setsDone, reps: mean, loadMode: 'bodyweight' };       // S = 1 tylko gdy źródło tak zadeklarowało
+      if (x.load === 'bodyweight') return { exerciseCount: 1, sets: x.setsDone, reps: mean, loadMode: 'bodyweight' };        
       return { exerciseCount: 1, sets: x.setsDone, reps: mean, loadMode: 'pyramid', pcmBySet: x.kg.slice(0, x.setsDone).map(k => k / x.cmKg) };
     });
     const rest = restOf(done);
@@ -1597,17 +1555,8 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   return { VERSION, LOADS, empty, hasWork, validEntry, missingFor, contentKey, record, merge, serialize, parse, view, restOf, rotInput };
 });
 
-/* MG-G-13 (spike, po audycie GPT): trwałość dziennika i księgi sesji. Czysty moduł; magazyny są wstrzykiwane (localStorage / sessionStorage w przeglądarce,
- * atrapy w testach), więc awarię zapisu i „zamknięcie aplikacji” da się odtworzyć bez przeglądarki.
- *
- * ZASADY (P1-D)
- *  - Dane leżą w OSOBNYM, małym kluczu (nie w wielkim zapisie całego stanu prototypu), więc mają większą szansę zmieścić się w limicie.
- *  - Zapis jest „potwierdzony” (state 'confirmed') dopiero, gdy odczyt zwrotny z magazynu głównego zwraca DOKŁADNIE zapisaną treść.
- *    Rzucony wyjątek, brak magazynu, ucięty albo zmieniony zapis = niepotwierdzony. Nigdy nie udajemy sukcesu.
- *  - Kopia w magazynie pomocniczym (sessionStorage) przeżywa odświeżenie strony, ale NIE zamknięcie karty: stan 'mirror_only' to nadal „niezapisane trwale”.
- *  - load() scala oba źródła, więc po awarii jednego z nich nic nie ginie, a wadliwe wpisy są odrzucane z zapisem powodu.
- *  - Kodek (opt.codec) pozwala użyć tej samej weryfikowanej logiki dla dziennika (domyślnie) i dla księgi sesji (MGSES): { serialize, parse → {data, errors}, merge, empty, count }.
- */
+
+
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./mg_journal.js'));
   else root.MGS = factory(root.MGJ);
@@ -1621,7 +1570,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     const msg = e => String((e && e.message) || e);
     const store = { last: null, pending: null };
 
-    // próbuje zapisać i potwierdzić odczytem zwrotnym; zwraca { ok, error }
+     
     function put(backend, payload) {
       if (!backend) return { ok: false, error: 'no_backend' };
       try {
@@ -1639,23 +1588,23 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
       } catch (e) { return { data: C.empty(), errors: ['read_failed:' + msg(e)], n: 0 }; }
     }
 
-    // Zapisuje całość. state: 'confirmed' (magazyn główny potwierdzony) | 'mirror_only' (tylko kopia na czas karty) | 'failed'.
+     
     store.save = function (data) {
       const payload = C.serialize(data), p = put(primary, payload), m = put(mirror, payload);
       const state = p.ok ? 'confirmed' : m.ok ? 'mirror_only' : 'failed';
       store.last = { state, primary: p.ok, mirror: m.ok, errors: { primary: p.error, mirror: m.error }, entries: C.count(data) };
-      store.pending = state === 'confirmed' ? null : data;           // co jeszcze nie jest trwałe, czeka na ponowienie
+      store.pending = state === 'confirmed' ? null : data;            
       return store.last;
     };
-    // Ponawia zapis oczekujących danych (po powrocie magazynu). Zwraca wynik save() albo null, gdy nic nie czeka.
+     
     store.retry = function () { return store.pending ? store.save(store.pending) : null; };
-    // Odczyt: scala magazyn główny i pomocniczy. Zwraca też `journal` (zgodność wsteczna) = data.
+     
     store.load = function () {
       const a = get(primary), b = get(mirror), d = C.merge(a.data, b.data), data = d && d.journal ? d.journal : (d && d.ledger ? d.ledger : d);
       return { data, journal: data, errors: a.errors.concat(b.errors), sources: { primary: a.n, mirror: b.n } };
     };
     store.clear = function () {
-      [primary, mirror].forEach(be => { try { be && be.removeItem(key); } catch (e) { /* magazyn niedostępny */ } });
+      [primary, mirror].forEach(be => { try { be && be.removeItem(key); } catch (e) {   } });
       store.pending = null; store.last = null;
     };
     store.key = key;
@@ -1664,25 +1613,15 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   return { create, journalCodec };
 });
 
-/* MG-G-13 (spike): obciążenie PLANOWANE wg metodologii ROT (Excel dr. Jacka). Czysty moduł, WEWNĘTRZNY EKSPERYMENT.
- *
- * To NIE są punkty gry i nie ma tu żadnej skali XP, rang ani obietnicy „zdobędziesz X punktów” (czekają na DD-36, DD-43, DD-46).
- * Wzory są przeniesione bez zmian ze skilla `mirror-rot-load-registry` (kanon z parytetem do Excela):
- *   S = (1+%CM)^K albo Π(1+%CM_i), ciężar ciała S = 1; AA, AC (silnik engine.js, parytet 30/30);
- *   Komponent Globalny = liczba aktywnych partii × 0,1666; Ws.Lokalny = Σ(GL sesji) / dni; Ws.Pracy = Ws.Lokalny × AVERAGE(Ws partii) × dni;
- *   OT = AC_łącznie × Ws.Pracy; OTC = OT × tygodnie.
- * „Ws partii” (AF35:AK35) NIE jest parametrem wejściowym: arkusz liczy je z liczby ćwiczeń na partię w dniach (formuły AF22:AK22 i AF35:AK35, odczytane z oryginalnych
- * plików ORMA): wartość partii w dniu = n × 0,1666 dla n = 1..6 (zero, puste i n > 6 = tekst „BN”, pomijany w średniej), Ws partii = AVERAGE po dniach.
- * Partia bez treningu w mezocyklu wypada ze średniej AF36 (Excel dawał #DIV/0!, trener „wywalał zero”, patrz transkrypcja i bloki JB z policzonym OT).
- * Wejście planowane wymaga %CM od trenera, ale NIE wymaga znajomości CM w kilogramach.
- */
+
+
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./vendor/lib/engine.js'));
   else root.MGP = factory(root.MGE);
 })(typeof self !== 'undefined' ? self : this, function (E) {
   'use strict';
 
-  const GROUPS = ['chest', 'back', 'shoulders', 'shoulderGirdle', 'legs', 'core'];     // KL.p, Grzb., Ram., Obr., Nogi, Brzuch
+  const GROUPS = ['chest', 'back', 'shoulders', 'shoulderGirdle', 'legs', 'core'];      
   const WEIGHT_PER_GROUP = 0.1666;
   const isNum = n => typeof n === 'number' && Number.isFinite(n);
 
@@ -1693,38 +1632,38 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     if (!(daysPerWeek > 0)) throw new Error('days_per_week_required');
     return sessionGlobals.reduce((a, b) => a + b, 0) / daysPerWeek;
   }
-  // Excel: AF36 = AVERAGE(AF35:AK35) × dni; AVERAGE pomija puste komórki, więc partie bez treningu (null) nie wchodzą do średniej.
+   
   function workingComponentForMesocycle(wsLokalny, perMuscleWsAverages, daysPerWeek) {
     const v = GROUPS.map(g => perMuscleWsAverages[g]).filter(x => x != null && Number.isFinite(x));
     if (!v.length) throw new Error('no_trained_muscle_groups');
     return wsLokalny * (v.reduce((a, b) => a + b, 0) / v.length) * daysPerWeek;
   }
 
-  // Wiersze pochodne arkusza (AF22:AK22): n × 0,1666 dla n = 1..6; inaczej brak ("BN").
+   
   const localValue = n => (Number.isInteger(n) && n >= 1 && n <= 6 ? n * WEIGHT_PER_GROUP : null);
-  // Ws partii (AF35:AK35): średnia wartości pochodnych po dniach, w których partia była trenowana; null, gdy nie była.
+   
   function perMuscleWs(sessionCounts) {
     const out = {};
     GROUPS.forEach(g => { const v = sessionCounts.map(s => localValue(s[g])).filter(x => x != null); out[g] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; });
     return out;
   }
-  // Cały łańcuch mezocyklu z liczb ćwiczeń na partię w dniach (sessionCounts: [{chest:3, back:3,…}, …]); acTotal = Σ AC sesji (z plannedSession).
+   
   function mesocycleFromCounts(sessionCounts, opt) {
     const gl = sessionCounts.map(globalComponent), ws = perMuscleWs(sessionCounts);
     const wsLok = localComponentForMesocycle(gl, opt.daysPerWeek), wsPracy = workingComponentForMesocycle(wsLok, ws, opt.daysPerWeek), ot = trainingLoad(opt.acTotal, wsPracy);
     return { globalComponents: gl, wsPerMuscle: ws, wsLokalny: wsLok, wsPracy, ot, otc: opt.weeks != null ? mesocycleLoad(ot, opt.weeks) : null };
   }
-  const trainingLoad = (acTotal, wsPracy) => acTotal * wsPracy;                   // OT = AC × Ws.Pracy (Ws.Pracy zawiera już Ws.Lokalny)
-  const mesocycleLoad = (ot, weeks) => ot * weeks;                                // OTC = OT × tygodnie
+  const trainingLoad = (acTotal, wsPracy) => acTotal * wsPracy;                    
+  const mesocycleLoad = (ot, weeks) => ot * weeks;                                 
 
-  // Struktura przerw wg wykładu dr. Jacka (wartości nominalne 1 i 2 min; DD-44): gdy plan jej nie podaje, wyliczamy ze slotów.
+   
   function restFromSlots(slots) {
     const short = slots.reduce((s, x) => s + x.exerciseCount * Math.max(0, x.sets - 1), 0), n = slots.reduce((s, x) => s + x.exerciseCount, 0);
     return { shortCount: short, shortMin: 1, longCount: Math.max(0, n - 1), longMin: 2 };
   }
 
-  // Sesja planowana. slot: { exerciseCount, sets, reps, loadMode: 'constant_percent_cm'|'pyramid'|'bodyweight'|'manual', pcm | pcmBySet | S, muscles? }.
-  // %CM (pcm) pochodzi z planu trenera. Zwraca { ok, ... } albo { ok:false, error } przy braku danych (niczego nie zgadujemy).
+   
+   
   function plannedSession(slots, rest) {
     if (!Array.isArray(slots) || !slots.length) return { ok: false, error: 'no_slots' };
     for (const s of slots) {
@@ -1739,7 +1678,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     return { ok: true, aa: out.aa, ac: out.ac, den: out.den, S: slots.map(s => E.slotS(s)), rest: r, restNominal: !rest, muscles: counts, globalComponent: globalComponent(counts) };
   }
 
-  // Mezocykl planowany: sessions = wyniki plannedSession (albo gotowe { ac, globalComponent }), perMuscleWsAverages z planu trenera.
+   
   function plannedMesocycle(sessions, opt) {
     if (!sessions.length || !(opt && opt.daysPerWeek > 0 && opt.weeks > 0 && (opt.perMuscleWsAverages || opt.sessionCounts))) return { ok: false, error: 'missing_input' };
     const acTotal = opt.acTotal != null ? opt.acTotal : sessions.reduce((a, s) => a + s.ac, 0);
@@ -1751,19 +1690,8 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   return { GROUPS, globalComponent, localValue, perMuscleWs, mesocycleFromCounts, localComponentForMesocycle, workingComponentForMesocycle, trainingLoad, mesocycleLoad, restFromSlots, plannedSession, plannedMesocycle };
 });
 
-/* MG-G-13 (spike, wersja 2 po audycie GPT): most monolit <-> dziennik treningów. Jedyny punkt wpięcia w kod prototypu: mgRecord(p, wasDone) na końcu
- * treningu (ekran F-14b). Skrypt jest wstawiany PRZED głównym skryptem; nazwy z monolitu (S, trPlan, simW, dzis, getWk, assign, exNm, zapisz)
- * rozwiązują się dopiero przy wywołaniu (wspólne globalne środowisko skryptów klasycznych).
- *
- * ZASADY
- *  - P1-C: wpis powstaje WYŁĄCZNIE przy przejściu „misja nieukończona → ukończona” (wasDone === false). Ponowne wyświetlenie F-14b (re-render, „Kontynuuj”
- *    następnego dnia, nawigacja) niczego nie dopisuje. Id sesji NIE zależy od daty (losowy, nadany raz).
- *  - P0-A: bez ani jednej wykonanej serii dziennik odmawia wpisu (moduł MGJ), więc samo otwarcie ekranu nie tworzy treningu ani WorkoutRecorded.
- *  - P0-B: rodzaj obciążenia deklaruje plan (`kg:'masa ciała'` → bodyweight, `'guma'` → band, reszta → weighted); brak kilogramów to null, nigdy 0.
- *  - P1-D: dziennik zapisuje się w osobnym kluczu z odczytem zwrotnym (MGS). Stan zapisu jest jawny: MGB.status().state = 'confirmed' | 'mirror_only' | 'failed'.
- *    Dopóki nie jest 'confirmed', wpis czeka na ponowienie, a przy zamykaniu karty przeglądarka pokazuje własne ostrzeżenie.
- *  - Istniejące mechaniki (award, S.mdone, S.lastTr, recKg) zostają bez zmian. Błąd w dzienniku nigdy nie przerywa treningu.
- */
+
+
 (function () {
   const MGB = window.MGB = { last: null, parseErrors: [] };
   const err = e => { (window.__mgErr = window.__mgErr || []).push(String((e && e.message) || e)); };
@@ -1771,13 +1699,13 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
   const store = MGB.store = MGS.create({ primary: safe(() => window.localStorage), mirror: safe(() => window.sessionStorage), key: 'mirror-rot-journal-v1' });
   let timer = null;
 
-  // Dziennik z zapisu stanu (S.rot), bez wadliwych wpisów.
+   
   function current() { const a = MGJ.parse(S.rot && S.rot.items ? S.rot : MGJ.empty()); MGB.parseErrors = a.errors; return a.journal; }
 
-  // Jawny stan trwałości dla przyszłego interfejsu („Zapisano” / „Nie zapisano”). Nie jest pokazywany w v2.00.
+   
   MGB.status = function () { const l = store.last; return { state: l ? l.state : 'none', pending: !!store.pending, entries: l ? l.entries : 0, errors: l ? l.errors : null }; };
 
-  // Ponawia zapis niepotwierdzonego dziennika; po potwierdzeniu zatrzymuje licznik.
+   
   MGB.retry = function () {
     try {
       const r = store.retry();
@@ -1785,7 +1713,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
       return r;
     } catch (e) { err(e); return null; }
   };
-  // Odzyskuje wpisy z magazynu do S.rot (po „Kontynuuj”).
+   
   MGB.restore = function () {
     try {
       const L = store.load(), m = MGJ.merge(current(), L.journal).journal;
@@ -1794,7 +1722,7 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
     } catch (e) { err(e); return null; }
   };
 
-  // Wejście dziennika wyłącznie z tego, co interfejs v2.00 zbiera. Pola bez źródła zostają puste (cmKg, reps, p): DD-41, DD-42.
+   
   MGB.input = function (rescue, p) {
     const now = Date.now(), wk = getWk(), planned = ((typeof assign === 'function' && assign(wk)) || wk || []);
     const T = S.tr || {}, ex = [];
@@ -1811,61 +1739,53 @@ aside.notes{display:none!important}.page{display:block!important;padding:0!impor
       });
     }
     return {
-      id: 'ses:' + now.toString(36) + Math.random().toString(36).slice(2, 7),           // identyfikator sesji: nadany raz, bez daty
+      id: 'ses:' + now.toString(36) + Math.random().toString(36).slice(2, 7),            
       kind: rescue ? 'rescue' : 'strength', startedAt: now, startKnown: false, confirmedAt: now, day: dzis(),
-      planWeek: Math.max(1, (typeof simW === 'function' ? simW() : 1) | 0),             // simW(): poza programem „kb” zwraca 1 (brak daty startu programu)
+      planWeek: Math.max(1, (typeof simW === 'function' ? simW() : 1) | 0),              
       placeId: S.gym ? 'gym:' + S.gym : 'home', planSessions: Math.min(7, planned.length | 0), ex, legacyAward: p
     };
   };
 
-  // Punkt wpięcia. wasDone = stan S.mdone PRZED ustawieniem go przez tę funkcję renderującą.
+   
   window.mgRecord = function (p, wasDone) {
     try {
       if (wasDone) { MGB.last = { ok: false, reason: 'already_closed' }; MGB.retry(); return; }
-      const input = MGB.input(!!S.rescue, p), base = MGJ.merge(current(), store.load().journal).journal;   // dedupe także względem magazynu
+      const input = MGB.input(!!S.rescue, p), base = MGJ.merge(current(), store.load().journal).journal;    
       const r = MGJ.record(base, input);
       MGB.last = { ok: r.ok, reason: r.reason || null, id: input.id };
       if (!r.ok) return;
       S.rot = r.journal;
-      const res = store.save(r.journal);                                                // osobny klucz, potwierdzony odczytem zwrotnym
+      const res = store.save(r.journal);                                                 
       MGB.last.state = res.state;
-      zapisz();                                                                         // render() zapisuje stan dopiero przy KOLEJNYM renderze
-      if (res.state !== 'confirmed' && !timer) timer = setInterval(MGB.retry, 20000);   // niepotwierdzone: ponawiaj
+      zapisz();                                                                          
+      if (res.state !== 'confirmed' && !timer) timer = setInterval(MGB.retry, 20000);    
     } catch (e) { err(e); }
   };
 
   try {
     window.addEventListener('pagehide', MGB.retry);
-    window.addEventListener('beforeunload', e => { if (store.pending) { e.preventDefault(); e.returnValue = ''; } });   // tylko gdy są niezapisane trwale wpisy
+    window.addEventListener('beforeunload', e => { if (store.pending) { e.preventDefault(); e.returnValue = ''; } });    
     const wire = () => {
       const k = document.getElementById('rsvK'), n = document.getElementById('rsvN');
-      if (k) k.addEventListener('click', () => setTimeout(MGB.restore, 0));                    // „Kontynuuj” → odzyskaj dziennik
-      if (n) n.addEventListener('click', () => store.clear());                                  // „Zacznij od początku” → jak reszta postępu (decyzja P-5 otwarta)
+      if (k) k.addEventListener('click', () => setTimeout(MGB.restore, 0));                     
+      if (n) n.addEventListener('click', () => store.clear());                                   
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
   } catch (e) { err(e); }
 })();
 
 </script>
-<script>/*MG-G-14:moduly*/
+<script> 
 window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reguł do użycia przez eksperymentalny generator planów (spike/mg_plan_gen.js); nie dopisano żadnych norm spoza źródeł; luki w sekcji gaps | 19.11 (MG-G-14): dopisano GAP-10…GAP-13 z integracji z wywiadem oraz regułę MIX-1 (wzorzec klamry z Case B)","kinds":{"lecture":"zasada wprost podana na szkoleniu dr. Jacka (transkrypcja, odniesienie do fragmentu)","pattern":"wzorzec powtarzający się w programach dr. Jacka (korpus)","individual":"rozwiązanie zastosowane u konkretnej osoby (nie norma)","mirror":"istniejąca reguła lub decyzja Mirror (skill mentora w repo, decision-log DEC)","hypothesis":"wniosek wymagający potwierdzenia"},"source_keys":{"zus":"Mirror Game/21 - …/01 - Audio i transkrypcje/transcripts_clean/zus_clean.md (znak = przybliżone przesunięcie w pliku)","dhj":"…/transcripts_clean/dhj_clean.md","zus1":"…/transcripts_clean/zus1_clean.md","hk":"…/transcripts_clean/hk_clean.md","skill:rozklad-tygodnia":"Mirror Mobile App/.claude/skills/mirror-rot-training-mentor/references/rozklad-tygodnia.md","skill:strefa-startowa":"…/references/strefa-startowa.md","corpus":"02 - Normalized/programy-korpus-v0.1.json","A0":"02 - Normalized/pierwsze-plany-papierowe-odczyt-v0.1.json (karty papierowe Dawida)","A1":"plan.kont2.pdf (Dawid, Stage 1)","A2":"plankont3.pdf (Dawid, Stage 2)","excel":"Mirror Game/21 - …/ROT - Excel źródłowy/System obciazen Pawła.xlsx (formuły AF22:AK22, AF35:AK35, AL35, AF36, AG36, AI36)"},"rules":[{"id":"PROF-1","topic":"wejście","kind":"mirror","text":"Silnik planowania korzysta z pełnego wywiadu (Poziom 0 'Rozmowa z trenerem', DEC-143) i ankiety dr. Jacka (88 pytań); minimalny zestaw pól użyty przez generator: cel, doświadczenie i regularność (F-3), liczba dni (F-4/DEC-065), czas na trening, miejsce i sprzęt, ograniczenia zdrowotne, płeć i wiek. Nie projektuje się nowego onboardingu.","sources":["DEC-143","DEC-065","ANKIETA_DO_PROGRAMU_transkrypcja.md (pyt. 17-49, 53, 62)"]},{"id":"PROF-2","topic":"wejście","kind":"mirror","text":"Liczba treningów to realne możliwości człowieka, nie chęci (R1). Z historii: kto trenował 1-2 razy w tygodniu, temu można dać 2-3 treningi, nie od razu 5.","sources":["skill:rozklad-tygodnia R1","zus@240796"]},{"id":"PROF-3","topic":"wejście","kind":"mirror","text":"Ograniczenia zdrowotne: rodzaj, konsultacja i pierwsza misja po potwierdzeniu; Mirror nie diagnozuje. Generator tylko oznacza plan jako 'wymaga potwierdzenia/konsultacji'; reguł doboru ćwiczeń zastępczych źródła nie podają.","sources":["DEC-060","DEC-151 pkt 2"]},{"id":"LVL-1","topic":"poziom","kind":"mirror","text":"Strefa startowa z odpowiedzi F-3: nie trenuję / nieregularnie = strefa 1; regularnie (co najmniej 2 razy w tygodniu od ponad 3 miesięcy) = strefa 2. Strefa wewnętrzna, niewidoczna dla człowieka.","params":{"strefa1":["none","irregular"],"strefa2":["regular"]},"sources":["skill:strefa-startowa","DEC-071"]},{"id":"LVL-2","topic":"poziom","kind":"pattern","text":"Limity jednostek ROT na tydzień wydrukowane w programach: początkująca (strefa 1) do 350; średniozaawansowana (strefa 2) do 450; aktywna do 800; sezon 2 sportowy do 1000 (średnio 750-950). Skala szersza: rekreacyjny 600-800, amator 1200-2000, ponad 2000 zawodowiec.","params":{"cap":{"strefa1":350,"strefa2_srednio":450,"strefa2_aktywna":800}},"sources":["corpus (Case B, L, M, N, O, D, C, E, P: 350; J: 450; I: 800; K: 1000)","zus@12385","skill:strefa-startowa","DEC-054"]},{"id":"LVL-3","topic":"poziom","kind":"mirror","text":"Deklarowany poziom nie wystarcza: 'średnio zaawansowany' może nie wytrzymać planu na 1400 jednostek (skill cytuje szkolenie, zus 92%, bez dokładnej pozycji). Pierwszy plan nie przekracza dotychczasowego poziomu o więcej niż ok. 30%; w szkoleniu skok do 30% to minimalny, 30-50% bardziej uderzeniowy.","sources":["skill:strefa-startowa","zus1@132703","zus1@136362"]},{"id":"CNT-1","topic":"liczba treningów","kind":"mirror","text":"Treningi główne wg deklaracji i strefy: 2 -> 2; 3 -> 3; 4 -> strefa 1: 3 główne + 1 uzupełniający, strefa 2: 4 główne z podziałem partii; 5+ -> strefa 1: 3 główne, strefa 2: 4 główne, reszta uzupełniające. Podział roboczy.","params":{"main":{"1":{"2":2,"3":3,"4":3,"5":3},"2":{"2":2,"3":3,"4":4,"5":4}}},"sources":["skill:rozklad-tygodnia","DEC-065","DEC-076"]},{"id":"LAY-1","topic":"układ tygodnia","kind":"mirror","text":"Domyślne układy: 2 dni = Pon, Czw; 3 dni = Pon, Śr, Pt; 4 dni strefa 1 = Pon, Śr, Pt + Sob spokojnie; 4 dni strefa 2 = Pon, Wt, Czw, Pt; 5+ strefa 2 = Pon, Wt, Czw, Pt + Sob spokojnie.","params":{"layout":{"2":[1,4],"3":[1,3,5],"4_s1":[1,3,5],"4_s2":[1,2,4,5]}},"sources":["skill:rozklad-tygodnia (tabela Domyślne układy)","Case B, L, A2"]},{"id":"LAY-2","topic":"układ tygodnia","kind":"mirror","text":"Blokady: trzy główne treningi dzień po dniu (R6); tydzień bez wolnego dnia (R7); dwa dni pod rząd tylko przy innych partiach (R4); całe ciało lub klamra: co najmniej 1 dzień przerwy (R3); uzupełniające najwyżej 3 w tygodniu (R5).","sources":["skill:rozklad-tygodnia R3-R7","DEC-076"]},{"id":"LAY-3","topic":"układ tygodnia","kind":"lecture","text":"Dwuzmienność: tydzień A i tydzień B pozwalają zmieścić więcej ćwiczeń, gdy człowiek ma mało dni (np. S1 we wtorek, S2 w czwartek w tygodniu A; w B S3). A/B jest stosowane przy większej liczbie tygodni.","sources":["zus@231000"]},{"id":"LAY-4","topic":"układ tygodnia","kind":"pattern","text":"Czasy odnowy: po intensywnej sile 48 h, szczyt superkompensacji 72-96 h; dla lekkiego wprowadzenia (55-60% CM) to zapas, nie twarda granica. Układ ma mieścić się w fali, nie wyliczać godzin.","sources":["skill:rozklad-tygodnia","Wzorzec 3 (04 - Wzorce metodyczne/03-ciaglosc-bodzca-i-superkompensacja.md)","hk@23977"]},{"id":"FRQ-1","topic":"częstotliwość partii","kind":"lecture","text":"Partia mięśniowa powinna być ćwiczona minimum raz w tygodniu, optymalnie dwa razy.","params":{"min":1,"optimal":2},"sources":["zus@122150"]},{"id":"FRQ-2","topic":"częstotliwość partii","kind":"lecture","text":"W okresach początkowych lepiej przygotowywać mniej ćwiczeń, ale częściej (treningi wszechstronne). W systemach zaawansowanych, dzielonych partię ćwiczy się dwa razy w tygodniu, najwyżej trzy.","params":{"split_max":3},"sources":["zus@122478"]},{"id":"FRQ-3","topic":"częstotliwość partii","kind":"individual","text":"W programie Dawida (A2) każda partia jest ćwiczona 2 razy w tygodniu ('dość ciężki trening'): dni 1 i 3 oraz 2 i 4 mają te same listy ćwiczeń, pary dni oddzielone dniem odpoczynku.","sources":["A2 (mezocykl pierwszy)"]},{"id":"ARM-1","topic":"ramiona: biceps i triceps","kind":"individual","text":"Partia „ramiona” dzieli się na biceps i triceps (decyzja Dawida 20.11). Karty A0 (tydzień 1-10): triceps (Rt5) w dniu 1, biceps (R2) w dniu 2, dwa bicepsy i triceps w dniu 3, czyli oba mięśnie naprzemiennie. Reguła robocza generatora: przy 1 ćwiczeniu na ramiona w dniu biceps i triceps na przemian po dniach (dzień 1 biceps, dzień 2 triceps); przy 2 lub więcej floor(n/2) ćwiczeń na triceps, reszta na biceps. Liczba ćwiczeń w partii i ROT bez zmian. Nie jest to zasada ze szkolenia: do potwierdzenia u dr. Jacka.","sources":["A0 karty papierowe (tydzień 1-10 i 10-20)","Dawid 20.11 (decyzja DD-67)"]},{"id":"VOL-1","topic":"objętość: ćwiczenia na partię","kind":"lecture","text":"Start: od jednego do trzech ćwiczeń na partię; osoba wytrenowana: minimum dwa, do czterech; pięć-sześć zostawia się osobom zajmującym się treningiem kulturystyczno-siłowym.","params":{"beginner":[1,3],"trained":[2,4],"bodybuilding":[5,6]},"sources":["zus@135985","zus@121400 ('od dwóch do czterech w większych partiach')"]},{"id":"VOL-2","topic":"objętość: ćwiczenia na partię","kind":"lecture","text":"Sześć ćwiczeń na jedną partię w jednej sesji to maksimum możliwe do obciążenia; arkusz ROT nie przyjmuje więcej niż 6 (wartość powyżej 6 to 'BN').","params":{"max_per_session":6},"sources":["dhj@215558","excel (AF22: IF(n=6,0.9996,'BN'))"]},{"id":"VOL-3","topic":"objętość: ćwiczenia na partię","kind":"lecture","text":"Nie układać siedmiu ćwiczeń na jedną partię w jeden dzień; lepiej rozłożyć (np. trzy na klatkę w poniedziałek i trzy w środę).","sources":["zus@135985"]},{"id":"VOL-4","topic":"objętość: ćwiczenia na partię","kind":"pattern","text":"Sumy ćwiczeń siłowych na dzień w programach z tabelkami partii: strefa 1: 7-10 (Case E 7, P 8, C 10); strefa 2: 11-12 (Case J); programy Dawida: 9-10 (A1 10, A2 9, A0 9-11). Przy większej liczbie dni suma na dzień jest podobna, a liczba partii różnicowana.","params":{"per_day_total":{"strefa1":[7,10],"strefa2":[9,12]}},"sources":["corpus (days_table)","A0, A1, A2"]},{"id":"VOL-5","topic":"objętość: ćwiczenia na partię","kind":"pattern","text":"Szablony dnia z tabelek strefy 1 (klatka, grzbiet, ramiona, obręcz, nogi, brzuch): Case E [1,2,1,1,1,1]; Case P [1,2,0,1,2,2]; Case C [0,4,2,1,1,2] oraz [2,3,0,2,1,2]. Strefa 2 (Case J): [3,1,2,0,3,2], [3,0,2,0,3,3]. Dawid A2: [3,3,0,0,1,2] oraz [0,0,4,3,1,1].","params":{"templates":{"E":[1,2,1,1,1,1],"P":[1,2,0,1,2,2],"J":[3,1,2,0,3,2],"A2_1":[3,3,0,0,1,2],"A2_2":[0,0,4,3,1,1]}},"sources":["corpus (days_table)","A2"]},{"id":"VOL-X","topic":"objętość: ćwiczenia na partię","kind":"hypothesis","text":"ROZBIEŻNOŚĆ (nie uśredniona): szkolenie mówi o 1-3 ćwiczeniach na partię na starcie (VOL-1), a programy strefy 1 zawierają dni z 4 ćwiczeniami na jedną partię (Case C, grzbiet = 4, kiedy klatka = 0). Obie wersje zapisane; generator dla strefy 1 trzyma się limitu ze szkolenia i nie używa dni 4 na partię.","sources":["zus@135985","corpus Case C"]},{"id":"MET-1","topic":"metody","kind":"individual","text":"Metoda progresywna: 3 serie po 12 powtórzeń, ciężar wyjściowy 55-60% max (A2: z próby max pomiar I); karty A0: od 60% max w tygodniach 1-10 i od 65% w tygodniach 10-20, od 5. (15.) tygodnia 4x12. Ostatnia seria do maksimum, progresja po wykonaniu. Powtórzone w trzech dokumentach u jednej osoby (A0, A1 mezocykl V, A2).","params":{"sets":3,"reps":12,"pcm":[0.55,0.65],"sets_from_week":{"5":4}},"sources":["A2","A0 (karty)","A1 mezocykl V","zus@145405 (progresja ostatniej serii)"]},{"id":"MET-2","topic":"metody","kind":"individual","text":"Półpiramida (A2): klatka, biceps, triceps, barki 10x70%, 8x80%, 6x85%, 4-2x95-100%; grzbiet i nogi 12x70%, 10x80%, 8x85%, 6x95%; progresja piramidy ok. 2-5% do każdego treningu (co 2 tydzień). W arkuszu piramidę liczy się średnią powtórzeń i iloczynem (1+%CM).","params":{"chest_arms_shoulders":[[10,0.7],[8,0.8],[6,0.85],[[2,4],[0.95,1.0]]],"back_legs":[[12,0.7],[10,0.8],[8,0.85],[6,0.95]]},"sources":["A2","dhj@206000-214800 (średnia powtórzeń piramidy)"]},{"id":"MET-3","topic":"metody","kind":"pattern","text":"Serie czasowe (programy RT strefy 1: Case B, L, M, N, O, D): 20 s w cyklu 1, 25-30 s w cyklu 2; w arkuszu liczba sekund = liczba powtórzeń; ciężar 30-45% max (po teście 40%), przerwy 40-60 s; liczba serii 2 -> 3 -> 4 -> 5.","params":{"seconds":[20,30],"pcm":[0.3,0.45],"pcm_default":0.4,"sets_progression":[2,3,4,5],"rest_s":[40,60]},"sources":["corpus","DEC-124","DEC-122","dhj (seria czasowa: tyle sekund, tyle powtórzeń)","zus (54%: metoda czasowa 30-45%)"]},{"id":"MET-4","topic":"metody","kind":"lecture","text":"Metoda obwodowa: obwód składa się z 8-12 ćwiczeń; im krótsze przerwy (samo przejście na stację), tym bardziej wytrzymałość; dozowanie może być 4x12 albo czas w sekundach.","sources":["zus@135500-137200"]},{"id":"MET-5","topic":"metody","kind":"lecture","text":"Progresja: jeśli w ostatniej serii człowiek nie wykona progresji, nic się nie zmienia; progresja dodawana po wykonaniu.","sources":["zus@146165"]},{"id":"MET-6","topic":"metody","kind":"mirror","text":"Metoda wg celu (DEC-104/122): redukcja akcentuje Bazę, Wytrzymałość i Wytrzymałość siłową (serie czasowe 30-45%); modelowanie akcentuje Budowę mięśni (55-80% CM, DEC-122 'praca na 55-60%'). Siła maksymalna 85-100% CM.","params":{"reduction":"MET-3","mass":"MET-1"},"sources":["DEC-104","DEC-122"]},{"id":"REST-1","topic":"przerwy","kind":"individual","text":"Karty A0: między seriami do 1,5 min, między ćwiczeniami do 3 min. A1: do 1,5-2 min między seriami i 2,5-3 min między ćwiczeniami. To maksima ('do').","params":{"between_sets_max_min":1.5,"between_exercises_max_min":3},"sources":["A0","A1"]},{"id":"REST-2","topic":"przerwy","kind":"lecture","text":"W arkuszu: krótkie przerwy = suma po ćwiczeniach (serie - 1), około 1 min; długie = ćwiczenia - 1 (po ostatnim ćwiczeniu nie liczy), około 2 min. Wartości z przykładu na szkoleniu; faktyczne czasy to osobne pytanie (DD-44).","params":{"short_min":1,"long_min":2},"sources":["dhj@206000-214800 (wykład o strukturze przerw)","DD-44"]},{"id":"PER-1","topic":"okresy","kind":"lecture","text":"Mikrocykl to 1-3 tygodnie (A/B/C), mezocykl zwykle 8-12 tygodni (skrajnie 16), faza krótsza niż mezocykl ok. 4 tygodni.","params":{"meso_weeks":[8,12],"meso_max":16,"phase_weeks":4},"sources":["zus@193147"]},{"id":"PER-2","topic":"okresy","kind":"individual","text":"Mezocykl pierwszy Dawida (A2) i karty A0: 10-12 / 10 tygodni. Próba max po każdym mezocyklu (A1) albo co 4 tygodnie jako dodatkowy trening (A2); tydzień próby = tydzień odnowy.","params":{"meso_weeks_default":10},"sources":["A2","A1","A0"]},{"id":"PER-3","topic":"okresy","kind":"mirror","text":"Strefa 1: tydzień Adaptacji, tydzień testowy, Faza 1 (4 tygodnie treningu), potem testy; zmiana strefy tylko po cyklu i testach; skok obciążenia między mezocyklami ok. 30%.","sources":["skill:strefa-startowa","DEC-123","Wzorzec 3","zus1@132703 (skok do 30% minimalny, 30-50% uderzeniowy)"]},{"id":"ROT-1","topic":"obliczenia","kind":"mirror","text":"Planowane obciążenie liczy istniejący moduł mg_rot_plan.js na wzorach arkusza ORMA: S = (1+%CM)^serie albo Π(1+%CM_i); AA, AC; Komponent Globalny = aktywne partie x 0,1666; Ws partii, Ws.Lokalny, Ws.Pracy, OT = AC x Ws.Pracy; OTC = OT x tygodnie. Parytet z 14 blokami z trzech arkuszy.","sources":["excel","skill mirror-rot-load-registry","spike/tests/excel_blocks.test.js"]},{"id":"MIX-1","topic":"siła + wydolność","kind":"pattern","text":"Łączenie siły z wydolnością w treningu głównym redukcji strefy 1 (program Case B, ORMAstick): wzorzec KLAMRY. Blok aerobowy 1 (10-20 min, P2-P3) → blok siłowy (4-6 ćwiczeń, serie czasowe) → blok aerobowy 2 (15-30 min, P2-P3) → rozciąganie 1-2 min. Wzorzec jest opisany tylko dla tego programu: dla strefy 2, dla modelowania i masy źródła nie podają zasad łączenia (GAP-9); liczba ćwiczeń siłowych w klamrze (4-6) różni się od szablonu dnia strefy 1 z tabelek (7-10, VOL-4), rozbieżność nie jest uśredniana.","params":{"blocks":[{"type":"aerob","minutes":[10,20],"zones":"P2-P3"},{"type":"sila","exercises":[4,6],"method":"serie czasowe"},{"type":"aerob","minutes":[15,30],"zones":"P2-P3"},{"type":"rozciaganie","minutes":[1,2]}],"applies_to":{"goal":"redukcja","strefa":1,"road":"mix"}},"sources":["case-b-ormasystem-k-rt-s1-ormastick.md, sekcja „Struktura treningu głównego: wzorzec KLAMRY” (wiersze 192-208)"]}],"gaps":[{"id":"GAP-1","text":"Poziom ZAAWANSOWANY: źródła nie mają reguł dla zaawansowanych w sile (strefa 3 dotyczy kolarstwa i nie startuje w aplikacji; sezon 2 sportowy to program dla sportowca). Dla przypadku 'zaawansowany masa 4 dni' generator używa strefy 2 i wzorców z programów Dawida i Case J oraz oznacza to jako lukę."},{"id":"GAP-2","text":"2 dni w tygodniu: programy dr. Jacka w korpusie zaczynają się od 3 dni; układ Pon, Czw i liczba treningów pochodzą z reguł Mirror (skill), a nie z programu. Szkolenie nie podaje tabeli dla 2, 3, 4 dni."},{"id":"GAP-3","text":"Dobór ćwiczeń do sprzętu i miejsca: źródła nie mają mapy ćwiczenie -> sprzęt; DEC-148: domyślnego sprzętu nie ma, wybiera Dawid. Biblioteka ćwiczeń pochodzi z programów (kody zdjęć)."},{"id":"GAP-4","text":"Czas na trening (minuty) -> liczba ćwiczeń: brak reguły w źródłach (rozgrzewka rower 10 min i rozciąganie są stałe w kartach A0). Generator tylko sprawdza, czy suma ćwiczeń mieści się w widełkach z programów."},{"id":"GAP-5","text":"Redukcja strefy 2 (średniozaawansowani): programy redukcyjne w korpusie to strefa 1 (RT); dla strefy 2 mamy tylko Case J (modelowanie, 450 jed/tydz) i DEC-104/122. Metoda redukcyjna strefy 2 wymaga potwierdzenia."},{"id":"GAP-6","text":"Ograniczenia zdrowotne i ruchowe: brak reguł zastępowania ćwiczeń (tylko konsultacja, DEC-060)."},{"id":"GAP-7","text":"Różnice według płci: źródła nie podają osobnych zasad (programy K i M mają tę samą konstrukcję strefy 1)."},{"id":"GAP-8","text":"Trzy programy MK10 (Case F, G, H) są skanami bez tekstu: nieprzeanalizowane (wymagają OCR lub odczytu ze zdjęć)."},{"id":"GAP-9","text":"Część wydolnościowa planu (minuty w strefach P1-P6, klamra aerobowa, rozgrzewka) nie jest liczona w planowanym ROT siły; wymaga osobnego wejścia (wzory wydolności są w silniku)."},{"id":"GAP-10","text":"Poziom zaawansowania nie jest zbierany w wywiadzie: ścieżka DEC-143 (F-0…F-8) nie ma pytania o deklarowany poziom (pyt. 26 ankiety) ani o dyscyplinę i staż (pyt. 24, 50-52). Wywiad odróżnia tylko: nie trenuję, nieregularnie, regularnie (strefa 1 i 2), więc „średniozaawansowany” i „zaawansowany” są nierozróżnialne. Dodanie pytania zmienia wywiad: decyzja Dawida (DD-59)."},{"id":"GAP-11","text":"Obciążenie wyjściowe z opisu dotychczasowego tygodnia (F-3b) jest niepoliczalne w ROT: odpowiedzi to liczba ćwiczeń na trening, serie, powtórzenia i minuty (często „nie pamiętam”), bez liczby ćwiczeń na partię i bez CM. Reguła „pierwszy plan nie więcej niż ok. +30% względem obecnego” (LVL-3) nie może być sprawdzona liczbowo; dane są zapisane w profilu."},{"id":"GAP-12","text":"Wiek: korpus programów i szkolenie nie dają zasad dla osób poniżej 18 lat ani dla 55+. Poniżej 18 generator odmawia planu (brak reguł), dla 55+ plan powstaje wg tych samych reguł z ostrzeżeniem."},{"id":"GAP-13","text":"Cel „Kondycja i sprawność” (F-4): źródła nie definiują metody części siłowej dla tego celu (MET-6 opisuje redukcję i modelowanie/masę), a część wydolnościowa jest poza planowanym ROT siły (GAP-9). Generator nie tworzy planu dla tego celu."}]},"corpus":{"_meta":"Korpus strukturalny programów dr. Jacka Świata (ORMAsystem) i biblioteka ćwiczeń. Ekstrakcja automatyczna z tekstów PDF + ręczna weryfikacja nagłówków; dane osobowe (nazwiska, wiek, waga, wzrost) CELOWO pominięte. Dane wprost z druku programu; wnioski oznaczone.","status":"v0.1, wymaga przeglądu; 3 PDF-y typu MK10 (skany) nie mają tekstu i NIE zostały przeanalizowane","not_analyzed":[{"alias":"Case F","reason":"PDF skan bez warstwy tekstowej"},{"alias":"Case G","reason":"PDF skan bez warstwy tekstowej"},{"alias":"Case H","reason":"PDF skan bez warstwy tekstowej"}],"programs":[{"alias":"Case K","case":"K","strefa":2,"days_text":"4","extra_options":"wiczenia na rotatory","level_text":null,"load_cap_units_per_week":1000,"goal_text":"kompleksowe przygotowanie motoryczne tenisistki","methods_mentions":{"progresywn":5,"piramid":0,"obwodow":8,"czasow":22,"superser":0,"klamr":0,"nadkompensac":1,"gym stick":14,"ormastick":0},"sets_x_reps_top":["1x10:4","3x8:3","4x12:3","0x1:3","1x5:2","3x12:2"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[{"day":"1","chest":1,"back":2,"arms":2,"shoulderGirdle":1,"legs":2,"core":1,"sum":9,"provenance":"source (tabelka w programie)"},{"day":"1","chest":1,"back":3,"arms":2,"shoulderGirdle":1,"legs":2,"core":1,"sum":10,"provenance":"source (tabelka w programie)"}],"days_table_status":"tabelki partii w programie"},{"alias":"Case B","case":"B","strefa":1,"days_text":"3","extra_options":"2dni krótkie treningi uzupelniajce","level_text":"początkująca","load_cap_units_per_week":350,"goal_text":"redukcja tkanki tłuszczowej","methods_mentions":{"progresywn":0,"piramid":0,"obwodow":0,"czasow":4,"superser":0,"klamr":1,"nadkompensac":1,"gym stick":0,"ormastick":30},"sets_x_reps_top":["3x12:4","3x30:2","0x1:2","1x5:2","3x20:1","1x25:1"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[],"days_table_status":"brak tabelek partii w programie (ćwiczenia bez ciężaru: Gym Stick / ORMAstick, serie czasowe)"},{"alias":"Case L","case":"L","strefa":1,"days_text":"3","extra_options":"1-2dni krótkie treningi uzupelniajce","level_text":"początkująca","load_cap_units_per_week":350,"goal_text":"redukcja tkanki tłuszczowej","methods_mentions":{"progresywn":0,"piramid":2,"obwodow":7,"czasow":9,"superser":0,"klamr":0,"nadkompensac":1,"gym stick":15,"ormastick":0},"sets_x_reps_top":["3x12:5","1x8:4","1x15:2","3x20:1","5x25:1","1x20:1"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[],"days_table_status":"brak tabelek partii w programie (ćwiczenia bez ciężaru: Gym Stick / ORMAstick, serie czasowe)"},{"alias":"Case M","case":"M","strefa":1,"days_text":"3","extra_options":"1-2dni krótkie treningi uzupelniajce","level_text":"początkująca","load_cap_units_per_week":350,"goal_text":"redukcja tkanki tłuszczowej","methods_mentions":{"progresywn":0,"piramid":0,"obwodow":0,"czasow":4,"superser":0,"klamr":0,"nadkompensac":1,"gym stick":16,"ormastick":0},"sets_x_reps_top":["4x20:6","3x12:4","3x30:2","3x20:1","1x20:1"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[],"days_table_status":"brak tabelek partii w programie (ćwiczenia bez ciężaru: Gym Stick / ORMAstick, serie czasowe)"},{"alias":"Case N","case":"N","strefa":1,"days_text":"3","extra_options":"1-2dni krótkie treningi uzupelniajce","level_text":"początkująca","load_cap_units_per_week":350,"goal_text":"redukcja tkanki tłuszczowej","methods_mentions":{"progresywn":0,"piramid":7,"obwodow":3,"czasow":5,"superser":0,"klamr":0,"nadkompensac":1,"gym stick":15,"ormastick":0},"sets_x_reps_top":["3x12:4","3x20:1","4x20:1","1x20:1"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[],"days_table_status":"brak tabelek partii w programie (ćwiczenia bez ciężaru: Gym Stick / ORMAstick, serie czasowe)"},{"alias":"Case O","case":"O","strefa":1,"days_text":"3","extra_options":"2-3dni krótkie treningi uzupelniajce","level_text":"początkująca","load_cap_units_per_week":350,"goal_text":"redukcja tkanki tłuszczowej","methods_mentions":{"progresywn":0,"piramid":7,"obwodow":3,"czasow":5,"superser":0,"klamr":0,"nadkompensac":1,"gym stick":15,"ormastick":0},"sets_x_reps_top":["3x12:4","3x20:1","4x20:1","1x20:1"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[],"days_table_status":"brak tabelek partii w programie (ćwiczenia bez ciężaru: Gym Stick / ORMAstick, serie czasowe)"},{"alias":"Case P","case":"P","strefa":1,"days_text":"3+1","extra_options":"Trening na silowni","level_text":"początkująca","load_cap_units_per_week":350,"goal_text":"kompleksowe modelowanie sylwetki","methods_mentions":{"progresywn":5,"piramid":0,"obwodow":7,"czasow":0,"superser":0,"klamr":0,"nadkompensac":1,"gym stick":0,"ormastick":0},"sets_x_reps_top":["3x12:11","3x16:8","1x5:4","3x15:2","3x8:2","3x20:1"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[{"day":"1","chest":1,"back":2,"arms":0,"shoulderGirdle":1,"legs":2,"core":2,"sum":8,"provenance":"source (tabelka w programie)"},{"day":"3","chest":1,"back":2,"arms":0,"shoulderGirdle":1,"legs":2,"core":2,"sum":8,"provenance":"source (tabelka w programie)"}],"days_table_status":"tabelki partii w programie"},{"alias":"Case C","case":"C","strefa":1,"days_text":"4","extra_options":"1-2dni krótkie treningi uzupelniajce","level_text":"początkująca","load_cap_units_per_week":350,"goal_text":"redukcja tkanki tłuszczowej","methods_mentions":{"progresywn":7,"piramid":4,"obwodow":0,"czasow":8,"superser":0,"klamr":0,"nadkompensac":1,"gym stick":0,"ormastick":0},"sets_x_reps_top":["1x5:12","4x20:6","4x25:4","4x12:4","4x15:3","4x8:2"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[{"day":"1","chest":0,"back":4,"arms":2,"shoulderGirdle":1,"legs":1,"core":2,"sum":10,"provenance":"source (tabelka w programie)"},{"day":"1","chest":2,"back":3,"arms":0,"shoulderGirdle":2,"legs":1,"core":2,"sum":10,"provenance":"source (tabelka w programie)"}],"days_table_status":"tabelki partii w programie"},{"alias":"Case D","case":"D","strefa":1,"days_text":"3","extra_options":"1-2dni krótkie treningi uzupelniajce","level_text":"początkująca","load_cap_units_per_week":350,"goal_text":"redukcja tkanki tłuszczowej","methods_mentions":{"progresywn":0,"piramid":0,"obwodow":0,"czasow":4,"superser":0,"klamr":1,"nadkompensac":1,"gym stick":0,"ormastick":29},"sets_x_reps_top":["3x12:4","3x30:2","0x1:2","1x5:2","3x20:1","1x25:1"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[],"days_table_status":"brak tabelek partii w programie (ćwiczenia bez ciężaru: Gym Stick / ORMAstick, serie czasowe)"},{"alias":"Case I","case":"I","strefa":2,"days_text":"3","extra_options":"Trening w domu","level_text":"aktywna","load_cap_units_per_week":800,"goal_text":"kompleksowe modelowanie sylwetki","methods_mentions":{"progresywn":0,"piramid":0,"obwodow":0,"czasow":15,"superser":0,"klamr":0,"nadkompensac":1,"gym stick":0,"ormastick":27},"sets_x_reps_top":["3x12:12","1x2:6","2x10:2","1x4:2","0x1:2","3x20:1"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[],"days_table_status":"brak tabelek partii w programie (ćwiczenia bez ciężaru: Gym Stick / ORMAstick, serie czasowe)"},{"alias":"Case J","case":"J","strefa":2,"days_text":"4","extra_options":"brak","level_text":"średniozaawansowana","load_cap_units_per_week":450,"goal_text":"modelowanie sylwetki z zaakcentowaniem sily oraz masy miniowej","methods_mentions":{"progresywn":10,"piramid":12,"obwodow":0,"czasow":0,"superser":0,"klamr":0,"nadkompensac":1,"gym stick":0,"ormastick":0},"sets_x_reps_top":["5x20:21","4x15:10","4x12:9","4x20:8","1x5:4","1x3:4"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[{"day":"1","chest":3,"back":1,"arms":2,"shoulderGirdle":0,"legs":3,"core":2,"sum":11,"provenance":"source (tabelka w programie)"},{"day":"3","chest":3,"back":0,"arms":2,"shoulderGirdle":0,"legs":3,"core":3,"sum":11,"provenance":"source (tabelka w programie)"},{"day":"1","chest":3,"back":0,"arms":2,"shoulderGirdle":0,"legs":3,"core":3,"sum":11,"provenance":"source (tabelka w programie)"},{"day":"3","chest":3,"back":0,"arms":3,"shoulderGirdle":0,"legs":4,"core":2,"sum":12,"provenance":"source (tabelka w programie)"}],"days_table_status":"tabelki partii w programie"},{"alias":"Case E","case":"E","strefa":1,"days_text":"3","extra_options":"2-3dni krótkie treningi uzupelniajce","level_text":"początkująca","load_cap_units_per_week":350,"goal_text":"redukcja tkanki tłuszczowej","methods_mentions":{"progresywn":0,"piramid":0,"obwodow":0,"czasow":4,"superser":0,"klamr":0,"nadkompensac":1,"gym stick":0,"ormastick":0},"sets_x_reps_top":["1x60:8","1x5:4","1x20:4","1x3:2","1x70:2","2x6:2"],"rest_mentions":["przerw:","przerwa pomidzy wiczeniami (do 1-1,5min) ­ cyklami/seriami duymi","przerwa pomidzy seriami (do 2,5min)","przerwa wyraona w czasie (minutach lub sekundach) z podaniem strefy ttna jaka"],"days_table":[{"day":"1","chest":1,"back":2,"arms":1,"shoulderGirdle":1,"legs":1,"core":1,"sum":7,"provenance":"source (tabelka w programie)"}],"days_table_status":"tabelki partii w programie"}],"own_programs":[{"alias":"A0","what":"karty papierowe mezocykl 2, tygodnie 1-10 i 10-20 (program ogólnorozwojowy)","level_text":"brak (karty)","goal_text":"ogólnorozwojowy (wg A1: poprzedni okres ogólnorozwojowy)","days":4,"per_day_exercises":"9-11","method":"progresywna 3x12 od 60% max (tyg. 1-10), od 65% max (tyg. 10-20); od 5. / 15. tygodnia 4x12","rest":"do 1,5 min między seriami, do 3 min między ćwiczeniami","source":"02 - Normalized/pierwsze-plany-papierowe-odczyt-v0.1.json"},{"alias":"A1","what":"plan.kont2.pdf (Stage 1)","goal_text":"baza motoryczna pod MMA, masa, siła, wytrzymałość siłowa","level_text":"średni stopień zaawansowania (wg komentarza trenera)","days":"3-4 siłownia + 2 MMA","mesocycles":"5 (odwrócona piramida; nadkompensacja w cyklach 10-dniowych; półpiramida z supersetami; serie czasowe 3x30 s; progresywna 4x12)","weeks":"5+5(50 dni)+5+3+5","source":"02 - Normalized/case-a-stage-1-plankont2.md"},{"alias":"A2","what":"plankont3.pdf (Stage 2)","goal_text":"masa mięśniowa, zachowanie sprawności, poprawa siły","days":4,"per_day_exercises":9,"mesocycle_weeks":"10-12","week_ab":true,"method":"progresywna 3x12 przy 55-60% max + półpiramida (10/8/6/4-2 @70/80/85/95-100; grzbiet i nogi 12/10/8/6)","days_table":[{"day":"1 i 3 (tydzień A)","chest":3,"back":3,"arms":0,"shoulderGirdle":0,"legs":1,"core":2,"sum":9},{"day":"2 i 4 (tydzień A)","chest":0,"back":0,"arms":4,"shoulderGirdle":3,"legs":1,"core":1,"sum":9}],"source":"spike/program_example/stage2_tydzien_A.json"}],"exercise_library":{"key":"kod zdjęcia ORMAsystem (K=klatka, P=plecy, R=ramiona, B=barki/obręcz, N=nogi)","exercises":[{"photo_code":"R1","group":"arms","name":"Biceps w staniu sztanga nachwyt","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["A1","A2","C","E","J","K","P"]},{"photo_code":"R2","group":"arms","name":"Biceps w staniu sztangą","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["A2","C","E","J","K","P"]},{"photo_code":"R4","group":"arms","name":"Biceps na modlitewniku sztangą łamaną","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","J"]},{"photo_code":"R5","group":"arms","name":"Biceps sztangielkami z pólobrotem na modlitewniku.","name_from":"tekst PDF programu (bez polskich znaków)","cases":["J"]},{"photo_code":"R6","group":"arms","name":"Biceps w siadzie na ławce skośnej 45° (lub trochę więcej), ugięcia ramion z hantelkami z przemian","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","J"]},{"photo_code":"R7","group":"arms","name":"Biceps w oparciu o udo","name_from":"tekst PDF programu (bez polskich znaków)","cases":["J"]},{"photo_code":"R10","group":"arms","name":"Biceps hantelkami w staniu","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["J"]},{"photo_code":"P1","group":"back","name":"W siadzie na maszynie przyciąganie drążka szerokiego z góry do linii barków za głowę","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["A1","C","E","J","K","P"]},{"photo_code":"P5","group":"back","name":"W siadzie prostym przyciąganie wąskiego drążka do klatki piersiowej","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["A1","C","E","J","K","P"]},{"photo_code":"P6","group":"back","name":"W staniu podciąganie sztangi wzdłuż tułowia (uchwyt wąski, łamana) do linii brody","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["A1","C","E","J","K","P"]},{"photo_code":"P7","group":"back","name":"Grzbiet z podporem jedn rk przyciganie sztangielki do klatki piersiowej","name_from":"tekst PDF programu (bez polskich znaków)","cases":["A1","C","J","P"]},{"photo_code":"P8","group":"back","name":"W opadzie T przyciąganie sztangi do klatki piersiowej","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","J","K"]},{"photo_code":"P10","group":"back","name":"W opadzie T rozpiętki w tył do złączenia łopatek","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","J","K","P"]},{"photo_code":"P18","group":"back","name":"W siadzie na maszynie odchylanie tułowia z obciążeniem","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["A1","J"]},{"photo_code":"P19","group":"back","name":"W leżeniu przodem wznosy tułowia (w tył)","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["J"]},{"photo_code":"K1","group":"chest","name":"Wyciskanie leżąc na plecach, ławka prosta","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["A1","C","J","K"]},{"photo_code":"K2","group":"chest","name":"Wyciskanie sztangi na ławce skośnej (45°)","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","J"]},{"photo_code":"K3","group":"chest","name":"Wyciskanie sztangi, ławka prosta, wąski uchwyt","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["J"]},{"photo_code":"K4","group":"chest","name":"Wyciskanie hantelek w leżeniu na ławce prostej","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","J","K"]},{"photo_code":"K5","group":"chest","name":"Wyciskanie hantelek, ławka skośna 45°","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","J"]},{"photo_code":"K6","group":"chest","name":"Rozpitki w leeniu na lawce lekko skonej.","name_from":"tekst PDF programu (bez polskich znaków)","cases":["C","J"]},{"photo_code":"K7","group":"chest","name":"Rozpiętki w leżeniu na plecach ławka lekko skośna","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["J"]},{"photo_code":"K8","group":"chest","name":"Rozpitki na bramie","name_from":"tekst PDF programu (bez polskich znaków)","cases":["C","J","K"]},{"photo_code":"K10","group":"chest","name":"Wyciskanie na maszynie","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","E","J","P"]},{"photo_code":"K11","group":"chest","name":"Butterfly","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","E","J","K","P"]},{"photo_code":"K12","group":"chest","name":"Przenoszenie ciężarka trzymanego oburącz za głowę","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["J"]},{"photo_code":"N1","group":"legs","name":"W siadzie na maszynie m. czworogłowy, wyprost podudzi z obciążeniem","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","J","K","P"]},{"photo_code":"N2","group":"legs","name":"W leżeniu przodem na ławce ugięcia nóg m. dwugłowy","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","E","J","K","P"]},{"photo_code":"N3","group":"legs","name":"Wspięcia na palcach stojąc na drabince (łydki)","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["A1","C","J","K"]},{"photo_code":"N4","group":"legs","name":"Przywodziciele w siadzie na maszynie","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["A1","C","J","P"]},{"photo_code":"N5","group":"legs","name":"Odwodziciele w siadzie na maszynie","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["A1","P"]},{"photo_code":"N8","group":"legs","name":"W siadzie wyciskanie suwnicy ­ nogi","name_from":"tekst PDF programu (bez polskich znaków)","cases":["A1","C","E","J","P"]},{"photo_code":"N10","group":"legs","name":"Przysiady ze sztang","name_from":"tekst PDF programu (bez polskich znaków)","cases":["J"]},{"photo_code":"B1","group":"shoulderGirdle","name":"Wyciskanie sztangi siedząc","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","E","J","P"]},{"photo_code":"B2","group":"shoulderGirdle","name":"Wyciskanie hantelek w siadzie na ławce","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["A1","J","K"]},{"photo_code":"B3","group":"shoulderGirdle","name":"W staniu wznosy hantelek w górę przodem","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["C","J","K","P"]},{"photo_code":"B4","group":"shoulderGirdle","name":"W staniu ze sztangą przenoszenie sztangi w górę o prostych ramionach","name_from":"karty papierowe A0 (z polskimi znakami)","cases":["J"]},{"photo_code":"B5","group":"shoulderGirdle","name":"W staniu ­ wznosy sztangi w gór o prostych ramionach","name_from":"tekst PDF programu (bez polskich znaków)","cases":["J"]},{"photo_code":"B7","group":"shoulderGirdle","name":"Barki ­ odmachy ramiona w skos w tyl na maszynie","name_from":"tekst PDF programu (bez polskich znaków)","cases":["C","J"]},{"photo_code":null,"group":"core","name":"Skłony do T nóg ugiętych w kolanach (brzuszki)","name_from":"karty papierowe A0 / programy","cases":["A0"],"note":"bez kodu zdjęcia w źródłach"},{"photo_code":null,"group":"core","name":"Wznosy kolan do klatki piersiowej (dolna część mięśni brzucha)","name_from":"karty papierowe A0 / programy","cases":["A0"],"note":"bez kodu zdjęcia w źródłach"},{"photo_code":null,"group":"core","name":"Brzuch na maszynie z możliwością jednoczesnego skłonu T i podciągnięcia nóg","name_from":"karty papierowe A0 / programy","cases":["A0"],"note":"bez kodu zdjęcia w źródłach"},{"photo_code":null,"group":"core","name":"Twister","name_from":"karty papierowe A0 / programy","cases":["A0"],"note":"bez kodu zdjęcia w źródłach"},{"photo_code":"Rt5","group":"arms","muscle":"triceps","name":"Triceps w staniu na maszynie: ściąganie drążka lub linek z góry w dół","name_from":"programy PDF i karty A0 (z polskimi znakami)","cases":["PDF-1","PDF-7","PDF-9","PDF-10","PDF-11","PDF-13","PDF-14","A0"],"note":"dopisane 20.11.2026: ekstrakcja z PDF pominęła kody Rt; przypadki to numery plików programów (PDF-n, bez nazwisk) i karty A0, bez przypisania do aliasów Case"},{"photo_code":"Rt2","group":"arms","muscle":"triceps","name":"Triceps hantelką w opadzie tułowia: prostowanie ręki, ręka podparta na ławce","name_from":"programy PDF i karty A0","cases":["PDF-1","PDF-11","PDF-14","A0"],"note":"dopisane 20.11.2026: ekstrakcja z PDF pominęła kody Rt; przypadki to numery plików programów (PDF-n, bez nazwisk) i karty A0, bez przypisania do aliasów Case"},{"photo_code":"Rt8","group":"arms","muscle":"triceps","name":"Triceps francuski w siadzie ze sztangą","name_from":"programy PDF","cases":["PDF-9","PDF-11","PDF-16"],"note":"dopisane 20.11.2026: ekstrakcja z PDF pominęła kody Rt; przypadki to numery plików programów (PDF-n, bez nazwisk) i karty A0, bez przypisania do aliasów Case"},{"photo_code":"Rt9","group":"arms","muscle":"triceps","name":"Triceps na bloczku: wyprosty ręki przed siebie","name_from":"programy PDF","cases":["PDF-11","PDF-17"],"note":"dopisane 20.11.2026: ekstrakcja z PDF pominęła kody Rt; przypadki to numery plików programów (PDF-n, bez nazwisk) i karty A0, bez przypisania do aliasów Case"},{"photo_code":"Rt10","group":"arms","muscle":"triceps","name":"Triceps francuski w siadzie za głową (hantelka lub ciężarek)","name_from":"programy PDF","cases":["PDF-14"],"note":"dopisane 20.11.2026: ekstrakcja z PDF pominęła kody Rt; przypadki to numery plików programów (PDF-n, bez nazwisk) i karty A0, bez przypisania do aliasów Case"},{"photo_code":"Rt6","group":"arms","muscle":"triceps","name":"Triceps w leżeniu na plecach: wyciskanie sztangi zza głowy (francuskie)","name_from":"karta A0 (tydzień 10-20, dzień 1)","cases":["A0"],"note":"dopisane 20.11.2026: ekstrakcja z PDF pominęła kody Rt; przypadki to numery plików programów (PDF-n, bez nazwisk) i karty A0, bez przypisania do aliasów Case"},{"photo_code":"Rt7","group":"arms","muscle":"triceps","name":"Triceps w siadzie: wyprost przedramienia z hantelką zza głowy","name_from":"karta A0 (tydzień 10-20, dzień 1)","cases":["A0"],"note":"dopisane 20.11.2026: ekstrakcja z PDF pominęła kody Rt; przypadki to numery plików programów (PDF-n, bez nazwisk) i karty A0, bez przypisania do aliasów Case"}],"note":"Biblioteka pochodzi z programów; nie jest katalogiem sprzętu (wybór sprzętu: DEC-148, decyduje Dawid). Brzuch nie ma kodów zdjęć. Kody Rt (triceps) dopisane 20.11.2026."}}};
-/* MG-G-13 (spike): eksperymentalny generator planów treningowych z bazy reguł dr. Jacka i korpusu programów. Czysty moduł (bez DOM), window.MGG / require().
- *
- * CO TO JEST: wybiera strukturę programu według reguł i wzorców z `reguly-konstruowania-v0.1.json` i `programy-korpus-v0.1.json` (istniejący katalog planów dr. Jacka)
- * i przekazuje ją do ISTNIEJĄCEGO kalkulatora ROT (mg_rot_plan.js, wzory arkusza ORMA). NIE jest nowym kalkulatorem, NIE wymyśla norm: przy każdej decyzji zapisuje regułę
- * źródłową (`why`), a tam, gdzie źródeł brakuje, zapisuje lukę (`gaps`) zamiast zgadywać. Wynik to PRZYPADEK TESTOWY, nie program do udostępnienia użytkownikowi.
- *
- * WEJŚCIE (profil, pola istniejącego wywiadu): { id, fictional:true | experimental:true, goal:'redukcja'|'masa', exp:'none'|'irregular'|'regular', declaredLevel?, days:2..5, dayPref?:[1..7] (dni z F-6, Pon=1), limits?:[], place?:'silownia' }
- * Profil z prawdziwego wywiadu buduje mg_interview.js (z bramką bezpieczeństwa i raportem gotowości); tryb `experimental` oznacza, że wynik to podgląd do weryfikacji, nie gotowy program.
- * Dobór ćwiczeń: z biblioteki programów (kody zdjęć ORMAsystem), deterministycznie (najczęściej występujące w programach), bez losowania i bez kopiowania programu jednej osoby.
- */
+
+
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./mg_rot_plan.js'));
   else root.MGG = factory(root.MGP);
 })(typeof self !== 'undefined' ? self : this, function (P) {
   'use strict';
 
-  const GROUPS = ['chest', 'back', 'arms', 'shoulderGirdle', 'legs', 'core'];                       // kolejność kolumn arkusza AF..AK
+  const GROUPS = ['chest', 'back', 'arms', 'shoulderGirdle', 'legs', 'core'];                        
   const GNAME = { chest: 'klatka piersiowa', back: 'grzbiet', arms: 'ramiona', shoulderGirdle: 'obręcz barkowa', legs: 'nogi', core: 'brzuch' };
   const DOW = ['', 'Pon', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Nd'];
   const byId = KB => { const m = {}; KB.rules.rules.forEach(r => { m[r.id] = r; }); return m; };
@@ -1873,7 +1793,7 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
   function tmpl(arr) { const o = {}; GROUPS.forEach((g, i) => { o[g] = arr[i]; }); return o; }
   const consecutive = (d, n) => { for (let i = 0; i + n - 1 < d.length; i++) { let ok = true; for (let k = 1; k < n; k++) if (d[i + k] !== d[i] + k) ok = false; if (ok) return true; } return false; };
 
-  // Wybór dni treningów głównych spośród dni zadeklarowanych w F-6 (R6: nie trzy główne dzień po dniu; R7: wolny dzień): kombinacja o największym minimalnym odstępie, przy remisie wcześniejsza.
+   
   function chooseMainDays(pref, main) {
     const p = Array.from(new Set(pref)).sort((a, b) => a - b);
     if (p.length < main) return null;
@@ -1900,21 +1820,21 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return null;
   }
 
-  // Rozkład partii na dni (liczba ćwiczeń na partię w dniu) wg reguł; zwraca { days:[{groups}], why:[], gaps:[] }
+   
   function distribute(strefa, N, R, why, gaps) {
-    if (strefa === 1) {                                                                          // wszechstronnie i częściej (FRQ-2), szablon dnia strefy 1 z programu (VOL-5: Case E)
+    if (strefa === 1) {                                                                           
       const t = tmpl(R['VOL-5'].params.templates.E);
       why.push({ rule: 'FRQ-2', text: 'Strefa 1: mniej ćwiczeń, ale częściej, treningi wszechstronne: każda partia w każdym treningu głównym.' });
       why.push({ rule: 'VOL-5', text: 'Szablon dnia strefy 1 z tabelki programu Case E: [klatka 1, grzbiet 2, ramiona 1, obręcz 1, nogi 1, brzuch 1] = 7 ćwiczeń (zakres sum 7-10, VOL-4).' });
       return Array.from({ length: N }, () => Object.assign({}, t));
     }
-    if (N === 2) {                                                                               // strefa 2, 2 dni: całe ciało oba dni (FRQ-1: każda partia 2 razy), 2 ćwiczenia na partię (VOL-1: wytrenowany min 2)
+    if (N === 2) {                                                                                
       const t2 = tmpl([2, 2, 2, 2, 2, 2]);
       why.push({ rule: 'FRQ-1', text: 'Strefa 2, 2 dni: każda partia w obu treningach (optimum 2 razy w tygodniu), 2 ćwiczenia na partię (osoba trenująca: min 2, VOL-1), 12 ćwiczeń na dzień (górna granica widełek strefy 2, VOL-4).' });
       gaps.push('GAP-2'); gaps.push('hypothesis:strefa2-2dni-cale-cialo');
       return [Object.assign({}, t2), Object.assign({}, t2)];
     }
-    if (N === 4) {                                                                               // strefa 2, 4 dni: KONSTRUKCJA z reguł (nie kopia A2): każda partia 2 razy, pary dni oddzielone dniem wolnym (R4)
+    if (N === 4) {                                                                                
       const A = tmpl([3, 3, 0, 0, 0, 3]), B = tmpl([0, 0, 3, 3, 3, 0]);
       why.push({ rule: 'FRQ-1', text: 'Strefa 2, 4 dni: podział A/B (dni 1 i 3: klatka, grzbiet, brzuch; dni 2 i 4: ramiona, obręcz barkowa, nogi), każda partia dokładnie 2 razy w tygodniu (optimum), partie sąsiednich dni różne (R4).' });
       why.push({ rule: 'FRQ-3', text: 'Wzorzec odniesienia: program A2 (A/B, dni 1 i 3 oraz 2 i 4). Generator nie kopiuje jego list: A2 ma nogi i brzuch w każdym z czterech dni, co przekracza limit częstotliwości z szkolenia (max 3, FRQ-2).' });
@@ -1922,7 +1842,7 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
       gaps.push('GAP-1'); gaps.push('hypothesis:partie-do-dni-strefa2-4dni');
       return [A, B, A, B];
     }
-    // strefa 2, 3 dni: KONSTRUKCJA z reguł FRQ-1 i VOL-1 (brak wzorca w programach): każda partia w dwóch z trzech dni
+     
     const pairs = [[0, 1], [1, 2], [0, 2]], order = ['chest', 'back', 'legs', 'shoulderGirdle', 'arms', 'core'], large = { chest: 3, back: 3, legs: 3 }, small = 2;
     const days = Array.from({ length: N }, () => tmpl([0, 0, 0, 0, 0, 0]));
     order.forEach((g, i) => pairs[i % 3].forEach(d => { days[d][g] = large[g] || small; }));
@@ -1945,7 +1865,7 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return { kind: 'progressive', sets: m.sets, reps: m.reps, pcm: 0.60, setsFromWeek: m.sets_from_week };
   }
 
-  // ARM-1: partia „ramiona” = biceps + triceps. 1 ćwiczenie w dniu: na przemian po dniach (dzień 1 biceps, dzień 2 triceps); 2 lub więcej: floor(n/2) triceps, reszta biceps.
+   
   const isTri = e => /^Rt/.test(e.photo_code || ''), isForearm = e => /^Rp/.test(e.photo_code || '');
   function armSplit(n, dayIdx) {
     if (n <= 0) return { bi: 0, tri: 0 };
@@ -1974,7 +1894,7 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return out;
   }
 
-  // slot ROT dla ćwiczeń dnia przy danym tygodniu i metodzie
+   
   function dosingFor(ex, method, week) {
     if (ex.group === 'core') return { sets: 3, reps: 12, loadMode: 'bodyweight', note: 'brzuch: 3x12 bez progresji (karty A0)' };
     if (method.kind === 'time_series') { const sets = method.setsByWeek[Math.min(week, method.setsByWeek.length) - 1]; return { sets, reps: method.seconds, loadMode: 'constant_percent_cm', pcm: method.pcm, note: sets + 'x' + method.seconds + ' s' }; }
@@ -1982,7 +1902,7 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return { sets, reps: method.reps, loadMode: 'constant_percent_cm', pcm: method.pcm, note: sets + 'x' + method.reps };
   }
 
-  // Kalkulator ROT (skill mirror-rot-load-registry, mg_rot_plan.js) nazywa partię „Ramiona” kluczem 'shoulders'; generator używa 'arms'. Bez tego mapowania ramiona byłyby po cichu pomijane.
+   
   const toRot = g => ({ chest: g.chest, back: g.back, shoulders: g.arms, shoulderGirdle: g.shoulderGirdle, legs: g.legs, core: g.core });
 
   function plannedRotForWeek(days, method, week, restModel) {
@@ -2004,15 +1924,15 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
   function buildPlan(profile, KB, opt) {
     const err = validateProfile(profile); if (err) return { ok: false, error: err };
     const R = byId(KB), why = [], gaps = [], checks = [];
-    // 1. strefa (LVL-1)
+     
     const strefa = profile.exp === 'regular' ? 2 : 1;
     why.push({ rule: 'LVL-1', text: 'Odpowiedź o regularności (' + profile.exp + ') daje strefę ' + strefa + (strefa === 1 ? ' (nie trenuje / nieregularnie).' : ' (trenuje regularnie).') });
     if (profile.declaredLevel === 'zaawansowany') { gaps.push('GAP-1'); why.push({ rule: 'LVL-3', text: 'Deklarowany poziom nie wystarcza; reguł dla zaawansowanych w sile źródła nie podają, plan liczony jak strefa 2.' }); }
-    // 2. liczba treningów głównych (CNT-1)
+     
     const main = R['CNT-1'].params.main[String(strefa)][String(Math.min(profile.days, 5))], suppl = profile.days - main;
     why.push({ rule: 'CNT-1', text: 'Deklaracja ' + profile.days + ' dni, strefa ' + strefa + ' → ' + main + ' trening(i) główne' + (suppl ? ' + ' + suppl + ' uzupełniający (spokojny, poza ROT siły)' : '') + '.' });
     if (main === 2) { gaps.push('GAP-2'); why.push({ rule: 'GAP-2', text: 'Dwa treningi w tygodniu: liczba i układ (Pon, Czw) pochodzą z reguł Mirror (skill), programy dr. Jacka w korpusie zaczynają się od 3 dni.' }); }
-    // 3. układ tygodnia (LAY-1)
+     
     const key = main === 4 ? (strefa === 1 ? '4_s1' : '4_s2') : String(main);
     let layout = R['LAY-1'].params.layout[key].slice(0, main), supplementaryDow = [];
     const picked = profile.dayPref ? chooseMainDays(profile.dayPref, main) : null;
@@ -2023,21 +1943,21 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
       why.push({ rule: 'LAY-1', text: (profile.dayPref ? 'Dni z wywiadu nie dają układu zgodnego z R6/R7 dla ' + main + ' treningów głównych, użyto układu domyślnego: ' : 'Układ domyślny: ') + layout.map(d => DOW[d]).join(', ') + '.' });
     }
     check(checks, 'LAY-2', !consecutive(layout, 3) && layout.length <= 6, 'brak trzech głównych dzień po dniu (R6), co najmniej 1 dzień wolny (R7)');
-    // 4. partie na dni (FRQ, VOL)
+     
     const counts = distribute(strefa, main, R, why, gaps);
-    // 5. metoda
+     
     const method = planWeekMethod(profile, strefa, KB, R, why, gaps);
-    // 6. ćwiczenia
+     
     const used = {}, days = counts.map((c, i) => ({ id: 'S' + (i + 1), dow: layout[i], dowName: DOW[layout[i]], groups: c, exercises: chooseExercises(c, KB, used, i).map((e, k) => Object.assign({ id: 'S' + (i + 1) + '-' + (k + 1) }, e)) }));
     why.push({ rule: 'GAP-3', text: 'Ćwiczenia wybrane z biblioteki programów (kody zdjęć ORMAsystem), kolejność wg liczby programów, w których występują; dobór do sprzętu wymaga decyzji Dawida.' }); gaps.push('GAP-3');
-    // 7. planowane ROT (istniejący kalkulator): tydzień 1 oraz szczyt fazy
+     
     const restModel = 'nominal';
     why.push({ rule: 'REST-2', text: 'Przerwy: reguła arkusza (krótkie = Σ ćwiczenia × (serie − 1), długie = ćwiczenia − 1), czasy nominalne 1 i 2 min z wykładu; faktyczne czasy to DD-44.' });
     const weeks = method.kind === 'time_series' ? [1, 2, 3, 4] : [1, 5];
     const rotWeeks = weeks.map(w => plannedRotForWeek(days, method, w, restModel));
     const mesoWeeks = method.kind === 'time_series' ? 4 : R['PER-2'].params.meso_weeks_default;
     const last = rotWeeks[rotWeeks.length - 1], first = rotWeeks[0];
-    // 8. kontrole zgodności z regułami
+     
     const level = strefa === 1 ? 'beginner' : 'trained', vr = R['VOL-1'].params[level];
     const outOfRange = []; days.forEach(d => GROUPS.forEach(g => { const n = d.groups[g]; if (n > 0 && (n < vr[0] || n > vr[1])) outOfRange.push(d.id + ':' + g + '=' + n); }));
     check(checks, 'VOL-2', days.every(d => GROUPS.every(g => d.groups[g] <= R['VOL-2'].params.max_per_session)), 'max 6 ćwiczeń na partię w sesji');
@@ -2064,15 +1984,8 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
   return { buildPlan, validateProfile, chooseMainDays, GROUPS, GNAME };
 });
 
-/* MG-G-14 (spike): połączenie ISTNIEJĄCEGO wywiadu (Poziom 0 „Rozmowa z trenerem”, DEC-143, ekrany F-0…F-8 + ankieta dr. Jacka, 88 pytań) z eksperymentalnym generatorem planów.
- * Czysty moduł (bez DOM), window.MGI / require(). NIE upraszcza wywiadu: czyta stan `S` prototypu dokładnie tak, jak zapisują go ekrany, i zapisuje WSZYSTKIE zebrane odpowiedzi w profilu.
- *
- * Przepływ: S (wywiad) → normalize() → profil → gate() (bramka bezpieczeństwa i zakresu) → generator (mg_plan_gen.js, reguły i korpus) → readiness() → wyjaśnienia (explain) → program.
- * Program to ten sam obiekt, który generator zwraca (schema `mirror-program/0.1`): ten sam zapis służy do wyświetlenia planu, obliczenia planowanego ROT (mg_rot_plan.js),
- * prowadzenia treningu i dziennika (mg_pipeline.js → mg_journal.js → mg_session.js) oraz przekazania wyników do Mirror Gamer (kontrakt WorkoutRecorded). Nie ma drugiej reprezentacji.
- *
- * Zasady: brak danych albo brak reguły = jawny wpis (refuse / blocker / warning) z identyfikatorem luki, nie zgadywanie. Plan z blokadami NIE jest „gotowy”.
- */
+
+
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./mg_plan_gen.js'));
   else root.MGI = factory(root.MGG);
@@ -2081,13 +1994,13 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
 
   const has = x => x !== undefined && x !== null && x !== '';
   const num = x => (typeof x === 'number' && isFinite(x) ? x : (typeof x === 'string' && x.trim() !== '' && isFinite(+x) ? +x : null));
-  const NW = 'nw';                                                                                // „Nie pamiętam” w F-3b
-  const ageGroup = a => (a >= 10 && a <= 99 ? (a < 18 ? 'u18' : a < 25 ? 'a18' : a < 40 ? 'a25' : a < 55 ? 'a40' : 'a55') : undefined);   // jak S.ageB w prototypie
+  const NW = 'nw';                                                                                 
+  const ageGroup = a => (a >= 10 && a <= 99 ? (a < 18 ? 'u18' : a < 25 ? 'a18' : a < 40 ? 'a25' : a < 55 ? 'a40' : 'a55') : undefined);    
 
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
-  // POKRYCIE WYWIADU: każde pole stanu S zbierane na ekranach F-0…F-8 i każde pytanie ankiety 17-88 ma wpis. `use`: steruje (zmienia plan), bramka (decyzja o zakresie/bezpieczeństwie),
-  // zapis (trafia do profilu, brak reguły ze źródeł), ui (stan ekranu), po_F8 (zbierane później, nie wejście planu F-8).
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
+   
+   
+   
+   
   const COVERAGE = [
     { id: 'F-0', screen: 'Płeć i wiek', ankieta: [17], fields: ['gender', 'age', 'ageB'], use: 'bramka', effect: 'wiek poniżej 18: brak planu (GAP-12); 55+: ostrzeżenie; płeć: bez wpływu na konstrukcję, bo źródła nie różnicują (GAP-7)', rules: ['PROF-1'], gaps: ['GAP-7', 'GAP-12'] },
     { id: 'F-3', screen: 'Staż i przerwa', ankieta: [24, 25], fields: ['exp', 'freq', 'freqB', 'wf'], use: 'steruje', effect: 'exp → strefa startowa (LVL-1); liczba treningów dziś → ograniczenie liczby dni (PROF-2); WF w szkole dotyczy tylko osób poniżej 18 (bramka)', rules: ['LVL-1', 'PROF-2'], gaps: [] },
@@ -2102,7 +2015,7 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     { id: 'F-8', screen: 'Twój plan na start', ankieta: [], fields: [], use: 'ui', effect: 'ekran wyniku: tu pojawia się plan z generatora i jego wyjaśnienia', rules: [], gaps: [] },
     { id: 'F-10/F-11', screen: 'Kalibracja postaci (po F-8)', ankieta: [19, 20, 21], fields: ['h'], use: 'po_F8', effect: 'wzrost i obwody zbierane po planie (Poziom 1); służą Pomiarowi 1, nie konstrukcji planu F-8', rules: [], gaps: [] }
   ];
-  // Pytania ankiety dr. Jacka bez ekranu w ścieżce F-0…F-8 (z powodem); „częściowo” = ujęte skrótowo w innym pytaniu wywiadu.
+   
   const ANKIETA_STATUS = (function () {
     const s = {};
     const set = (qs, status, where, reason) => qs.forEach(q => { s[q] = { status, where, reason }; });
@@ -2124,9 +2037,9 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return s;
   })();
 
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
-  // NORMALIZACJA: stan S → profil (wszystkie odpowiedzi, bez gubienia)
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
+   
+   
+   
   function history(S) {
     const out = { days: [], assumedConservative: false, note: 'GAP-11: bez liczby ćwiczeń na partię i bez CM obciążenie wyjściowe nie jest liczone w ROT' };
     const D = Array.isArray(S.twD) ? S.twD : [];
@@ -2170,9 +2083,9 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return profile;
   }
 
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
-  // BRAMKA: odmowa planu (nie wolno pokazać żadnego planu)
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
+   
+   
+   
   function gate(profile) {
     const r = [];
     if (profile.missing.length) r.push({ code: 'incomplete_interview', text: 'Wywiad niekompletny: brak odpowiedzi w polach ' + profile.missing.join(', ') + '. Plan powstaje dopiero z pełnych odpowiedzi.', fields: profile.missing.slice() });
@@ -2183,9 +2096,9 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return r;
   }
 
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
-  // GOTOWOŚĆ: blokady (plan niegotowy), ostrzeżenia (ograniczenia do wiadomości)
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
+   
+   
+   
   const BLOCKING = { 'GAP-1': 'Reguły dla zaawansowanych w sile: brak w źródłach. Plan nie jest programem dla zaawansowanych.', 'GAP-3': 'Mapa ćwiczenie → sprzęt i miejsce: brak w źródłach (DEC-148: sprzęt wybiera Dawid). Ćwiczenia z biblioteki programów nie są dopasowane do miejsca zadeklarowanego w wywiadzie.', 'GAP-5': 'Redukcja dla osób regularnie trenujących (strefa 2): programy redukcyjne w korpusie dotyczą strefy 1. Metoda jest przeniesiona, niepotwierdzona.', 'GAP-6': 'Zamienniki ćwiczeń przy przeciwwskazaniach: brak w źródłach; plan wymaga potwierdzenia po konsultacji.' };
   const RESOLVED_BY = { 'GAP-1': 'pytanie do dr. Jacka (DD-57) oraz decyzja o pytaniu o poziom w wywiadzie (DD-59)', 'GAP-3': 'decyzja Dawida: mapa ćwiczeń do sprzętu (DEC-148, DD-60)', 'GAP-5': 'pytanie do dr. Jacka (DD-57)', 'GAP-6': 'konsultacja i pytanie do dr. Jacka (DD-57)', 'GAP-9': 'wejście wydolnościowe do generatora (osobny etap, DD-60)', HYP: 'potwierdzenie przez dr. Jacka (DD-57)' };
 
@@ -2213,9 +2126,9 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return { ready, label: ready ? 'GOTOWY WG REGUŁ (reguły potwierdzone, bez blokad)' : (adv ? 'NIE JEST PROGRAMEM DLA ZAAWANSOWANYCH: brak reguł (GAP-1); podgląd do weryfikacji' : 'PODGLĄD DO WERYFIKACJI: niegotowy do udostępnienia'), blockers, warnings, gapText: Object.keys(seen).reduce((a, k) => { if (gapText[k]) a[k] = gapText[k]; return a; }, {}) };
   }
 
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
-  // WYJAŚNIENIA: dlaczego taki element, z jakiej reguły (id, rodzaj, źródło)
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
+   
+   
+   
   function explain(plan, KB) {
     const R = {}; KB.rules.rules.forEach(r => { R[r.id] = r; });
     const m = plan.method, g1 = plan.strefa === 1;
@@ -2244,9 +2157,9 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return prov;
   }
 
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
-  // PRZEBIEG: wywiad → profil → bramka → generator → gotowość → wyjaśnienia
-  // ------------------------------------------------------------------------------------------------------------------------------------------------
+   
+   
+   
   function run(S, KB, opt) {
     opt = opt || {};
     const profile = normalize(S, opt), refuse = gate(profile);
@@ -2270,7 +2183,7 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     const gp = { id: opt.id || 'wywiad', experimental: true, goal, exp, days: N, dayPref: pref, declaredLevel: profile.experience.declaredLevel === 'zaawansowany' ? 'zaawansowany' : undefined, limits: profile.health.limits };
     const plan = G.buildPlan(gp, KB);
     if (!plan.ok) return { ok: false, status: 'ODMOWA', refuse: [{ code: 'generator_refused', text: 'Generator odmówił: ' + plan.error }], profile, coverage: coverageFor(profile), interviewWhy: iw };
-    // część wydolnościowa: wzorzec klamry tylko tam, gdzie wynika ze źródła (MIX-1: redukcja, strefa 1, siła + kondycja); gdzie nie ma wzorca, jawny brak. Nie jest liczona w ROT siły (GAP-9).
+     
     const R = {}; KB.rules.rules.forEach(r => { R[r.id] = r; });
     if (profile.goal.road === 'mix') {
       const ap = R['MIX-1'] && R['MIX-1'].params.applies_to;
@@ -2289,7 +2202,7 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return COVERAGE.map(c => ({ id: c.id, screen: c.screen, use: c.use, effect: c.effect, rules: c.rules, gaps: c.gaps, ankieta: c.ankieta }));
   }
 
-  // Plan do wyświetlenia (UI): struktura tekstowa z wyjaśnieniami; nie zawiera żadnej osobnej reprezentacji programu, tylko odczyt tego samego obiektu.
+   
   function describe(res) {
     if (!res.ok) return { status: res.status, lines: res.refuse.map(r => r.text), refuse: res.refuse };
     const p = res.plan;
@@ -2306,22 +2219,17 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
   return { normalize, gate, run, describe, readiness, explain, COVERAGE, ANKIETA_STATUS, ageGroup };
 });
 
-/* MG-G-13 (spike): cienki adapter łączący ISTNIEJĄCE elementy w jeden przepływ:
- *   plan (generator) → szablon pracy → rejestracja WYKONANIA → dziennik (mg_journal) → rzeczywiste obciążenie (rotInput + engine.js) → porównanie z planowanym (mg_rot_plan).
- * Nie zawiera żadnych wzorów ROT. Zasady:
- *  - Zaplanowana seria NIE jest wykonaną serią: szablon ma setsDone = 0, wykonanie wpisuje wyłącznie to, co zarejestrowano.
- *  - Rzeczywiste obciążenie liczy się tylko z kompletnych danych ćwiczenia (ciężar na serię, CM dla ćwiczeń z ciężarem, powtórzenia/sekundy); reszta jest wymieniona jako wykluczona z powodem.
- *  - W seriach czasowych „powtórzenia” w ROT to sekundy (arkusz: tyle sekund, tyle powtórzeń).
- */
+
+
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./mg_journal.js'), require('./mg_rot_plan.js'), require('./vendor/lib/engine.js'));
   else root.MGPL = factory(root.MGJ, root.MGP, root.MGE);
 })(typeof self !== 'undefined' ? self : this, function (J, P, E) {
   'use strict';
 
-  const ROT_KEY = g => (g === 'arms' ? 'shoulders' : g);       // kalkulator ROT nazywa „Ramiona” kluczem 'shoulders'
+  const ROT_KEY = g => (g === 'arms' ? 'shoulders' : g);        
 
-  // Szablon pracy dnia z planu: ćwiczenia z rodzajem obciążenia, planowanymi seriami, bez żadnych wykonanych serii.
+   
   function templateFromPlanDay(day, method, week) {
     return day.exercises.map((e, i) => {
       const core = e.group === 'core';
@@ -2330,7 +2238,7 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     });
   }
 
-  // Wykonanie: performed = { [idx]: { setsDone, kg:[…], reps:[…], cmKg } }; ćwiczenia bez wpisu mają setsDone = 0 (nie przypisujemy wykonania z planu).
+   
   function entryFromPerformed(template, performed, meta) {
     const ex = template.map(t => {
       const w = performed[t.idx] || {}, setsDone = w.setsDone || 0, weighted = t.load === 'weighted';
@@ -2341,11 +2249,11 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return Object.assign({ kind: 'strength', startKnown: false, ex }, meta);
   }
 
-  // Licznik pracy z silnika (bez przerw): Σ ćwiczenia × serie × powtórzenia (AA) i × S (AC). Nie zależy od struktury przerw.
+   
   const numerators = slots => slots.reduce((a, s) => { const v = s.exerciseCount * s.sets * s.reps; a.aa += v; a.ac += v * E.slotS(s); return a; }, { aa: 0, ac: 0 });
 
-  // Rzeczywiste obciążenie z tego, na co pozwalają dane: wykonane ćwiczenia z kompletem danych → silnik; reszta wykluczona z powodem.
-  // Przerwy (mianownik AA/AC) wynikają z CAŁEJ wykonanej sesji (także ćwiczeń wykluczonych z powodu braku CM), więc AC z danych częściowych to DOLNA GRANICA.
+   
+   
   function executedPartial(entry) {
     const included = [], excluded = [], performed = entry.ex.filter(x => x.setsDone > 0);
     entry.ex.forEach(x => {
@@ -2362,14 +2270,14 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
       note: den > 0 ? 'AC z danych częściowych = dolna granica (przerwy z całej sesji, licznik tylko z ćwiczeń z kompletem danych)' : 'brak struktury przerw (jedno ćwiczenie, jedna seria): AA/AC niezdefiniowane, porównanie przez licznik pracy' };
   }
 
-  // Planowane obciążenie TYCH SAMYCH ćwiczeń (z planowanymi seriami): licznik pracy do porównania.
+   
   function plannedSameExercises(template, names, method) {
     const slots = template.filter(t => names.indexOf(t.n) >= 0).map(t => t.load === 'bodyweight' ? { exerciseCount: 1, sets: t.planSets, reps: t.planReps, loadMode: 'bodyweight' } : { exerciseCount: 1, sets: t.planSets, reps: t.planReps, loadMode: 'constant_percent_cm', pcm: t.planPcm });
     const num = numerators(slots);
     return { slots, numAA: num.aa, numAC: num.ac };
   }
 
-  // Porównanie wykonane/planowane przez licznik pracy (rest-niezależny): ratioWorkAC = Σ(serie×powt.×S) wykonane / planowane dla ćwiczeń z kompletem danych.
+   
   function compare(template, executed, method) {
     if (!executed.ok) return { ok: false };
     const pl = plannedSameExercises(template, executed.included, method);
@@ -2380,23 +2288,9 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
 });
 
 </script>
-<script>/*MG-G-13b:rot-z-serii*/
-/* MG-G-13 (M1a): powiązanie RZECZYWIŚCIE ZAPISANYCH serii treningowych z obliczeniami ROT i punktami Siły.
- * Czysty moduł (bez DOM). NIE zawiera żadnych wzorów ROT: używa istniejących, przetestowanych elementów
- *   MGPL.executedPartial (adapter: dziennik → rzeczywiste obciążenie z kompletu danych, reszta wykluczona z powodem)
- *   MGE.pointsForEvent   (silnik: punkty Siły wg wariantu skali; wzory S, AA, AC bez zmian).
- * Dwie części:
- *  1) enrich(input, items, S, cmOf): uzupełnia wejście dziennika o to, co interfejs naprawdę zebrał:
- *       - ciężar serii: wartość wpisana, a gdy dla serii nie wpisano, ostatnia wpisana wcześniej (tak jak pokazuje ją interfejs). Bez ciężaru planowego z wartości demonstracyjnych.
- *       - powtórzenia serii: wpisane (S.sR…); gdy nie wpisano, powtórzenia pokazane w polu (z planu) i potwierdzone przyciskiem „Zapisz serię”; źródło jest jawne (repsSrc).
- *       - CM (ciężar maksymalny) ćwiczenia: z testu siły (cmOf), bez zgadywania; brak CM = ćwiczenie wykluczone z ROT (DD-41: „liczymy, gdy mamy z czego”).
- *  2) evaluateAll(entry, history): wynik ROT sesji z danych (AA, AC jako dolna granica, pokrycie ćwiczeń) i punkty Siły we WSZYSTKICH wariantach skali
- *       (AA, AC_est, AC_bridge, AC_step). Który wariant obowiązuje, to decyzja Dawida (MG-D-05); moduł jej nie podejmuje.
- *  3) evaluateAA(entry): AA BEZ CM. Kanon (skill mirror-rot-load-registry, formulas.md): AA = Σ(ćwiczenia × serie × powtórzenia) / (krótkie×min + długie×min); S, %CM i kilogramy wchodzą dopiero do AC.
- *     Dlatego AA da się policzyć z samych zapisanych serii i powtórzeń, przed testem siły i po nim TĄ SAMĄ metodą (bez skoku skali). Wzór nie jest zmieniany: używamy MGE.pointsForEvent.
- *     Struktura przerw (mianownik) wynika z CAŁEJ wykonanej sesji, czasy nominalne 1 i 2 min (DD-44); gdy część ćwiczeń nie ma powtórzeń albo ostatnia seria nie ma wpisanej liczby powtórzeń (interfejs podpowiada tylko minimum „12+”), AA jest dolną granicą.
- * Zasady: zaplanowana seria nie jest wykonaną serią; brak danych ≠ 0 i nie znaczy „niewykonane”; niczego nie dopisujemy za użytkownika.
- */
+<script> 
+
+
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./mg_pipeline.js'), require('./vendor/lib/engine.js'), require('./mg_journal.js'));
   else root.MGL = factory(root.MGPL, root.MGE, root.MGJ);
@@ -2405,16 +2299,16 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
 
   const VARIANTS = ['AA', 'AC_est', 'AC_bridge', 'AC_step'];
   const isInt = n => typeof n === 'number' && Number.isInteger(n);
-  const REPS_RE = /^(\d{1,3})(\s*s)?$/;                       // „12”, „20 s” (serie czasowe: sekundy liczą się jako powtórzenia, jak w arkuszu)
+  const REPS_RE = /^(\d{1,3})(\s*s)?$/;                        
 
   const plannedReps = (e, k) => { const v = e && (e.rs ? e.rs[k] : e.r); const m = REPS_RE.exec(String(v == null ? '' : v).trim()); return m ? +m[1] : null; };
   const kgAt = (S, id, k) => { for (let m = k; m >= 0; m--) { const v = +S['sK' + id + '_' + m]; if (v > 0 && v <= 1000) return v; } return null; };
 
-  // items[i] = { id: '1.0', e: ćwiczenie z planu, name } w tej samej kolejności co input.ex. Zwraca to samo input (mutuje wyłącznie pola ex[i]).
+   
   function enrich(input, items, S, cmOf) {
     (input.ex || []).forEach((x, i) => {
       const it = items && items[i];
-      if (!it || String(it.name) !== x.n) return;                // niedopasowanie = nie dotykamy
+      if (!it || String(it.name) !== x.n) return;                 
       const sd = x.setsDone | 0;
       if (x.load === 'weighted') {
         x.kg = x.kg.map((_, k) => kgAt(S, it.id, k));
@@ -2428,7 +2322,7 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
           const raw = S['sR' + it.id + '_' + k];
           let v = null, s = null;
           if (raw != null && raw !== '') { v = +raw; s = 'wpisane'; }
-          else { v = plannedReps(it.e, k); s = 'plan'; if (it.last != null && k === it.last && !it.tm) x.repsMin = true; }   // ostatnia seria: interfejs podpowiada „12+” (minimum), nie liczbę wykonaną
+          else { v = plannedReps(it.e, k); s = 'plan'; if (it.last != null && k === it.last && !it.tm) x.repsMin = true; }    
           if (!(isInt(v) && v >= 0 && v <= 500)) { reps.length = 0; src.bad = 1; break; }
           reps.push(v); src[s] = (src[s] || 0) + 1;
         }
@@ -2438,7 +2332,7 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return input;
   }
 
-  // Współczynnik ciągłości skali (wariant AC_bridge): AA/AC pierwszej policzonej sesji po teście (jak w silniku: bridgeFactor).
+   
   const bridgeK = history => { const f = (history || []).find(h => h && h.ok && h.aa > 0 && h.ac > 0); return f ? f.aa / f.ac : null; };
 
   function evaluate(entry) {
@@ -2449,27 +2343,27 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
     return { ok: true, total, partial: !!r.partial, included: r.included, excluded: r.excluded, numAA: r.numAA, numAC: r.numAC, den: r.den, aa: r.aa, ac: r.ac, slots: r.slots, rest: r.rest, note: r.note };
   }
 
-  // AA bez CM i bez ciężaru: tylko serie i powtórzenia ZAPISANE przez użytkownika (wpisane albo potwierdzone ✓ z pola); przerwy z całej sesji.
+   
   function evaluateAA(entry) {
     if (!entry || entry.kind !== 'strength') return { ok: false, reason: 'not_strength' };
     const done = (entry.ex || []).filter(x => x.setsDone > 0), included = [], excluded = [];
     done.forEach(x => { if (Array.isArray(x.reps) && x.reps.length >= x.setsDone) included.push(x); else excluded.push({ n: x.n, reason: 'reps_done_per_set' }); });
     if (!included.length) return { ok: false, reason: 'no_reps', total: done.length, included: [], excluded };
-    const slots = included.map(x => { const r = x.reps.slice(0, x.setsDone); return { exerciseCount: 1, sets: x.setsDone, reps: r.reduce((a, b) => a + b, 0) / x.setsDone, loadMode: 'bodyweight' }; });   // loadMode nie wpływa na AA
+    const slots = included.map(x => { const r = x.reps.slice(0, x.setsDone); return { exerciseCount: 1, sets: x.setsDone, reps: r.reduce((a, b) => a + b, 0) / x.setsDone, loadMode: 'bodyweight' }; });    
     const rest = J.restOf(done), den = E.restDenominator(rest), numAA = slots.reduce((a, s) => a + s.exerciseCount * s.sets * s.reps, 0);
     const repsMin = included.some(x => x.repsMin), res = { ok: true, total: done.length, included: included.map(x => x.n), excluded, partial: excluded.length > 0, repsMin, lowerBound: excluded.length > 0 || repsMin, numAA, den, restNominal: true, repsFromPlan: included.filter(x => x.repsSrc && x.repsSrc !== 'wpisane').length };
-    if (!(den > 0)) { res.aa = null; res.points = null; res.pointsNote = 'rest_undefined'; return res; }        // jedno ćwiczenie i jedna seria: przerwy nieokreślone
+    if (!(den > 0)) { res.aa = null; res.points = null; res.pointsNote = 'rest_undefined'; return res; }         
     res.aa = numAA / den; res.points = E.pointsForEvent({ type: 'strength', slots, rest, preTest: false }, { strengthScale: 'AA' }).points;
     return res;
   }
 
-  // Wynik do zapisania w stanie (bez ciężkich struktur): pokrycie, AA, AC (dolna granica), punkty Siły we wszystkich wariantach.
+   
   function evaluateAll(entry, history) {
     const a = evaluateAA(entry);
     const r = evaluate(entry);
     const out = { ok: !!(r.ok || a.ok), total: (r.total != null ? r.total : a.total) || 0, included: r.ok ? r.included : [], excluded: r.excluded || [], aaOnly: a.ok ? { ok: true, total: a.total, included: a.included, excluded: a.excluded, partial: a.partial, repsMin: a.repsMin, lowerBound: a.lowerBound, aa: a.aa, den: a.den, numAA: a.numAA, points: a.points, pointsNote: a.pointsNote, repsFromPlan: a.repsFromPlan } : { ok: false, reason: a.reason, total: a.total || 0, excluded: a.excluded || [] } };
     out.pts = {};
-    if (a.ok && a.points != null) out.pts.AA = a.points;                      // AA z samych serii (bez CM)
+    if (a.ok && a.points != null) out.pts.AA = a.points;                       
     if (r.ok) {
       Object.assign(out, { partial: r.partial, aa: r.aa, ac: r.ac, den: r.den, numAA: r.numAA, numAC: r.numAC });
       if (r.den > 0) {
@@ -2484,8 +2378,8 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
   }
 
 
-  // ---------- 4. plan w skali AA i program z generatora jako trening (M1a, MG-G-08) ----------
-  // Plan wyrażony w AA: wszystkie zaplanowane serie wykonane z powtórzeniami z planu (przerwy nominalne). To CEL w tej samej skali co rzeczywiste punkty, nie wykonanie.
+   
+   
   function planAA(list) {
     const ex = (list || []).filter(x => x && x.sets > 0 && x.reps > 0).map(x => ({ n: x.n, load: 'bodyweight', p: null, partRaw: '', setsDone: x.sets, planSets: x.sets, kg: Array.from({ length: x.sets }, () => null), reps: Array.from({ length: x.sets }, () => x.reps) }));
     return evaluateAA({ kind: 'strength', ex });
@@ -2493,14 +2387,14 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
 
   const GROUP_PL = { chest: 'klatka', back: 'plecy', arms: 'ramiona', shoulders: 'barki', shoulderGirdle: 'obręcz barkowa', legs: 'nogi', core: 'brzuch i tułów' };
 
-  // Dzień programu dla dowNum (1 = poniedziałek … 7 = niedziela): ten sam dzień tygodnia, a gdy go nie ma, najbliższy następny (potem pierwszy).
+   
   function pickDay(plan, dowNum) {
     const d = (plan && plan.days) || [];
     if (!d.length) return null;
     return d.find(x => x.dowNum === dowNum) || d.find(x => x.dowNum > dowNum) || d[0];
   }
 
-  // Program zatwierdzony przez trenera → ćwiczenia w formacie treningu prototypu. Źródła wartości: wyłącznie program (nazwa, serie wg tygodnia, powtórzenia lub sekundy); ciężar dobiera użytkownik (nie ma CM przed testem).
+   
   function genToEx(plan, week, dowNum) {
     const day = pickDay(plan, dowNum);
     if (!day) return [];
@@ -2519,8 +2413,8 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
 });
 
 
-/* MG-G-13 (M1a): opakowanie istniejącego mostu MGB: wejście dziennika dostaje powtórzenia, ciężary serii i CM z testu siły (mg_rot_link.js);
- * po zapisie treningu liczony jest wynik ROT z zapisanych serii (S.rotRes). Istniejące mechaniki (award, S.mdone, dziennik) bez zmian. */
+
+
 (function(){
   const err=e=>{(window.__mgErr=window.__mgErr||[]).push(String((e&&e.message)||e))};
   try{
@@ -2636,7 +2530,7 @@ const PL={plSiłownia:'siłownia',plPlener:'siłownia plenerowa',plDom:'trening 
 const places=()=>Object.keys(PL).filter(k=>S[k]);
 const award=(id,n)=>{if(!awarded[id]){awarded[id]=1;ml+=n}};
 const addInfo=(co,sp)=>`<div class="info neon addi"><b>Dziękuję, że pomagasz rozwijać Mirror.</b> Po zapisaniu planu zapytam Cię o nazwę i adres tej ${co} oraz o ${sp}. Ułożę trening pod ten sprzęt, a Ty dostaniesz odznakę ${g('Współtwórczyni','Współtwórcy')} Mirrora. Każda nowa lokalizacja przyda się też innym ⟦W⟧.</div>`;
-/* v2.26-g03 Zestaw Miasta (S-12 §8.2, DEC-153 pkt 3 i 5): jedna instancja szablonu dla ⟦G⟧. Mapa, pocztówki, wywiad i karta miasta biorą dane stąd. */
+ 
 const W28={id:'koscian',n:'Kościan',w:'w Kościanie',z:'z Kościana',woj:'wielkopolskie',lud:'ok. 23 tys. (do sprawdzenia)',sat:['Czempiń','Śmigiel'],
  pl:[
   {id:'g1',k:'art',t:'gym',x:68,y:40,n:'Art Fitness',d:'ul. Nacławska 23a',ok:1,src:'audyt sprzętu 17.11',e:'7 osób z Mirror trenuje tutaj (przykład)'},
@@ -2651,7 +2545,7 @@ const W28={id:'koscian',n:'Kościan',w:'w Kościanie',z:'z Kościana',woj:'wielk
  prog:{sw:3,dz:15,mies:4,reg:null},
  nie:'Uruchomienie miasta otwiera lokalny świat: mapę, kronikę i wspólne wydarzenia. Nie oznacza, że w mieście od razu pojawią się partnerzy, specjaliści albo zniżki. Oni dołączają, gdy sami zdecydują.',
  mod:[['Z-1','Karta miasta','w prototypie'],['Z-2','Baza miejsc','w prototypie: 2 sprawdzone, 5 zgłoszonych'],['Z-3','Biblioteka sprzętu','audyty Art Fitness i Xtreme (Mirror Game/22)'],['Z-4','Specjaliści','0 zweryfikowanych'],['Z-5','Lejki i reklamy lokalne','później'],['Z-6','Społeczność założycielska','progi w prototypie, liczniki przykładowe'],['Z-7','Gildie','później'],['Z-8','Gospodarze','później'],['Z-9','Partnerstwa','później'],['Z-10','Kronika i sezony lokalne','później (krok 4)']]};
-/* Wielomiejscowość (v2.40.1-g17): dane z city_kit.py (miasta_export.json). Miasto gracza: S.city (domyślnie hub). Miasto oglądane na mapie żyje tylko w module mapy. */
+ 
 const MIASTA={"miasta":[{"id":"czempin","n":"Czempiń","w":"w Czempiniu","z":"z Czempinia","g":"Czempinia","lud":4825,"prog":{"sw":null,"dz":null,"mies":4,"reg":null},"pl":[{"id":"O1","n":"Siłownia plenerowa (OSM)","t":"out","xy":[2762.3,-1175.6],"addr":"","st":"zgłoszone","ab":"S","k":null,"uid":null,"eq":"brak"},{"id":"O4","n":"Siłownia zewnętrzna ul. Polna przy placu zabaw","t":"out","xy":[3067.4,-1348.0],"addr":"ul. Polna, przy placu zabaw (dokument: „ul. Polnej przy placu zabaw”)","st":"zgłoszone","ab":"SP","k":null,"uid":null,"eq":"brak"},{"id":"O5","n":"Siłownia zewnętrzna ul. X-lecia RKS-u","t":"out","xy":[2619.8,-1207.4],"addr":"ul. X-lecia RKS-u (OSM: 10-lecia RKS-u); na tej ulicy także urządzenia placu zabaw","st":"zgłoszone","ab":"S","k":null,"uid":null,"eq":"brak"},{"id":"O6","n":"Siłownia zewnętrzna ul. Kolejowa przy PKP","t":"out","xy":[2678.0,-1152.6],"addr":"ul. Kolejowa przy stacji PKP","st":"zgłoszone","ab":"SK","k":null,"uid":null,"eq":"brak"},{"id":"O7","n":"Siłownia przy OSA – ścieżka spacerowa Olszynka","t":"out","xy":[2888.0,-1156.8],"addr":"OSA (otwarta strefa aktywności) przy ścieżce spacerowej wzdłuż Olszynki (ścieżka „W cieniu dębu”, rejon ul. Sokolniczej/Kuczmerowicza)","st":"zgłoszone","ab":"SO","k":null,"uid":null,"eq":"brak"},{"id":"X7","n":"Stadion Miejski w Czempiniu (bieżnia żużlowa)","t":"other","xy":[2895.7,-1343.0],"addr":"pełnowymiarowe boisko, bieżnia żużlowa","st":"zgłoszone","ab":"SM","k":null,"uid":null,"eq":"nie_dotyczy"},{"id":"O17","n":"Siłownia zewnętrzna ul. Polna przy PGK","t":"out","xy":[3036.0,-1332.8],"addr":"ul. Polna przy PGK (siedziba PGK: ul. Polna 2)","st":"zgłoszone","ab":"PG","k":null,"uid":null,"eq":"brak"}],"sp":[]},{"id":"kamionki","n":"Kamionki","w":"w Kamionkach","z":"z Kamionek","g":"Kamionek","lud":0,"prog":{"sw":null,"dz":null,"mies":4,"reg":null},"pl":[{"id":"P1","n":"Mikkoland – Kamionki","t":"park","xy":[7221.3,-6045.1],"addr":"ulica Poznańska 150","st":"zgłoszone","ab":"MK","k":null,"uid":"MO-302109-0005","eq":"nie_dotyczy"},{"id":"O11","n":"Siłownia zewnętrzna z zestawem street workout przy palenisku – Kamionki","t":"out","xy":[7490.5,-5914.8],"addr":"Kamionki, działka 424 (ULDK 302109_5.0011.424), przy palenisku","st":"zgłoszone","ab":"SK","k":null,"uid":"MO-302109-0033","eq":"zadeklarowane"},{"id":"P4","n":"Ścieżka parkowo-rekreacyjna Kamionki Przy Lesie","t":"park","xy":[7321.2,-5410.3],"addr":"Kamionki, rejon Przy Lesie (punkt = środek wsi)","st":"zgłoszone","ab":"ŚK","k":null,"uid":"MO-302109-0035","eq":"nie_dotyczy"}],"sp":[]},{"id":"koscian","n":"Kościan","w":"w Kościanie","z":"z Kościana","g":"Kościana","lud":24022,"prog":{"sw":null,"dz":null,"mies":4,"reg":null},"pl":[{"id":"G1","n":"Art Fitness","t":"gym","xy":[355.6,896.4],"addr":"","st":"sprawdzone","ab":"AF","k":null,"uid":null,"eq":"rozpoznane_z_materialu"},{"id":"G2","n":"Xtreme Fitness Gyms","t":"gym","xy":[133.4,896.1],"addr":"","st":"sprawdzone","ab":"XT","k":null,"uid":null,"eq":"rozpoznane_z_materialu"},{"id":"B1","n":"Pływalnia MOSiR","t":"pool","xy":[270.4,962.7],"addr":"","st":"zgłoszone","ab":"PL","k":null,"uid":null,"eq":"nie_dotyczy"},{"id":"O1","n":"Siłownia plenerowa · Łazienki","t":"out","xy":[656.6,618.5],"addr":"","st":"zgłoszone","ab":"SP","k":null,"uid":null,"eq":"zadeklarowane"},{"id":"O2","n":"Siłownia plenerowa · zachód","t":"out","xy":[220.0,735.7],"addr":"","st":"zgłoszone","ab":"SP","k":null,"uid":null,"eq":"zadeklarowane"},{"id":"P1","n":"Park Miejski","t":"park","xy":[322.0,326.3],"addr":"","st":"zgłoszone","ab":"PA","k":null,"uid":null,"eq":"nie_dotyczy"},{"id":"G4","n":"36 MINUT Kościan - klub fitness","t":"gym","xy":[383.8,478.4],"addr":"os. Literatów 2, Osiedle Literatów 2/U1","st":"zgłoszone","ab":"K","k":null,"uid":null,"eq":"brak"},{"id":"G5","n":"Transformers Kościan Studio Treningu Personalnego","t":"gym","xy":[724.9,308.5],"addr":"ulica Podgórna 3","st":"zgłoszone","ab":"TK","k":null,"uid":null,"eq":"brak"},{"id":"G8","n":"TGV Fitness Club s.c. (TGV Club)","t":"gym","xy":[628.2,668.3],"addr":"Szpitalna 8","st":"zgłoszone","ab":"FC","k":null,"uid":null,"eq":"rozpoznane_z_materialu"},{"id":"G9","n":"Szymkowiak Klub","t":"gym","xy":[421.3,674.5],"addr":"Bernardyńska 2","st":"zgłoszone","ab":"SK","k":null,"uid":null,"eq":"rozpoznane_z_materialu"},{"id":"O4","n":"Strefa street workout przy krytej pływalni MOSiR","t":"out","xy":[268.6,955.5],"addr":"plac przy krytej pływalni, ul. Nacławska 84, Kościan","st":"zgłoszone","ab":"SS","k":null,"uid":null,"eq":"rozpoznane_z_materialu"},{"id":"O5","n":"Siłownia zewnętrzna na boisku Szkoły Podstawowej nr 4","t":"out","xy":[699.4,420.8],"addr":"boisko SP nr 4 im. Mariana Koszewskiego, ul. abpa Antoniego Baraniaka 1 (os. Konstytucji 3 Maja)","st":"zgłoszone","ab":"SS","k":null,"uid":null,"eq":"zadeklarowane"},{"id":"O6","n":"Siłownia zewnętrzna – Osiedle Piastowskie","t":"out","xy":[269.4,655.8],"addr":"Osiedle Piastowskie, przy boisku i placu zabaw (plac zabaw MOSiR na Os. Piastowskim)","st":"zgłoszone","ab":"SO","k":null,"uid":null,"eq":"zadeklarowane"},{"id":"O7","n":"Siłownia zewnętrzna – Osiedle gen. Sikorskiego","t":"out","xy":[443.0,758.1],"addr":"Osiedle Generała Władysława Sikorskiego, przy boisku i placu zabaw","st":"zgłoszone","ab":"SO","k":null,"uid":null,"eq":"zadeklarowane"},{"id":"X12","n":"Stadion Miejski (bieżnia 400 m)","t":"other","xy":[379.3,383.0],"addr":"wejścia od ul. Wojciecha Maya 26 i ul. ks. Piotra Bączkowskiego, Kościan","st":"zgłoszone","ab":"SM","k":null,"uid":null,"eq":"nie_dotyczy"},{"id":"P2","n":"Ścieżka zdrowia w Parku Miejskim im. Kajetana Morawskiego (etap I)","t":"park","xy":[322.0,326.3],"addr":"Park Miejski im. K. Morawskiego, kilkadziesiąt metrów od jazu na Obrze, niedaleko 'grzybka'","st":"zgłoszone","ab":"ŚP","k":null,"uid":null,"eq":"nie_dotyczy"}],"sp":[]},{"id":"robakowo","n":"Robakowo","w":"w Robakowie","z":"z Robakowa","g":"Robakowa","lud":2205,"prog":{"sw":null,"dz":null,"mies":4,"reg":null},"pl":[{"id":"G10","n":"Fitnessownia Robakowo - Klub Fitness Siłownia","t":"gym","xy":[8979.6,-6279.5],"addr":"Os. Tygrysie 26","st":"zgłoszone","ab":"FR","k":null,"uid":"MO-302109-0022","eq":"brak"},{"id":"O6","n":"Urządzenia fitness (OSM) – Robakowo-Osiedle, ul. Cmentarna","t":"out","xy":[8762.8,-6442.4],"addr":"okolice ul. Cmentarnej, Robakowo-Osiedle (reverse geocoding Nominatim); ok. 1,7 km od punktu 52.3099,17.0772. Możliwe, że to ten sam obiekt co siłownia Robakowo-Wieś z raportu 2019 albo inny – do sprawdzenia na zdjęciu/ortofoto","st":"zgłoszone","ab":"UR","k":null,"uid":"MO-302109-0023","eq":"brak"},{"id":"O7","n":"Siłownia zewnętrzna Robakowo-Wieś","t":"out","xy":[9053.7,-6774.7],"addr":"Sołectwo Robakowo-Wieś; dokładna lokalizacja nie podana w raporcie (ok. 0–2 km od punktu startowego)","st":"zgłoszone","ab":"SR","k":null,"uid":"MO-302109-0024","eq":"brak"},{"id":"P3","n":"Park wiejski w Robakowie","t":"park","xy":[9131.8,-6787.1],"addr":"","st":"zgłoszone","ab":"PR","k":null,"uid":"MO-302109-0025","eq":"nie_dotyczy"}],"sp":[]},{"id":"smigiel","n":"Śmigiel","w":"w Śmiglu","z":"ze Śmigla","g":"Śmigla","lud":5648,"prog":{"sw":null,"dz":null,"mies":4,"reg":null},"pl":[{"id":"G1","n":"Ambed Gym&Fitness","t":"gym","xy":[-1820.0,3225.1],"addr":"ul. Leszczyńska 23","st":"zgłoszone","ab":"AG","k":null,"uid":null,"eq":"zadeklarowane"},{"id":"O1","n":"Siłownia zewnętrzna OKFiR","t":"out","xy":[-1856.0,2838.3],"addr":"ul. Kościuszki, wejście od placu zabaw","st":"zgłoszone","ab":"SF","k":null,"uid":null,"eq":"brak"},{"id":"O6","n":"Siłownia zewnętrzna przy placu zabaw / skateparku, ul. B. Prusa","t":"out","xy":[-1739.5,3252.7],"addr":"ul. Bolesława Prusa, działka 1200/6 obręb Śmigiel (plac zabaw; w 2024 r. 'istniejący pylon')","st":"zgłoszone","ab":"SP","k":null,"uid":null,"eq":"zadeklarowane"},{"id":"O7","n":"Street workout i siłownia przy placu zabaw, ul. Kozielskiego / Batorego","t":"out","xy":[-1729.5,3335.5],"addr":"ul. J. Kozielskiego / ul. Króla Stefana Batorego, działka 1477 obręb Śmigiel (sąsiednie dz. 1286/8, 1476 – plac zabaw z BO 2024)","st":"zgłoszone","ab":"SK","k":null,"uid":null,"eq":"zadeklarowane"}],"sp":[]}]};
 const cityMap=fn=>new Proxy({},{get:(o,k)=>fn()[k],has:(o,k)=>k in fn(),ownKeys:()=>Reflect.ownKeys(fn()),getOwnPropertyDescriptor:(o,k)=>{const v=fn();return k in v?{enumerable:true,configurable:true,value:v[k]}:undefined}});
 const KITC={};const KIT=()=>{const h=S.city||'koscian';if(h==='koscian')return W28;if(KITC[h])return KITC[h];const c=MIASTA.miasta.find(x=>x.id===h);if(!c)return W28;
@@ -3693,9 +3587,8 @@ const zCech=z=>z<=2?'baza':z<=4?'wytr':'moc';
 const rowC=r=>{const o={baza:0,wytr:0,moc:0};if(!r.za)return o;const n=r.zb-r.za+1;for(let z=r.za;z<=r.zb;z++)o[zCech(z)]+=r.m/n*ZW[z];return o};
 const trC=()=>{const o={baza:0,wytr:0,moc:0};trPlan().filter(b=>!b.ex).forEach(b=>b.rows.forEach(r=>{const c=rowC(r);for(const k in o)o[k]+=c[k]}));for(const k in o)o[k]=Math.round(o[k]);return o};
 const zbr=()=>S.road!=='aerob'?sesPts():0;
-/* v2.29-g06 DEC-159: punkty Siły = obciążenie z rejestru dr. Jacka (AC: serie × powtórzenia × S, S = Π(1 + %CM) dla każdej serii, przez przerwy nominalne z planu: 1 min między seriami, 2 min między ćwiczeniami).
-   Wzory z silnika (MGE.slotS, MGE.restDenominator, MGJ.restOf) bez zmian. %CM: po teście kg/CM z testu (cmOf); przed testem z planu; plan bez zapisanego %CM: z metody, ROBOCZO dolna granica przedziału DEC-122 (serie czasowe 30%, 12 powtórzeń 55%).
-   Masa ciała i guma: S = 1 (guma nie ma wzoru S w ROT). Limit: każde ćwiczenie najwyżej do planu dnia (nadprogram tylko dla trenera). Rozbicie na partie: udział ćwiczeń partii w liczniku sesji (mianownik wspólny). */
+
+
 const w31Pc=e=>{const k=String(e.kg||''),r=String(e.r||'').trim();if(/masa ciała/.test(k))return {pc:0,src:'masa ciała'};if(/gum/.test(k))return {pc:0,src:'guma (S = 1)'};if(+e.pcm>0)return {pc:+e.pcm,src:'plan'};return /\d\s*s$/.test(r)?{pc:.30,src:'metoda planu: serie czasowe, 30%'}:{pc:.55,src:'metoda planu: powtórzenia, 55%'}};
 const w31Ex=()=>{const L=[];trPlan().forEach((b,bi)=>{if(b.ex)b.ex.forEach((e,j)=>L.push({k:bi+'.'+j,e}))});return L};
 const w31Reps=(e,q)=>{let v=null;try{v=(window.MGL&&MGL.plannedReps)?MGL.plannedReps(e,q):null}catch(x){}if(!(v>0))v=parseInt(e.r);return v>0?v:12};
@@ -4172,7 +4065,7 @@ return `<p class="eyebrow">Testy · krok 2 z 2</p><h2>Wpisz wynik testu</h2><p c
  r:()=>{return `<h2>Na czym szczególnie Ci zależy?</h2><p class="sub">Zaznacz wszystko, co ważne. Cały plan i tak rozwija wszystko, akcent zmienia tylko nacisk.</p>${accGrid(true)}${accs().length?agent('Zapisane jako kierunek, który wybierasz. Twoje ciało odpowiada indywidualnie, więc nie podam terminu.'):''}`}},
 ];
 (()=>{const ix=id=>screens.find(x=>x.id===id);
- /* v1.88: start jak w v1.77: F-0i i F-2 wracają, F-0p poza ścieżką, F-3b w wywiadzie dla trenujących regularnie, waga i cel oraz droga i miejsce osobno */
+  
  ix('F-0p').skip=()=>true;
  const P0={'F-0i':1,'F-2':1,'F-0':1,'F-0b':1,'F-3':1,'F-3b':1,'F-4k':2,'F-4':2,'F-5':2,'F-5a':2,'F-6':2,'F-7':3,'F-7a':3,'F-8':4};
  Object.entries(P0).forEach(([id,p])=>{const x=ix(id);if(x){x.stage='Poziom 0 · Rozmowa z trenerem · część '+p+' z 4';x.p0=p}});
@@ -4239,7 +4132,7 @@ try{const d=JSON.parse(localStorage.getItem(MIRROR_KEY)||'null');if(d&&d.S){Obje
 window.addEventListener('pagehide',zapisz);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')zapisz()});
 render();
 
-/*MG-G-14:panel*/
+ 
 (function(){
  const f8=screens.find(x=>x.id==='F-8'); if(!f8||typeof MGI==='undefined')return;
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -4265,7 +4158,7 @@ render();
 })();
 </script>
 
-<script>
+<script id="home244">
 
 
 (function(){
@@ -4353,12 +4246,12 @@ if(onHome())render();
 'use strict';
 const BASE=location.protocol==='file:'?'2026-12-09%20Laboratorium%20Mirror/lab/':'lab/';
 const LAB=[
- ['Postać i wygląd',[['awatar','Personalizacja postaci','Ubrania, okulary i dodatki. W środku trzy warianty układu (A, B, C) do porównania.','gamer-013']]],
- ['Sklep i waluta',[['sklep','Sklep i waluta','Portfel i zakupy w sklepie na symulacji.','gamer-017']]],
+ ['Postać i wygląd',[['awatar','Personalizacja postaci','Ubrania, okulary i dodatki. W środku trzy warianty układu (A, B, C) do porównania.','gamer-013'],['awatar-w1','Twój wygląd: awatar W1','Okulary, fryzury i kolory włosów na warstwach awatara. · nowe 11.12','gamer-061'],['twarz-ze-zdjecia','Twoje rysy: twarz awatara ze zdjęcia','Koncepcja płatnej usługi: 6 makiet od sklepu po cofnięcie zgody. Bez wdrażania. · nowe 11.12','gamer-058']]],
+ ['Sklep i waluta',[['sklep','Sklep i waluta','Portfel i zakupy w sklepie na symulacji.','gamer-017'],['sklep-partnerzy','Zniżki u partnerów','Waluta wymieniana na zniżki u trzech fikcyjnych partnerów (fizjoterapeuta, dietetyk, karnet). · nowe 11.12','gamer-059']]],
  ['Ekipa i pomoc koleżeńska',[['ekipy','Ekipy, grupy i pomoc koleżeńska','Wspólne treningi, prośby o pomoc i wsparcie w grupie.','gamer-016']]],
  ['Etapy rozwoju',[['etapy','Droga: 12 etapów','Jak wyglądają kolejne etapy drogi w aplikacji.','gamer-019']]],
  ['Żywienie',[['zywienie','Rejestr żywienia i nawyki','Zapisywanie posiłków i rozpoznawanie nawyków.','gamer-014'],['bilans','Bilans i wybór modyfikacji','Bilans indywidualny i wybór zmian w jedzeniu.','gamer-018']]],
- ['Program treningowy',[['profil-plan','Od profilu do planu','Dobór programu do profilu i jego podgląd.','gamer-021'],['program-12tyg','Plan 12 tygodni','Widok programu 12 tygodni z generatora.','gamer-020']]],
+ ['Program treningowy',[['profil-plan','Od profilu do planu','Dobór programu do profilu i jego podgląd.','gamer-021'],['program-12tyg','Plan 12 tygodni','Widok programu 12 tygodni z generatora.','gamer-020'],['metoda-generator','Metoda dobrana przez generator','Generator dobiera metodę, plan pod nadzorem trenera (stany zatwierdzenia). · nowe 11.12','gamer-048'],['poziom-metoda','Poziom i metoda startowa','Profil do planu: poziom i metoda wyliczane z odpowiedzi (DD-592). · nowe 11.12','gamer-060'],['od-kiedy','Pole „od kiedy trenujesz”','Makieta pola w wywiadzie i kafla startowego. · nowe 11.12','gamer-060'],['fazy-falowe','Fale obciążenia w tygodniu i etapach','Fazy mezocyklu na ekranie tygodnia i na Tarczy, bez słowa „spadek”. · nowe 11.12','gamer-049']]],
  ['Import i trening na żywo',[['import-zegarek','Import treningu z zegarka','Pliki TCX, GPX i Apple Health, z wbudowanymi przykładami.','gamer-023'],['na-zywo','Trening na żywo z tętnem','Symulacja pasa tętna w czasie treningu.','gamer-024'],['historia-a','Import historii treningów · wersja 1','Wczytanie historii z pliku CSV. Jest przykład wbudowany.','engine-015'],['historia-b','Import historii treningów · wersja 2','Ta sama funkcja z osobnym modułem odczytu pliku.','engine-018']]],
  ['Mirror Inside',[['panel-partnera','Panel partnera','Kody, afiliacja i statystyki partnera na fikcyjnych danych.','gamer-015']]],
  ['Pozostałe ekrany',[['pierwsza-wizyta','Pierwsza wizyta w klubie','Karta przed pierwszym wejściem na siłownię i ścieżka „wstydzę się”.','gamer-005'],['zgody','Zgoda na dane zdrowotne i „Usuń moje dane”','Zgoda, wycofanie, usunięcie i eksport na danych demo.','gamer-022']]],
