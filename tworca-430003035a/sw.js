@@ -8,10 +8,12 @@
  *  - kasuje wyłącznie własne, starsze pamięci podręczne (nazwa zaczyna się od PREFIKS). */
 const WARIANT = 'tworca';
 const PREFIKS = 'mirror-pwa-' + WARIANT + '-';
-const WERSJA = 'abb07ad57fc3';
+const WERSJA = '278667ffc1e2';
 const CACHE = PREFIKS + WERSJA;
 const WYKLUCZ = ''; // podfolder innego wariantu, którego ten SW nigdy nie obsługuje ('' = brak)
-const POWLOKA = ['./', './index.html', './manifest.webmanifest', './ikony/icon-192.png', './ikony/icon-512.png', './ikony/icon-maskable-512.png', './ikony/apple-touch-icon-180.png'];
+/* gamer-096 (v2.49.1): bez './' obok './index.html'. To był ten sam ~13,8 MB plik pobierany dwa razy przy instalacji SW (27 MB na telefonie);
+ * nawigacje (także start_url „./”) i tak są obsługiwane kopią pod kluczem index.html (KLUCZ_HTML). */
+const POWLOKA = ['./index.html', './manifest.webmanifest', './ikony/icon-192.png', './ikony/icon-512.png', './ikony/icon-maskable-192.png', './ikony/icon-maskable-512.png', './ikony/apple-touch-icon-180.png'];
 const KLUCZ_HTML = new URL('./index.html', self.registration.scope).href;
 const CZEKAJ_NA_SIEC_MS = 5000;
 

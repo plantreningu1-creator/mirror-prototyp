@@ -13653,7 +13653,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorSupl
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'abb07ad57fc3';
+  var WARIANT = 'tworca', BUILD = '278667ffc1e2';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -13737,7 +13737,78 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorSupl
     else pasek('pwa088-ios', tytul, 'Postęp z Safari nie pojawi się tu sam. Dane w Safari zostają nietknięte.', null, 'Rozumiem', oznacz);
   }
 
-  function start() { rejestruj(); wskazowkaIos(); }
+  
+
+  var odroczony = null, zainstalowano = false, instrukcjaOtwarta = false, planowane = false;
+  var T_AND = 'Ikona na ekranie głównym, start bez paska przeglądarki';
+  var T_IOS = 'Udostępnij → Do ekranu początkowego';
+  var T_KROKI = ['1. W Safari dotknij „Udostępnij” (kwadrat ze strzałką, dolny pasek).', '2. Wybierz „Do ekranu początkowego”.', '3. Dotknij „Dodaj”.', 'Aplikacja z ekranu początkowego ma własną pamięć: postęp z Safari nie przeniesie się sam.'];
+  function trybStandalone() {
+    try { if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.matchMedia('(display-mode: minimal-ui)').matches)) return true; } catch (x) {}
+    return navigator.standalone === true;
+  }
+  function czySafariIos() { var ua = navigator.userAgent || ''; return czyIos() && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua); }
+  function stanInstalacji() {
+    if (zainstalowano || trybStandalone()) return 'ukryty';
+    if (odroczony) return 'android';
+    if (czySafariIos()) return 'ios';
+    return 'ukryty';
+  }
+  function wierszInstalacji(stan) {
+    var w = el('div'); w.setAttribute('data-pwa-instaluj', stan); w.setAttribute('data-otwarta', instrukcjaOtwarta ? '1' : '0');
+    var b = el('button', 'mi'); b.type = 'button'; b.setAttribute('data-pwa', 'instaluj');
+    var s = el('span'), t = el('b', '', 'Zainstaluj Mirror'), m = el('small', '', stan === 'android' ? T_AND : T_IOS);
+    s.appendChild(t); s.appendChild(m); b.appendChild(s);
+    var i = el('i', '', stan === 'ios' && instrukcjaOtwarta ? '⌄' : '›'); b.appendChild(i);
+    if (stan === 'ios') b.setAttribute('aria-expanded', instrukcjaOtwarta ? 'true' : 'false');
+    b.onclick = function (ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      if (stan === 'android') {
+        var d = odroczony; if (!d) { odswiezInstalacje(); return; }
+        odroczony = null;  
+        try { d.prompt(); if (d.userChoice && d.userChoice.then) d.userChoice.then(function (wyb) { if (wyb && wyb.outcome === 'accepted') zainstalowano = true; odswiezInstalacje(); }, function () { odswiezInstalacje(); }); } catch (x) {}
+        odswiezInstalacje();
+      } else { instrukcjaOtwarta = !instrukcjaOtwarta; odswiezInstalacje(); }
+    };
+    w.appendChild(b);
+    if (stan === 'ios' && instrukcjaOtwarta) {
+      var p = el('div'); p.setAttribute('data-pwa', 'instrukcja-ios'); p.style.cssText = 'margin:0 8px 8px;padding:0 0 0 2px;color:var(--muted);font-size:13px;line-height:1.5';
+      T_KROKI.forEach(function (k) { var r = el('p', '', k); r.style.cssText = 'margin:0 0 4px'; p.appendChild(r); });
+      w.appendChild(p);
+    }
+    return w;
+  }
+  function odswiezInstalacje() {
+    if (!document.querySelector) return;
+    var nav = document.querySelector('nav.mpan'); if (!nav) return;
+    var stary = nav.querySelector('[data-pwa-instaluj]'), stan = stanInstalacji();
+    if (stan === 'ukryty') { if (stary && stary.parentNode) stary.parentNode.removeChild(stary); return; }
+    if (stary && stary.getAttribute('data-pwa-instaluj') === stan && stary.getAttribute('data-otwarta') === (instrukcjaOtwarta ? '1' : '0')) return;
+    var nowy = wierszInstalacji(stan);
+    if (stary && stary.parentNode) { stary.parentNode.replaceChild(nowy, stary); return; }
+    var mset = nav.querySelector('.mset'), wyl = nav.querySelector('.mout');
+    if (mset && mset.parentNode === nav) nav.insertBefore(nowy, mset.nextSibling);
+    else if (wyl && wyl.parentNode === nav) nav.insertBefore(nowy, wyl);
+    else nav.appendChild(nowy);
+  }
+  function planujInstalacje() {
+    if (planowane) return; planowane = true;
+    var f = window.requestAnimationFrame || function (c) { return setTimeout(c, 16); };
+    f(function () { planowane = false; odswiezInstalacje(); });
+  }
+  function obserwujMenu() {
+    try { if (window.MutationObserver) new MutationObserver(planujInstalacje).observe(document.body, { childList: true, subtree: true }); } catch (x) {}
+    try { var mq = window.matchMedia('(display-mode: standalone)'); var f = function () { planujInstalacje(); }; if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f); } catch (x) {}
+    odswiezInstalacje();
+  }
+  if (window.addEventListener) {
+    window.addEventListener('beforeinstallprompt', function (e) { if (e && e.preventDefault) e.preventDefault(); odroczony = e; planujInstalacje(); });
+    window.addEventListener('appinstalled', function () { zainstalowano = true; odroczony = null; planujInstalacje(); });
+  }
+  window.MIRROR_PWA.stanInstalacji = stanInstalacji;
+  window.MIRROR_PWA.odswiezInstalacje = odswiezInstalacje;
+
+  function start() { rejestruj(); wskazowkaIos(); obserwujMenu(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.MIRROR_PWA.pokazNowaWersje = function () { pokazNowaWersje({ waiting: null }); };  
   window.MIRROR_PWA.pokazWskazowkeIos = function (zKopia) { pokazIos(!!zKopia, function () {}); };
