@@ -8,7 +8,7 @@
  *  - kasuje wyłącznie własne, starsze pamięci podręczne (nazwa zaczyna się od PREFIKS). */
 const WARIANT = 'tworca';
 const PREFIKS = 'mirror-pwa-' + WARIANT + '-';
-const WERSJA = '278667ffc1e2';
+const WERSJA = '39ddf4a3111f';
 const CACHE = PREFIKS + WERSJA;
 const WYKLUCZ = ''; // podfolder innego wariantu, którego ten SW nigdy nie obsługuje ('' = brak)
 /* gamer-096 (v2.49.1): bez './' obok './index.html'. To był ten sam ~13,8 MB plik pobierany dwa razy przy instalacji SW (27 MB na telefonie);
@@ -43,17 +43,32 @@ function wZakresie(url) {
   return true;
 }
 
-function siecPotemPamiec(req, klucz) {
+/* gamer-105: dwie poprawki „nowa wersja nie dociera na telefon”.
+ *  (1) Gdy sieć nie zdąży w CZEKAJ_NA_SIEC_MS (index.html ~13,8 MB na telefonie), strona dostaje kopię z pamięci, ale pobieranie TRWA DALEJ
+ *      i kończy się zapisem do pamięci: e.waitUntil trzyma SW przy życiu do końca pobrania i zapisu (wcześniej przeglądarka mogła ubić SW po ~30 s
+ *      i nowa kopia nigdy nie powstawała). Następne otwarcie dostaje nową kopię.
+ *  (2) Zapytanie do sieci idzie z cache:'no-cache' (zawsze pytanie do serwera; 304 bez pobierania całości, gdy plik się nie zmienił), więc stara
+ *      kopia z pamięci HTTP przeglądarki (GitHub Pages: max-age 600) nie nadpisuje świeżej kopii z instalacji SW.
+ * Zasada Dawida bez zmian: SW nie przejmuje strony sam (skipWaiting tylko po poleceniu „przejmij” po kliknięciu). */
+function siecPotemPamiec(klucz, koniec) {
   return caches.open(CACHE).then(function (c) {
     return c.match(klucz).then(function (zPamieci) {
-      const siec = fetch(req).then(function (r) { if (r && r.ok) c.put(klucz, r.clone()); return r; });
+      let zapis = Promise.resolve();
+      const siec = fetch(klucz, { cache: 'no-cache' }).then(function (r) { if (r && r.ok) zapis = c.put(klucz, r.clone()).catch(function () {}); return r; });
+      siec.then(function () { return zapis; }, function () {}).then(koniec, koniec);
       if (!zPamieci) return siec;
       return new Promise(function (ok, blad) {
         const t = setTimeout(function () { ok(zPamieci); }, CZEKAJ_NA_SIEC_MS);
         siec.then(function (r) { clearTimeout(t); ok(r); }, function () { clearTimeout(t); ok(zPamieci); });
       });
     });
-  });
+  }).then(function (r) { return r; }, function (b) { koniec(); throw b; });
+}
+function trzymaj(e) { // przedłuża życie SW do wywołania zwróconej funkcji (wywołanie zwykłe, bez przejmowania strony)
+  let k = function () {};
+  const p = new Promise(function (r) { k = r; });
+  if (typeof e.waitUntil === 'function') e.waitUntil(p);
+  return k;
 }
 
 self.addEventListener('fetch', function (e) {
@@ -62,9 +77,9 @@ self.addEventListener('fetch', function (e) {
   const url = new URL(req.url);
   if (!wZakresie(url)) return;
   if (url.pathname.slice(-6) === '/sw.js') return; // plik SW zawsze prosto z sieci (przeglądarka sama porównuje bajty)
-  if (req.mode === 'navigate') { e.respondWith(siecPotemPamiec(req, KLUCZ_HTML)); return; }
+  if (req.mode === 'navigate') { e.respondWith(siecPotemPamiec(KLUCZ_HTML, trzymaj(e))); return; }
   const wzglednie = url.pathname.slice(new URL(self.registration.scope).pathname.length);
-  if (wzglednie === 'manifest.webmanifest') { e.respondWith(siecPotemPamiec(req, req.url)); return; }
+  if (wzglednie === 'manifest.webmanifest') { e.respondWith(siecPotemPamiec(req.url, trzymaj(e))); return; }
   e.respondWith(caches.open(CACHE).then(function (c) {
     return c.match(req).then(function (z) { return z || fetch(req).then(function (r) { if (r && r.ok) c.put(req, r.clone()); return r; }); });
   }));
