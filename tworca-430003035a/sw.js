@@ -8,7 +8,7 @@
  *  - kasuje wyłącznie własne, starsze pamięci podręczne (nazwa zaczyna się od PREFIKS). */
 const WARIANT = 'tworca';
 const PREFIKS = 'mirror-pwa-' + WARIANT + '-';
-const WERSJA = '39ddf4a3111f';
+const WERSJA = '9ac4845590f6';
 const CACHE = PREFIKS + WERSJA;
 const WYKLUCZ = ''; // podfolder innego wariantu, którego ten SW nigdy nie obsługuje ('' = brak)
 /* gamer-096 (v2.49.1): bez './' obok './index.html'. To był ten sam ~13,8 MB plik pobierany dwa razy przy instalacji SW (27 MB na telefonie);
