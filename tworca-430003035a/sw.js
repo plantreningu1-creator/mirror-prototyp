@@ -1,5 +1,6 @@
 'use strict';
-/* Mirror: service worker (gamer-088), wariant: tworca, wersja v2.49.7
+/* v2.49.9 (14.12, gamer-125): pinezki plenerowe Kościana nie zasłaniają awatarów ani podpisu Rynku. */
+/* Mirror: service worker (gamer-088), wariant: tworca
  * Zasady (z polecenia Dawida 12.12):
  *  - działa tylko w swoim folderze (zakres wyznacza miejsce pliku i rejestracja z zakresem „./”);
  *  - HTML: najpierw sieć, bez sieci kopia z pamięci podręcznej tego pliku;
@@ -8,7 +9,7 @@
  *  - kasuje wyłącznie własne, starsze pamięci podręczne (nazwa zaczyna się od PREFIKS). */
 const WARIANT = 'tworca';
 const PREFIKS = 'mirror-pwa-' + WARIANT + '-';
-const WERSJA = '7f26ef6131a7';
+const WERSJA = '5ef810aa2aed';
 const CACHE = PREFIKS + WERSJA;
 const WYKLUCZ = ''; // podfolder innego wariantu, którego ten SW nigdy nie obsługuje ('' = brak)
 /* gamer-096 (v2.49.1): bez './' obok './index.html'. To był ten sam ~13,8 MB plik pobierany dwa razy przy instalacji SW (27 MB na telefonie);
