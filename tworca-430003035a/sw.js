@@ -1,5 +1,5 @@
 'use strict';
-/* v2.49.9 (14.12, gamer-125): pinezki plenerowe Kościana nie zasłaniają awatarów ani podpisu Rynku. */
+/* v2.49.12 (14.12, gamer-134): ikona kcal (129), trening w domu w meldunku (133), sprzet domowy i czas dnia (engine-102, takze plan 12 tyg.), moduly Laboratorium (131/132). */
 /* Mirror: service worker (gamer-088), wariant: tworca
  * Zasady (z polecenia Dawida 12.12):
  *  - działa tylko w swoim folderze (zakres wyznacza miejsce pliku i rejestracja z zakresem „./”);
@@ -9,7 +9,7 @@
  *  - kasuje wyłącznie własne, starsze pamięci podręczne (nazwa zaczyna się od PREFIKS). */
 const WARIANT = 'tworca';
 const PREFIKS = 'mirror-pwa-' + WARIANT + '-';
-const WERSJA = '5ef810aa2aed';
+const WERSJA = '6d295a933930';
 const CACHE = PREFIKS + WERSJA;
 const WYKLUCZ = ''; // podfolder innego wariantu, którego ten SW nigdy nie obsługuje ('' = brak)
 /* gamer-096 (v2.49.1): bez './' obok './index.html'. To był ten sam ~13,8 MB plik pobierany dwa razy przy instalacji SW (27 MB na telefonie);
