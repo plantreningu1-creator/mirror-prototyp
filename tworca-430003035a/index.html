@@ -3208,10 +3208,11 @@ function trPlan(){return genTrain(trPlanBase())}
 function trPlanBase(){if(S.prog==='kb')return retSer(prgPlan());const band=S.road!=='aerob'&&!S.plSiłownia&&!S.plDom;const gym=S.road!=='aerob'&&!band;const B=blocks(band,gym);const [lo,hi]=HRB();const mid=Math.round((lo+hi)/2);
  const hr=(m,za,zb,t,d)=>({m,za,zb,t,d});const P=[];
  if(S.road==='aerob'){const m=B[0][0];P.push({k:'a',n:'Kondycja',ic:'heart',min:m,rows:[hr(5,2,2,'Wejście','Wejdź spokojnie w rytm.'),hr(m-10,2,3,'Część główna','Oddech przyspieszony, ale możesz mówić.'),hr(5,1,1,'Wyciszenie','Zwolnij i uspokój oddech.')]});return P}
- const w=B[0][0];P.push({k:'w',n:'Rozgrzewka',ic:'heart',min:w,rows:[hr(Math.max(3,w-2),2,3,'Rozgrzanie','Spokojne tempo, rozgrzej całe ciało.'),hr(2,0,0,'Krążenia ramion i bioder','Po 10 w każdą stronę.')]});
- const atGym=!!S.plSiłownia;const exN=firstMin()<=30?3:firstMin()<=45?4:5;const ex=atGym?EXG.slice(0,exN):S.plDom?domEx():EXB.slice(0,exN);
- P.push({k:'s',n:'Ćwiczenia siłowe',ic:'dumb',min:B[1][0],ex:ex.map(([t,p,d,w])=>({t,p,d,w,s:(+S.brk||0)>=7?3:4,r:band?'20 s':'12',kg:atGym?(S.exp==='reg'?'dobierz':'lekki'):w==='s'?(S.exp==='reg'?'dobierz':'lekki'):/gum/.test(t)?'guma':'masa ciała',rest:'60–90 s'})).map(e=>atGym?swApply(e):Object.assign(e,{o:e.t}))});
+ const w=B[0][0];const M103=window.MG103;if(M103){P.push({k:'w',n:'Rozgrzewka',ic:'heart',min:1.5,rows:[hr(1.5,0,0,'Krążenia ramion, bioder i kolan','Po 10 w każdą stronę, spokojnie.')]});P.push({k:'w',n:'Rower (jeśli masz czas)',ic:'heart',min:0,rows:[hr(10,2,3,'Rowerek 10–15 min','Opcjonalnie. Bez roweru przejdź od razu do ćwiczeń.')]})}else{P.push({k:'w',n:'Rozgrzewka',ic:'heart',min:w,rows:[hr(Math.max(3,w-2),2,3,'Rozgrzanie','Spokojne tempo, rozgrzej całe ciało.'),hr(2,0,0,'Krążenia ramion i bioder','Po 10 w każdą stronę.')]})}
+ const atGym=!!S.plSiłownia;const exN=firstMin()<=30?3:firstMin()<=45?4:5;const ex103=()=>{const m=planDays(),cd=curDay(),ix=Math.max(0,m.indexOf(cd));const akc=Object.keys(S).filter(k=>/^ac[A-ZŁŚ]/.test(k)&&k!=='acKompleksowo'&&S[k]).map(k=>k.slice(2));const pd=M103.planDnia({cel:S.goal,exp:S.exp,dni:m.length||3,idx:ix,min:firstMin()-(B[2]?B[2][0]:0),akc});return M103.cwiczeniaSilownia(pd,ix).map(e=>e.concat('s'))};const ex=atGym?(M103?ex103():EXG.slice(0,exN)):S.plDom?domEx():EXB.slice(0,exN);
+ P.push({k:'s',n:'Ćwiczenia siłowe',ic:'dumb',min:M103?Math.max(0,firstMin()-1.5-(B[2]?B[2][0]:0)):B[1][0],ex:ex.map(([t,p,d,w])=>({t,p,d,w,s:(+S.brk||0)>=7?3:4,r:band?'20 s':'12',kg:atGym?(S.exp==='reg'?'dobierz':'lekki'):w==='s'?(S.exp==='reg'?'dobierz':'lekki'):/gum/.test(t)?'guma':'masa ciała',rest:'60–90 s'})).map(e=>atGym?swApply(e):Object.assign(e,{o:e.t}))});
  if(B[2])P.push({k:'c',n:S.road==='mix'?'Kondycja':'Wyciszenie',ic:'heart',min:B[2][0],rows:[hr(B[2][0],2,3,S.road==='mix'?'Kondycja':'Wyciszenie',S.road==='mix'?'Oddychasz szybciej, ale możesz mówić. Po siłowni ciało szybciej pozbywa się zmęczenia z mięśni i się wycisza, a minuty w tym tempie budują kondycję'+(S.goal==='red'?' i pomagają spalać tłuszcz.':'.'):'Możesz rozmawiać pełnymi zdaniami.')]});
+if(M103)P.push({k:'c',n:'Rozciąganie (dla chętnych)',ic:'heart',min:0,rows:[hr(3,0,0,'Rozciąganie na koniec','Dla chętnych. Nie wlicza się w czas treningu, możesz je zrobić w domu po siłowni.')]});
  return P}
 
 const PX={DRg:['Drwal z góry na wyciągu','tułów, skręt','Wyciąg górny, linka. Ciągnij linkę skosem w dół do przeciwnego biodra. Tułów się skręca, biodra stoją.'],
@@ -8569,7 +8570,7 @@ var MGDOM102 = (function () {
     const poziom = o.poziom === 'zaawansowany' ? 'zaawansowany' : 'poczatkujacy';
     const w = WIDELKI_PARTII[poziom];
     const serii = o.serii_na_cwiczenie || 4;
-    const budzet = (o.czas_min || 60) - ROZGRZEWKA_MIN - ROZCIAGANIE_MIN;
+    const budzet = (o.czas_min || 60) - 1.5;    
     const limCzas = Math.floor(budzet / (serii * MIN_NA_SERIE));
     const limDnia = o.max_dnia != null ? o.max_dnia : 12;
     const maks = Math.max(0, Math.min(limCzas, limDnia));
@@ -8782,7 +8783,7 @@ var MGDOM102 = (function () {
     const maxP = p => Math.min(maxPol, AKTONY[p].length);    
     const baza = kolejnoscPriorytetow(dzien);
     let rem = n;
-    baza.forEach(p => { if (rem > 0) { c[p] = 1; rem--; } });
+    baza.forEach(p => { const nd = DUZE.indexOf(p) >= 0 ? Math.min(2, maxP(p)) : 1; if (rem >= nd) { c[p] = nd; rem -= nd; } });    
     const kolej = rot(DUZE, dzien).concat(rot(MALE, dzien).filter(p => p !== 'core'));
     let guard = 0;
     while (rem > 0 && guard++ < 60) {
@@ -8927,7 +8928,7 @@ var MGDOM102 = (function () {
   function planDnia(S, o) {
     o = o || {};
     var min = o.minuty || 45, nd = Math.max(1, o.nd || 1), idx = Math.max(0, Math.min(nd - 1, o.idx || 0));
-    var zest = (S && S.eqNic) ? [] : zaznaczone(S), limit = limitDnia(min);
+    var zest = (S && S.eqNic) ? [] : zaznaczone(S), limit = (typeof MG103 !== 'undefined' && MG103.budzet) ? MG103.budzet(min, MG103.strefa(S && S.exp), nd) : limitDnia(min);
     if (!zest.length && S && S.eqGumy && !S.eqNic) {
       var g = GUMY.slice(0, limit).map(function (e) { return [e[0], e[1], e[2], /gum/.test(e[0]) ? 'g' : 'm']; });
       return { tryb: 'gumy', n: g.length, limit: limit, cwiczenia: g, sloty: [], sprzet: ['gumy'], ostrzezenia: [] };
@@ -8947,7 +8948,147 @@ var MGDOM102 = (function () {
 if (typeof module === 'object' && module.exports) module.exports = MGDOM102;
 
 </script>
-<script id="mirror-v247-moduly">
+<script id="mirror-engine103">
+
+
+(function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.MG103 = f(); })(this, function () {
+  'use strict';
+  var WERSJA = '105.1';
+  var DUZE = ['klatka', 'plecy', 'nogi'];
+  var MALE = ['barki', 'biceps', 'triceps', 'brzuch'];
+  var GORA = ['klatka', 'plecy', 'barki', 'biceps', 'triceps'];    
+  var MIN_NA_CW = 6;         
+  var MOBILIZACJA_MIN = 1.5;  
+  var CAP = { 1: 8, 2: 10 };   
+  var MIN_N = 3;
+
+   
+  var AKC = {
+    'Klatka piersiowa': ['klatka'], 'Plecy': ['plecy'], 'Plecy i postawa': ['plecy'], 'Sylwetka V': ['plecy', 'barki'],
+    'Ramiona': ['biceps', 'triceps'], 'Brzuch': ['brzuch'], 'Talia': ['brzuch'],
+    'Nogi': ['nogi'], 'Uda': ['nogi'], 'Pośladki': ['nogi']
+  };
+  function akcenty(lista) {
+    var out = { partie: [], nogi: false, posladki: false };
+    (lista || []).forEach(function (n) {
+      (AKC[n] || []).forEach(function (p) { if (out.partie.indexOf(p) < 0) out.partie.push(p); });
+      if (n === 'Nogi' || n === 'Uda' || n === 'Pośladki') out.nogi = true;
+      if (n === 'Pośladki') out.posladki = true;
+    });
+    return out;
+  }
+
+  function strefa(exp) { return exp === 'reg' ? 2 : 1; }
+
+   
+  function budzet(min, str, dni) {
+    var cap = CAP[str] || 8;
+    if (dni >= 5) cap = Math.min(cap, 8);  
+    var n = Math.floor((min - MOBILIZACJA_MIN) / MIN_NA_CW);
+    return Math.max(MIN_N, Math.min(cap, n));
+  }
+
+  
+
+  var A2_13 = ['klatka', 'plecy', 'nogi', 'brzuch'];
+  var A2_24 = ['nogi', 'barki', 'biceps', 'triceps', 'brzuch'];
+  function szablon(dni, idx) {
+    dni = Math.max(2, Math.min(5, dni | 0 || 3)); idx = idx | 0;
+    if (dni === 2) return [['klatka', 'plecy', 'nogi', 'barki', 'brzuch'], ['nogi', 'plecy', 'klatka', 'biceps', 'triceps', 'brzuch']][idx % 2];
+    if (dni === 3) return [['klatka', 'plecy', 'nogi', 'barki', 'brzuch'], ['nogi', 'plecy', 'klatka', 'biceps', 'triceps', 'brzuch'], ['plecy', 'klatka', 'nogi', 'barki', 'biceps', 'triceps']][idx % 3];
+    if (dni === 4) return (idx % 2 === 0) ? A2_13 : A2_24;
+    return [A2_13, A2_24, A2_13, A2_24, ['klatka', 'plecy', 'nogi', 'biceps', 'triceps']][idx % 5];  
+  }
+
+  
+
+  function planDnia(o) {
+    o = o || {};
+    var str = o.strefa || strefa(o.exp), dni = o.dni || 3, idx = o.idx || 0, mod = o.cel === 'mod';
+    var ak = akcenty(o.akc);
+    var nogiNiskie = mod && !ak.nogi;
+    var N = o.n != null ? o.n : budzet(o.min || 60, str, dni);
+    var lista = szablon(dni, idx), per = {}, used = 0, i, p;
+    var minP = function (x) { return DUZE.indexOf(x) >= 0 ? (x === 'nogi' && nogiNiskie ? 1 : 2) : 1; };
+    var mozeTrzecie = mod || str === 2 || dni <= 3;
+    var maxP = function (x) {
+      if (DUZE.indexOf(x) >= 0) return (x === 'nogi' && nogiNiskie) ? 2 : (mozeTrzecie ? 3 : 2);
+      if (str === 1 && (x === 'biceps' || x === 'triceps')) return 1;
+      return 2;
+    };
+    var wDniu = [];
+     
+    for (i = 0; i < lista.length; i++) {
+      p = lista[i];
+      if (used + minP(p) <= N) { per[p] = minP(p); used += minP(p); wDniu.push(p); }
+    }
+     
+     
+    var grupy = [];
+    var wez = function (arr) { return arr.filter(function (x) { return wDniu.indexOf(x) >= 0; }); };
+    if (mod) {
+      var g1 = [];
+      ak.partie.concat(GORA).forEach(function (x) { if (x !== 'brzuch' && g1.indexOf(x) < 0) g1.push(x); });
+      grupy = [wez(g1)];
+      if (nogiNiskie) grupy.push(wez(['nogi']));
+      grupy.push(wez(['brzuch']));
+    } else {
+      grupy = [wez(MALE), wez(DUZE)];
+    }
+    grupy.forEach(function (grp) {
+      var again = true;
+      while (again && used < N) {
+        again = false;
+        for (var j = 0; j < grp.length && used < N; j++) {
+          var q = grp[j];
+          if (per[q] >= maxP(q)) continue;
+          per[q]++; used++; again = true;
+        }
+      }
+    });
+    return { n: used, budzet: N, strefa: str, partie: wDniu, perPartia: per, cap: CAP[str], nogiNiskie: nogiNiskie, akcent: ak };
+  }
+
+   
+  function struktura(min) {
+    return {
+      mobilizacja_min: MOBILIZACJA_MIN,
+      rower_opcjonalny: true, rower_min: '10–15', rower_w_budzecie_sily: false,
+      rozciaganie_dla_chetnych: true, rozciaganie_w_budzecie: false,
+      sila_min: Math.max(0, min - MOBILIZACJA_MIN)
+    };
+  }
+
+   
+  var PULA_SIL = {
+    klatka: [['Wyciskanie hantli na ławce', 'klatka', 'Łopatki ściągnięte, łokcie ok. 45° od tułowia.'], ['Wyciskanie hantli na ławce skośnej', 'klatka (góra)', 'Ławka ok. 30°, spokojne opuszczanie.'], ['Rozpiętki hantlami na ławce skośnej', 'klatka', 'Lekki zgięty łokieć, rozciągnięcie bez bólu.']],
+    plecy: [['Wiosłowanie siedząc', 'plecy', 'Ciągnij łokcie do tyłu, łopatki do siebie.'], ['Ściąganie drążka wyciągu do klatki', 'plecy', 'Tułów prosto, ciągnij do górnej klatki.'], ['Wiosłowanie sztangą w opadzie', 'plecy', 'Plecy proste, ciągnij do pępka.']],
+    nogi: [['Przysiad z hantlą', 'nogi', 'Kolana w linii stóp, plecy proste.'], ['Martwy ciąg rumuński z hantlami', 'tył uda, pośladki', 'Biodra do tyłu, plecy proste.'], ['Wykroki w tył z hantlami', 'nogi, pośladki', 'Krok w tył, kolano nad stopą.'], ['Uginanie nóg na maszynie', 'tył uda', 'Powoli, bez bujania.'], ['Wyprosty nóg na maszynie', 'przód uda', 'Pełny zakres, bez blokowania kolan.'], ['Hip thrust', 'pośladki', 'Biodra w górę, zatrzymaj na 1 s.']],
+    barki: [['Wyciskanie nad głowę siedząc', 'barki', 'Brzuch napięty, nie wyginaj lędźwi.'], ['Wznosy hantli bokiem', 'barki', 'Łokcie lekko zgięte, do wysokości barków.']],
+    biceps: [['Uginanie przedramion na modlitewniku', 'biceps', 'Pełny zakres, bez bujania.'], ['Uginanie przedramion z hantlami', 'biceps', 'Łokcie przy tułowiu, spokojne opuszczanie.']],
+    triceps: [['Prostowanie ramion na wyciągu górnym (linka)', 'triceps', 'Łokcie przy tułowiu.'], ['Prostowanie ramienia z hantlą zza głowy siedząc', 'triceps', 'Łokieć blisko głowy, pełny wyprost.']],
+    brzuch: [['Spięcia brzucha na wyciągu górnym', 'brzuch', 'Zwijaj tułów, nie ciągnij rękami.'], ['Plank na przedramionach', 'brzuch', 'Ciało w linii, brzuch napięty, oddychaj spokojnie.']]
+  };
+
+  
+
+  function cwiczeniaSilownia(pd, idx) {
+    var out = [], pu = PULA_SIL;
+    pd.partie.forEach(function (p) {
+      var n = pd.perPartia[p] || 0, k, L = pu[p];
+      if (p === 'nogi' && pd.akcent && pd.akcent.posladki) {
+        var ps = L.filter(function (e) { return /pośladki/.test(e[1]); }), reszta = L.filter(function (e) { return !/pośladki/.test(e[1]); });
+        L = ps.concat(reszta);
+      }
+      for (k = 0; k < n; k++) out.push(L[(k + (idx > 1 ? 1 : 0)) % L.length].concat([]));
+    });
+    return out;
+  }
+
+  return { WERSJA: WERSJA, DUZE: DUZE, MALE: MALE, GORA: GORA, strefa: strefa, budzet: budzet, szablon: szablon, planDnia: planDnia, struktura: struktura, akcenty: akcenty, cwiczeniaSilownia: cwiczeniaSilownia, PULA_SIL: PULA_SIL, MIN_NA_CW: MIN_NA_CW, MOBILIZACJA_MIN: MOBILIZACJA_MIN };
+});
+
+</script> <script id="mirror-v247-moduly">
  
  
 
@@ -14370,7 +14511,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = '6d295a933930';
+  var WARIANT = 'tworca', BUILD = '61747dd93838';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
