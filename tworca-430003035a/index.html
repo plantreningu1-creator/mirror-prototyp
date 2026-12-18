@@ -6538,6 +6538,7 @@ function mgwStan(){
 'use strict';
 const BASE=location.protocol==='file:'?'2026-12-09%20Laboratorium%20Mirror/lab/':'lab/';
 const LAB=[
+ ['Projektowanie przeżyć',[['przezycia','Prototyp przeżyć v2.50-pp','Cała droga od pierwszej rozmowy po rok, w 9 stacjach: Nić powodu, rytm tygodnia, Brama w 4 stanach, przeciwnicy z kalendarza, powrót jako level. Dane przykładowe, oznaczone. Najlepiej w pełnym oknie. · nowe 18.12','pp-1812']]],
  ['Postać i wygląd',[['awatar','Personalizacja postaci','Ubrania, okulary i dodatki. W środku trzy warianty układu (A, B, C) do porównania.','gamer-013'],['awatar-w1','Twój wygląd: awatar W1','Okulary, fryzury i kolory włosów na warstwach awatara. · nowe 11.12','gamer-061'],['twarz-ze-zdjecia','Twoje rysy: twarz awatara ze zdjęcia','Koncepcja płatnej usługi: 6 makiet od sklepu po cofnięcie zgody. Bez wdrażania. · nowe 11.12','gamer-058']]],
  ['Sklep i waluta',[['sklep','Sklep i waluta','Portfel i zakupy w sklepie na symulacji.','gamer-017'],['sklep-partnerzy','Zniżki u partnerów','Waluta wymieniana na zniżki u trzech fikcyjnych partnerów (fizjoterapeuta, dietetyk, karnet). · nowe 11.12','gamer-059']]],
  ['Ekipa i pomoc koleżeńska',[['ekipy','Ekipy, grupy i pomoc koleżeńska','Wspólne treningi, prośby o pomoc i wsparcie w grupie.','gamer-016']]],
@@ -6563,7 +6564,7 @@ ${LAB.map(([g,it])=>`<p class="lb-g">${esc(g)}${it.length>1?` · ${it.length} do
 function view(s){
  const it=LAB.flatMap(g=>g[1]).find(x=>x[0]===s);if(!it)return;
  top0=el.scrollTop;
- el.innerHTML=`<div class="lb-vw"><div class="lb-bar"><button data-lb="list">‹ Laboratorium</button><b>${esc(it[1])}</b><span class="lb-x">EKSPERYMENTALNE</span></div><iframe src="${BASE+s}/index.html" title="${esc(it[1])}" loading="eager"></iframe></div>`;
+ el.innerHTML=`<div class="lb-vw"><div class="lb-bar"><button data-lb="list">‹ Laboratorium</button><b>${esc(it[1])}</b>${s==='przezycia'?`<a class="lb-x" href="${BASE+s}/index.html" target="_blank" rel="noopener">pełne okno ↗</a>`:'<span class="lb-x">EKSPERYMENTALNE</span>'}</div><iframe src="${BASE+s}/index.html" title="${esc(it[1])}" loading="eager"></iframe></div>`;
  el.scrollTop=0;
 }
 function openLab(){if(el)return;el=document.createElement('div');el.id='lab245v';el.setAttribute('role','dialog');el.setAttribute('aria-label','Laboratorium Mirror');document.body.appendChild(el);top0=0;list()}
