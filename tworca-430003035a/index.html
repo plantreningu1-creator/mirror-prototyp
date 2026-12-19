@@ -12,7 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · wersja twórcy</title>
+<title>Mirror · v2.59.3-g8 · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.59.3-g8">
+<script>window.APP_VERSION='v2.59.3-g8';</script>
 <style>
 
 :root{--bg:#0a0a0f;--card:#0f1117;--card2:#161b27;--ink:#f1f5f9;--muted:#94a3b8;--line:rgba(255,255,255,.08);--accent:rgba(0,229,255,.3);--cyan:#00e5ff;--cyanDim:#0090a8;--warn:#f59e0b;--draft:#f59e0b}
@@ -6539,6 +6541,7 @@ function mgwStan(){
 'use strict';
 const BASE=location.protocol==='file:'?'2026-12-09%20Laboratorium%20Mirror/lab/':'lab/';
 const LAB=[
+ ['Projektowanie przeżyć',[['pelna-gra-253','Pełna gra v2.53-g2','Pełny prototyp z normalną nawigacją (baza v2.49.13): domknięcie tygodnia zostawia ślad na mapie miasta, pocztówki i Dzieło miasta widoczne na mapie, Twój portfel z wymianami bez przewagi. Tygodnie i dane przykładowe. · nowe 18.12','g-1812'],['przezycia-251','Z kart w świat v2.51-pp','Etap 2, jedna pętla tygodnia w świecie gry: zakład tygodnia, domknięcie tygodnia, pieczęć przewidywania, odsłona na osi, ślady na mapie, światło postaci w przerwie i po powrocie. 6 stacji, dane przykładowe. Najlepiej w pełnym oknie. · nowe 18.12','pp-1812'],['przezycia','Prototyp przeżyć v2.50-pp','Cała droga od pierwszej rozmowy po rok, w 9 stacjach: Nić powodu, rytm tygodnia, Brama w 4 stanach, przeciwnicy z kalendarza, powrót jako level. Dane przykładowe, oznaczone. Najlepiej w pełnym oknie. · nowe 18.12','pp-1812']]],
  ['Postać i wygląd',[['awatar','Personalizacja postaci','Ubrania, okulary i dodatki. W środku trzy warianty układu (A, B, C) do porównania.','gamer-013'],['awatar-w1','Twój wygląd: awatar W1','Okulary, fryzury i kolory włosów na warstwach awatara. · nowe 11.12','gamer-061'],['twarz-ze-zdjecia','Twoje rysy: twarz awatara ze zdjęcia','Koncepcja płatnej usługi: 6 makiet od sklepu po cofnięcie zgody. Bez wdrażania. · nowe 11.12','gamer-058']]],
  ['Sklep i waluta',[['sklep','Sklep i waluta','Portfel i zakupy w sklepie na symulacji.','gamer-017'],['sklep-partnerzy','Zniżki u partnerów','Waluta wymieniana na zniżki u trzech fikcyjnych partnerów (fizjoterapeuta, dietetyk, karnet). · nowe 11.12','gamer-059']]],
  ['Ekipa i pomoc koleżeńska',[['ekipy','Ekipy, grupy i pomoc koleżeńska','Wspólne treningi, prośby o pomoc i wsparcie w grupie.','gamer-016']]],
@@ -14507,12 +14510,119 @@ wstawCtx();
 window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:function(){return Object.keys(docs())},otworz:otworz,grupa:lista,zamknij:zamknij,
  menu:function(it){return '<p class="mlab">Do przeklikania</p>'+G.map(function(g){return it(g[1],g[2],'data-l131="g|'+g[0]+'"')}).join('')}};
 })(); </script>
+<script id="mirror-wersja-2593">
+/* v2.59.3-g8: identyfikacja wersji i aktualizacja PWA twórcy (standard gamer/STANDARD_WERSJI_TWORCY.md).
+ * Numer = window.APP_VERSION z uruchomionego pliku (nie z sieci), więc offline i ze starej pamięci pokazuje kod, który naprawdę działa.
+ * Aktualizacja: reg.update() → nowy SW czeka → „Zaktualizuj teraz” → SW przejmuje (polecenie „przejmij”) → przeładowanie.
+ * Dane użytkownika (localStorage) nie są czytane ani czyszczone; SW kasuje wyłącznie własne stare pamięci podręczne. */
+(function () {
+  'use strict';
+  var V = window.APP_VERSION || '?', lab = /\/lab\//.test(location.pathname), przejmuje = false;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function css() {
+    if (document.getElementById('mv2593-css')) return;
+    var s = el('style'); s.id = 'mv2593-css';
+    s.textContent = '#mv2593{position:fixed;top:calc(env(safe-area-inset-top) + 2px);right:2px;z-index:2147482000;font:500 10px/1.2 -apple-system,"Segoe UI",Roboto,system-ui,Arial,sans-serif;color:#8a94a6;background:rgba(10,10,15,.6);border:0;border-radius:6px;padding:2px 5px;opacity:.85;cursor:pointer;letter-spacing:.2px}#mv2593.w-tbar{position:static;background:none;border:0;padding:0 1px;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;opacity:1;text-decoration:underline dotted;text-underline-offset:2px;border-radius:0}' +
+      '#mv2593p{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}' +
+      '#mv2593p .k{width:100%;max-width:420px;background:#0f1117;border:1px solid rgba(0,229,255,.3);border-radius:16px;padding:14px 16px;color:#f1f5f9;font:15px/1.45 -apple-system,"Segoe UI",Roboto,system-ui,Arial,sans-serif}' +
+      '#mv2593p b{display:block;font-size:16px;margin:0 0 8px}#mv2593p dl{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px}#mv2593p dt{color:#a3b0c2}#mv2593p dd{margin:0}' +
+      '#mv2593p .s{margin:0 0 12px;color:#a3b0c2;font-size:14px;min-height:20px}#mv2593p .w{display:flex;gap:8px;flex-wrap:wrap}' +
+      '#mv2593p button{font:600 15px -apple-system,"Segoe UI",Roboto,system-ui,Arial,sans-serif;min-height:46px;border-radius:12px;cursor:pointer;padding:0 14px;border:0}' +
+      '#mv2593p .g{flex:1;background:#00e5ff;color:#0a0a0f}#mv2593p .g[disabled]{opacity:.45}#mv2593p .d{background:none;color:#a3b0c2;font-weight:400}';
+    document.head.appendChild(s);
+  }
+  function znacznik() {
+    if (!document.body || document.getElementById('mv2593')) return;
+    css(); var b = el('button', '', V); b.id = 'mv2593'; b.type = 'button'; b.setAttribute('data-pwa', 'wersja');
+    b.setAttribute('aria-label', 'Wersja aplikacji ' + V + ' – sprawdź aktualizację'); b.onclick = panel;
+    var tb = document.querySelector('.tbar');   // pasek „Wersja twórcy” jest na każdym ekranie: numer w pasku, nic nie zasłania
+    if (tb) { b.className = 'w-tbar'; tb.textContent = 'Wersja twórcy · '; tb.appendChild(b); tb.appendChild(document.createTextNode(' · przyciski testowe')); }
+    else document.body.appendChild(b);
+  }
+  function rej() { return ('serviceWorker' in navigator) && !lab ? navigator.serviceWorker.getRegistration() : Promise.resolve(null); }
+  function wersjaSW(w) {
+    return new Promise(function (ok) {
+      if (!w) return ok(null);
+      var k = new MessageChannel(), t = setTimeout(function () { ok(null); }, 1500);
+      k.port1.onmessage = function (e) { clearTimeout(t); ok(e.data && e.data.wersja || null); };
+      try { w.postMessage({ t: 'wersja' }, [k.port2]); } catch (x) { clearTimeout(t); ok(null); }
+    });
+  }
+  function online() {   // sw.js (~6 kB) zawsze z sieci: SW go nie obsługuje, cache:no-store omija pamięć HTTP
+    return fetch('sw.js?wersja=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) { var m = /APP_VERSION = '([^']+)'/.exec(t); return m ? m[1] : null; }, function () { return null; });
+  }
+  function czekajNaNowy(reg, ms) {
+    return new Promise(function (ok) {
+      var koniec = Date.now() + ms;
+      (function spr() {
+        if (reg.waiting) return ok(reg.waiting);
+        if (Date.now() > koniec) return ok(null);
+        setTimeout(spr, 400);
+      })();
+    });
+  }
+  function przejmij(reg) {
+    var w = reg && reg.waiting; if (!w) { location.reload(); return; }
+    przejmuje = true;
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (przejmuje) location.reload(); });
+    w.postMessage({ t: 'przejmij' });
+    setTimeout(function () { if (przejmuje) location.reload(); }, 8000);
+  }
+  function panel() {
+    if (document.getElementById('mv2593p')) return;
+    css(); var o = el('div'); o.id = 'mv2593p'; o.setAttribute('role', 'dialog'); var k = el('div', 'k');
+    k.appendChild(el('b', '', 'Wersja aplikacji'));
+    var dl = el('dl'); function wiersz(a, b) { dl.appendChild(el('dt', '', a)); var d = el('dd', '', b); dl.appendChild(d); return d; }
+    wiersz('Działa', V); var dSW = wiersz('Service worker', lab ? 'brak (Laboratorium)' : '…'); var dOn = wiersz('Online', '–');
+    k.appendChild(dl); var st = el('p', 's', lab ? 'To zamrożona wersja w Laboratorium. Nowsze wersje są w aplikacji twórcy i w kolejnych wpisach Laboratorium.' : 'Zapisy zostają: aktualizacja nie czyści danych i nie wymaga odinstalowania.');
+    k.appendChild(st);
+    var w = el('div', 'w'), bS = el('button', 'g', 'Sprawdź aktualizację'), bU = el('button', 'g', 'Zaktualizuj teraz'), bZ = el('button', 'd', 'Zamknij');
+    bS.type = bU.type = bZ.type = 'button'; bS.setAttribute('data-pwa', 'aktualizacja-sprawdz'); bU.setAttribute('data-pwa', 'aktualizacja-teraz'); bU.style.display = 'none';
+    bZ.onclick = function () { o.remove(); };
+    var regA = null, swV = null;
+    function gotowa() { bU.style.display = ''; st.textContent = 'Nowa wersja jest pobrana i czeka. Zapisy zostają.'; }
+    function sledz(reg) {
+      if (reg.waiting) gotowa();
+      var n = reg.installing; if (n) n.addEventListener('statechange', function () { if (n.state === 'installed' && reg.waiting) gotowa(); });
+      reg.addEventListener('updatefound', function () { sledz(reg); });
+    }
+    rej().then(function (reg) { regA = reg; if (lab) return; if (!reg) { dSW.textContent = 'brak (przeglądarka bez instalacji)'; return; }
+      sledz(reg); return wersjaSW(reg.active).then(function (x) { swV = x; dSW.textContent = x || '?'; }); });
+    bS.onclick = function () {
+      bS.disabled = true; st.textContent = 'Sprawdzam…';
+      online().then(function (on) {
+        dOn.textContent = on || 'brak połączenia';
+        if (lab) { st.textContent = on && on !== V ? 'Aplikacja twórcy ma ' + on + '. Ta kopia w Laboratorium zostaje ' + V + '.' : 'Kopia Laboratorium: ' + V + '.'; bS.disabled = false; return; }
+        if (!on) { st.textContent = 'Brak połączenia – spróbuj później. Działa ' + V + '.'; bS.disabled = false; return; }
+        if (on === V && !(regA && regA.waiting) && (!regA || swV === V)) { st.textContent = 'Masz najnowszą wersję (' + V + ').'; bS.disabled = false; return; }
+        if (!regA) { st.textContent = 'Online jest ' + on + '. Odśwież stronę.'; bU.style.display = ''; bS.disabled = false; return; }
+        st.textContent = 'Online jest ' + on + '. Pobieram nową wersję (kilkanaście MB)…';
+        var p; try { p = regA.update(); } catch (x) { p = Promise.resolve(); }
+        Promise.resolve(p).catch(function () {}).then(function () { return czekajNaNowy(regA, 120000); }).then(function (nw) {
+          bS.disabled = false;
+          if (nw) { st.textContent = 'Nowa wersja ' + on + ' gotowa. Zapisy zostają.'; bU.style.display = ''; }
+          else if (regA.active && !regA.installing) { wersjaSW(regA.active).then(function (x) { swV = x; dSW.textContent = x || '?'; st.textContent = x === on ? 'Masz najnowszą wersję (' + on + ').' : 'Pobieranie się nie udało. Spróbuj ponownie za chwilę.'; }); }
+          else st.textContent = 'Pobieranie trwa albo się nie udało. Spróbuj ponownie za chwilę.';
+        });
+      });
+    };
+    bU.onclick = function () { bU.disabled = true; st.textContent = 'Aktualizuję…'; przejmij(regA); };
+    w.appendChild(bS); w.appendChild(bU); w.appendChild(bZ); k.appendChild(w); o.appendChild(k);
+    o.addEventListener('click', function (e) { if (e.target === o) o.remove(); });
+    document.body.appendChild(o);
+  }
+  window.MIRROR_WERSJA = { wersja: V, panel: panel, online: online };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', znacznik); else znacznik();
+  if (window.MutationObserver) new MutationObserver(function () { if (!document.getElementById('mv2593')) znacznik(); }).observe(document.documentElement, { childList: true, subtree: false });
+})();
+</script>
 <script id="mirror-pwa-088">
 
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = '7a9f16eb4a5f';
+  var WARIANT = 'tworca', BUILD = 'v2.59.3-g8';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -14584,6 +14694,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
   }
   function rejestruj() {
     if (!('serviceWorker' in navigator)) return;
+    if (/\/lab\//.test(location.pathname)) return; // v2.59.3: kopia w Laboratorium bez SW
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
     navigator.serviceWorker.addEventListener('controllerchange', function () { if (kliknieto) location.reload(); });
     navigator.serviceWorker.register(new URL('sw.js', document.baseURI).href, { scope: new URL('./', document.baseURI).href }).then(function (reg) {
@@ -15638,6 +15749,7 @@ const R0=render;render=function(){const on=onD();if(on&&!was){S.mgK=Object.assig
  R0.apply(this,arguments);try{bind()}catch(e){console.error(e)}};
 window.MG259={version:'v2.59-g8',CON,mark,fresh,nextC,sbText,QZ,block,dict,sandbox,quiz,click};
 (function(){const s=screens.find(x=>x.id==='F-16');if(s)s.note=(s.note?s.note+' ':'')+'Notatka wersji v2.59-g8 (18.12.2026, na v2.58-g7): G8 „Słownik gry, jedna nowa rzecz i przymiarka” (MOD-10). Dotknięty ekran: F-16d Dziennik odkryć (blok „Pojęcia w grze”: słownik z miejscem ponownego spotkania, najwyżej jedno pojęcie „Nowe”, podpowiedź „Następne pojęcie” z etykietą, „Przymierz miarę” na oznaczonym przykładzie bez zapisu, niezobowiązkowe „Sprawdź, czy to jasne” bez oceny; pierwsza wizyta pełniej, kolejne krócej). Tygodnie odsłon pojęć to założenie robocze. Nic z tego nie zmienia planu, dawki, ROT, śladu ani rangi. Bez zmian: ROT, plan, dawka, ćwiczenia, ekran sesji, moduły Engine. Osobny zapis (klucz -g259).'})();
+(function(){const s=screens.find(x=>x.id==='F-16');if(s)s.note=(s.note?s.note+' ':'')+'Notatka wersji v2.59.3-g8 (19.12.2026, łatka na v2.59.2-g8): 1) numer uruchomionej wersji w prawym górnym rogu każdego ekranu; 2) dotknięcie numeru: Sprawdź aktualizację / Zaktualizuj teraz, bez odinstalowania i bez utraty zapisów; 3) Laboratorium działa w zainstalowanej aplikacji (SW nie podmienia już stron lab/); 4) wróciła grupa Projektowanie przeżyć (v2.50-pp, v2.51-pp, v2.53-g2). Gra i plan bez zmian.';})();
 (function(){const s=screens.find(x=>x.id==='F-16');if(s)s.note=(s.note?s.note+' ':'')+'Notatka wersji v2.59.2-g8 (18.12.2026, pakiet twórcy na v2.59-g8-gen7): 1) Generator planu działa w pełnej grze: wywiad, plan i trening w jednym procesie. 2) Plan po przycisku twórcy: zatwierdza go tylko twórca, panel pokazuje Zatwierdzony: twórca także po przeładowaniu; klientka sama go nie zatwierdza. 3) SZKIC i ODMOWA działają bez zmian. 4) Gra G1–G8 bez zmian. 5) Poprawki wyświetlania: odmiana 4 ćwiczenia, minuty bloku i czasu wiersza aerobu zaokrąglone do całych, numer tygodnia liczy się poprawnie po zatwierdzeniu planu. Bez zmian: ROT, plan, dawka, ćwiczenia. Osobny zapis (klucz -g259-gen).'})();
 })();
 </script>

@@ -1,3 +1,4 @@
+/* v2.59.3-g8 (19.12): numer wersji + aktualizacja z panelu; lab/ poza SW. */
 'use strict';
 /* v2.59.2-g8 (18.12, gamer-145): pakiet twórcy na gen7: generator planu w pełnej grze, plan po przycisku twórcy, SZKIC i ODMOWA, gra G1–G8, odmiana i minuty zaokrąglone. Logika i moduły bez zmian. */
 /* Mirror: service worker (gamer-088), wariant: tworca
@@ -9,9 +10,10 @@
  *  - kasuje wyłącznie własne, starsze pamięci podręczne (nazwa zaczyna się od PREFIKS). */
 const WARIANT = 'tworca';
 const PREFIKS = 'mirror-pwa-' + WARIANT + '-';
-const WERSJA = '7a9f16eb4a5f';
+const APP_VERSION = 'v2.59.3-g8';   // standard wersji twórcy: ten sam numer co w index.html
+const WERSJA = APP_VERSION;
 const CACHE = PREFIKS + WERSJA;
-const WYKLUCZ = ''; // podfolder innego wariantu, którego ten SW nigdy nie obsługuje ('' = brak)
+const WYKLUCZ = 'lab/'; // v2.59.3: Laboratorium poza SW (wcześniej każda ramka lab/ dostawała główną stronę twórcy)
 /* gamer-096 (v2.49.1): bez './' obok './index.html'. To był ten sam ~13,8 MB plik pobierany dwa razy przy instalacji SW (27 MB na telefonie);
  * nawigacje (także start_url „./”) i tak są obsługiwane kopią pod kluczem index.html (KLUCZ_HTML). */
 const POWLOKA = ['./index.html', './manifest.webmanifest', './ikony/icon-192.png', './ikony/icon-512.png', './ikony/icon-maskable-192.png', './ikony/icon-maskable-512.png', './ikony/apple-touch-icon-180.png'];
