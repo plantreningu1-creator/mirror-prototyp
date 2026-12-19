@@ -1,5 +1,5 @@
 'use strict';
-/* v2.49.13 (14.12, gamer-136): plan siłowy z reguł szkolenia (engine-105): partie duże 2–3, małe 1, biceps/triceps/barki osobno; priorytet góry przy masie/modelowaniu, akcenty Nogi/Uda/Pośladki; rower opcjonalny, rozciąganie dla chętnych. */
+/* v2.59.2-g8 (18.12, gamer-145): pakiet twórcy na gen7: generator planu w pełnej grze, plan po przycisku twórcy, SZKIC i ODMOWA, gra G1–G8, odmiana i minuty zaokrąglone. Logika i moduły bez zmian. */
 /* Mirror: service worker (gamer-088), wariant: tworca
  * Zasady (z polecenia Dawida 12.12):
  *  - działa tylko w swoim folderze (zakres wyznacza miejsce pliku i rejestracja z zakresem „./”);
@@ -9,7 +9,7 @@
  *  - kasuje wyłącznie własne, starsze pamięci podręczne (nazwa zaczyna się od PREFIKS). */
 const WARIANT = 'tworca';
 const PREFIKS = 'mirror-pwa-' + WARIANT + '-';
-const WERSJA = '61747dd93838';
+const WERSJA = '7a9f16eb4a5f';
 const CACHE = PREFIKS + WERSJA;
 const WYKLUCZ = ''; // podfolder innego wariantu, którego ten SW nigdy nie obsługuje ('' = brak)
 /* gamer-096 (v2.49.1): bez './' obok './index.html'. To był ten sam ~13,8 MB plik pobierany dwa razy przy instalacji SW (27 MB na telefonie);
