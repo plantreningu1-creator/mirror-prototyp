@@ -10,7 +10,7 @@
  *  - kasuje wyłącznie własne, starsze pamięci podręczne (nazwa zaczyna się od PREFIKS). */
 const WARIANT = 'tworca';
 const PREFIKS = 'mirror-pwa-' + WARIANT + '-';
-const APP_VERSION = 'v2.60.7';   // standard wersji twórcy: ten sam numer co w index.html
+const APP_VERSION = 'v2.60.8';   // standard wersji twórcy: ten sam numer co w index.html
 const WERSJA = APP_VERSION;
 const CACHE = PREFIKS + WERSJA;
 const WYKLUCZ = 'lab/'; // v2.59.3: Laboratorium poza SW (wcześniej każda ramka lab/ dostawała główną stronę twórcy)

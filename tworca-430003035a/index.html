@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.60.7 · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.60.7">
-<script>window.APP_VERSION='v2.60.7';</script>
+<title>Mirror · v2.60.8 · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.60.8">
+<script>window.APP_VERSION='v2.60.8';</script>
 <style>
 
 :root{--bg:#0a0a0f;--card:#0f1117;--card2:#161b27;--ink:#f1f5f9;--muted:#94a3b8;--line:rgba(255,255,255,.08);--accent:rgba(0,229,255,.3);--cyan:#00e5ff;--cyanDim:#0090a8;--warn:#f59e0b;--draft:#f59e0b}
@@ -2745,7 +2745,7 @@ const condBlock = (b, bi, T, md, chk) => {
 };
 const AVF={b:'im-kb',c:'im-kc',d:'im-kd',e:'im-ke'};const avK=m=>(typeof mbWlasna==='function'&&mbWlasna())?mbKlasa():m?(/^x[1-6]$/.test(S.av)?'im-m'+S.av:(S.av==='b'?'im-mb':'im-ma')):(AVF[S.av]||'im-ka');const avB=()=>avK(S.gender==='m');const avNew=()=>(typeof mbWlasna==='function'&&mbWlasna())||(S.gender==='m'?/^x[1-6]$/.test(S.av):['c','d','e'].includes(S.av));const WMV={a:'a',b:'b',c:'c',own:'b'};const wmNew=sel=>(typeof mbWlasna==='function'&&mbWlasna())?mbKlasa('przyszlosc'):(S.gender==='m'?'wd-m':'wd-k')+S.av+'-'+(WMV[sel]||'b');
 const figCls=()=>avB()+(S.pet==='dog'?'d':S.pet==='tree'?'t':'');
-const calPct=()=>{const it=[1,1,!!S.av,S.h>100&&S.w>30,!!(S.waist&&(S.hips||S.chest)),!!(S.wmd||awarded.cal),!!awarded.cal,!!S.calX];return Math.round(it.filter(Boolean).length/it.length*100)};
+const CALIT=()=>[['cel',1],['plan',1],['wygląd postaci',!!S.av],['wzrost i waga',S.h>100&&S.w>30],[S.gender==='m'?'talia i klatka':'talia i biodra',!!(S.waist&&(S.hips||S.chest))],['kierunek: Wzorzec Mistrza',!!(S.wmd||awarded.cal)],['Punkt Startu',!!awarded.cal],['pozostałe obwody',!!S.calX]];window.CALIT=CALIT;const calPct=()=>{const it=CALIT();return Math.round(it.filter(x=>x[1]).length/it.length*100)};
 const m1Done=()=>m1Steps().every(x=>x!==0);
 const trReady=()=>m1List().filter(x=>x[3]).every(x=>x[1]!==0);
 const trNeed=()=>{const g=m1List().filter(x=>x[3]&&x[1]===0).length;return g>1?'Dwa kroki do treningu':'Jeden krok do treningu'};
@@ -3400,7 +3400,7 @@ const wynCard=()=>{const gl=S.goal;if(gl==='red')return '';const md=!!S.mdone;co
 const mgSim=()=>!!(+S.simW);
 const silOn=()=>!!(S.m1a||S.px||S.silSrc==='rot');
 const PX_POOL=100;const ROT_RULES='mg-rot-1';
-const pxWeek=()=>{if(+S.simW)return +S.simW;if(progStart())return simW();const st=(S.genOK&&S.genAt)?S.genAt:(S.prStart||S.pxStart);if(!st)return 1;const d=Math.floor((Date.now()-new Date(st+'T00:00'))/864e5)-(+S.pauseD||0);return Math.max(1,Math.floor(d/7)+1)};const pxSes=()=>{const n=mains(target());return n>0?PX_POOL/n:0};
+const pxWeek=()=>{if(+S.simW)return simW();if(progStart())return simW();const st=(S.genOK&&S.genAt)?S.genAt:(S.prStart||S.pxStart);if(!st)return 1;const d=Math.floor((Date.now()-new Date(st+'T00:00'))/864e5)-(+S.pauseD||0);return Math.max(1,Math.floor(d/7)+1)};const pxSes=()=>{const n=mains(target());return n>0?PX_POOL/n:0};
 const pxHash=q=>{let h=5381;for(let i=0;i<q.length;i++)h=((h<<5)+h+q.charCodeAt(i))|0;return (h>>>0).toString(16)};
 const pxProg=()=>{S.progHist=S.progHist||[];const g2=!!(S.gen2OK&&S.gen2Plan);const gen=!g2&&!!(S.genOK&&S.genPlan);const g2h=g2?((window.__g2c&&window.__g2c[0]===S.gen2Plan)?window.__g2c[1]:(window.__g2c=[S.gen2Plan,pxHash(JSON.stringify(S.gen2Plan))])[1]):'';const key=g2?'gen2:'+g2h:gen?'gen:'+pxHash(JSON.stringify(S.genPlan)):'prog:'+(S.prog||'base')+':'+(S.prStart||'');let p=S.progHist.find(x=>x.key===key);if(!p){p={id:'p'+(S.progHist.length+1),key:key,at:dzis(),src:g2?'mggen':gen?'generator':(S.prog||'base'),approvedAt:g2?(S.gen2At||null):gen?(S.genAt||null):null};if(g2)p.snap=JSON.parse(JSON.stringify(S.gen2Plan));else if(gen)p.snap=JSON.parse(JSON.stringify(S.genPlan));S.progHist.push(p)}return p.id};
 const pxRows=()=>{const T=trS();return Object.keys(T.r||{}).filter(k=>T.r[k]&&!trOptK(k)).length};
@@ -3906,10 +3906,11 @@ const wNow=()=>+S.wNow||+S.w||72;
 const TABS=[['F-16','Lustro'],['F-17t','Trening'],['','Żywienie'],['','Wsparcie']];
 function tabHead(){const cur=screens[i].id;return `<div class="thd"><button class="thav hamb ${S.mhint?'':'pulse'}" data-k="menu" data-v="1" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tnm"><b>${g('Gotowa','Gotowy')} na działanie?</b><small data-k="gor" data-v="F-16e" role="button" style="cursor:pointer">Tydzień ${Math.min(simW(),12)} · Etap 1 ›</small></div><div class="thi"><button data-k="gor" data-v="F-16c" aria-label="Kalendarz etapu"><span class="emo" aria-hidden="true">📅</span></button><button data-k="go" data-v="F-17w" aria-label="Powiadomienia z grupy wsparcia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="ndot"></i></button></div></div>${S.mhint?'':`<div class="mtip"><span>Menu: odnowa, ustawienia, pomoc</span><button data-k="mhint" data-v="1" aria-label="Zamknij podpowiedź">✕</button></div>`}`}
 const ptabs=c=>`<div class="seg2 ptb" style="display:flex;margin:0 0 12px">${[['F-12s','Sytuacja'],['F-16g','Cel'],['F-16q','Cechy i pomiary'],['F-7p','Zdrowie']].map(([v,l])=>`<button class="${v===c?'on':''}" style="flex:1" data-k="ptab" data-v="${v}">${l}</button>`).join('')}</div>`;
-function menuHTML(){const it=(t,sub,at,lk)=>`<button class="mi ${lk?'lk':''}" ${lk?'disabled':at}>${mbFor(t)?`<i class="mib">${mbFor(t)}</i>`:''}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><i>${lk?'🔒':'›'}</i></button>`;
+function menuHTML(){const it=(t,sub,at,lk)=>`<button class="mi ${lk?'lk':''}" ${lk?'disabled':at}>${k8mb(t)?`<i class="mib">${k8mb(t)}</i>`:''}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><i>${lk?'🔒':'›'}</i></button>`;
  const lab=(location.protocol==='file:'||/\/tworca-[^/]*\//.test(location.pathname));
  return `<div class="mbk" data-k="menu" data-v="0"></div><nav class="mpan" aria-label="Menu dodatkowe"><div class="mhd"><div class="ah ${figCls()}" data-k="gor" data-v="F-LU" role="button" aria-label="Twoje Lustro" style="cursor:pointer"></div><div data-k="gor" data-v="F-LU" style="cursor:pointer"><b>${g('Gotowa','Gotowy')} na działanie?</b><small>Tydzień ${Math.min(simW(),12)} · Etap 1 · Twoje Lustro ›</small></div><button class="mx" data-k="menu" data-v="0" aria-label="Zamknij menu">✕</button></div>`+
  `<p class="mlab">Odnowa</p>${it('Odnowa biologiczna','Prysznic, kąpiel, sen, spokojny ruch','data-g2606="odnowa"')}`+
+ `<p class="mlab">Twój rozwój</p>${it('Twoja postać','Lustro: postać, ciało i Wzorzec Mistrza','data-k="gor" data-v="F-LU"')}${it('Tarcze zdrowia','Co chroni Twoje ciało','data-k="gor" data-v="F-16z"')}${it('Co trenujesz','Ten etap: siła, kondycja i strefy tętna','data-k="gor" data-v="F-12c"')}${it('Skala siły i kondycji','Zakresy ciężaru i strefy tętna','data-k="gor" data-v="F-16q"')}`+
  `<p class="mlab">Twoje ustawienia</p>${it('Jak prowadzę','Zasady przewodnika i ton rozmowy','data-k="gor" data-v="F-PPg"')}${it('Zdrowie i ograniczenia',lims().length?lims().length+' zaznaczone':'Nic nie zaznaczone','data-k="gor" data-v="F-7p"')}${S.chol==='tak'?it('Cholesterol i trening','Co działa i jak to sprawdzić','data-k="gor" data-v="F-16ch"'):''}${it('Miejsce treningu',(places().map(k=>PLBL[k]).join(', ')||'Siłownia, plener albo dom'),'data-k="gor" data-v="F-5a"')}<div class="mset"><span>Wygląd</span><div class="seg2">${[['0','Ciemny'],['1','Jasny']].map(([v,t])=>`<button class="${(!!S.lm)===(v==='1')?'on':''}" data-k="mlm" data-v="${v}">${t}</button>`).join('')}</div></div>`+
  `<p class="mlab">Pomoc i kontakt</p>${it('Jak liczymy punkty','Kcal z zapasu, siła, kondycja i znaczki','data-k="gor" data-v="F-19"')}${it('Napisz do nas','WhatsApp · trener Dawid odpowie najszybciej, jak to możliwe','data-k="wa" data-v="1"')}${S.wa?'<p class="sub n" style="margin:-4px 4px 8px">W pełnej wersji ten przycisk otworzy rozmowę z nami na WhatsAppie.</p>':''}<button class="mi mout" disabled>Wyloguj</button>`+
  `<details class="g26bnt" ${S.mtw?'open':''} ontoggle="S.mtw=this.open?1:0"><summary>Narzędzia twórcy</summary><div style="margin:8px 4px">${simSw()}</div>${window.lab131?lab131.menu(it):''}<p class="mlab">Ukryte w prototypie (DD-910)</p>${it('Ligi','Wrócą z własnym silnikiem','data-k="gor" data-v="F-21l"')}${lab?`<p class="mlab">Eksperymentalne</p>${it('Laboratorium Mirror','Ekrany w budowie do przeklikania · eksperymentalne','data-lab="open"')}`:''}</details></nav>`}
@@ -4163,7 +4164,7 @@ const tzCard=d=>{const t=tzSt(d);const wm=typeof d.wm==='function'?d.wm():d.wm;
   :`Czeka, bo zdrowie jest ważniejsze niż dawka. Wystarczy wrócić do dawki, kiedy ciało będzie gotowe. Ciało pamięta: powrót zwykle idzie szybciej niż pierwszy raz.${t.at?` Zdobyta w tygodniu ${t.at+1} zostaje w historii.`:''}`;
  return `<div class="blk tzk"><div class="tzs">${tzHex(d,t,72)}<div><small>${TZL[t.s]}</small><b>Tarcza ${d.n}</b><p>${head}</p></div></div><p class="lab">Co się dzieje</p><p class="sub n">${d.co}</p><p class="lab">Dawka</p><p class="sub n">${d.dw()}</p><p class="lab">Kiedy działa i kiedy czeka</p><p class="sub n">${d.kd}</p><details class="mor"><summary>Chcę wiedzieć więcej</summary><p class="sub n">${wm}</p></details></div>`};
 const pmDays=()=>{const w=simW();const nt=w<=4?4:w<=12?12:0;if(!nt)return null;let d=(w-1)*7;if(!+S.simW&&S.prog==='kb'&&S.prStart)d=Math.floor((Date.now()-new Date(S.prStart+'T00:00'))/864e5)-(+S.pauseD||0);return {nt,n:Math.max(0,nt*7-d)}};
-const progStart=()=>(S.gen2OK&&S.gen2At)?String(S.gen2At).slice(0,10):(S.prog==='kb'&&S.prStart)?S.prStart:((S.m1a&&S.genOK&&(S.genStart||S.genAt))?(S.genStart||S.genAt):null);const simW=()=>{if(+S.simW)return +S.simW;const ps=progStart();if(ps){const d=Math.floor((Date.now()-new Date(ps+'T00:00'))/864e5)-(+S.pauseD||0);return Math.max(1,Math.floor(d/7)+1)}return 1};const prDauto=()=>{try{const a=getWk();const m=(assign(a)||a).slice().sort((x,y)=>x-y);const dow=(new Date().getDay()+6)%7;let k=m.findIndex(x=>x>=dow);if(k<0)k=m.length-1;return Math.max(1,Math.min(k+1,3))}catch(e){return 1}};const dzis=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+const progStart=()=>(S.gen2OK&&S.gen2At)?String(S.gen2At).slice(0,10):(S.prog==='kb'&&S.prStart)?S.prStart:((S.m1a&&S.genOK&&(S.genStart||S.genAt))?(S.genStart||S.genAt):null);const simW=()=>{if(+S.simW){if(S.k8cal){const ps=progStart();if(ps){const d=Math.floor((Date.now()-new Date(ps+'T00:00'))/864e5)-(+S.pauseD||0);return Math.max(+S.simW,Math.floor(d/7)+1)}}return +S.simW}const ps=progStart();if(ps){const d=Math.floor((Date.now()-new Date(ps+'T00:00'))/864e5)-(+S.pauseD||0);return Math.max(1,Math.floor(d/7)+1)}return 1};const prDauto=()=>{try{const a=getWk();const m=(assign(a)||a).slice().sort((x,y)=>x-y);const dow=(new Date().getDay()+6)%7;let k=m.findIndex(x=>x>=dow);if(k<0)k=m.length-1;return Math.max(1,Math.min(k+1,3))}catch(e){return 1}};const dzis=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
 const bd=(k,c)=>`<svg viewBox="0 0 48 48" class="bdg"><circle cx="24" cy="24" r="21" fill="${c}" stroke="#0f172a" stroke-width="2.5"/><circle cx="18" cy="16" r="7" fill="#fff" opacity=".18"/><g transform="translate(12 12)" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</g></svg>`;
 const mbFor=t=>/Tarcze zdrowia/.test(t)?bd('hexs','#22c55e'):/Napisz do nas/.test(t)?bd('chat','#22c55e'):/Agent|Ty za/.test(t)?bd('hour','#60a5fa'):/postać/i.test(t)?bd('body','#00e5ff'):/Lig/.test(t)?BDG.trophy:/zależy/.test(t)?bd('body','#22d3ee'):/Punktacja/.test(t)?bd('trophy','#fb923c'):/Ja Potencjalne|Wzorzec/.test(t)?bd('tape','#00e5ff'):/Kalendarz/.test(t)?bd('clock','#60a5fa'):/Miejsce/.test(t)?bd('home','#00e5ff'):/Pomiary/.test(t)?bd('tape','#22d3ee'):/Odznaki/.test(t)?BDG.trophy:/Mapa/.test(t)?BDG.city:/Pomoc/.test(t)?BDG.doc:'';
 const jrB=a=>{if(/^Tarcza /.test(a)){const d=TZD.find(x=>a.endsWith(x.n));if(d)return `<span class="bdb got jrs">${tzHex(d,{s:'akt',f:1},24)}</span>`}const k=/Rytm/.test(a)?'rytm':/Energia/.test(a)?'en':/Ochrona/.test(a)?'zdr':/Siła/.test(a)?'sila':/Skład/.test(a)?'skl':/Serce|kondycja/.test(a)?'serce':'dw';return `<span class="bdb got jrs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BDI[k]}</svg></span>`};
@@ -4520,7 +4521,7 @@ const zajBox=inWk=>{const h=zajHint();if(!(S.zajO||S.zaj||inWk))return `<button 
 const zajWk=()=>S.zajE?`<div class="zajwk">${zajBox(1)}<button class="link" data-k="zajE" data-v="0" style="padding-left:0">Gotowe</button></div>`:`<button class="link zsl" data-k="zajE" data-v="1">${S.zaj?`Twoje zajęcia: ${zajN(S.zaj.t).toLowerCase()}, ${DF[S.zaj.d]} · Zmień ›`:'Chodzisz na zajęcia, np. fitness albo basen? Dodaj je do tygodnia ›'}</button>`;
 const zajTile=()=>`<div data-k="go" data-v="F-17j" role="button" style="cursor:pointer" class="lev lv1 zjt ${S.zajDone?'dn':''}">${svg(IC.heart,'zpk')}<small>${zajN(zajToday())}</small><b class="zjk">Kondycja</b>${S.zajDone?'<em>Gotowe ✓</em>':'<span>Otwórz</span>'}</div>`;
 const zsCard=()=>{if(S.zsOk)return `<div class="odk ret"><small>Plan zmieniony</small><b>${S.zsOk==='mv'?'Trening przesunięty na jutro ✓':'Dziś '+zajN(S.zajSw).toLowerCase()+' ✓'}</b><em>${S.zsOk==='mv'?'Dziś zajęcia dają Kondycję, a jutro trening da Siłę.':'Siła poczeka do następnego treningu: '+S.zsNx+'. Nic nie przepada.'}</em><button class="link" data-k="zsX" data-v="1" style="padding-left:0">Cofnij</button></div>`;
- if(isRest()||S.mdone||S.rescue)return '';if(!S.zsO)return `<button class="link zsl" data-k="zsO" data-v="1">Dziś coś innego? Np. basen albo zajęcia ze znajomymi ›</button>`;
+ if(isRest()||S.mdone||S.rescue)return '';if(!S.zsO)return '';
  const dow=calData().dow,wk=getWk(),tm=dow+1;let can=tm<=6&&!wk.includes(tm)&&!(S.zaj&&S.zaj.d===tm);if(can)can=!!assign(wk.filter(x=>x!==dow).concat(tm).sort((x,y)=>x-y));
  return `<div class="blk zsb"><b class="lab">Dziś coś innego?</b><p class="sub n" style="margin:4px 0 8px">Co robisz dziś zamiast treningu?</p><div class="wrapc">${ZAJ.map(([v,l])=>`<button class="opt mini ${S.zsT===v?'sel':''}" data-k="zsT" data-v="${v}"><b>${l}</b></button>`).join('')}</div>${S.zsT?`${agent('Zajęcia dadzą Ci dziś Kondycję, bo pracuje serce. Siły nie zastąpią, dlatego trening przesuwamy, a nie skreślamy.')}${can?'<button class="btn" style="width:100%" data-k="zs" data-v="mv">Przesuń trening na jutro</button>':'<p class="sub n" style="margin:0 0 6px">Jutro trening się nie zmieści (trzy dni pod rząd albo koniec tygodnia).</p>'}<button class="sec2" data-k="zs" data-v="zam"><span style="flex:1">Dziś tylko ${zajN(S.zsT).toLowerCase()}, trening w następnym terminie</span><em>›</em></button>`:''}<button class="link" data-k="zsO" data-v="0" style="padding-left:0">Zamknij</button></div>`};
 const umN=()=>zajToday()?zajN(zajToday()):isRest()?'Misja dodatkowa':'Misja ratunkowa';
@@ -4688,7 +4689,7 @@ const wkAuto=()=>{if(!S.px)return '';try{const A=S.sesLog||[];const n=mains(targ
  const line=full?`${Math.min(E.length,n)} z ${n} zaplanowanych treningów.`:(E.length?`Zrobione: ${Math.min(E.length,n)} z ${n} treningów.`:'Nie zapisano treningów w tym tygodniu.');
  const note=full?(R.pct+1e-9>=1?'Cały plan tego tygodnia jest wykonany.':'Plan tego tygodnia jest wykonany w '+R.pctPokaz+'%.'):(E.length?'Zdobyte punkty zostają.':'Nic nie przepadło: Ślad i zdobyte punkty zostają.');  
  return `<div class="odk wke"><small>${head}</small><b class="wkh">${E.length?pgHead(R):line}</b>${E.length?pgBar(R):''}<p class="sub n">${note}${pain?' Część treningu przerwano ze względów bezpieczeństwa, to prawidłowe postępowanie.':''}${mode==='part'&&E.length?' Punkty są za treningi zrobione.':''}</p><div class="wks">${chips}</div>${E.length?pgMore(R):''}${ac.n?`<p class="sub n">Dodatkowa aktywność: ${ac.min} min. Zapisana dla trenera, bez dodatkowych punktów.</p>`:''}${mode==='part'?`<p class="sub n">Następny trening: <b>${nextTr()}</b></p>`:''}${(()=>{let X=w25Wk(w,R.poziom);if(mode!=='full'&&w===1&&!(typeof W33_BRAMKA!=='undefined'&&W33_BRAMKA==='minal')&&typeof w33Blk==='function'){const B=w33Blk(w);if(B&&X.indexOf(B)===0)X=X.slice(B.length)}return X})()}<button class="mini2" data-k="wkA" data-v="${w}">${mode==='part'?'Wracam do planu':'Zaczynam tydzień '+(w+1)}</button></div>`}catch(x){(window.__mgErr=window.__mgErr||[]).push('wkAuto:'+String(x.message||x));return ''}};
-const wkEnd=()=>{if(!S.wkEnd)return progBanner()+wkAuto();const nx=Math.min(simW(),12),cw=Math.max(nx-1,1),n=mains(target());const red=rReady();const kc=Math.round(kWeek()*.9/50)*50;const c=trC(),zb=zbr(),kp=(c.baza+c.wytr+c.moc)*n;const W=WCTX[nx-1].split(': ');return `<div class="odk wke"><small>✓ Tydzień ${cw} domknięty</small><b class="wkh">${n} z ${n} treningów. Tarcza Bodźca pełna.</b><div class="wks">${zb?`<div>${PTI.s}<b>+${zb*n}</b><small>Siła</small></div>`:''}${kp?`<div>${PTI.k}<b>+${kp}</b><small>Kondycja</small></div>`:''}${red?`<div>${DROP}<b>${f1(kc/7000)} kg</b><small>z zapasu</small></div>`:''}</div><div class="wkn"><small>Tydzień ${nx}</small><p>${W.length>1?`<b>${W[0]}.</b> ${W[1].charAt(0).toUpperCase()+W[1].slice(1)}`:W[0]}</p></div>${tzRow()}${w25Wk(cw,S.w29H?1:2)}<button class="mini2" data-k="wkE" data-v="0">Zaczynam tydzień ${nx}</button><details class="mor"><summary>Szczegóły tygodnia</summary><p class="sub n">Tarcza Bodźca: dół, góra i kondycja.</p>${wkPts(n)}${red?`<p class="sub n">Z zapasu: ok. ${kc} kcal.</p>`:''}<p class="sub n"><i>Ty z przyszłości: „Cały tydzień dotarł do mnie. Idziemy dalej, krok po kroku.”</i></p></details></div>`};
+const wkEnd=()=>{if(!S.wkEnd)return progBanner()+wkAuto();const nx=Math.min(simW(),12),cw=Math.max(nx-1,1),n=mains(target()),D=Math.min(n,(S.sesLog||[]).filter(x=>wDone(x)&&x.week===cw).length);const red=rReady();const kc=Math.round(kWeek()*.9/50)*50;const c=trC(),zb=zbr(),kp=(c.baza+c.wytr+c.moc)*D;const W=WCTX[nx-1].split(': ');return `<div class="odk wke"><small>✓ Tydzień ${cw} domknięty</small><b class="wkh">${D} z ${n} ${n===1?'treningu':'treningów'}.${D>=n?' Tarcza Bodźca pełna.':' Punkty zostają za zrobione treningi.'}</b><div class="wks">${zb&&D?`<div>${PTI.s}<b>+${zb*D}</b><small>Siła</small></div>`:''}${kp?`<div>${PTI.k}<b>+${kp}</b><small>Kondycja</small></div>`:''}${red?`<div>${DROP}<b>${f1(kc/7000)} kg</b><small>z zapasu</small></div>`:''}</div><div class="wkn"><small>Tydzień ${nx}</small><p>${W.length>1?`<b>${W[0]}.</b> ${W[1].charAt(0).toUpperCase()+W[1].slice(1)}`:W[0]}</p></div>${tzRow()}${w25Wk(cw,S.w29H?1:2)}<button class="mini2" data-k="wkE" data-v="0">Zaczynam tydzień ${nx}</button><details class="mor"><summary>Szczegóły tygodnia</summary><p class="sub n">Tarcza Bodźca: dół, góra i kondycja.</p>${wkPts(n)}${red?`<p class="sub n">Z zapasu: ok. ${kc} kcal.</p>`:''}<p class="sub n"><i>Ty z przyszłości: „Cały tydzień dotarł do mnie. Idziemy dalej, krok po kroku.”</i></p></details></div>`};
 const retCard=()=>{const gk=brkGap();const b=+S.brk||0;const fv=`<b>„Jesteś. Nic nie przepadło, droga tylko trochę się wydłużyła. Jeden trening i znów jesteśmy bliżej.”</b><small>${cyw('Ty z przyszłości','Ty za pół roku')}</small>`;if(gk>=7)return `<div class="odk ret" data-k="gor" data-v="F-17t" style="cursor:pointer"><small>Witaj z powrotem</small>${fv}<em>Trener: zobacz, jak wracamy po przerwie ›</em></div>`;if(b>=7)return `<div class="odk ret"><small>Witaj z powrotem</small>${fv}<em>Trener: dziś lżejsze wejście, 3 serie zamiast 4.</em></div>`;if(b>=3)return '<p class="sub n odk0">Dobrze, że jesteś. Dziś trening z planu.</p>';return ''};
 const odkr=()=>{const red=rReady();const dc=red?kDone()>=kDay():!!(isRest()?uD():S.mdone);if(!dc)return '';let x='';if(S.mdone&&!S.rescue&&!isRest())x='Pierwszy trening zapisany. Od dziś Lustro ma z czym porównywać.';else if(isRest())x='Pierwszy dzień regeneracji domknięty. Ciało przebudowuje się dziś bez treningu.';else if(red&&!S.mdone)x=`Dziś cel dnia domknęła ${S.uDone?'dieta razem z ruchem':'sama dieta'}.`;return x?`<button class="odk" data-k="gor" data-v="F-16d"><small>Odkrycie dnia</small><b>${x}</b><em>Dziennik odkryć ›</em></button>`:`<p class="sub n odk0">Następne odkrycie po treningu: ${nextTr()}.</p>`};
 const mornCard=()=>{if(!isRest())return '';const mo=S.morn;const mt={l:'Ciało odbudowuje się zgodnie z planem.',z:'Ciało jeszcze się odbudowuje. Okno może przesunąć się o dzień.',o:'Bolesność po nowym bodźcu jest normalna. Lustro przesuwa okno o dzień.'};return `<div class="morn hmorn"><small>Poranny odczyt, dobrowolnie, 10 sekund (podgląd)</small><b>Jak się czujesz po przebudzeniu?</b><div class="row">${[['l','Lekko'],['z',g('Zmęczona','Zmęczony')],['o',g('Obolała','Obolały')]].map(([k,v])=>`<button class="opt mini ${mo===k?'sel':''}" data-k="morn" data-v="${k}"><b>${v}</b></button>`).join('')}</div>${mo?`<p class="sub n">${mt[mo]}</p>`:''}</div>`};
@@ -4795,7 +4796,7 @@ function pvC(){const D=pvDat();const k=pvK();const c=avK(D.m);const sp={Klatka:[
  return `${segCP()}<div class="omap"><div class="ofig ${c}"></div>${D.B.map(([n,v])=>{const [x,y,s]=sp[n];const dl=k&&v[k]!==v[0]?`${v[k]>v[0]?'+':'−'}${fm(Math.abs(v[k]-v[0]))}`:'';return `<i class="odot" style="left:${x}%;top:${y}%"></i><i class="oln ${s}" style="top:${y}%;${s==='l'?`left:27%;width:${x-27}%`:`left:${x}%;width:${73-x}%`}"></i><div class="olab ${s}" style="top:${y}%"><span>${n}</span><b>${fm(v[k])} cm</b>${dl?`<em>${dl} cm</em>`:''}</div>`}).join('')}</div><p class="sub center">Punkt pokazuje, gdzie mierzyć. Dotknięcie otwiera instrukcję pomiaru.</p>`}
 function pvD(){const k=pvK();const c=avB();const st=[['Punkt Startu','Kalibracja: pomiary i zdjęcie postaci',0],['Pomiar 1 · tydzień 4','Pomiar ciała i pierwszy szacunek siły. Możesz wtedy zmienić kierunek swojego Ja Potencjalnego.',1],['Ja Potencjalne potwierdzone','Twój kierunek na kolejne etapy, z wyjaśnieniem, skąd się wziął.',1],['Test końcowy · tydzień 12','Pełny test. Dwa pomiary z rzędu w kierunku Ja Potencjalnego to Status Mistrza.',2]];
  return `${segCP()}<div class="mir2"><div class="mf2 ${c} st"><span>Punkt Startu</span></div><div class="mf2 ${c}"><span>${k===0?'Ty, dziś':k===1?'Ty, tydzień 4':'Ty, tydzień 12'}</span></div></div>${wmBlock()}<div class="path2">${st.map(([t,d,n])=>`<div class="ps ${n<k||(n===k&&n>0)||n===0?'dn':''} ${n===k+1||(k===0&&n===1)?'nw':''}"><i></i><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>`}
-const WMD=()=>S.gender==='m'?[['a','Atletyczna','Sylwetka V, widoczna definicja',.46,.72],['b','Zrównoważona','Zdrowe, naturalne proporcje',.50,.80],['c','Mocna','Masa i moc',.54,.85]]:[['a','Sportowa','Definicja i wąska talia',.46,.75],['b','Zrównoważona','Zdrowe, naturalne proporcje',.50,.80],['c','Kobieca','Krągłości, nacisk na biodra i uda',.54,.85]];
+const WMD=()=>S.gender==='m'?[['a','Atletyczna','Sylwetka V, widoczna definicja',.46,.72],['b','Smukła i sprawna','Szczupła talia, lekkie i sprawne ciało',.50,.80],['c','Mocna','Masa i moc',.54,.85]]:[['a','Sportowa','Definicja i wąska talia',.46,.75],['b','Smukła i jędrna','Szczupła talia, jędrne mięśnie, bez skrajności',.50,.80],['c','Kobieca','Krągłości, nacisk na biodra i uda',.54,.85]];
 const wmBase=()=>{const m=S.gender==='m';return {m,h:S.h||(m?180:165),w:S.w||(m?88:69),W:S.waist||(m?96:87),P:m?(S.chest||102):(S.hips||103)}};
 const wmOpt=o=>{const B=wmBase();const red=S.goal==='red';const t1=B.h*o[3],t2=B.P*o[4];const tgt=Math.round(Math.min(t1,B.W)*2)/2;const d=Math.round((B.W-tgt)*2)/2;return {tgt,d}};
 const hzThr=()=>S.gender==='m'?94:80;const hzMus=()=>S.gender==='m'&&(wmK())==='c';const hzTag=(t,k)=>t<hzThr()?`<p class="hz">✓ Dodatkowa zaleta: według badań talia poniżej ${hzThr()} cm wiąże się z lepszymi wskaźnikami zdrowia (serce, cukier).</p>`:'';const hzLine=t=>t>=hzThr()?'':`<p class="sub n" style="margin-top:8px">Badania wiążą talię poniżej ${hzThr()} cm u ${S.gender==='m'?'mężczyzn':'kobiet'} z mniejszym ryzykiem chorób serca i cukrzycy. ${t<hzThr()?'Twój cel jest w tym zakresie: to dodatkowa zaleta tego kierunku.':`Twój cel (${fm(t)} cm) to etap: do zakresu zdrowia jeszcze ${fm(Math.round((t-hzThr()+0.5)*2)/2)} cm. Możesz na nim zostać albo pójść dalej.${hzMus()?' Przy dużej masie mięśni obwody rosną też przez mięśnie, więc ten próg traktuj orientacyjnie.':''}`}</p>`;
@@ -4815,7 +4816,7 @@ function wmChoose(){const L=WMD();const rec=wmRec();const sel=wmK();const B=wmBa
  const card=(id,t,ds,body)=>{const isS=sel===id,isR=id===rec;return `<button class="opt wmc ${isS?'sel':''}" data-k="wmd" data-v="${id}" aria-pressed="${isS}"><i class="rdo" aria-hidden="true"></i>${isS?`<i class="stp s">✓ Wybrane${isR?' · polecane':''}</i>`:isR?'<i class="stp r">Polecane na start</i>':''}<b>${t}</b><span>${ds}</span>${body||''}</button>`};
  const own=sel==='own';const oP=B.m?S.wmC:S.wmH;
  return `<div class="wm1"><div class="wi1 ${c}"></div><p class="sub">Kierunek: ${own?'własny cel':L.find(x=>x[0]===sel)[1].toLowerCase()}. Orientacyjna sylwetka, nie prognoza wyglądu.</p></div><div class="wmo">${L.map(o=>{const x=wmOpt(o);return o[0]===sel?card(o[0],o[1],o[2],(o[0]!=='own'?wmBar(B.W,x.tgt):'')+wmRows(B,x.tgt,wmP(o,x.tgt))+hzTag(x.tgt,o[0])):card(o[0],o[1],o[2],`<span class="wmmini">Talia: ok. ${fm(x.tgt)} cm · dotknij, żeby zobaczyć pełne dane</span>`)}).join('')}${card('own','Własny cel','Każdy jest inny. Ustaw obwody, do których chcesz dojść.',own&&S.wmT?wmRows(B,S.wmT,oP||null):'')}</div>${own?`<div class="grid2">${num('wmT','Talia: Twój cel (cm)','np. 80')}${num(B.m?'wmC':'wmH',B.m?'Klatka: Twój cel (cm)':'Biodra: Twój cel (cm)','np. '+B.P)}</div>`:''}<details class="mor wmd2"><summary>Twoja droga do tego kierunku</summary><p class="sub">${B.m?'Klatka':'Biodra'} pokazują proporcję sylwetki. ${red?'Przy redukcji zwykle zmniejszają się wolniej niż talia.':'Przy modelowaniu trening może je nawet zwiększyć.'}</p>${wmKg()}${!red?`<div class="wms1"><b>Modelowanie</b><span>Talię liczę względem wzrostu, a proporcję buduje trening: ${B.m?'szersza klatka i barki':'mocniejsze biodra i pośladki'}. Waga może stać w miejscu.</span></div>`:''}<div class="wms1"><b>Pierwszy odcinek: Etap 1 (12 tygodni)</b><span>Na Checkpoincie 1 (tydzień 4) talia może zmienić się o ok. ${s1}-${s2} cm. Po każdym checkpoincie przeliczam drogę z prawdziwych pomiarów, a kierunek możesz zmienić.</span></div></details>`}
-const TRMS={'F-9':()=>S.goal==='red'?'Ta postać nie pokazuje wagi. Pokazuje Twoją drogę: każdy trening zostawia w niej Ślad.':'Ta postać nie odbija wyglądu. Pokazuje Twoją drogę: każdy trening zostawia w niej Ślad, a kolejne etapy dają rangi.','F-10':()=>'Wzrost i waga to podstawa. Z nich dobiorę wariant planu i policzę tempo.','F-11':()=>'Centymetry często pokazują zmianę wcześniej niż waga. Zmierz się rano, przed jedzeniem.'};
+const TRMS={'F-9':()=>'','F-10':()=>'Wzrost i waga to podstawa. Z nich dobiorę wariant planu i policzę tempo.','F-11':()=>'Centymetry często pokazują zmianę wcześniej niż waga. Zmierz się rano, przed jedzeniem.'};
 const TRMSwrap=()=>Object.keys(TRMS).forEach(id=>{const x=screens.find(y=>y.id===id);if(!x)return;const r0=x.r;x.r=()=>{const h=r0(),cb=calBar(),a=agent(TRMS[id]());return h.startsWith(cb)?cb+a+h.slice(cb.length):a+h}});
 const screens=[
 {id:'F-00',stage:'',phase:-1,mid:1,title:'Mapa miasta',note:'',skills:[],cta:()=>'Tak, to ja',
@@ -4857,7 +4858,7 @@ const screens=[
  return `<h2>Twój plan na start</h2>${agent(`${typeof ppSafe==='function'?ppSafe():''} Z tego, co mi ${g('powiedziałaś','powiedziałeś')}, układam to tak. Sprawdź, czy się zgadza.`)}<div class="blk plmain" style="margin:10px 0"><b class="lab">Twój tydzień</b><div class="wkc"><div class="wk hw">${DN.map((nm,d)=>{const m=assign(a)||a;const st=a.includes(d)?(m.includes(d)?'g':'u'):'';return `<div class="wd ${st}"><small>${nm}</small>${st==='g'?svg(IC[S.road==='aerob'?'bike':'dumb']):st==='u'?svg(IC.bike,'v'):svg(IC.rest,'lf')}<i>${st==='g'?mOf(d):st==='u'?'':'–'}</i></div>`}).join('')}</div></div><div class="lines">${L('Treningi w tygodniu',trT,'F-6',`tyle dni ${g('wybrałaś','wybrałeś')} jako pewne${S.mins?' i tyle masz czasu':''}`)}${xmvAny()?L('Drugi ruch w dniu treningu',xmvTxt(),'F-6','liczę go w obciążeniu tygodnia'):''}</div>${a.length>mains(target())?'<p class="sub n" style="margin:6px 0 0">Spokojny dzień to spacer lub rower.</p>':''}</div><div class="blk" style="margin:10px 0"><b class="lab">Zaczynamy lekko</b><p class="sub" style="margin:4px 0 0">Plan ma pasować do tego, co robisz dziś. Za lekki nic nie zmieni, za mocny zniechęci, więc dokładamy stopniowo.</p></div><p class="sub">Dotknij wiersza, żeby coś zmienić.</p><div class="lines">${L('Cel',`${goalName()}${rReady()?`: −${S.rkg} kg`:''}`,'F-4',rReady()?`chcesz zrzucić ${S.rkg} kg`:'to Twój wybór')}${L('Jak ćwiczysz',roads[S.road].l,'F-5',S.goal==='red'&&S.road==='mix'?'przy redukcji łączę ciężar z ruchem':'to lubisz')}${S.road!=='aerob'?L('Gdzie',places().map(k=>k==='plSiłownia'&&GYMA[S.gym]?GYM[S.gym]:k==='plPlener'&&S.plg&&S.plg!=='later'?'siłownia plenerowa: '+PLG[S.plg][0]:PL[k]).join(', '),'F-5a','tam masz dostęp'):''}${(twAll()||S.twLater)?L('Jak trenujesz teraz',nowT,'F-3b','od tego startuje plan'):''}${S.road!=='aerob'?L('Test siły',S.exp==='reg'?`ciężar maksymalny w tygodniu 1: próba na 1 albo na 5 powtórzeń, ${g('wybierasz sama','wybierasz sam')}`:'test do odmowy w tygodniu 2, po tygodniu nauki ruchów','F-3',S.exp==='reg'?'trenujesz regularnie':'najpierw ruch, potem ciężar'):''}${S.road!=='aerob'?L('Siła mięśni','Na co pracuje ciężar','F-12c','każdy zakres buduje co innego'):''}${tzObese()?L('Intensywność','bez skoków i sprintów','F-10','przy Twojej wadze zaczynamy spokojniej'):''}</div>${S.goal==='red'?`${redLev()}`:''}<details class="mor"><summary>Dlaczego taki plan?</summary>${sitShort().slice(0,3).map(x=>`<p class="sub" style="margin:4px 0">${x}</p>`).join('')}<p class="sub n" style="margin:4px 0 0">Ten plan wynika z Twoich odpowiedzi. Zmienisz go, gdy zmieni się Twoje życie. Pełny opis dostaniesz po Punkcie Startu.</p></details>${retTop()?'':'<p class="sub n">Został jeszcze jeden krok: zapiszesz plan i stworzysz swoją postać.</p>'}`}},
 {id:'F-13',stage:'Zapisz plan',phase:1,title:'Most i konto',goFn:()=>{S.rets=[];S.menu=0;i=screens.findIndex(x=>x.id==='F-16');render();return true},note:'',skills:[],cta:()=>'Zapisz mój plan',
  r:()=>{const t=screens.findIndex(x=>x.id==='F-13');const done=screens.slice(0,t).filter(x=>x.phase===0&&x.id!=='F-8'&&!(x.skip&&x.skip())).length+2;const pc=Math.round(done/(done+5)*20)*5;const c=S.gender==='m'?'im-ma':'im-ka';
- return `<p class="eyebrow">Poziom 0 ukończony ✓</p><h2>Wiesz, co właśnie ${g('zrobiłaś','zrobiłeś')}?</h2><p>To nie była ankieta. Tak zaczyna dobry trener: najpierw Cię poznaje, potem daje plan.</p><div class="blk avc"><div class="ring" style="--p:${calPct()}"><i class="lgt" aria-hidden="true"></i><b>${calPct()}%</b></div><div><b class="lab">Twoja postać jest gotowa w ${calPct()}%</b><ul><li class="ok"><span class="tk">✓</span> cel: ${goalName().toLowerCase()}</li><li class="ok"><span class="tk">✓</span> plan: ${(()=>{const a=getWk();const ms=a.map(mOf);return sameMin()?`${a.length} × ${S.mins||45} min`:`${a.length} ${a.length>=5?'treningów':'treningi'}, ${Math.min(...ms)}–${Math.max(...ms)} min`})()}</li><li>○ wygląd postaci</li><li>○ wzrost, waga i obwody</li><li>○ Ja Potencjalne</li><li>○ Punkt Startu</li></ul></div></div><p class="sub">Po zapisaniu wejdziesz do swojego Lustra. Tam czeka pierwsza misja: ustawisz postać i zapiszesz Punkt Startu.</p>${MSTL()?`<div class="info neon pio"><span class="pio1">Na początku ${g('powiedziałaś','powiedziałeś')}: <br><b>„Tak, to ja”.</b></span> <span class="pio2">${MSTL()} pierwszych osób ⟦W⟧ zostanie Pionierami Mirrora.</span> <span class="pio3">Możesz być ${g('jedną','jednym')} z nich.</span></div>`:''}<button class="sso ssg ${S.acct==='g'?'sel':''}" data-k="acct" data-v="g"><svg class="sslg" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Kontynuuj z Google</span></button><button class="sso ssa ${S.acct==='a'?'sel':''}" data-k="acct" data-v="a"><svg class="sslg" viewBox="0 0 384 512" width="17" height="20" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Kontynuuj z Apple</span></button>${S.acct?`<p class="sub n">Prototyp: logowanie przez ${S.acct==='g'?'Google':'Apple'} jest tu tylko pokazane.</p>`:''}<div class="orl">lub e-mail</div><label class="field">E-mail<input type="email" placeholder="adres@mail.pl"></label>${GYMA[S.gym]?`<label class="field">Masz kod promocyjny?<input type="text" value="${esc(S.promo||'')}" oninput="S.promo=this.value" placeholder="Wpisz kod"></label>`:''}<p class="sub n">Konto jest darmowe, bez karty płatniczej, i zostaje na zawsze, także gdy nie wykupisz planu. Bez konta Twój plan zniknie po zamknięciu aplikacji.</p>`}},
+ return `<div class="k8hero"><div class="d0fig im-dawid-hq" role="img" aria-label="Dawid, Twój trener"></div><small>Dawid · Twój trener</small></div><p class="eyebrow">Poziom 0 ukończony ✓</p><h2>Wiesz, co właśnie ${g('zrobiłaś','zrobiłeś')}?</h2><p>To nie była ankieta. Tak zaczyna dobry trener: najpierw Cię poznaje, potem daje plan.</p><div class="blk avc"><div class="ring" style="--p:${calPct()}"><i class="lgt" aria-hidden="true"></i><b>${calPct()}%</b></div><div><b class="lab">Twoja postać jest gotowa w ${calPct()}%</b><ul><li class="ok"><span class="tk">✓</span> cel: ${goalName().toLowerCase()}</li><li class="ok"><span class="tk">✓</span> plan: ${(()=>{const a=getWk();const ms=a.map(mOf);return sameMin()?`${a.length} × ${S.mins||45} min`:`${a.length} ${a.length>=5?'treningów':'treningi'}, ${Math.min(...ms)}–${Math.max(...ms)} min`})()}</li>${CALIT().slice(2).map(x=>x[1]?`<li class="ok"><span class="tk">✓</span> ${x[0]}</li>`:`<li>○ ${x[0]}</li>`).join('')}</ul></div></div><p class="sub">Po zapisaniu wejdziesz do swojego Lustra. Tam czeka pierwsza misja: ustawisz postać i zapiszesz Punkt Startu.</p>${MSTL()?`<div class="info neon pio"><span class="pio1">Na początku ${g('powiedziałaś','powiedziałeś')}: <br><b>„Tak, to ja”.</b></span> <span class="pio2">${MSTL()} pierwszych osób ⟦W⟧ zostanie Pionierami Mirrora.</span> <span class="pio3">Możesz być ${g('jedną','jednym')} z nich.</span></div>`:''}<button class="sso ssg ${S.acct==='g'?'sel':''}" data-k="acct" data-v="g"><svg class="sslg" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Kontynuuj z Google</span></button><button class="sso ssa ${S.acct==='a'?'sel':''}" data-k="acct" data-v="a"><svg class="sslg" viewBox="0 0 384 512" width="17" height="20" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Kontynuuj z Apple</span></button>${S.acct?`<p class="sub n">Prototyp: logowanie przez ${S.acct==='g'?'Google':'Apple'} jest tu tylko pokazane.</p>`:''}<div class="orl">lub e-mail</div><label class="field">E-mail<input type="email" placeholder="adres@mail.pl"></label>${GYMA[S.gym]?`<label class="field">Masz kod promocyjny?<input type="text" value="${esc(S.promo||'')}" oninput="S.promo=this.value" placeholder="Wpisz kod"></label>`:''}<p class="sub n">Konto jest darmowe, bez karty płatniczej, i zostaje na zawsze, także gdy nie wykupisz planu. Bez konta Twój plan zniknie po zamknięciu aplikacji.</p>`}},
 {id:'F-12b',stage:'Pierwszy etap',phase:1,title:'Karta Etapu',skip:()=>true,note:'',skills:[],cta:()=>'Dalej',
  r:()=>{const aer=S.road==='aerob';const sf=aer?20:S.road==='mix'?45:65;const [lo,hi]=HRB();return `${guide(GD.f12b)}<p class="eyebrow">Etap 1 · 12 tygodni · ${goalName()}</p><h2>Twój pierwszy miesiąc</h2><p class="sub">Plan liczy się od dziś. Dotknij dnia, żeby zobaczyć, co Cię czeka.</p>${calView(false)}<details class="mor"><summary>Cały etap: tygodnie 5–12</summary><div class="nxt"><b>Tydzień 5-10</b><span>Trening robi się mocniejszy, a ciało za nim nadąża. W tygodniu 7 dochodzi jedna seria.</span><b style="margin-top:6px">Tydzień 11-12</b><span>Tydzień odnowy, w którym ciało utrwala zmiany, a potem test. Porównasz się ze sobą ze startu.</span></div></details><p class="lab">Dwie zasady na start</p><ul class="rules"><li>Liczy się liczba treningów w tygodniu, nie konkretny dzień. Trening możesz przesunąć o dzień.</li><li>Jeśli trening wypadnie, zrób kolejny z planu. Jeden opuszczony trening nie psuje efektu.</li></ul>`}},
 {id:'F-12c',stage:'Pierwszy etap',phase:1,title:'Co trenujesz',skip:()=>true,note:'',skills:[],cta:()=>retTop()?RETL[retTop()]||'Wróć':'Dalej',goFn:()=>{if(retTop()){goRet();return true}},
@@ -4865,9 +4866,9 @@ const screens=[
 {id:'F-8d',stage:'Twój świat',phase:2,title:'Wybór świata',skip:()=>true,note:'',skills:[],ok:()=>S.world,cta:()=>'Dalej',
  r:()=>`${guide(GD.f8d,S.world==='cl'?'Spokojnie i konkretnie. Ty, Twój plan i postęp, bez fabuły.':S.world==='cy'?'Neonowe miasto czeka. Misje dostaną fabułę.':'')}<h2>Wybierz swój świat</h2><p class="sub">Plan treningowy jest ten sam. Świat zmienia to, jak przeżywasz drogę, i wygląd Twojej postaci.</p><div class="wrl">${[['cl','Classic','Spokojnie i konkretnie: Ty, Twój plan i liczby, które pokazują postęp.',`<div class="wpv">${thPrev('c')}<em>szkic</em></div>`],['cy','Cyber','Neonowe miasto i misje z historią. Każdy trening przesuwa Cię dalej, a przez miasto prowadzi Cię Agent.',w86Map(360,'wpv',1/3)]].map(([v,t,d,p])=>`<button class="opt wro ${S.world===v?'sel':''}" data-k="world" data-v="${v}">${p}<div><b>${t}</b><span>${d}</span></div></button>`).join('')}</div><p class="sub center">Świat zmienisz później. Twój postęp zostaje.</p>`},
 {id:'F-9i',stage:'Pierwsza misja',phase:2,title:'Otwarcie: Kalibracja postaci',note:'',skills:[],cta:()=>'Zaczynam misję',alt:()=>'Wrócę do tego w Lustrze',altFn:()=>{i=screens.findIndex(x=>x.id==='F-16');render()},
- r:()=>`${guide(GD.f9i)}${calBar()}<div class="p1hero" aria-hidden="true"><div class="p1fig ${futCls()}-hq"></div></div><div class="p1t"><p class="eyebrow">Pierwsza misja</p><h1>Czas stworzyć Twoją postać</h1><p class="sub">Po drugiej stronie Lustra czeka ktoś, kim możesz się stać. Teraz nadasz mu kształt.</p></div><div class="p1sep"><p class="eyebrow">Kalibracja postaci · co Cię czeka</p><h2 style="margin-top:4px">Stwórz postać i zapisz Punkt Startu</h2><p class="sub">Lustro musi wiedzieć, skąd startujesz. Teraz podasz kilka podstawowych pomiarów. Resztę dopiszesz później w aplikacji.</p></div><div class="lvc"><span>4 kroki</span><span>ok. 3 minuty</span><span>dane tylko dla Ciebie</span></div><div class="lvr">${[['body','Twoja postać','wygląd i symbol wzrostu'],['tape','Wzrost i waga','dwie liczby'],['tape','Podstawowe obwody',S.gender==='m'?'talia i klatka piersiowa':'talia i biodra'],['trophy','Ja Potencjalne','kierunek w centymetrach i dzień szczytu formy']].map(([ic,t,d],n)=>`<div class="lvs k-${ic}"><i>${n+1}</i><span><b>${svg(IC[ic]||IC.body)}${t}</b><small>${d}</small></span></div>`).join('')}<div class="lvs fin"><i>${svg(IC.trophy)}</i><span><b>Meta: postać gotowa</b><small>Zaczyna się Twoja przygoda i pierwszy trening.</small></span></div></div><div class="info"><b>Po kroku 2</b> (wzrost i waga) możesz od razu zacząć trening. Resztę Punktu Startu dokończysz w pierwszym tygodniu. Lista czeka w Lustrze.</div><details class="mor"><summary>Co jeszcze?</summary><p class="sub">W tygodniu startowym dokończysz Punkt Startu: zdjęcia sylwetki, pozostałe obwody (ramię, przedramię, udo, łydka, ${S.gender==='m'?'biodra':'klatka piersiowa'}), ciężar startowy na pierwszym treningu i test Coopera po pierwszych treningach. Wtedy poziom 1 się zamknie. W każdej chwili wrócisz do Lustra i dokończysz później.</p></details>`},
+ r:()=>`${guide(GD.f9i)}${calBar()}<div class="p1hero" aria-hidden="true"><div class="p1fig ${futCls()}-hq"></div></div><div class="p1t"><p class="eyebrow">Pierwsza misja</p><h1>Czas stworzyć Twoją postać</h1><p class="sub">Twoja postać będzie z Tobą od pierwszego dnia. Teraz nadasz jej kształt.</p></div><div class="p1sep"><p class="eyebrow">Kalibracja postaci · co Cię czeka</p><h2 style="margin-top:4px">Stwórz postać i zapisz Punkt Startu</h2><p class="sub">Lustro musi wiedzieć, skąd startujesz. Teraz podasz kilka podstawowych pomiarów. Resztę dopiszesz później w aplikacji.</p></div><div class="lvc"><span>4 kroki</span><span>ok. 3 minuty</span><span>dane tylko dla Ciebie</span></div><div class="lvr">${[['body','Twoja postać','wygląd i symbol wzrostu'],['tape','Wzrost i waga','dwie liczby'],['tape','Podstawowe obwody',S.gender==='m'?'talia i klatka piersiowa':'talia i biodra'],['trophy','Ja Potencjalne','kierunek w centymetrach i dzień szczytu formy']].map(([ic,t,d],n)=>`<div class="lvs k-${ic}"><i>${n+1}</i><span><b>${svg(IC[ic]||IC.body)}${t}</b><small>${d}</small></span></div>`).join('')}<div class="lvs fin"><i>${svg(IC.trophy)}</i><span><b>Meta: postać gotowa</b><small>Zaczyna się Twoja przygoda i pierwszy trening.</small></span></div></div><div class="info"><b>Po kroku 2</b> (wzrost i waga) możesz od razu zacząć trening. Resztę Punktu Startu dokończysz w pierwszym tygodniu. Lista czeka w Lustrze.</div><details class="mor"><summary>Co jeszcze?</summary><p class="sub">W tygodniu startowym dokończysz Punkt Startu: zdjęcia sylwetki, pozostałe obwody (ramię, przedramię, udo, łydka, ${S.gender==='m'?'biodra':'klatka piersiowa'}), ciężar startowy na pierwszym treningu i test Coopera po pierwszych treningach. Wtedy poziom 1 się zamknie. W każdej chwili wrócisz do Lustra i dokończysz później.</p></details>`},
 {id:'F-9',stage:'Poziom 1 · Kalibracja · krok 1 z 4',phase:2,title:'Wybór postaci',alt:()=>'Zrobię to później',altFn:()=>{i=screens.findIndex(x=>x.id==='F-16');render()},note:'',skills:[],ok:()=>!!S.av,
- r:()=>`${calBar()}${guide(GD.f9,S.av?'Dobry wybór. Zmienisz ją w każdej chwili: zmieniasz kierunek, a nie zaczynasz od nowa.':'')}<h2>${cyw(`Wybierz swoją postać ${g('Agentki','Agenta')} z przyszłości`,'Wybierz swoją postać')}</h2><p class="sub">${cyw('To Ty z przyszłości: kierunek, do którego idziesz. Odezwie się do Ciebie z drugiej strony Lustra i będzie czekać w dniu spotkania.','To Ty za pół roku: kierunek, do którego idziesz. Ta postać będzie czekać na Ciebie w dniu, który wybierzesz.')} To kierunek, nie gwarancja wyglądu.</p>${typeof mbNaglowekA==='function'?mbNaglowekA():''}<div class="grid2 avg3">${(S.gender==='m'?['a','b','x1','x2','x3','x4','x5','x6']:['a','b','c','d','e']).map((v,n)=>{const c=(S.gender==='m'?'im-m'+v:({a:'im-ka',b:'im-kb',c:'im-kc',d:'im-kd',e:'im-ke'})[v])+(S.pet==='dog'?'d':S.pet==='tree'?'t':'');return `<button class="opt ${S.av===v?'sel':''}" data-k="av" data-v="${v}" style="text-align:center;padding:8px" aria-label="Gotowa postać ${n+1}"><div class="pick ${c} ${S.world==='cl'?'cls':''}" style="margin:0"></div></button>`}).join('')}</div>${typeof mbGrupyBC==='function'?mbGrupyBC():''}<p class="sub n" style="margin-top:14px">Nie idziesz ${g('sama','sam')}: jest z Tobą trener${MSTL()?', a ⟦W⟧ Twoja grupa':''}. Po pierwszym tygodniu możesz też zabrać na drogę towarzysza.</p>${S.world==='cl'?'<p class="skz">Szkic: postacie w stylu Classic są do wygenerowania.</p>':''}`},
+ r:()=>`${calBar()}${guide(GD.f9,S.av?'Dobry wybór. Wygląd zmienisz w każdej chwili, a cała Wasza historia zostaje.':'')}<h2>Wybierz swoją postać</h2><p class="sub">Wybierz postać, która będzie Ci towarzyszyć. Od dziś każdy trening i każde odkrycie staną się częścią jej historii.</p>${typeof mbNaglowekA==='function'?mbNaglowekA():''}<div class="grid2 avg3">${(S.gender==='m'?['a','b','x1','x2','x3','x4','x5','x6']:['a','b','c','d','e']).map((v,n)=>{const c=(S.gender==='m'?'im-m'+v:({a:'im-ka',b:'im-kb',c:'im-kc',d:'im-kd',e:'im-ke'})[v])+(S.pet==='dog'?'d':S.pet==='tree'?'t':'');return `<button class="opt ${S.av===v?'sel':''}" data-k="av" data-v="${v}" style="text-align:center;padding:8px" aria-label="Gotowa postać ${n+1}"><div class="pick ${c} ${S.world==='cl'?'cls':''}" style="margin:0"></div></button>`}).join('')}</div>${typeof mbGrupyBC==='function'?mbGrupyBC():''}<p class="sub n" style="margin-top:14px">Nie idziesz ${g('sama','sam')}: jest z Tobą trener${MSTL()?', a ⟦W⟧ Twoja grupa':''}. Po pierwszym tygodniu możesz też zabrać na drogę towarzysza.</p>${S.world==='cl'?'<p class="skz">Szkic: postacie w stylu Classic są do wygenerowania.</p>':''}`},
 {id:'F-10',stage:'Poziom 1 · Kalibracja · krok 2 z 4',phase:2,title:'Wzrost i waga',cta:()=>S.trGo?'Zapisz i przejdź do treningu':'Dalej',goFn:()=>{if(S.trGo&&trReady()){S.trGo=0;openTr();return true}return false},alt:()=>S.trGo?'Wróć do Lustra':'Wrócę do tego w Lustrze',altFn:()=>{S.trGo=0;i=screens.findIndex(x=>x.id==='F-16');render()},note:'',skills:[],ok:()=>S.h>100,
  r:()=>`${guide(GD.f10,`<span id="react">${s10()}</span>`,true)}${calfig(10)}${calBar()}<h2>${wFrom()?'Podaj wzrost i sprawdź wagę':'Podaj wzrost i wagę'}</h2>${wFrom()?'<p class="sub n" style="margin-top:0">Wagę znam z naszej rozmowy. Sprawdź, czy się zgadza.</p>':''}<div class="grid2">${num('h','Wzrost (cm)','np. 170')}${num('w','Waga (kg)','np. 72')}${num('hrr','Tętno spoczynkowe rano (opcjonalnie)','np. 62')}</div><p class="sub n">Tętno: opcjonalnie. Zmierz rano po przebudzeniu, na leżąco, przez 60 sekund. Nie wiesz? Zostaw puste.</p><details class="mor"><summary>Po co mi to?</summary><p class="sub">Z wieku, wagi i płci wyliczę Twoje strefy tętna do treningu. Tętno spoczynkowe przyda się też później: rano po treningu porównasz z nim tętno. Gdy będzie wyższe o 8 uderzeń albo więcej, trening był pewnie za ciężki i tego dnia zrobisz lżej. Przypomnę Ci o tym rano po treningu.</p></details>${privacy()}`},
 {id:'F-11',ok:()=>!obwBad().length,stage:'Poziom 1 · Kalibracja · krok 3 z 4',phase:2,title:'Obwody',note:'',skills:[],cta:()=>'Dalej',alt:()=>'Pomiń na razie',altFn:()=>{S.obwSkip=1;next()},
@@ -4875,7 +4876,7 @@ const screens=[
 {id:'F-11f',stage:'Punkt Startu · zdjęcia',phase:2,skip:()=>!retTop(),title:'Zdjęcia sylwetki',note:'',skills:[],cta:()=>'Zdjęcia zrobione ✓',alt:()=>'Pomiń na razie',altFn:()=>{if(retTop()){goRet();return}next()},goFn:()=>{S.photos=1;if(retTop()){goRet();return true}return false},
  r:()=>`${guide(GD.f11f)}${calBar()}<h2>Zrób zdjęcia sylwetki na start</h2>${agent(`Nawet nie wiesz, ile znam ${g('kobiet','osób')}, które żałują, że nie zrobiły zdjęć na samym początku. Zmiany pierwsi zauważają inni, bo Ty widzisz się codziennie. Zdjęcie ze startu da Ci porównanie.`)}<div class="phw"><div><b>3 zdjęcia</b><small>przód, bok, tył</small></div><div><b>kilka minut</b><small>z samowyzwalaczem</small></div><div><b>tylko u Ciebie</b><small>w Twoim telefonie</small></div></div><details class="mor"><summary>Jak zrobić dobre zdjęcia</summary><ul class="rules"><li>${MWAR}</li><li>Postaw telefon na wysokości pasa i włącz samowyzwalacz. Cała sylwetka w kadrze.</li><li>Obcisły strój. Zapamiętaj go: przy Pomiarze 1 założysz ten sam.</li><li>Stań swobodnie, ręce wzdłuż ciała, bez wciągania brzucha.</li><li>Zapamiętaj miejsce i światło. Tu wrócisz przy Pomiarze 1.</li></ul></details><details class="mor"><summary>Twoja prywatność</summary><p class="sub n" style="margin:4px 0 0">Mirror nie wysyła i nie przechowuje zdjęć. W aplikacji telefon wytnie z nich sam kontur sylwetki do porównań. Jeśli chcesz kopię, zapisz ją we własnym zaszyfrowanym miejscu, np. w ukrytym albumie z hasłem.</p></details><p class="sub n">Te same zdjęcia zrobisz przy Pomiarze 1 i Teście końcowym. Porównujesz się tylko ze sobą.</p>`},
 {id:'F-12w',stage:'Poziom 1 · Kalibracja · krok 4 z 4',phase:2,title:'Twoje Ja Potencjalne',note:'',skills:[],ok:()=>true,cta:()=>'Ustaw mój kierunek',alt:()=>'Wrócę do tego w Lustrze',altFn:()=>{i=screens.findIndex(x=>x.id==='F-16');render()},
- r:()=>`${calBar()}${guide(GD.f12w,S.wmd?'Zapisane. Kierunek zmienisz na każdym checkpoincie.':'')}<p class="eyebrow">Ja Potencjalne</p><h2>Dokąd idziesz?</h2>${hasObw()?'':(()=>{const B=wmBase(),ex=[];if(!S.waist)ex.push('talia '+B.W+' cm');if(!(S.hips||S.chest))ex.push((B.m?'klatka ':'biodra ')+B.P+' cm');return `<div class="info demo"><b>To jest demonstracja, nie Twój wynik.</b> Brakuje Twoich obwodów, więc kierunek liczę z wartości przykładowych (${ex.join(', ')}). Pokazują tylko, jak wygląda Ja Potencjalne. Gdy zmierzysz ${S.gender==='m'?'talię i klatkę':'talię i biodra'}, policzę go z Twoich wymiarów.</div>`})()}<p class="sub wmlead">Ja Potencjalne to Twój cel w centymetrach: kierunek zdrowej, wysportowanej sylwetki, a nie kanon piękna. Porównujesz się tylko ze sobą.</p><details class="mor"><summary>Czym jest Ja Potencjalne?</summary><p class="sub">To Twoja przyszła sylwetka: kierunek, który wybierasz. W sporcie zawodowym trener ma wzorzec mistrza: opis, w którą stronę rozwijać zawodnika. Ja zrobiłem taki wzorzec dla sylwetki, jako Twoje Ja Potencjalne. Waga nie zawsze pokazuje postęp, dlatego dostajesz cel w centymetrach, który zmierzysz i porównasz ze sobą. Liczę go z Twojego wzrostu i obwodów, na podstawie badań nad proporcjami ciała: talii do wzrostu i talii do ${S.gender==='m'?'klatki':'bioder'}. Zakres jest szeroki: każdy z trzech kierunków się w nim mieści. To nie kanon piękna, tylko kierunek zdrowej, wysportowanej sylwetki.</p></details>${agent('Masz trzy kierunki. Każdy to inna sylwetka, nie lepsza ani gorsza. Możesz też ustawić własny cel.')}<p class="sub n wmleg"><i class="stp r">Polecane na start</i> ${wmWhy()||'to propozycja dla Twoich wymiarów.'} Każdy z trzech kierunków jest w zakresie zdrowia, więc możesz wybrać inny.</p>${wmChoose()}${S.gender!=='m'&&S.goal==='red'?`<p class="sub n">Biodra mogą zostać albo nawet trochę urosnąć, choć chudniesz: trening buduje mięśnie pośladków, a tłuszcz z bioder i ud u kobiet zwykle schodzi najpóźniej. Więcej w Dzienniku odkryć.</p>`:''}`},
+ r:()=>`${calBar()}${guide(GD.f12w,S.wmd?'Zapisane. Kierunek zmienisz na każdym checkpoincie.':'')}<p class="eyebrow">Ja Potencjalne</p><h2>Dokąd idziesz?</h2>${hasObw()?'':(()=>{const B=wmBase(),ex=[];if(!S.waist)ex.push('talia '+B.W+' cm');if(!(S.hips||S.chest))ex.push((B.m?'klatka ':'biodra ')+B.P+' cm');return `<div class="info demo"><b>To jest demonstracja, nie Twój wynik.</b> Brakuje Twoich obwodów, więc kierunek liczę z wartości przykładowych (${ex.join(', ')}). Pokazują tylko, jak wygląda Ja Potencjalne. Gdy zmierzysz ${S.gender==='m'?'talię i klatkę':'talię i biodra'}, policzę go z Twoich wymiarów.</div>`})()}<p class="sub wmlead">Wzorzec Mistrza to Twój cel w centymetrach. Każdy kierunek opiera się na proporcjach talii do wzrostu i do ${S.gender==='m'?'klatki':'bioder'}: tych, które ludzie zwykle odbierają jako atrakcyjne i które mieszczą się w zakresie zdrowia. Wybierz ten, który Ci się podoba. Proporcje nie mierzą Twojej wartości i same nie gwarantują zdrowia.</p><details class="mor"><summary>Czym jest Ja Potencjalne?</summary><p class="sub">To Twoja przyszła sylwetka: kierunek, który wybierasz. W sporcie zawodowym trener ma wzorzec mistrza: opis, w którą stronę rozwijać zawodnika. Ja zrobiłem taki wzorzec dla sylwetki. Waga nie zawsze pokazuje postęp, dlatego dostajesz cel w centymetrach, który zmierzysz i porównasz ze sobą. Liczę go z Twojego wzrostu i obwodów, na podstawie badań nad proporcjami ciała: talii do wzrostu i talii do ${S.gender==='m'?'klatki':'bioder'}. Zakres jest szeroki: każdy z trzech kierunków się w nim mieści. To nie jeden kanon piękna: to trzy kierunki, z których wybierasz swój, i własny cel, jeśli żaden Ci nie pasuje.</p></details>${agent('Masz trzy kierunki. Każdy to inna sylwetka, nie lepsza ani gorsza. Możesz też ustawić własny cel.')}<p class="sub n wmleg"><i class="stp r">Polecane na start</i> ${wmWhy()||'to propozycja dla Twoich wymiarów.'} Każdy z trzech kierunków jest w zakresie zdrowia, więc możesz wybrać inny.</p>${wmChoose()}${S.gender!=='m'&&S.goal==='red'?`<p class="sub n">Biodra mogą zostać albo nawet trochę urosnąć, choć chudniesz: trening buduje mięśnie pośladków, a tłuszcz z bioder i ud u kobiet zwykle schodzi najpóźniej. Więcej w Dzienniku odkryć.</p>`:''}`},
 {id:'F-9f',stage:'Kalibracja · krok 4 z 4 · Twój cel',phase:2,title:'Pierwszy kontakt z przyszłości',skip:()=>!S.av,note:'',skills:[],r:()=>guide(GD.f9f)+screens.find(x=>x.id==='F-21a').r()},
 {id:'F-12',stage:'Twój Punkt Startu',phase:2,title:'Mirror Reveal',note:'',skills:[],cta:()=>'Zobacz, jak widzę Twój start',
  r:()=>{award('cal',20);return `${guide(GD.f12)}${(()=>{const an=!S.rvSeen;S.rvSeen=1;return `<div class="rvx ${an?'an':''}" onclick="this.classList.add('skip')"><div class="rvl"><div class="portal pulse"></div><p>Lustro odczytuje Twój Punkt Startu…</p></div></div>`})()}<div class="rvb"><div class="rvglow"><div class="fig reveal wrv ${wmCls()}"></div></div><p class="eyebrow center">${psItems().some(x=>!x[1])?`Poziom 1 · Punkt Startu ${psItems().filter(x=>x[1]).length} z ${psItems().length}`:'Poziom 1 · Postać gotowa ✓'}</p><h2 class="center">Twoja postać jest gotowa.</h2><p class="center brandl">Mirror pokazuje postęp, zanim pokaże go lustro.</p><p class="lab center" style="margin-top:10px">Gdzie zobaczysz zmiany</p><div class="rv3">${[['dumb','Siła','ciężary na treningach'],['heart','Kondycja','wyniki testów kondycji'],['tape','Sylwetka','centymetry w pomiarach']].map(([ic,tt,dd])=>`<div><i>${svg(IC[ic]||IC.body)}</i><b>${tt}</b><small>${dd}</small></div>`).join('')}</div>${psItems().some(x=>!x[1])?`<div class="info neon"><b>Punkt Startu: ${psItems().filter(x=>x[1]).length} z ${psItems().length}.</b> Resztę zrobisz w tygodniu startowym, karta czeka na ekranie głównym. Gdy Punkt Startu będzie kompletny, poziom 1 się zamknie.</div>`:''}<details class="mor"><summary>Twój Punkt Startu</summary><ul class="chk"><li class="ok">Waga i wzrost: zapisane</li><li class="${hasObw()?'ok':''}">${S.gender==='m'?'Talia i klatka':'Talia i biodra'}: ${hasObw()?'zapisane':'nie podano, do uzupełnienia'}</li><li class="${S.photos?'ok':''}">Zdjęcia sylwetki: ${S.photos?'w Twoim telefonie':'w tygodniu startowym'}</li><li>${S.exp==='reg'?'Test siły (ciężar maksymalny, 1 albo 5 powtórzeń): w tygodniu 1':'Test siły do odmowy: w tygodniu 2, po tygodniu nauki ruchów'}</li><li class="${S.coopOK?'ok':''}">Test Coopera: ${coopTxt()}</li></ul><p class="sub n" style="margin:4px 0 0">Te liczby porównasz przy Pomiarze 1 i Teście końcowym. Bez nich łatwo uznać, że nic się nie dzieje.</p></details><details class="mor"><summary>Chcę wiedzieć więcej</summary><p class="sub">Ten plan jest ułożony na Twoich liczbach. Od dziś masz punkt, do którego będziesz się porównywać. Kierunek sylwetki: ${wmName()}, orientacyjnie, nie prognoza wyglądu. Każde ciało zmienia się w swoim tempie i w swojej kolejności.</p><p class="sub">${whtrText()}${whtrText().startsWith('Talia')?'':' '+bridge()}</p><p class="sub">Lustro to Twój widok tego procesu, tydzień po tygodniu. Pierwsze podsumowanie zobaczysz po tygodniu, a Pomiar 1 w tygodniu 4. Lustro pokaże zakres zmian. To kierunek, nie gwarancja.</p><p class="sub">Co zmienia się najpierw? Najwcześniej widać siłę, bo uczy się układ nerwowy. Z czasem serce przy tym samym tempie bije wolniej. Tłuszcz w brzuchu może spadać, zanim drgnie waga.</p></details><p class="sub center">Następny krok: pierwszy trening.</p></div>`}},{id:'F-12s',stage:'Twój Punkt Startu',phase:2,title:'Twoja sytuacja',note:'',skills:[],cta:()=>retTop()?RETL[retTop()]||'Wróć':'Wróć do Lustra',goFn:()=>{if(retTop()){goRet();return true}S.m1Fin=S.m1Fin||dzis();return false},
@@ -14992,7 +14993,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.60.7';
+  var WARIANT = 'tworca', BUILD = 'v2.60.8';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -18977,7 +18978,7 @@ function lista(g,c){return g==='wl'?OPC.wl[c.r]:OPC[g]}
 function ma(l,v){for(var j=0;j<l.length;j++)if(l[j][0]===v)return true;return false}
 function domyslna(){var m=S.gender==='m';return {r:m?'r2':'r1',wl:m?'krotkie':'baza',ok:'0',gk:'k1',dk:'k1',bk:'k1',cz:'0'}}
 function cfg(z){
- var c=domyslna(),src=z||S.avC||{};
+ var c=domyslna(),src=z||S.avC||{};if(!z&&S.avC&&S.gender&&((S.avC.pl&&S.avC.pl!==S.gender)||(!S.avC.pl&&S.avC.r&&S.avC.r!==c.r)))src={};
  if(src.r==='r1'||src.r==='r2')c.r=src.r;
  if(c.r!==domyslna().r)c.wl=OPC.wl[c.r][0][0];
  ['wl','ok','gk','dk','bk','cz'].forEach(function(g){var v=src[g];if(v!==undefined&&v!==null&&ma(lista(g,c),String(v)))c[g]=String(v)});
@@ -19068,7 +19069,7 @@ window.mbGrupyBC=function(){
 var DR=null;
 function initDR(){var c=cfg();DR={c:c,c0:JSON.stringify(c),saved:false};stylPostaci()}
 function dirty(){return !!DR&&(JSON.stringify(DR.c)!==DR.c0||S.av!=='avc')}
-function zapiszDR(){S.avC=JSON.parse(JSON.stringify(DR.c));S.av='avc';DR.c0=JSON.stringify(DR.c);DR.saved=true;stylPostaci()}
+function zapiszDR(){S.avC=JSON.parse(JSON.stringify(DR.c));S.avC.pl=S.gender||'';S.av='avc';DR.c0=JSON.stringify(DR.c);DR.saved=true;stylPostaci()}
 function chip(g,o,c){
  var on=c[g]===o[0];
  return '<button class="mb-chip'+(on?' on':'')+'" data-mbo="'+g+'" data-v="'+o[0]+'" aria-pressed="'+(on?'true':'false')+'">'+(o[2]?'<i style="background:'+o[2]+'"></i>':'')+o[1]+'</button>';
@@ -19123,7 +19124,7 @@ document.addEventListener('click',function(e){
 window.mbLinkWyglad=function(){return '<button class="link" style="padding-left:0;text-align:left;min-height:44px" data-mb="dostosuj">Zmień wygląd postaci ›</button>'};
 
 bliskosc(S.hbP||0);
-stylPostaci();
+stylPostaci(); window.mbStyl=stylPostaci;
 try{if(wlasna()||PRZYWROC)render()}catch(e){}
 })();
 
@@ -19736,5 +19737,449 @@ details.g26bnt[open]>summary::before{transform:rotate(90deg)}
 })();
 </script>
 
+<style id="k2608css">
+/* v2.60.8 (koordynator sesji, 21.12): poprawki po osobistych testach Twórcy na v2.60.7 */
+/* 1. Zakończenie wywiadu: trener przed tytułem (wzorzec d0hero z F-0d/F-0i) */
+.k8hero{display:flex;align-items:center;gap:12px;margin:2px 0 10px}
+.k8hero .d0fig{width:56px;height:56px;border-radius:50%;flex:0 0 56px;background-size:cover;background-position:center top}
+.k8hero small{font-weight:700;color:var(--cyan,#0e7490);letter-spacing:.02em}
+/* 2. Home: zielone znaczniki w kafelku „Stwórz postać” (pusty pierścień = przed Tobą; ✓ tylko po wykonaniu) */
+.m1c .m1r small{display:inline-flex;align-items:center;gap:6px}
+.m1c .m1r small .k8ring{width:12px;height:12px;border-radius:50%;border:2px solid #22c55e;flex:0 0 12px;box-sizing:border-box}
+.m1c .m1w{color:#16a34a}
+/* 3. Home: wiersz porannej wagi nie wychodzi poza obrys (każda szerokość) */
+.phone .wrow{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;max-width:none!important;width:100%;box-sizing:border-box;align-items:center}
+.phone .wrow>span{min-width:0}
+.phone .wrow>.mini2{white-space:nowrap}
+@media (max-width:389px){.phone .wrow{grid-template-columns:minmax(0,1fr) auto!important;row-gap:6px!important}.phone .wrow>span{grid-column:1/-1}.phone .wrow .wst2{justify-self:start}}
+/* 3. strzałka przy „Mam okres…” jak przy „Doszła dziś inna aktywność?” */
+.k8ar{color:#0891b2;font-weight:700;margin-left:4px}
+.phone.th-c .k8ar{color:#0e7490}
+/* 4. Domknięcie tygodnia: potwierdzenie wcześniejszego domknięcia */
+.mgClose .k8wkst{display:block;margin-top:6px}
+.k8conf{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card,transparent)}
+.k8conf p{margin:0 0 8px;font-size:14px;line-height:1.45}
+.k8conf .k8row{display:flex;gap:8px;flex-wrap:wrap}
+/* 9. Ty z przyszłości: dwie postacie (B: teraz bez ringu, przyszłość z fioletową poświatą) + zestawienie */
+.k8a1 .k8duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin:4px 0 12px}
+.k8a1 .k8duo .mf2{margin:0 auto}
+.k8a1 h2{margin:0 0 4px}
+.k8cmp{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:6px 0 10px}
+.k8cmp .k8r{display:grid;grid-template-columns:1.25fr 1fr 1.15fr;align-items:center;padding:9px 12px;border-top:1px solid var(--line);font-size:14px;gap:6px}
+.k8cmp .k8r:first-child{border-top:0}
+.k8cmp .k8h{font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.75;padding:8px 12px}
+.k8cmp .k8h span:last-child{color:#a78bfa;opacity:1}
+.k8cmp .k8r>span:first-child{display:flex;align-items:center;gap:6px;font-weight:600}
+.k8cmp .k8r b{font-weight:700}
+.k8cmp .k8r .k8f{color:#8b5cf6;font-weight:700}
+.phone:not(.th-c) .k8cmp .k8r .k8f{color:#a78bfa}
+.k8cmp .k8r small{display:block;font-size:11px;opacity:.7;font-weight:400}
+.k8cmp svg{width:18px;height:18px;flex:0 0 18px}
+.k8cmp .pti.s,.k8chart .pti.s{color:var(--cyan,#22d3ee)}
+.k8cmp .pti.k,.k8chart .pti.k{color:#f472b6}
+.k8cmp .drp{color:#fb923c}
+.k8note{font-size:12.5px;line-height:1.45;opacity:.8;margin:4px 0 10px}
+/* 10–11. Droga do przyszłości: wykresy pracy z planu */
+.k8chart{border:1px solid var(--line);border-radius:14px;padding:10px 12px 8px;margin:10px 0}
+.k8chart h3{display:flex;align-items:center;gap:6px;margin:0 0 2px;font-size:15px}
+.k8chart h3 svg{width:18px;height:18px}
+.k8chart .k8sum{font-size:12.5px;opacity:.8;margin:0 0 6px}
+.k8chart svg.k8svg{width:100%;height:auto;display:block;overflow:visible}
+.k8leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;opacity:.85;margin:6px 0 2px}
+.k8leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.k8tests{margin:8px 0 6px;padding:0;list-style:none}
+.k8tests li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.k8tests li:first-child{border-top:0}
+.k8tests .k8dia{width:12px;height:12px;transform:rotate(45deg);background:#facc15;border-radius:2px;flex:0 0 12px;margin-top:4px}
+/* 13. Lustro: belka zakładek + kafle zamiast szarych linków */
+.k8tabs{display:flex;margin:6px 0 12px;position:sticky;top:0;z-index:5}
+.k8tabs button{flex:1}
+.k8lu .lu-l{display:flex!important;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:12px 14px!important;margin:6px 0!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--card,rgba(255,255,255,.03))!important;color:inherit!important;font-weight:600;text-decoration:none!important;min-height:48px}
+.k8lu h2.st{margin-top:18px}
+
+/* PP-1: skutek treningu na drodze (F-14b) */
+.k8slad{margin:14px 0;padding:14px 14px 12px;border-radius:16px;border:1px solid rgba(167,139,250,.35);background:linear-gradient(180deg,rgba(139,92,246,.10),rgba(139,92,246,.02));cursor:pointer;text-align:left}
+.k8slad .k8sh{margin:0 0 10px;font-weight:800;font-size:15px}
+.k8sp{margin:8px 0}
+.k8sl{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:5px}
+.k8sl .k8si svg{width:18px;height:18px;vertical-align:middle}
+.k8sl .k8sv{margin-left:auto;opacity:.85}
+.k8sl em{font-style:normal;font-weight:800;color:#a78bfa}
+.k8tr{position:relative;height:10px;border-radius:6px;background:color-mix(in srgb,var(--c) 18%,transparent);overflow:hidden}
+.k8tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--c)}
+.k8tr .k8f0{opacity:.55}
+.k8tr .k8f1{animation:k8grow 1.4s .35s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 10px var(--c)}
+@keyframes k8grow{from{width:var(--a)}to{width:var(--b)}}
+@media (prefers-reduced-motion:reduce){.k8tr .k8f1{animation:none}}
+.k8slad .k8sz{display:flex;gap:8px;align-items:flex-start;margin:10px 0 4px;font-size:13px;line-height:1.4;opacity:.9}
+.k8dia{flex:none;width:9px;height:9px;margin-top:4px;background:#facc15;transform:rotate(45deg)}
+.k8slad .k8sm{display:block;text-align:right;font-size:13px;font-weight:700;color:#a78bfa}
+body.lm .k8slad .k8sm,.lm .k8slad .k8sm{color:#7c3aed}
+.k8pan[hidden]{display:none!important}
+</style>
+<script id="k2608js">
+/* Mirror v2.60.8 · koordynator sesji 21.12 · poprawki po osobistych testach Twórcy (v2.60.7).
+   Nakładka na końcu dokumentu: działa po wszystkich modułach (render, prev, next, trPlan są już opakowane przez wcześniejsze warstwy).
+   Zasada: mechanizmy obliczeniowe zostają; zmieniamy prezentację, nawigację i brakujące elementy. */
+(function(){
+'use strict';
+function $(q,r){return (r||document).querySelector(q)}
+function $$(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))}
+function id(){try{return screens[i].id}catch(e){return ''}}
+function ix(n){return screens.findIndex(function(x){return x.id===n})}
+function idz(n){var k=ix(n);if(k<0)return;i=k;render();var w=document.getElementById('wrap');if(w)w.scrollTop=0}
+function E(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fm(x){return String(Math.round(x*10)/10).replace('.',',')}
+function G(k,m){try{return g(k,m)}catch(e){return k}}
+var PL=function(n,a,b,c){n=Math.abs(n);return n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c};
+
+/* ---------- 2/5/7/8/10/16. Spójne nazewnictwo w tekstach widocznych dla gracza ---------- */
+var TXT=[
+ [/Poziom 1 · Kalibracja postaci/g,'Poziom 1 · Stwórz postać'],
+ [/Kalibracja postaci gotowa/g,'Postać gotowa'],
+ [/Kalibracja postaci/g,'Stwórz postać'],
+ [/Zaczynam Kalibrację/g,'Stwórz postać'],
+ [/Dokończ Kalibrację/g,'Dokończ postać'],
+ [/Kalibracja · krok/g,'Tworzenie postaci · krok'],
+ [/Wezwanie i Kalibracja/g,'Wezwanie i tworzenie postaci'],
+ [/w Kalibracji/g,'przy tworzeniu postaci'],
+ [/z Kalibracji/g,'z tworzenia postaci'],
+ [/po Kalibracji/g,'po stworzeniu postaci'],
+ [/Twoje Ja Potencjalne/g,'Twój Wzorzec Mistrza'],
+ [/(T|t)wojego Ja Potencjalnego/g,'$1wojego Wzorca Mistrza'],
+ [/swojego Ja Potencjalnego/g,'swojego Wzorca Mistrza'],
+ [/w Ja Potencjalnym/g,'we Wzorcu Mistrza'],
+ [/Ja Potencjalne potwierdzone/g,'Wzorzec Mistrza potwierdzony'],
+ [/Ja Potencjalne wybrane/g,'Wzorzec Mistrza wybrany'],
+ [/Ja Potencjalnego/g,'Wzorca Mistrza'],
+ [/Ja Potencjalne/g,'Wzorzec Mistrza'],
+ [/Ty za pół roku/g,'Ty z przyszłości'],
+ [/Zobacz falę z planu/g,'Zobacz drogę do przyszłości'],
+ [/Fala z planu na cały etap/g,'Droga do przyszłości: cały etap'],
+ [/Fala z planu/g,'Droga do przyszłości']
+];
+function napraw(root){
+ if(!root)return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;return p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,L=[];
+ while((n=w.nextNode()))if(/Kalibr|Potencjaln|pół roku|Fala z planu|falę z planu/.test(n.nodeValue))L.push(n);
+ L.forEach(function(n){var v=n.nodeValue;TXT.forEach(function(r){v=v.replace(r[0],r[1])});if(v!==n.nodeValue)n.nodeValue=v});
+}
+try{var f12w=screens.find(function(x){return x.id==='F-12w'});if(f12w)f12w.title='Twój Wzorzec Mistrza'}catch(e){}
+
+/* ---------- 14. Menu ☰: ikony z rodziny Mirror dla każdej pozycji ---------- */
+window.k8mb=function(t){
+ var b='';try{b=mbFor(t)}catch(e){}
+ if(b&&!/Twoja postać|Skala/.test(t))return b;
+ try{
+  if(/Odnowa/.test(t))return bd('moon','#a78bfa');
+  if(/Jak prowadzę/.test(t))return bd('doc','#60a5fa');
+  if(/Zdrowie i ograniczenia/.test(t))return bd('shield','#22c55e');
+  if(/Cholesterol/.test(t))return bd('heart','#f472b6');
+  if(/Jak liczymy punkty/.test(t))return bd('trophy','#fb923c');
+  if(/Twoja postać/.test(t))return bd('body','#00e5ff');
+  if(/Co trenujesz/.test(t))return bd('dumb','#22d3ee');
+  if(/Skala/.test(t))return bd('hour','#f472b6');
+ }catch(e){}
+ return b;
+};
+
+/* ---------- 6. Postać do personalizacji zgodna z profilem (płeć) także po „Od nowa”, zmianie płci i przeładowaniu ---------- */
+var sigAv='';
+function stylAv(){try{var s=(S.gender||'')+'|'+JSON.stringify(S.avC||null);if(s!==sigAv){sigAv=s;if(typeof window.mbStyl==='function')window.mbStyl()}}catch(e){}}
+
+/* ---------- 12. Nawigacja: jedna reguła powrotu (przyczyna źródłowa) ----------
+   Było: strzałka cofała liniowo (i--) po tablicy ekranów, gdy ekran nie był na krótkiej liście wyjątków,
+   a nakładka ścieżki A (g260) przy S.g260.onb===1 cofała z Ty z przyszłości do Punktu Startu niezależnie od tego,
+   skąd gracz przyszedł. Teraz: (1) stos powrotu ma pierwszeństwo dla KAŻDEGO ekranu, (2) po zakończonym wywiadzie
+   ekrany Lustra/ustawień nie cofają się do wywiadu, tylko do rodzica (Lustro albo Home), (3) liniowe cofanie
+   zostaje tylko w wywiadzie i w trwającym tworzeniu postaci. */
+var KAL=['F-9i','F-9','F-AVC','F-10','F-3b','F-11','F-11f','F-11d','F-12w','F-9f','F-12','F-12s'];
+var LUS=['F-LU','F-9','F-AVC','F-W1','F-10','F-11','F-11d','F-11f','F-12w','F-9f','F-12','F-12s','F-16g','F-16q','F-7p','F-16p','F-16m','F-A1','F-A2','F-A3','F-A4','F-16k','F-16o','F-16d','F-16ks','F-16z','F-16w','F-16t','F-16l','F-16h','F-16s','F-16r','F-16x','F-16br','F-21k','F-21a','F-21p','F-12c','F-16e'];
+function poWywiadzie(){return !!(S.k8home||awarded.cal||S.mdone)}
+function rodzic(n){return LUS.indexOf(n)>=0?'F-LU':'F-16'}
+var prev0=prev;
+prev=function(){
+ var n=id();S.gx=S.gq=null;
+ if(n==='F-3b'&&(S.twStep||0)>0)return prev0.apply(this,arguments);
+ if(typeof retTop==='function'&&retTop()){goRet();return}
+ if(n==='F-16'||n==='F-LU')return;
+ if(screens[i]&&screens[i].home){idz('F-16');return}
+ if(!poWywiadzie())return prev0.apply(this,arguments);
+ var g6=S.g260&&S.g260.onb===1&&(n==='F-A1'||n==='F-A2');
+ if(g6)return prev0.apply(this,arguments);
+ if(!awarded.cal&&KAL.indexOf(n)>0){ /* trwające tworzenie postaci: krok wstecz w obrębie łańcucha */
+  var j=i;do{j--}while(j>0&&screens[j].skip&&screens[j].skip());
+  if(screens[j]&&KAL.indexOf(screens[j].id)>=0){i=j;render();return}
+ }
+ if(n==='F-9i'||(!awarded.cal&&n==='F-9')){idz('F-16');return}
+ if(ix(n)>ix('F-13')||LUS.indexOf(n)>=0){idz(rodzic(n));return}
+ return prev0.apply(this,arguments);
+};
+var tb=document.getElementById('tb');if(tb)tb.onclick=function(){prev()};
+var bk=document.getElementById('back');if(bk)bk.onclick=function(){prev()};
+/* „Dalej” na ekranie otwartym z Lustra po zakończonym tworzeniu postaci wraca tam, skąd gracz przyszedł,
+   zamiast uruchamiać kolejne kroki zakończonego wywiadu */
+var next0=next;
+next=function(){
+ var n=id();
+ if(awarded.cal&&typeof retTop==='function'&&retTop()&&KAL.indexOf(n)>=0&&n!=='F-3b'){S.gx=S.gq=null;goRet();var w=document.getElementById('wrap');if(w)w.scrollTop=0;return}
+ return next0.apply(this,arguments);
+};
+
+/* ---------- 15. Rozciąganie po treningu siłowym także w planie z generatora (opcjonalne, nie blokuje końca) ---------- */
+if(typeof trPlan==='function'){
+ var trPlan0=trPlan;
+ trPlan=function(){
+  var P=trPlan0.apply(this,arguments);
+  try{
+   if(Array.isArray(P)&&P.some(function(b){return b&&b.ex&&b.ex.length})&&!P.some(function(b){return b&&/Rozciąg/.test(b.n||'')})){
+    P=P.concat([{k:'c',n:'Rozciąganie (dla chętnych)',ic:'stretch',min:0,opt:1,rows:[{m:5,za:0,zb:0,t:'Rozciąganie na koniec',d:'5–8 minut: tył nóg, biodra, klatka i plecy. Dla chętnych: nie wlicza się w czas treningu i nie blokuje jego zakończenia. Możesz je zrobić w domu.',opt:1}]}]);
+   }
+  }catch(e){}
+  return P;
+ };
+}
+
+/* ---------- 4. Domknięcie tygodnia ---------- */
+function tydzStan(){
+ var w=1,n=0,d=0,dl=0;
+ try{w=pxWeek()}catch(e){try{w=simW()}catch(x){}}
+ try{n=mains(target())||0}catch(e){}
+ try{d=(S.sesLog||[]).filter(function(x){return x&&wDone(x)&&x.week===w}).length}catch(e){}
+ if(!d&&S.lastTr){try{var ps=progStart();var ref=ps?new Date(ps+'T00:00'):null;var dt=Math.floor((new Date(S.lastTr+'T00:00')-(ref||new Date(0)))/864e5);if(ref&&Math.floor(dt/7)+1===w)d=1;else if(!ref&&w===1&&S.mdone)d=1}catch(e){}}
+ try{var ps2=progStart();if(ps2&&!+S.simW){var dd=Math.floor((Date.now()-new Date(ps2+'T00:00'))/864e5);dl=6-((dd%7)+7)%7}else{dl=6-((new Date().getDay()+6)%7)}}catch(e){dl=0}
+ return {w:Math.min(w,12),n:n,d:Math.min(d,Math.max(n,d)),dl:dl};
+}
+function domknij(){S.k8cal=1;S.k8conf=0;S.simW=Math.min(13,simW()+1);S.wkEnd=1;render();var x=document.querySelector('.wke');if(x)x.scrollIntoView({block:'start'})}
+function tydzien(){
+ if(id()!=='F-16')return;
+ var c=document.querySelector('#screen .mgClose');if(!c)return;
+ var t=tydzStan();
+ if(t.d<1){c.remove();return}
+ var b=c.querySelector('button'),sm=c.querySelector('small');
+ if(b){b.textContent='Domknij tydzień '+t.w+' ›';b.onclick=function(){if(t.d<t.n&&t.dl>0){S.k8conf=1;render();var y=document.querySelector('.k8conf');if(y)y.scrollIntoView({block:'center'})}else domknij()}}
+ if(sm){sm.className='sub n k8wkst';sm.textContent='Zrobione: '+t.d+' z '+t.n+' '+PL(t.n,'treningu','treningów','treningów')+' tego tygodnia.'}
+ if(S.k8conf){
+  var r=t.n-t.d,k=document.createElement('div');k.className='k8conf';
+  k.innerHTML='<p>Do końca tygodnia '+(t.dl===1?'został jeszcze 1 dzień':'zostały jeszcze '+t.dl+' dni')+', a w planie '+(r===1?'jest jeszcze 1 trening':'są jeszcze '+r+' treningi')+'. Jeśli domkniesz tydzień teraz, '+(r===1?'ten trening nie przejdzie':'te treningi nie przejdą')+' na kolejny tydzień. Punkty za zrobione treningi zostają.</p><div class="k8row"><button class="mini2" data-k8="wkok">Domknij tydzień teraz</button><button class="link" data-k8="wkno">Zostaję w tym tygodniu</button></div>';
+  c.appendChild(k);
+  k.querySelector('[data-k8="wkok"]').onclick=domknij;
+  k.querySelector('[data-k8="wkno"]').onclick=function(){S.k8conf=0;render()};
+ }
+}
+
+/* ---------- 9–11. Dane planu z generatora: praca zaplanowana na tydzień (bez wymyślonych liczb) ---------- */
+var TESTN={'T-max5':'test siły (5 powtórzeń)','T-lt':'test progu','T-aero':'test w strefie tlenowej','T-odm':'test siły do odmowy','T-obw':'pomiar obwodów','T-seria-czasowa':'sprawdzian serii czasowej','T-cooper':'test Coopera'};
+function planGen(){
+ var p=null,ok=false;
+ try{if(S.gen2OK&&S.gen2Plan){p=S.gen2Plan;ok=true}else if(window.MGPLAN)p=MGPLAN.zbuduj(S,{})}catch(e){p=null}
+ if(!p||!p.tygodnie)return null;
+ var kg=+S.w||70,tyg=[];
+ p.tygodnie.forEach(function(t){
+  if(t.typ!=='build'){tyg.push({test:1,etyk:String(t.w),testy:t.testy||[]});return}
+  var sp=0,kp=0,min=0,ses=0;
+  (t.dni||[]).forEach(function(d){
+   if(!d||d.rodzaj==='wolny')return;ses++;
+   var nz=(d.cwiczenia_nazwy||[]);
+   if((d.serie||0)>0&&nz.length){try{var r=MGL.planAA(nz.map(function(x){return {n:x,sets:d.serie,reps:d.powt||12}}));if(r&&r.ok&&r.points!=null)sp+=r.points}catch(e){}min+=nz.length*d.serie*1.5}
+   var a=d.aerob||{};['a1','a2'].forEach(function(q){(a[q]||[]).forEach(function(rw){var z=+rw.z||0,m=+rw.m||0;min+=m;try{if(z)kp+=m*(ZW[z]||0)}catch(e){}})});
+  });
+  tyg.push({w:t.w,sila:Math.round(sp),kond:Math.round(kp),min:Math.round(min),ses:ses,kcal:Math.round(5*kg*min/60/10)*10,testy:t.testy||[],fala:t.fala});
+ });
+ var B=tyg.filter(function(x){return !x.test});
+ return {ok:ok,tyg:tyg,B:B,sila:B.reduce(function(a,x){return a+x.sila},0),kond:B.reduce(function(a,x){return a+x.kond},0),kcal:B.reduce(function(a,x){return a+x.kcal},0),tb:B.length,tt:tyg.length-B.length};
+}
+function zrobione(w,os){
+ try{if(os==='s')return Math.round(silSum(function(x){return x.week===w}))||0;var K=pxK(w);return K&&K.tot||0}catch(e){return 0}
+}
+function wykres(P,os){
+ var col=os==='s'?'#22d3ee':'#f472b6',W=340,H=150,pad=18,L=P.tyg,n=L.length,bw=(W-pad)/n,max=1;
+ L.forEach(function(x){if(!x.test)max=Math.max(max,os==='s'?x.sila:x.kond)});
+ var cut1=-1,cut2=-1;L.forEach(function(x,k){if(x.test&&cut1<0)cut1=k;else if(x.test&&cut1>=0&&cut2<0)cut2=k});
+ var m2=-1,c=0;L.forEach(function(x,k){if(!x.test)c++;if(c===8&&m2<0)m2=k});
+ var h='<svg class="k8svg" viewBox="0 0 '+W+' '+(H+28)+'" role="img" aria-label="Praca z planu w kolejnych tygodniach">';
+ h+='<line x1="'+pad+'" y1="'+H+'" x2="'+W+'" y2="'+H+'" stroke="currentColor" stroke-opacity=".25"/>';
+ L.forEach(function(x,k){
+  var cx=pad+k*bw+bw/2,mgla=cut1>=0&&k>cut1,dal=m2>=0&&k>m2;
+  if(x.test){h+='<rect x="'+(cx-5)+'" y="'+(H-14)+'" width="10" height="10" transform="rotate(45 '+cx+' '+(H-9)+')" fill="#facc15" opacity="'+(dal?.25:mgla?.55:1)+'"/><text x="'+cx+'" y="'+(H+13)+'" text-anchor="middle" font-size="9" fill="currentColor" opacity="'+(dal?.3:.8)+'">'+(k+1)+'</text>';return}
+  var v=os==='s'?x.sila:x.kond,bh=Math.max(2,(H-22)*v/max),y=H-bh,done=zrobione(x.w,os),dh=Math.min(bh,(H-22)*done/max);
+  if(dal){h+='<rect x="'+(cx-bw*.32)+'" y="'+(H-10)+'" width="'+bw*.64+'" height="10" rx="3" fill="'+col+'" opacity=".12"/>';}
+  else{
+   h+='<rect x="'+(cx-bw*.32)+'" y="'+y+'" width="'+bw*.64+'" height="'+bh+'" rx="3" fill="'+col+'" opacity="'+(mgla?.18:.35)+'"/>';
+   if(dh>0)h+='<rect x="'+(cx-bw*.32)+'" y="'+(H-dh)+'" width="'+bw*.64+'" height="'+dh+'" rx="3" fill="'+col+'"/>';
+   if(!mgla)h+='<text x="'+cx+'" y="'+(y-4)+'" text-anchor="middle" font-size="9" fill="currentColor" opacity=".85">'+v+'</text>';
+  }
+  h+='<text x="'+cx+'" y="'+(H+13)+'" text-anchor="middle" font-size="9" fill="currentColor" opacity="'+(dal?.3:mgla?.5:.85)+'">'+(k+1)+'</text>';
+ });
+ if(cut1>=0){var fx=pad+(cut1+1)*bw;h+='<defs><linearGradient id="k8g'+os+'" x1="0" x2="1"><stop offset="0" stop-color="var(--bg,#0b1220)" stop-opacity=".15"/><stop offset="1" stop-color="var(--bg,#0b1220)" stop-opacity=".85"/></linearGradient></defs><rect x="'+fx+'" y="0" width="'+(W-fx)+'" height="'+H+'" fill="url(#k8g'+os+')"/><text x="'+(fx+(W-fx)/2)+'" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".8">Odsłoni się po teście ✦</text>';}
+ h+='<text x="'+pad+'" y="'+(H+26)+'" font-size="9" fill="currentColor" opacity=".6">tydzień</text></svg>';
+ return h;
+}
+
+/* ---------- 9. Ty z przyszłości (F-A1): dwie postacie + zestawienie Ty teraz / Ty z przyszłości ---------- */
+function ikoS(){try{return PTI.s}catch(e){return ''}}
+function ikoK(){try{return PTI.k}catch(e){return ''}}
+function ikoE(){try{return DROP}catch(e){return ''}}
+var a1=screens.find(function(x){return x.id==='F-A1'});
+if(a1){
+ var a1r0=a1.r;
+ a1.cta=function(){return 'Zobacz drogę do przyszłości'};
+ a1.r=function(){
+  var old=a1r0.apply(this,arguments),t=document.createElement('template');t.innerHTML=old;
+  var R=t.content.querySelector('[data-g26="przyszlosc"]'),figs=t.content.querySelectorAll('.mf2'),L=null;
+  for(var k=0;k<figs.length;k++)if(figs[k]!==R){L=figs[k];break}
+  if(!R||!L)return old;
+  var sp=L.querySelector('span');if(sp)sp.textContent='Ty teraz';var sp2=R.querySelector('span');if(sp2)sp2.textContent='Ty z przyszłości';
+  /* scena z decyzji 21.12 (2.4/3.5): po pierwszym potwierdzonym postępie Cień → Ty teraz → Ty z przyszłości; Ty teraz z ringiem */
+  var sc=t.content.querySelector('.g26-scena');
+  var oldT=old.replace(/g26-scena/g,'g26-scena-tw').replace(/ data-g26k?="[^"]*"/g,'');
+  var P=planGen(),m=S.gender==='m',kier='';try{kier=wmName()}catch(e){}
+  var tg=null;try{tg=wmTgt()}catch(e){}
+  var silaT=0,kondT=0;try{silaT=Math.round(silSum())||0}catch(e){}try{kondT=(pxK(null)||{}).tot||0}catch(e){}
+  function row(ic,nm,a,b,bs){return '<div class="k8r"><span>'+ic+nm+'</span><b>'+a+'</b><span class="k8f">'+b+(bs?'<small>'+bs+'</small>':'')+'</span></div>'}
+  var rows='<div class="k8r k8h"><span>Parametr</span><span>Ty teraz</span><span>Ty z przyszłości</span></div>';
+  if(S.w)rows+=row('','Waga',fm(S.w)+' kg',(S.goal==='red'&&S.rkg)?'ok. '+fm(S.w-S.rkg)+' kg':'—',(S.goal==='red'&&S.rkg)?'cel redukcji':'bez celu wagi');
+  if(S.waist)rows+=row('','Talia',fm(S.waist)+' cm',tg?'ok. '+fm(tg)+' cm':'—',kier?'kierunek: '+E(kier):'');
+  if(m&&S.chest)rows+=row('','Klatka',fm(S.chest)+' cm','ok. '+fm(S.chest)+' cm','bez zmian w tym kierunku');
+  if(!m&&S.hips)rows+=row('','Biodra',fm(S.hips)+' cm','ok. '+fm(S.hips)+' cm','bez zmian w tym kierunku');
+  var inne=[['arm','Ramię'],['thigh','Udo'],['calf','Łydka']].filter(function(x){return +S[x[0]]>0});
+  if(inne.length)rows+=row('','Pozostałe obwody',inne.map(function(x){return x[1].toLowerCase()+' '+fm(S[x[0]])}).join(', '),'—','porównasz przy pomiarze');
+  if(P){
+   rows+=row(ikoE(),'Energia','0 kcal','ok. '+P.kcal.toLocaleString('pl-PL')+' kcal','wydatek na treningach planu');
+   rows+=row(ikoS(),'Siła',silaT+' pkt','+'+P.sila.toLocaleString('pl-PL')+' pkt','praca z planu');
+   rows+=row(ikoK(),'Kondycja',kondT+' pkt','+'+P.kond.toLocaleString('pl-PL')+' pkt','praca z planu');
+  }
+  var h='<div class="k8a1"><p class="eyebrow">Ty z przyszłości</p><h2>Skąd startujesz i dokąd idziesz</h2>'+
+   (sc?'<div class="k8scena">'+sc.outerHTML+'</div>':'<div class="k8duo"><div class="k8now">'+L.outerHTML+'</div><div class="k8fut">'+R.outerHTML+'</div></div>')+
+   '<div class="k8cmp">'+rows+'</div>'+
+   (P?'<p class="k8note">Plan: '+P.tb+' '+PL(P.tb,'tydzień','tygodnie','tygodni')+' treningu i '+P.tt+' '+PL(P.tt,'tydzień','tygodnie','tygodni')+' testów'+(P.ok?'':' (plan czeka na zatwierdzenie trenera)')+'. Punkty to praca, którą wykonasz. Czy siła i kondycja naprawdę wzrosły, pokaże test, a obwody pomiar. Energia to szacunek wydatku na treningach, nie deficyt i nie utracony tłuszcz.</p>':'')+
+   '</div>'+
+   '<details class="g26nt"><summary>Narzędzia Twórcy: poprzedni widok i bliskość A/B/C</summary><div class="g26ntw">'+oldT+'</div></details>';
+  return h;
+ };
+}
+
+/* ---------- 10–11. Droga do przyszłości (F-A2): wykresy siły i kondycji z planu + testy ---------- */
+var a2=screens.find(function(x){return x.id==='F-A2'});
+if(a2){
+ var a2r0=a2.r;
+ a2.title='Droga do przyszłości';a2.stage='Droga do przyszłości';
+ a2.cta=function(){return (S.g260&&S.g260.onb===1)?'Przejdź do Lustra':(typeof retTop==='function'&&retTop()==='F-A1'?'Wróć do Ty z przyszłości':'Wróć do Lustra')};
+ a2.goFn=function(){if(!S.g260)S.g260={};S.g260.onb=2;if(typeof retTop==='function'&&retTop()){goRet();return true}S.rets=[];idz('F-LU');return true};
+ a2.r=function(){
+  var old='';try{old=a2r0.apply(this,arguments)}catch(e){}
+  var P=planGen();
+  if(!P)return '<p class="sub">Droga pojawi się, gdy trener ułoży Twój plan.</p><details class="g26nt"><summary>Narzędzia Twórcy</summary><div class="g26ntw">'+old+'</div></details>';
+  var T=[];P.tyg.forEach(function(x,k){if(x.test)T.push({tc:k+1,testy:x.testy})});
+  var tl=T.map(function(t,k){return '<li><i class="k8dia"></i><span><b>'+(k===T.length-1&&T.length>1?'Test końcowy':'Test '+(k+1))+' · tydzień '+t.tc+'</b><br><small>'+E(t.testy.map(function(c){return TESTN[c]||c}).join(', '))+'. Tu sprawdzisz, co zmieniło się w ciele.</small></span></li>'}).join('');
+  var m1=P.B.slice(0,4);
+  var h='<p class="eyebrow">Droga do przyszłości</p><h2>Twój pierwszy miesiąc i to, co dalej</h2>'+
+   '<p class="sub">Słupki to praca, którą trener zaplanował na każdy tydzień. Wyższe i niższe tygodnie są zaplanowane: ciało rośnie na zmianie obciążeń.'+(P.ok?'':' Plan czeka na zatwierdzenie trenera.')+'</p>'+
+   '<div class="k8chart"><h3>'+ikoS()+'Siła</h3><p class="k8sum">Pierwszy miesiąc: '+m1.reduce(function(a,x){return a+x.sila},0)+' pkt w '+m1.reduce(function(a,x){return a+x.ses},0)+' treningach · cały plan: '+P.sila.toLocaleString('pl-PL')+' pkt</p>'+wykres(P,'s')+'</div>'+
+   '<div class="k8chart"><h3>'+ikoK()+'Kondycja</h3><p class="k8sum">Pierwszy miesiąc: '+m1.reduce(function(a,x){return a+x.kond},0)+' pkt · cały plan: '+P.kond.toLocaleString('pl-PL')+' pkt</p>'+wykres(P,'k')+'</div>'+
+   '<div class="k8leg"><span><i style="background:#22d3ee;opacity:.35"></i>zaplanowane</span><span><i style="background:#22d3ee"></i>zrobione</span><span><i style="background:#facc15;transform:rotate(45deg)"></i>test</span></div>'+
+   '<h3 style="margin:14px 0 2px">Kiedy sprawdzisz efekt</h3><ul class="k8tests">'+tl+'</ul>'+
+   '<p class="k8note">Punkty pokazują pracę, nie wynik. Zmianę siły i kondycji potwierdzi dopiero test. Dalsze tygodnie odsłonią się po pierwszym teście (tydzień '+(T[0]?T[0].tc:'')+').</p>'+
+   '<details class="g26nt"><summary>Narzędzia Twórcy: przykładowy zakres wyników (DEMO) i symulacja</summary><div class="g26ntw">'+old+'</div></details>';
+  return h;
+ };
+}
+
+/* ---------- 13. Lustro: „Twoja postać” jako główny widok + belka zakładek (bez nowych ekranów) ---------- */
+var TAB={'Moje ciało':'p','Tarcze zdrowia':'p','Co trenujesz':'r','Siła i wydolność':'r','Pomiary i testy':'r','Potwierdzony postęp':'r','Próba i Odczyt':'o','Odkrycia i historia':'o','Ty w grze':'o'};
+var TABN=[['p','Postać'],['r','Siła i kondycja'],['o','Odkrycia']];
+function kafel(n,t,sub){return '<button class="link lu-l" data-k="gor" data-v="'+n+'"><span>'+t+(sub?'<small style="display:block;font-weight:400;opacity:.7;font-size:12.5px;margin-top:2px">'+sub+'</small>':'')+'</span><span aria-hidden="true">›</span></button>'}
+var lu=screens.find(function(x){return x.id==='F-LU'});
+if(lu){
+ var lur0=lu.r;
+ lu.r=function(){
+  var h=lur0.apply(this,arguments),t=document.createElement('template');t.innerHTML=h;
+  var cur=S.luTab||'p',hero='',sek={p:'',r:'',o:''},tw='',kat=null,buf='';
+  var nodes=Array.prototype.slice.call(t.content.childNodes);
+  var tyt='';
+  function flush(){if(kat===null)hero+=buf;else{if(tyt==='Moje ciało')buf+=kafel('F-12w','Wzorzec Mistrza','Twój kierunek sylwetki w centymetrach')+kafel('F-11','Twoje obwody','Talia, biodra i pozostałe pomiary');sek[kat]+=buf}buf=''}
+  nodes.forEach(function(nd){
+   var html=nd.nodeType===1?nd.outerHTML:(nd.textContent||'');
+   if(nd.nodeType===1&&nd.matches('details.g26nt')){tw+=html;return}
+   if(nd.nodeType===1&&nd.matches('h2.st')){flush();var tt=(nd.textContent||'').trim();tyt=tt;kat=TAB[tt]||'o'}
+   buf+=html;
+  });
+  flush();
+  sek.r=kafel('F-A2','Droga do przyszłości','Praca z planu tydzień po tygodniu i testy')+kafel('F-16q','Rozwój siły i kondycji','Skala siły i stref tętna, atrybuty postaci')+sek.r;
+  var bar='<div class="seg2 k8tabs" role="tablist">'+TABN.map(function(x){return '<button role="tab" aria-selected="'+(cur===x[0])+'" class="'+(cur===x[0]?'on':'')+'" data-k8t="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+  return '<div class="k8lu">'+hero.replace(/(<button class="link lu-l[^"]*" data-k="gor" data-v="[^"]+">)([^<]*?) ›<\/button>/g,'$1<span>$2</span><span aria-hidden="true">›</span></button>')+bar+['p','r','o'].map(function(k){return '<div class="k8pan" data-k8p="'+k+'" role="tabpanel"'+(k===cur?'':' hidden')+'>'+sek[k].replace(/(<button class="link lu-l[^"]*" data-k="gor" data-v="[^"]+">)([^<]*?) ›<\/button>/g,'$1<span>$2</span><span aria-hidden="true">›</span></button>')+'</div>'}).join('')+tw+'</div>';
+ };
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-k8t]');if(!b)return;
+ e.preventDefault();e.stopPropagation();S.luTab=b.dataset.k8t;var w=document.getElementById('wrap');render();
+ var bar=document.querySelector('.k8tabs');if(w&&bar&&bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:'start'});
+},true);
+
+/* ---------- 1. Zakończenie wywiadu: postęp postaci liczony z tej samej listy, co pokazana (źródło: CALIT) ---------- */
+
+/* ---------- 2. Home: kafelek „Stwórz postać” ---------- */
+function homeKafel(){
+ if(id()!=='F-16')return;
+ $$('#screen .m1c .m1r small').forEach(function(s){
+  if(s.querySelector('.k8ring'))return;
+  if(s.textContent.trim()==='Cel')s.textContent='Twój cel';
+  var r=document.createElement('i');r.className='k8ring';r.setAttribute('aria-hidden','true');s.insertBefore(r,s.firstChild);
+ });
+ /* 3. „Dziś coś innego?” usunięte we wszystkich stanach (funkcja: „Doszła dziś inna aktywność?” i „Dodaj zajęcia do tygodnia”) */
+ $$('#screen .zsl').forEach(function(b){if(/Dziś coś innego/.test(b.textContent))b.remove()});
+ /* 3. strzałka przy „Mam okres…” */
+ $$('#screen .cycb .mini2').forEach(function(b){if(!b.querySelector('.k8ar')&&!/^✓/.test(b.textContent.trim())){var a=document.createElement('span');a.className='k8ar';a.setAttribute('aria-hidden','true');a.textContent='›';b.appendChild(a)}});
+ $$('#screen button,#screen a').forEach(function(b){if(/^Doszła dziś inna aktywność\?/.test((b.textContent||'').trim())){var tn=b.lastChild;if(tn&&tn.nodeType===3&&/›\s*$/.test(tn.nodeValue)){tn.nodeValue=tn.nodeValue.replace(/\s*›\s*$/,' ');var a=document.createElement('span');a.className='k8ar';a.setAttribute('aria-hidden','true');a.textContent='›';b.appendChild(a)}}});
+}
+
+
+/* ---------- PP-1 (Wesołowski M-3, M-65, M-302, M-64): po treningu skutek widać na drodze, nie w zdaniu ---------- */
+function bezOstatniego(f){var L=S.sesLog||[],z=L.slice(0,-1);S.sesLog=z;try{return f()}catch(e){return 0}finally{S.sesLog=L}}
+function sladPoTreningu(){
+ if(id()!=='F-14b'||S.rescue)return;
+ var hero=document.querySelector('#screen .fhero.fglow');if(!hero||document.querySelector('#screen .k8slad'))return;
+ var L=S.sesLog||[],e=L[L.length-1];if(!e)return;
+ var P=planGen();if(!P)return;
+ var w=e.week,T=null;P.tyg.forEach(function(x){if(!x.test&&x.w===w)T=x});if(!T)return;
+ var sN=zrobione(w,'s'),kN=zrobione(w,'k'),sP=bezOstatniego(function(){return zrobione(w,'s')}),kP=bezOstatniego(function(){return zrobione(w,'k')});
+ function pas(lab,ik,col,plan,przed,teraz){
+  var mx=Math.max(plan,teraz,1),a=Math.round(100*przed/mx),b=Math.round(100*teraz/mx),d=teraz-przed;
+  return '<div class="k8sp"><div class="k8sl"><span class="k8si">'+ik+'</span><b>'+lab+'</b><span class="k8sv">'+teraz+' z '+plan+' pkt'+(d>0?' <em>+'+d+'</em>':'')+'</span></div><div class="k8tr" style="--c:'+col+'"><i class="k8f0" style="width:'+a+'%"></i><i class="k8f1" style="--a:'+a+'%;--b:'+b+'%;width:'+b+'%"></i></div></div>';
+ }
+ /* zapowiedź: ile treningów do Testu 1 (z planu i faktów) */
+ var przedT=0,cut=-1;P.tyg.forEach(function(x,k){if(cut<0&&x.test)cut=k;else if(cut<0)przedT+=x.ses||0});
+ var zrob=L.filter(function(x){return x&&x.week!=null&&x.week<=cut}).length,zost=Math.max(0,przedT-zrob);
+ var zap=cut<0?'':(zost>0?'Do Testu 1 (tydzień '+(cut+1)+') '+(zost===1?'został 1 trening':zost<5?'zostały '+zost+' treningi':'zostało '+zost+' treningów')+'. Test pokaże, co już zmieniło się w ciele, i odsłoni dalszą drogę.':'Następny krok to Test 1: pokaże, co już zmieniło się w ciele.');
+ var bx=document.createElement('div');bx.className='k8slad';bx.setAttribute('data-k','gor');bx.setAttribute('data-v','F-A2');bx.setAttribute('role','button');bx.tabIndex=0;
+ var nr=(P.tyg.indexOf(T)+1);
+ bx.innerHTML='<p class="k8sh">Tydzień '+nr+' na Twojej drodze</p>'+pas('Siła',ikoS(),'#22d3ee',T.sila,sP,sN)+pas('Kondycja',ikoK(),'#f472b6',T.kond,kP,kN)+(zap?'<p class="k8sz"><i class="k8dia"></i>'+zap+'</p>':'')+'<span class="k8sm">Zobacz całą drogę ›</span>';
+ var sm=hero.querySelector('small');if(sm&&/widzi ten trening/.test(sm.textContent))sm.remove();
+ hero.parentNode.insertBefore(bx,hero);
+}
+
+/* ---------- render: jedna warstwa końcowa ---------- */
+var R0=render;
+render=function(){
+ try{if(screens[i]&&screens[i].home)S.k8home=1}catch(e){}
+ stylAv();
+ var r=R0.apply(this,arguments);
+ po();
+ return r;
+};
+function po(){
+ try{homeKafel()}catch(e){console.error(e)}
+ try{$$('#screen .agent').forEach(function(a){var d=a.querySelector('div');if(d&&d.textContent.replace('Dawid · Twój trener','').trim()===''){var w=a.closest('.rxw')||a;w.remove()}})}catch(e){}
+ try{if(id()==='F-LU')$$('#screen .k8lu .lu-l').forEach(function(b){if(/cały etap/.test(b.textContent)||/Fala z planu na cały etap/.test(b.textContent))b.remove()})}catch(e){}
+ try{tydzien()}catch(e){console.error(e)}
+ try{sladPoTreningu()}catch(e){console.error(e)}
+ try{var stg=document.getElementById('stage');if(stg&&/Kalibracj/.test(stg.innerHTML))stg.innerHTML=stg.innerHTML.replace(/Kalibracja(?: postaci)?/g,'Tworzenie postaci')}catch(e){}
+ try{['screen','stage','foot','dock','menu'].forEach(function(x){napraw(document.getElementById(x))})}catch(e){console.error(e)}
+}
+/* start: na Home bez ponownego render() (inaczej mechanizm „zwiń trenera po wejściu na Home” zwija go przy każdym starcie) */
+try{if(['F-LU','F-A1','F-A2','F-13','F-9','F-14b'].indexOf(id())>=0)render();else{stylAv();po()}}catch(e){}
+window.MG2608={wersja:'v2.60.8',planGen:planGen,tydzStan:tydzStan};
+})();
+</script>
 </body>
 </html>
