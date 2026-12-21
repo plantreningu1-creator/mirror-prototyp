@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.60.0 · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.60.0">
-<script>window.APP_VERSION='v2.60.0';</script>
+<title>Mirror · v2.60.1 · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.60.1">
+<script>window.APP_VERSION='v2.60.1';</script>
 <style>
 
 :root{--bg:#0a0a0f;--card:#0f1117;--card2:#161b27;--ink:#f1f5f9;--muted:#94a3b8;--line:rgba(255,255,255,.08);--accent:rgba(0,229,255,.3);--cyan:#00e5ff;--cyanDim:#0090a8;--warn:#f59e0b;--draft:#f59e0b}
@@ -3337,7 +3337,7 @@ const sitCard=()=>{const f=sitFacts();const tb=(h,rows)=>`<table class="sitt" st
  ${S.sitMore?sec('Skąd startujesz',`<p>${f.start}</p>`)+sec('Dokąd idziesz',`<p>${f.goal}</p>${f.dir?`<p>${f.dir}</p>`:''}`)+sec('Od czego zaczynamy i dlaczego',`<p>${f.first}</p><p class="sub n"><i>Dlaczego?</i> ${f.firstWhy}</p><p>Potem ciężar dobiera się sam: ostatnia seria na tyle powtórzeń, ile dasz radę z dobrą techniką. Z niej plan wie, czy dołożyć ciężaru.</p>${f.where?`<p>${f.where}</p>`:''}${f.time?`<p>${f.time}</p>`:''}${S.goal==='red'?'<p>Redukcję robi głównie jedzenie, a trening pilnuje, żeby ciało straciło tłuszcz, a nie siłę.</p>':''}`)+sec('Co mierzymy i kiedy',tb(['Co','Kiedy'],f.meas))+sec('Czego się spodziewać w tygodniach 1–6',tb(['Tydzień','Co się dzieje','Na co patrzeć'],f.wk))+sec('Jedzenie i woda',foodTxt().map(x=>`<p>${x}</p>`).join(''))+(f.care.length?sec('Na co uważamy',f.care.map(x=>`<p>${x}</p>`).join('')):'')+sec('Co zostawiamy na później',`<p>${f.later}</p>`):''}
  <button class="link" data-k="gor" data-v="F-8" style="margin-top:8px">Dlaczego taki plan? Zobacz plan z powodami ›</button><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="fxc ${S.sitOK?'on':''}" data-k="sitOK" data-v="1">${S.sitOK?'Potwierdzone ✓':'Tak, to moja sytuacja'}</button><button class="fxc" data-k="gor" data-v="F-8">Coś się nie zgadza</button></div><p class="sub n">Masz pytanie? ${KONT} (menu › Napisz do nas)</p>`};
 const prgBar=()=>{const w=simW(),A=testW(),kb=S.prog==='kb';const fin=kb&&isFinW(w),aft=kb&&finW()&&w>finW();const ph=aft?(w===finW()+1?'Tydzień przejściowy: spokojny ruch przed kolejnym etapem':'Etap zakończony'):isTestW(w)?((fin?'Tydzień testu końcowego: ':'Tydzień testowy: ')+(tvMode()==='czas'?'test do odmowy':'próba na '+(tvMode()==='max1'?'1 powtórzenie':'5 powtórzeń'))):w<A?'Adaptacja (Faza 1)':prgPh()==='1'?'Faza 1, tydzień '+prgW()+' z 4':'Faza 2, tydzień '+prgPh();
- return `<div class="simw" style="margin:6px 0 8px;flex-wrap:wrap"><small>Program (test):</small><button class="${kb?'':'on'}" data-k="prg" data-v="">ogólny</button><button class="${kb?'on':''}" data-k="prg" data-v="kb">testerski: redukcja, dom, 3×</button>${kb?`<small style="margin-left:8px">Trening w tygodniu:</small>${(ltWeek()?[1,2,3,4]:[1,2,3]).map(n=>`<button class="${(+S.prD||prDauto())===n?'on':''}" data-k="prD" data-v="${n}">${n}</button>`).join('')}<small style="margin-left:8px">Podgląd:</small><button data-k="tstH" data-v="1">historia ciężarów (test)</button>${[1,10,20,40,50,100,400,800].map(n=>`<button data-k="tstB" data-v="${n}">${n===1?'następny dzień (test)':'przerwa '+n+' dni (test)'}</button>`).join('')}<button data-k="tr" data-v="pt|1">ból: następny dzień (test)</button><button data-k="tr" data-v="ro|1">Siła z ROT (test): ${S.silSrc==='rot'?'wł.':'wył.'}</button><button data-k="tr" data-v="rv|1">wariant punktów: ${silVariant()}</button><button data-k="tr" data-v="px|1">Punktacja: realizacja programu (test): ${S.px?'wł.':'wył.'}</button><button data-k="tr" data-v="lb|1">Etykiety warstw: ${S.lbl?'prostsze (test)':'zatwierdzone'}</button><button data-k="tr" data-v="m1|1">Pętla M1a (test): ${S.m1a?'wł.':'wył.'}</button><button data-k="tr" data-v="ga|1">Program z generatora (test): ${S.genOK?'zatwierdzony, cofnij':'zatwierdź (trener)'}</button>${S.genOK?`<label class="field">Start programu (data z zatwierdzenia)<input type="date" data-d="genStart" value="${S.genStart||''}"></label>`:''}`:''}${window.MG260UI?MG260UI.panel('pasek'):''}</div>${kb?(S.prStart?`<p class="sub n" style="margin:0 0 8px">Program: redukcja, 3 treningi w tygodniu, siłownia domowa i rower · start ${S.prStart.split('-').reverse().slice(0,2).join('.')} · tydzień ${w}: ${ph}. Trening możesz przesunąć o dzień, jeśli w tygodniu zrobisz wszystkie; trening, który wypadł, nie przechodzi na kolejny tydzień. <button class="link" data-k="prStartX" data-v="1" style="padding:0 4px">zmień start</button> <button class="link" data-k="wipe" data-v="1" style="padding:0 4px">wyczyść moje dane</button></p>`:`<div class="blk" style="margin:0 0 10px"><b class="lab">Kiedy zaczynasz program?</b><p class="sub n" style="margin:4px 0 8px">Od tej daty aplikacja liczy tygodnie, treningi i tygodnie testowe. Twoje wyniki zapisują się w tym telefonie.</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="fxc on" data-k="prStartToday" data-v="1">Zaczynam dziś</button><input type="date" data-d="prStart" aria-label="Data startu programu" style="background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 8px;font:inherit"></div></div>`):''}${kb&&isTestW(w)?`<button class="addx" data-k="gor" data-v="F-16w" style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;margin:0 0 10px"><b>${fin?'Tydzień testu końcowego':'Tydzień testowy'}: test siły ›</b><span class="sub n" style="margin:2px 0 0">${fin?'Treningi 1 i 2 to dwa dni testu, ten sam test co na starcie. Porównasz się ze sobą sprzed 12 tygodni.':'Treningi 1 i 2 to dwa dni testu. Ten tydzień nie zabiera tygodnia planu.'}</span></button>${ltWeek()?`<button class="addx" data-k="gor" data-v="F-16l" style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;margin:0 0 10px"><b>Trening 3: test progu ›</b><span class="sub n" style="margin:2px 0 0">40 minut na rowerze. Wynik: Twój próg tętna i nowe zakresy stref.</span></button>`:''}<button class="addx" data-k="gor" data-v="F-16h" style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;margin:0 0 10px"><b>Trening ${ltWeek()?4:3}: test w strefie tlenowej ›</b><span class="sub n" style="margin:2px 0 0">5 minut na rowerze w zakresie tętna ${tzN()>=2&&S.tzZ1?S.tzZ1:zRange(2,2,'rower')}, po 5 minutach rozgrzewki. Wynik: dystans.</span></button>${fin?`<button class="addx" data-k="gor" data-v="F-16k" style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;margin:0 0 10px"><b>Test Coopera, pomiar 2 ›</b><span class="sub n" style="margin:2px 0 0">W dzień wolny, w tym samym miejscu co na starcie: ${CWH[S.coopW]||'bieżnia'}.</span></button><button class="addx" data-k="gor" data-v="F-11f" style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;margin:0 0 10px"><b>Zdjęcia sylwetki, pomiar 2 ›</b><span class="sub n" style="margin:2px 0 0">To samo światło, miejsce i ubranie co na starcie. Wagę i talię wpiszesz w Podsumowaniu etapu.</span></button>`:''}`:''}${kb&&finW()&&w>=finW()?etapCard():''}${(()=>{const G=kgGains();if(!G.length)return '';const s=Math.round(G.reduce((a,x)=>a+x.g,0)*10)/10;return `<p class="sub n" style="margin:0 0 8px">Twoje ciężary od pierwszego treningu: <b class="up">+${String(s).replace('.',',')} kg</b> w ${G.length} ${G.length===1?'ćwiczeniu':'ćwiczeniach'}.</p>`})()}`};
+ return `<div class="simw" style="margin:6px 0 8px;flex-wrap:wrap">${window.MG260UI?MG260UI.panel('pasek'):''}<small>Program (test):</small><button class="${kb?'':'on'}" data-k="prg" data-v="">ogólny</button><button class="${kb?'on':''}" data-k="prg" data-v="kb">testerski: redukcja, dom, 3×</button>${kb?`<small style="margin-left:8px">Trening w tygodniu:</small>${(ltWeek()?[1,2,3,4]:[1,2,3]).map(n=>`<button class="${(+S.prD||prDauto())===n?'on':''}" data-k="prD" data-v="${n}">${n}</button>`).join('')}<small style="margin-left:8px">Podgląd:</small><button data-k="tstH" data-v="1">historia ciężarów (test)</button>${[1,10,20,40,50,100,400,800].map(n=>`<button data-k="tstB" data-v="${n}">${n===1?'następny dzień (test)':'przerwa '+n+' dni (test)'}</button>`).join('')}<button data-k="tr" data-v="pt|1">ból: następny dzień (test)</button><button data-k="tr" data-v="ro|1">Siła z ROT (test): ${S.silSrc==='rot'?'wł.':'wył.'}</button><button data-k="tr" data-v="rv|1">wariant punktów: ${silVariant()}</button><button data-k="tr" data-v="px|1">Punktacja: realizacja programu (test): ${S.px?'wł.':'wył.'}</button><button data-k="tr" data-v="lb|1">Etykiety warstw: ${S.lbl?'prostsze (test)':'zatwierdzone'}</button><button data-k="tr" data-v="m1|1">Pętla M1a (test): ${S.m1a?'wł.':'wył.'}</button><button data-k="tr" data-v="ga|1">Program z generatora (test): ${S.genOK?'zatwierdzony, cofnij':'zatwierdź (trener)'}</button>${S.genOK?`<label class="field">Start programu (data z zatwierdzenia)<input type="date" data-d="genStart" value="${S.genStart||''}"></label>`:''}`:''}</div>${kb?(S.prStart?`<p class="sub n" style="margin:0 0 8px">Program: redukcja, 3 treningi w tygodniu, siłownia domowa i rower · start ${S.prStart.split('-').reverse().slice(0,2).join('.')} · tydzień ${w}: ${ph}. Trening możesz przesunąć o dzień, jeśli w tygodniu zrobisz wszystkie; trening, który wypadł, nie przechodzi na kolejny tydzień. <button class="link" data-k="prStartX" data-v="1" style="padding:0 4px">zmień start</button> <button class="link" data-k="wipe" data-v="1" style="padding:0 4px">wyczyść moje dane</button></p>`:`<div class="blk" style="margin:0 0 10px"><b class="lab">Kiedy zaczynasz program?</b><p class="sub n" style="margin:4px 0 8px">Od tej daty aplikacja liczy tygodnie, treningi i tygodnie testowe. Twoje wyniki zapisują się w tym telefonie.</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="fxc on" data-k="prStartToday" data-v="1">Zaczynam dziś</button><input type="date" data-d="prStart" aria-label="Data startu programu" style="background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 8px;font:inherit"></div></div>`):''}${kb&&isTestW(w)?`<button class="addx" data-k="gor" data-v="F-16w" style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;margin:0 0 10px"><b>${fin?'Tydzień testu końcowego':'Tydzień testowy'}: test siły ›</b><span class="sub n" style="margin:2px 0 0">${fin?'Treningi 1 i 2 to dwa dni testu, ten sam test co na starcie. Porównasz się ze sobą sprzed 12 tygodni.':'Treningi 1 i 2 to dwa dni testu. Ten tydzień nie zabiera tygodnia planu.'}</span></button>${ltWeek()?`<button class="addx" data-k="gor" data-v="F-16l" style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;margin:0 0 10px"><b>Trening 3: test progu ›</b><span class="sub n" style="margin:2px 0 0">40 minut na rowerze. Wynik: Twój próg tętna i nowe zakresy stref.</span></button>`:''}<button class="addx" data-k="gor" data-v="F-16h" style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;margin:0 0 10px"><b>Trening ${ltWeek()?4:3}: test w strefie tlenowej ›</b><span class="sub n" style="margin:2px 0 0">5 minut na rowerze w zakresie tętna ${tzN()>=2&&S.tzZ1?S.tzZ1:zRange(2,2,'rower')}, po 5 minutach rozgrzewki. Wynik: dystans.</span></button>${fin?`<button class="addx" data-k="gor" data-v="F-16k" style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;margin:0 0 10px"><b>Test Coopera, pomiar 2 ›</b><span class="sub n" style="margin:2px 0 0">W dzień wolny, w tym samym miejscu co na starcie: ${CWH[S.coopW]||'bieżnia'}.</span></button><button class="addx" data-k="gor" data-v="F-11f" style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;margin:0 0 10px"><b>Zdjęcia sylwetki, pomiar 2 ›</b><span class="sub n" style="margin:2px 0 0">To samo światło, miejsce i ubranie co na starcie. Wagę i talię wpiszesz w Podsumowaniu etapu.</span></button>`:''}`:''}${kb&&finW()&&w>=finW()?etapCard():''}${(()=>{const G=kgGains();if(!G.length)return '';const s=Math.round(G.reduce((a,x)=>a+x.g,0)*10)/10;return `<p class="sub n" style="margin:0 0 8px">Twoje ciężary od pierwszego treningu: <b class="up">+${String(s).replace('.',',')} kg</b> w ${G.length} ${G.length===1?'ćwiczeniu':'ćwiczeniach'}.</p>`})()}`};
 const trS=()=>{S.tr=S.tr||{x:{},s:{},r:{},open:-1,ex:-1};return S.tr};
 const KSTEP=()=>+S.kgStep||2;
 const kgBase=e=>e.t===TESTEX?40:(parseFloat(TESTW[e.t])||20);
@@ -3948,7 +3948,7 @@ const w25Ses=()=>{const H=w25Hand();if(!H.length)return `<p class="sub n" style=
  const d=dzis();return `<p class="sub n" style="margin:6px 0 2px"><b>Twoje karty „gdy…, to…”</b></p>${H.map(id=>{const c=w25Cd(id);const on=(S.w25L||[]).some(x=>x.id===id&&x.d===d);return `<div class="w25s"><span>${c.ico} <b>${c.n}.</b> ${esc(w25Txt(c))}</span>${on?'<em class="ca">zagrana dziś ✓</em>':`<button class="fxc" data-k="w25P" data-v="${id}">Gram tę kartę</button>`}</div>`}).join('')}<p class="sub n" style="margin:4px 0 8px">Za kartę na treningu nie ma punktów. To, że przeszkoda została pokonana z planem, zobaczysz na karcie tygodnia. <button class="link zsl" data-k="gor" data-v="F-16wk">Twoje karty ›</button></p>`};
 const w25Wk=(w,ok)=>w33Blk(w)+(w26Off()&&w>=2?`<div class="w25b"><small>Towarzysz</small>${w26Tw(0)}<p class="sub n" style="margin:8px 0 4px"><b>Kogo zabierasz?</b></p><div class="w25g"><button class="w25c" data-k="w26" data-v="take"><b>🐕 Pies</b><span>szczeniak → młody pies → partner</span></button><button class="w25c" data-k="w26" data-v="cat"><b>🐈 Kot</b><span>kocię → młody kot → dorosły</span></button></div><div class="w26b"><button class="fxc" data-k="w26" data-v="no">Idę dalej bez towarzysza</button></div><p class="sub n" style="margin:4px 0 0">Zmienisz to w każdej chwili w menu „Ty”. Więcej zwierząt: menu „Ty” → Towarzysz.</p></div>`+w25Wk0(w,ok):w25Wk0(w,ok));
 const w25Wk0=(w,ok)=>{const M=w25M(w);const pt=S.pet?w27I(1):'';
- const wa=M.length?`<div class="w25b"><small>Warsztat w tym tygodniu</small>${M.map(id=>{const c=w25Cd(id);return `<p class="sub n" style="margin:4px 0">${c.ico} <b>Przeszkoda pokonana z planem: ${c.n}</b> · ${c.sk}</p>`}).join('')}<p class="sub n" style="margin:4px 0 0">Robocze: czy gra uznaje karty, rozstrzyga trener (DD-179).</p></div>`:'';
+ const wa=M.length?`<div class="w25b"><small>Warsztat w tym tygodniu</small>${M.map(id=>{const c=w25Cd(id);return `<p class="sub n" style="margin:4px 0">${c.ico} <b>Przeszkoda pokonana z planem: ${c.n}</b> · ${c.sk}</p>`}).join('')}<p class="sub n" style="margin:4px 0 0">Robocze: czy gra uznaje karty, rozstrzyga trener.</p></div>`:'';
  if(!ok)return wa+'<div class="w25b"><p class="sub n" style="margin:0">W tym tygodniu bez wyboru: zapisano mniej niż połowę planu. Nic nie tracisz.</p></div>';
  const C0=(S.w25C||{})[w],Pd=!C0&&(S.w25Sel||{})[w],C=C0||(Pd?{c:Pd,p:Pd==='odk'?w25Pick():null}:null);const who=S.pet?w27().w:'';
  const O=[['odk','Odkrycie','pocztówka z prawdziwym miejscem do trenowania ⟦W⟧'],['dar','Dar dla przybysza','pocztówka dla osoby, która dopiero zaczyna'],['ksi','Wpis do kroniki','tydzień zapisany w Twojej kronice; to pełnoprawny wybór']];
@@ -3958,7 +3958,7 @@ const w25View=()=>{const E=w25E(),H=w25Hand(),hint=E===1?w25Hint():[];const F=w2
  const sw=`<div class="simw"><small>Etap (test):</small>${[1,2].map(v=>`<button class="${E===v?'on':''}" data-k="w25E" data-v="${v}">etap ${v}</button>`).join('')}</div>`;
  const top=E===1?`<p class="sub">Na etap 1 karty podpowiada Twój wywiad. Potwierdź je albo zmień. Od etapu 2 wybierasz sam${g('a','')}.</p>${S.w25Ok?'<p class="sub n"><b class="ca">Karty na etap 1 ustalone.</b> Możesz je zmienić w każdej chwili.</p>':`<div class="blk"><b class="lab">Podpowiedź z wywiadu</b>${hint.map(([id,why])=>`<p class="sub n" style="margin:4px 0">${w25Cd(id).ico} <b>${w25Cd(id).n}</b>: ${why}.</p>`).join('')}<button class="btn m1b" style="margin-top:8px" data-k="w25Ok" data-v="1">Potwierdzam karty</button></div>`}`:`<p class="sub">Etap 2: ${g('sama','sam')} wybierasz do 3 kart na ten etap. Zostają do końca etapu.</p>`;
  const grid=`<p class="lab" style="margin-top:12px">Karty na rękę: ${H.length} z 3</p>${S.w25Max?'<p class="sub n">Na rękę mieszczą się 3 karty. Najpierw odłóż jedną.</p>':''}<div class="w25g">${W25C.map(c=>`<button class="w25c ${H.includes(c.id)?'on':''}" data-k="w25T" data-v="${c.id}"><b>${c.ico} ${c.n}</b><span>${esc(w25Txt(c))}</span></button>`).join('')}</div>`;
- const ids=Object.keys(F);const mast=`<div class="blk g1c"><b class="lab">Pokonane z planem w tym etapie</b>${ids.length?ids.map(id=>`<p class="sub n" style="margin:4px 0">${w25Cd(id).ico} ${w25Cd(id).n} · ${F[id]<cw?'uznane na karcie tygodnia '+F[id]:'zobaczysz na karcie tygodnia '+F[id]}</p>`).join(''):'<p class="sub n" style="margin:4px 0">Jeszcze nic. Kartę grasz na treningu, w „Dziś coś przeszkadza?”.</p>'}<p class="sub n" style="margin:6px 0 0">Każdy typ przeszkody liczy się raz na etap. Robocze: czy gra uznaje karty, rozstrzyga trener (DD-179).</p></div>`;
+ const ids=Object.keys(F);const mast=`<div class="blk g1c"><b class="lab">Pokonane z planem w tym etapie</b>${ids.length?ids.map(id=>`<p class="sub n" style="margin:4px 0">${w25Cd(id).ico} ${w25Cd(id).n} · ${F[id]<cw?'uznane na karcie tygodnia '+F[id]:'zobaczysz na karcie tygodnia '+F[id]}</p>`).join(''):'<p class="sub n" style="margin:4px 0">Jeszcze nic. Kartę grasz na treningu, w „Dziś coś przeszkadza?”.</p>'}<p class="sub n" style="margin:6px 0 0">Każdy typ przeszkody liczy się raz na etap. Robocze: czy gra uznaje karty, rozstrzyga trener.</p></div>`;
  return `${sw}<p class="eyebrow">Warsztat · etap ${E}</p><h2>Twoje karty „gdy…, to…”</h2>${top}${grid}${mast}`};
 const g1K=()=>S.g1T?'pmT':'pm1';
 const g1Dir=(a,b)=>(a==null||b==null||isNaN(a)||isNaN(b))?'brak':b>a?'↑':b<a?'↓':'=';
@@ -4513,7 +4513,7 @@ const screens=[
  r:()=>guide(GD.f12s)+(retTop()?ptabs('F-12s'):'')+sitCard()},
 
 {id:'F-16',stage:'',phase:-2,home:1,title:'Twoje Lustro',note:'',skills:[],
- r:()=>{const md=!!S.mdone;const a=getWk();const m=assign(a)||a;const first=calData().firstT%7;const mi=S.road==='aerob'?'bike':'dumb';return `${rcardView()}<div class="hh hhc">${S.av?`<div class="hhbg hst ${futCls()}-hq" data-k="gor" data-v="F-21k" role="button" aria-label="Twoja postać w Lustrze"></div>`:`<div class="hhbg hst hemp" data-k="gor" data-v="F-9" role="button" aria-label="Stwórz swoją postać"><span class="hemp-t"><b>+</b>Stwórz<br>postać</span></div>`}<h1 class="ht">Twoje Lustro</h1>${dayLine()}<div class="hgo hgt">${rReady()?`<p class="hs">Do celu: <b class="ca">${S.rkg} kg</b></p>`:''}${rReady()&&S.wmd&&+S.waist>0&&+wmTgt()>0&&+S.waist>+wmTgt()?`<p class="hs">Do celu w talii: <b class="ca">${f1(+S.waist-+wmTgt())} cm</b></p>`:''}${(()=>{const P=pmDays();return `<button class="hs" data-k="pmGo" data-v="${P&&P.nt===12?2:1}" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left">${!P?'Pomiary ciała':P.n<=7?`${P.nt===12?'Test końcowy':'Pomiar 1'}: <b class="ca">w tym tygodniu</b>`:`${P.nt===12?'Test końcowy':'Pomiary ciała'} za: <b class="ca">${dniF(P.n)}</b>`} ›</button>`})()}</div></div>${m1Card()}${guide(GD.f16)}${false?`<button class="addx" data-k="gor" data-v="F-3b" style="display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;margin:8px 0"><i class="cpi">${svg(IC.doc)}</i><span class="cpt"><b>Opisz, jak trenujesz teraz</b><span>Zajmie minutę. Plan dopasuje się do tego, jak trenujesz.</span></span><em class="cpa">›</em></button>`:''}${wkEnd()}${retCard()}${mtrCard()}<div class="opb2">${opHead()}${recMark(`${rReady()?`${tile3(isRest()?kDietR():kDietT(),kTrain(),S.uDone?S.uDone.k:kSupp(),md&&!S.rescue)}`:''}<div class="lev3 ${S.goal==='red'?'':'n2'}" ${rReady()?'hidden':''}>${S.goal==='red'?`<div data-k="go" data-v="F-17z" role="button" style="cursor:pointer" class="lev lg1">${svg(IC.bowl,'gr')}<small>Dieta dzisiaj</small><span>Otwórz</span></div>`:''}${isRest()?`<div data-k="brf" data-v="r" role="button" style="cursor:pointer" class="lev lc1 rst">${svg(IC.rest,'lf')}<small>Regeneracja</small><span>Plan dnia</span></div>`:`<div data-k="brf" data-v="t" role="button" style="cursor:pointer" class="lev lc1 ${md?'dn':''}${trReady()?'':' m1lk'}">${svg(IC.dumb)}<small>Trening główny</small>${md?'':ptsRow()}<span>${md?'Gotowe ✓':trReady()?'Otwórz':trNeed()+' ›'}</span></div>`}${zajToday()?zajTile():isMod()?`<div data-k="odnOpen" data-v="1" role="button" style="cursor:pointer" class="lev lg1 odn ${odnDone()?'dn':''}">${svg(IC.rest,'lf')}<small>Odnowa</small><p class="lvs">Prysznic, kąpiel, sen</p><span>${odnDone()?'Gotowe ✓':S.odnOpen?'Zwiń':'Otwórz'}</span></div>`:`<div data-k="brf" data-v="u" role="button" style="cursor:pointer" class="lev lv1 ${S.uDone?'dn':''}">${svg(IC.bike,'v')}<small>${isRest()?umN():'Dołóż ruch'}</small><span>Otwórz</span></div>`}</div>`)}${odnBox()}${zsCard()}${typeof xaBox244==='function'?xaBox244():''}</div>${S.goal==='red'?`<div class="wrow"><span>Twoja waga rano:</span><div class="wst2"><button data-k="wgt" data-v="-1" aria-label="Mniej o 0,1 kg">▼</button><b>${f1(wNow())} kg</b><button data-k="wgt" data-v="1" aria-label="Więcej o 0,1 kg">▲</button></div><button class="mini2" data-k="wsv" data-v="1">${S.wsv?'Zapisano ✓':'Zapisz'}</button></div><p class="sub n" style="margin:0 0 6px">Waż się ${MWAR.toLowerCase()} Liczy się trend, nie jeden dzień. ${S.gender==='k'?'Waga waha się z cyklem i wodą, a mięśnie rosną.':'Waga waha się z wodą, a mięśnie rosną.'} Dlatego patrz też na obwody i siłę.</p>${S.gender==='k'?`<div class="cycb"><button class="mini2 ${S.cycD===dzis()?'on':''}" data-k="cycD" data-v="${S.cycD===dzis()?'':dzis()}">${S.cycD===dzis()?'✓ Okres albo dni przed okresem':'Mam okres albo dni przed okresem'}</button></div>${S.cycD===dzis()?'<p class="sub n" style="margin:0 0 6px">W te dni ciało często trzyma więcej wody, więc waga bywa wyższa. Patrz na trend z kilku tygodni. Ta informacja zostaje tylko w Twoim telefonie.</p>':''}`:''}<details class="mor"><summary>Dlaczego waga skacze?</summary><p class="sub">Po treningu mięśnie odkładają zapas cukru (glikogen), a on trzyma wodę. Dlatego po pierwszych treningach waga może pójść w górę, chociaż tłuszczu nie przybywa. Trening zmniejsza też tłuszcz w brzuchu, wokół narządów, nawet gdy waga stoi. Tego waga nie pokaże, dlatego mierzymy talię.</p></details>${wstCard()}${fuseW()}`:''}${awarded.cal&&psTop()?psCard():''}<h2 class="st">Twój tydzień</h2><div class="wkc"><div class="wk hw">${DN.map((n,d)=>{const st=a.includes(d)?(m.includes(d)?'g':'u'):'';const done=md&&d===first;return `<div class="wd ${st} ${done?'dn':''} ${d<calData().dow?'past':''}"><small>${n}</small>${st==='g'?svg(IC[mi]):st==='u'?svg(IC.bike,'v'):coopOn(d)?svg(IC.heart,'cpk'):S.zaj&&S.zaj.d===d?svg(IC.heart,'zpk'):svg(IC.rest,'lf')}<i>${done?'✓':st==='g'?mOf(d):coopOn(d)?'test':st==='u'||(S.zaj&&S.zaj.d===d)?'':'–'}</i>${rReady()?`<em class="kd">${(d===(isRest()?calData().dow:first)&&kDone()>0)?'−'+kDone():''}</em>`:''}</div>`}).join('')}</div>${rReady()?`<div style="padding:8px 4px 0"><div class="line" style="border:0;padding:0"><span>Z zapasu w tym tygodniu</span><span>ok. <b class="gk">${f1(kDone()/7000)}</b> / ${f1(rPace(S.rt))} kg</span></div><div class="dbar"><i style="width:${Math.min(100,Math.round(kDone()/kWeek()*100))}%"></i></div><p class="sub n" style="margin-top:4px">${kDone()} z ${kWeek()} kcal z zapasu · szacunek: 7 000 kcal ≈ 1 kg</p></div>`:''}</div>${zajWk()}${(()=>{const p=odkr()+wynCard()+hrRow()+KRX()+(awarded.cal&&!psTop()?psCard():'')+growBar();return p?'<h2 class="st">Twój postęp</h2>'+p:''})()}${w34Card()}`}},
+ r:()=>{const md=!!S.mdone;const a=getWk();const m=assign(a)||a;const first=calData().firstT%7;const mi=S.road==='aerob'?'bike':'dumb';return `${rcardView()}<div class="hh hhc">${S.av?`<div class="hhbg hst ${futCls()}-hq" data-k="gor" data-v="F-21k" role="button" aria-label="Twoja postać w Lustrze"></div>`:`<div class="hhbg hst hemp" data-k="gor" data-v="F-9" role="button" aria-label="Stwórz swoją postać"><span class="hemp-t"><b>+</b>Stwórz<br>postać</span></div>`}<h1 class="ht">Twoje Lustro</h1>${dayLine()}<div class="hgo hgt">${rReady()?`<p class="hs">Do celu: <b class="ca">${S.rkg} kg</b></p>`:''}${rReady()&&S.wmd&&+S.waist>0&&+wmTgt()>0&&+S.waist>+wmTgt()?`<p class="hs">Do celu w talii: <b class="ca">${f1(+S.waist-+wmTgt())} cm</b></p>`:''}${(()=>{const P=pmDays();return `<button class="hs" data-k="pmGo" data-v="${P&&P.nt===12?2:1}" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left">${!P?'Pomiary ciała':P.n<=7?`${P.nt===12?'Test końcowy':'Pomiar 1'}: <b class="ca">w tym tygodniu</b>`:`${P.nt===12?'Test końcowy':'Pomiary ciała'} za: <b class="ca">${dniF(P.n)}</b>`} ›</button>`})()}</div></div>${window.MG260UI?MG260UI.karta():''}${m1Card()}${guide(GD.f16)}${false?`<button class="addx" data-k="gor" data-v="F-3b" style="display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;margin:8px 0"><i class="cpi">${svg(IC.doc)}</i><span class="cpt"><b>Opisz, jak trenujesz teraz</b><span>Zajmie minutę. Plan dopasuje się do tego, jak trenujesz.</span></span><em class="cpa">›</em></button>`:''}${wkEnd()}${retCard()}${mtrCard()}<div class="opb2">${opHead()}${recMark(`${rReady()?`${tile3(isRest()?kDietR():kDietT(),kTrain(),S.uDone?S.uDone.k:kSupp(),md&&!S.rescue)}`:''}<div class="lev3 ${S.goal==='red'?'':'n2'}" ${rReady()?'hidden':''}>${S.goal==='red'?`<div data-k="go" data-v="F-17z" role="button" style="cursor:pointer" class="lev lg1">${svg(IC.bowl,'gr')}<small>Dieta dzisiaj</small><span>Otwórz</span></div>`:''}${isRest()?`<div data-k="brf" data-v="r" role="button" style="cursor:pointer" class="lev lc1 rst">${svg(IC.rest,'lf')}<small>Regeneracja</small><span>Plan dnia</span></div>`:`<div data-k="brf" data-v="t" role="button" style="cursor:pointer" class="lev lc1 ${md?'dn':''}${trReady()?'':' m1lk'}">${svg(IC.dumb)}<small>Trening główny</small>${md?'':ptsRow()}<span>${md?'Gotowe ✓':trReady()?'Otwórz':trNeed()+' ›'}</span></div>`}${zajToday()?zajTile():isMod()?`<div data-k="odnOpen" data-v="1" role="button" style="cursor:pointer" class="lev lg1 odn ${odnDone()?'dn':''}">${svg(IC.rest,'lf')}<small>Odnowa</small><p class="lvs">Prysznic, kąpiel, sen</p><span>${odnDone()?'Gotowe ✓':S.odnOpen?'Zwiń':'Otwórz'}</span></div>`:`<div data-k="brf" data-v="u" role="button" style="cursor:pointer" class="lev lv1 ${S.uDone?'dn':''}">${svg(IC.bike,'v')}<small>${isRest()?umN():'Dołóż ruch'}</small><span>Otwórz</span></div>`}</div>`)}${odnBox()}${zsCard()}${typeof xaBox244==='function'?xaBox244():''}</div>${S.goal==='red'?`<div class="wrow"><span>Twoja waga rano:</span><div class="wst2"><button data-k="wgt" data-v="-1" aria-label="Mniej o 0,1 kg">▼</button><b>${f1(wNow())} kg</b><button data-k="wgt" data-v="1" aria-label="Więcej o 0,1 kg">▲</button></div><button class="mini2" data-k="wsv" data-v="1">${S.wsv?'Zapisano ✓':'Zapisz'}</button></div><p class="sub n" style="margin:0 0 6px">Waż się ${MWAR.toLowerCase()} Liczy się trend, nie jeden dzień. ${S.gender==='k'?'Waga waha się z cyklem i wodą, a mięśnie rosną.':'Waga waha się z wodą, a mięśnie rosną.'} Dlatego patrz też na obwody i siłę.</p>${S.gender==='k'?`<div class="cycb"><button class="mini2 ${S.cycD===dzis()?'on':''}" data-k="cycD" data-v="${S.cycD===dzis()?'':dzis()}">${S.cycD===dzis()?'✓ Okres albo dni przed okresem':'Mam okres albo dni przed okresem'}</button></div>${S.cycD===dzis()?'<p class="sub n" style="margin:0 0 6px">W te dni ciało często trzyma więcej wody, więc waga bywa wyższa. Patrz na trend z kilku tygodni. Ta informacja zostaje tylko w Twoim telefonie.</p>':''}`:''}<details class="mor"><summary>Dlaczego waga skacze?</summary><p class="sub">Po treningu mięśnie odkładają zapas cukru (glikogen), a on trzyma wodę. Dlatego po pierwszych treningach waga może pójść w górę, chociaż tłuszczu nie przybywa. Trening zmniejsza też tłuszcz w brzuchu, wokół narządów, nawet gdy waga stoi. Tego waga nie pokaże, dlatego mierzymy talię.</p></details>${wstCard()}${fuseW()}`:''}${awarded.cal&&psTop()?psCard():''}<h2 class="st">Twój tydzień</h2><div class="wkc"><div class="wk hw">${DN.map((n,d)=>{const st=a.includes(d)?(m.includes(d)?'g':'u'):'';const done=md&&d===first;return `<div class="wd ${st} ${done?'dn':''} ${d<calData().dow?'past':''}"><small>${n}</small>${st==='g'?svg(IC[mi]):st==='u'?svg(IC.bike,'v'):coopOn(d)?svg(IC.heart,'cpk'):S.zaj&&S.zaj.d===d?svg(IC.heart,'zpk'):svg(IC.rest,'lf')}<i>${done?'✓':st==='g'?mOf(d):coopOn(d)?'test':st==='u'||(S.zaj&&S.zaj.d===d)?'':'–'}</i>${rReady()?`<em class="kd">${(d===(isRest()?calData().dow:first)&&kDone()>0)?'−'+kDone():''}</em>`:''}</div>`}).join('')}</div>${rReady()?`<div style="padding:8px 4px 0"><div class="line" style="border:0;padding:0"><span>Z zapasu w tym tygodniu</span><span>ok. <b class="gk">${f1(kDone()/7000)}</b> / ${f1(rPace(S.rt))} kg</span></div><div class="dbar"><i style="width:${Math.min(100,Math.round(kDone()/kWeek()*100))}%"></i></div><p class="sub n" style="margin-top:4px">${kDone()} z ${kWeek()} kcal z zapasu · szacunek: 7 000 kcal ≈ 1 kg</p></div>`:''}</div>${zajWk()}${(()=>{const p=odkr()+wynCard()+hrRow()+KRX()+(awarded.cal&&!psTop()?psCard():'')+growBar();return p?'<h2 class="st">Twój postęp</h2>'+p:''})()}${w34Card()}`}},
 {id:'F-16c',stage:'Kalendarz',phase:-2,title:'Kalendarz planu',skip:()=>true,note:'',skills:[],cta:()=>retTop()?RETL[retTop()]||'Wróć':'Wróć do Lustra',goFn:()=>{if(retTop()){goRet();return true}i=screens.findIndex(x=>x.id==='F-16');render();return true},
  r:()=>`<h2>Twój kalendarz</h2><p class="sub">${S.mdone&&!S.rescue?'Pierwszy trening zaliczony. Każdy kolejny zazieleni swój dzień.':'Zaplanowane treningi. Zrobione zmienią kolor na zielony.'}</p>${calView(true)}${S.mdone&&!S.rescue?`<p class="sub n wvl"><i></i>Pasmo: okno kolejnego bodźca po treningu (ok. 48–96 h, orientacyjnie). Następny trening ${wvWin().inW?"wypada w tym oknie ✓":"jest poza oknem, kolejny zacznie nową falę"}.</p>`:''}<p class="lab">Zasady planu</p><ul class="rules"><li>Liczy się liczba treningów w tygodniu, nie konkretny dzień.</li><li>Trening możesz przesunąć o dzień.</li><li>Jeden opuszczony trening nie psuje efektu. Zrób kolejny z planu.</li></ul><button class="etc" data-k="gor" data-v="F-12c"><div><small>ETAP 1</small><b>Co trenujesz w tym etapie</b><span>Siła i kondycja w liczbach</span></div><i>›</i></button>`},
 {id:'F-16p',stage:'Twoja postać',phase:-2,title:'Postać, pomiary i Ja Potencjalne',skip:()=>true,note:'',skills:[],cta:()=>'Wróć do Lustra',goFn:()=>{i=screens.findIndex(x=>x.id==='F-16');render();return true},
@@ -9267,7 +9267,7 @@ if (typeof module === 'object' && module.exports) module.exports = MGDOM102;
         metoda, sets, reps: STALE.sekundy, pcm: w <= preTestTyg ? STALE.pcm_przed_testem : STALE.pcm_po_tescie,
         sets_dozwolone: w <= 2 ? STALE.serie_czasowe_dozwolone_tyg1_2.slice() : [sets],
         serie_opis: Array.from({ length: sets }, () => ({ czas_s: STALE.sekundy, min_powtorzen: STALE.min_powtorzen_czasowa })),
-        dobor_ciezaru: { min_powtorzen: STALE.min_powtorzen_czasowa, regula: 'wiecej mozna, mniej nie (DD-557): ponizej 18 -> ciezar w dol' }
+        dobor_ciezaru: { min_powtorzen: STALE.min_powtorzen_czasowa, regula: 'wiecej mozna, mniej nie: ponizej 18 -> ciezar w dol' }
       };
     }
     const mw = w - startMetody + 1;    
@@ -9278,7 +9278,7 @@ if (typeof module === 'object' && module.exports) module.exports = MGDOM102;
     opis.push({ powt: 'max' });
     return {
       metoda, sets, reps: rep, pcm: PARAMETRY_ROBOCZE.parametry.find(x => x.id === 'PR-01').wartosc, tydzien_metody: mw,
-      sets_dozwolone: [sets], serie_opis: opis, dobor_ciezaru: { regula: 'ciezar na 12 powtorzen, ostatnia seria na max (DD-558)' }
+      sets_dozwolone: [sets], serie_opis: opis, dobor_ciezaru: { regula: 'ciezar na 12 powtorzen, ostatnia seria na max' }
     };
   }
 
@@ -14623,7 +14623,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.60.0';
+  var WARIANT = 'tworca', BUILD = 'v2.60.1';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -14975,7 +14975,7 @@ screens.push(scr({id:'F-PPr',stage:'Powrót',title:'Powrót jako level',
   return `${head(`Powrót · po ${n} dniach`,'Level powrotu','Przerwa to nie porażka i nie kara. Powrót ma własny początek, środek i koniec.')}
   ${S.ppPilot?`<div class="simw"><small>Długość przerwy (test):</small>${[10,45,120].map(d=>`<button class="${n===d?'on':''}" data-pp="gap|${d}">${d} dni</button>`).join('')}</div>`:''}
   <div class="blk ppk"><b class="lab">Co zostało</b><ul class="rules"><li>Ślad i ranga: ranga nigdy nie maleje.</li><li>Historia treningów, ciężarów i testów.</li><li>Dziennik odkryć i kronika.</li><li>Twój plan: czeka na tydzień ${Math.max(1,w)}.</li></ul></div>
-  <div class="blk ppk"><b class="lab">Jak wraca plan</b><ul class="rules">${L.map(x=>`<li>${x}</li>`).join('')}</ul><p class="sub n">Tak wraca plan według reguły powrotu trenera (DEC-151). Gra jej nie zmienia, tylko pokazuje.</p></div>
+  <div class="blk ppk"><b class="lab">Jak wraca plan</b><ul class="rules">${L.map(x=>`<li>${x}</li>`).join('')}</ul><p class="sub n">Tak wraca plan według reguły powrotu trenera. Gra jej nie zmienia, tylko pokazuje.</p></div>
   <div class="blk ppk"><b class="lab">Trzy kroki levelu</b><ol class="ppph"><li class="on"><b>Pierwszy trening po przerwie.</b> Lżejszy, według reguły powyżej.</li><li><b>Pierwszy domknięty tydzień.</b> ${n>=42?'Tydzień wprowadzenia też się liczy.':'Według planu powrotu.'}</li><li><b>Z powrotem w drodze.</b> Plan idzie dalej tam, gdzie ${W('skończyłaś','skończyłeś')}.</li></ol></div>
   ${thread('ret')}
   ${echo('',`Wracasz z historią, a nie od zera.`,`Twój powrót to wkład w fazę powrotów Zimowej warty ⟦W⟧. W tej fazie bohaterem jest ten, kto wraca.`)}
@@ -15963,20 +15963,20 @@ var MGPLAN = (function () {
     p = p || {}; var mj = p.miejsce || {}, sp = p.sprzet || [];
     var ma = function (x) { return sp.indexOf(x) >= 0; };
     var rower = { kod: 'rower', nazwa: 'Rower', wejscie: 'Rower: wejście', p2t: 'Spokojny aerob', p3t: 'Rower', p2: 'Oddychasz szybciej, ale możesz mówić.', p3: 'Równe tempo, żwawo.',
-      akcentT: '4 odcinki po 2 min mocniej (P4)', akcentD: 'Po każdym 2 min spokojnej jazdy. Najwyżej P4 (DD-969).', miedzy: 'Spokojna jazda między odcinkami',
+      akcentT: '4 odcinki po 2 min mocniej (P4)', akcentD: 'Po każdym 2 min spokojnej jazdy. Najwyżej P4.', miedzy: 'Spokojna jazda między odcinkami',
       spokojny: 'Spokojny rower', spokojnyT: 'Rower', rozgrzewka: 'Rower spokojnie', test: 'Rower: test progu', status: 'zweryfikowana', regula: 'P02 (rower w siłowni)', regulaId: 'P02' };
     if (mj.silownia) return rower;
     if (ma('trenazer')) { var t = JSON.parse(JSON.stringify(rower)); t.kod = 'trenazer'; t.nazwa = 'Rower (trenażer)'; t.wejscie = 'Trenażer: wejście'; t.p3t = 'Trenażer'; t.spokojny = 'Spokojny trenażer'; t.spokojnyT = 'Trenażer'; t.rozgrzewka = 'Trenażer spokojnie'; t.test = 'Trenażer: test progu'; t.regula = 'K-09 (trenażer = rower)'; return t; }
     var marsz = (p.strefa === 1 || p.bmi >= 30 || p.wiekB === 'a55');
     var gdzie = ma('bieznia') ? ' na bieżni' : '';
     if (ma('wioslarz')) return { kod: 'wioslarz', nazwa: 'Wioślarz', wejscie: 'Wioślarz: wejście', p2t: 'Wioślarz spokojnie', p3t: 'Wioślarz', p2: 'Oddychasz szybciej, ale możesz mówić.', p3: 'Równe tempo, żwawo.',
-      akcentT: '4 odcinki po 2 min mocniej (P4)', akcentD: 'Po każdym 2 min spokojnego wiosłowania. Najwyżej P4 (DD-969).', miedzy: 'Spokojne wiosłowanie między odcinkami',
+      akcentT: '4 odcinki po 2 min mocniej (P4)', akcentD: 'Po każdym 2 min spokojnego wiosłowania. Najwyżej P4.', miedzy: 'Spokojne wiosłowanie między odcinkami',
       spokojny: 'Spokojny wioślarz', spokojnyT: 'Wioślarz', rozgrzewka: 'Wioślarz spokojnie', test: 'Wioślarz: test progu', status: 'robocza', regula: 'K-09 (wioślarz ROBOCZO)', regulaId: null };
     if (marsz) return { kod: ma('bieznia') ? 'bieznia' : 'marsz', nazwa: 'Marsz' + gdzie, wejscie: 'Marsz: wejście', p2t: 'Intensywny marsz', p3t: 'Szybki marsz', p2: 'Intensywny marsz: oddychasz szybciej, ale możesz mówić.', p3: 'Szybki marsz, równe tempo.',
-      akcentT: '4 odcinki po 2 min najszybszym marszem (P4)', akcentD: 'Po każdym 2 min spokojnego marszu. Najwyżej P4 (DD-969).', miedzy: 'Spokojny marsz między odcinkami',
+      akcentT: '4 odcinki po 2 min najszybszym marszem (P4)', akcentD: 'Po każdym 2 min spokojnego marszu. Najwyżej P4.', miedzy: 'Spokojny marsz między odcinkami',
       spokojny: 'Spokojny marsz', spokojnyT: 'Marsz', rozgrzewka: 'Marsz spokojnie', test: 'Marsz: test progu (30 min)', status: 'zweryfikowana', regula: 'PL-IN-01, PL-WY-01, M-11-13', regulaId: 'PL-WY-01' };
     return { kod: ma('bieznia') ? 'bieznia' : 'bieg', nazwa: 'Bieg' + gdzie, wejscie: 'Trucht: wejście', p2t: 'Trucht', p3t: 'Bieg', p2: 'Trucht albo intensywny marsz: oddychasz szybciej, ale możesz mówić.', p3: 'Dość szybki bieg, równe tempo.',
-      akcentT: '4 odcinki po 2 min szybszym biegiem (P4)', akcentD: 'Po każdym 2 min truchtu albo marszu. Najwyżej P4 (DD-969).', miedzy: 'Trucht albo marsz między odcinkami',
+      akcentT: '4 odcinki po 2 min szybszym biegiem (P4)', akcentD: 'Po każdym 2 min truchtu albo marszu. Najwyżej P4.', miedzy: 'Trucht albo marsz między odcinkami',
       spokojny: 'Spokojny trucht', spokojnyT: 'Trucht', rozgrzewka: 'Trucht spokojnie', test: 'Bieg: test progu (30 min)', status: 'zweryfikowana', regula: 'PL-IN-01', regulaId: 'PL-IN-01' };
   }
   function profilFc(ctx) {
@@ -15995,9 +15995,9 @@ var MGPLAN = (function () {
   // ── v2.60 U2: jednostka serii według metody (DD-557 serie czasowe, DD-558 progresywna) ──
   function powtDnia(d, t, mod) {
     if (mod) return { r: d.powt + ' powt.', d: 'Technika przed liczbą powtórzeń.', jednostka: 'powt' };
-    if (t && t.metoda === 'progresywna') return { r: String(d.powt), d: d.powt + ' powtórzeń w serii; ostatnia seria: tyle, ile dasz radę z dobrą techniką (DD-558).', jednostka: 'powt' };
+    if (t && t.metoda === 'progresywna') return { r: String(d.powt), d: d.powt + ' powtórzeń w serii; ostatnia seria: tyle, ile dasz radę z dobrą techniką.', jednostka: 'powt' };
     var mn = (t && t.dawka && t.dawka.dobor_ciezaru && t.dawka.dobor_ciezaru.min_powtorzen) || 18;
-    return { r: d.powt + ' s', d: d.powt + ' s pracy w serii (to czas, nie powtórzenia): co najmniej ' + mn + ' powtórzeń, więcej można. Mniej niż ' + mn + ': następnym razem lżej (DD-557).', jednostka: 's' };
+    return { r: d.powt + ' s', d: d.powt + ' s pracy w serii (to czas, nie powtórzenia): co najmniej ' + mn + ' powtórzeń, więcej można. Mniej niż ' + mn + ': następnym razem lżej.', jednostka: 's' };
   }
 
   // ── IG-6: wydolność (klamra P2–P3; akcent P4 zamiast P5–P6 w strefie 1; DD-969/DD-970)
@@ -16015,7 +16015,7 @@ var MGPLAN = (function () {
       rows = { a1: [r1], a2: [r2x] };
       if (akcent && i === 0 && p3 >= 8) {
         rows.a2 = [{ z: 4, m: 8, t: fc.akcentT, d: fc.akcentD }, { z: 2, m: Math.max(1, Math.round((p3 - 8 + 6) * 10) / 10 - 0), t: fc.miedzy, d: '' }];
-        rows.akcent = { strefa: 4, serie: 4, min: 2, ref: 'P4, początkujący: krótkie odcinki (mentor P4; DD-969, DD-970: jeden akcent w tygodniu)' };
+        rows.akcent = { strefa: 4, serie: 4, min: 2, ref: 'P4, początkujący: krótkie odcinki (mentor P4: jeden akcent w tygodniu)' };
       }
       var zm = {}; [].concat(rows.a1, rows.a2).forEach(function (r) { zm[r.z] = (zm[r.z] || 0) + r.m; strefyMin[r.z] += r.m; });
       dni.push({ dowNum: m.dowNum, a1: rows.a1, a2: rows.a2, akcent: rows.akcent || null, min: zm });
@@ -17853,7 +17853,7 @@ var MG260 = (function () {
     if (!pcm || metoda === 'serie_czasowe') return null;
     var k = kalibracjaDoPlanu(Sx), cm = k.cm[nazwa]; if (!cm) return null;
     var kg = Math.floor(pcm * cm / 0.5 + 1e-9) * 0.5; if (!(kg > 0)) return null;
-    return { kg: kg, tekst: String(kg).replace('.', ',') + ' kg', opis: 'Start: ' + Math.round(pcm * 100) + '% CM z kalibracji (' + k.tryb + '), w dół do 0,5 kg (DD-963).' };
+    return { kg: kg, tekst: String(kg).replace('.', ',') + ' kg', opis: 'Start: ' + Math.round(pcm * 100) + '% CM z kalibracji (' + k.tryb + '), w dół do 0,5 kg.' };
   }
 
   // ───────────────── E5: trajektoria DEMO (B-11) ─────────────────
@@ -18047,7 +18047,7 @@ if (typeof globalThis !== 'undefined') globalThis.MG260 = MG260;
 
 </script>
 <script id="mirror-g260">
-/* ===== v2.60.0 · pakiet A (gamer-183: integracja z prawdziwym Engine MG260 z engine-142) =====
+/* ===== v2.60.1 · pakiet A (gamer-183 + poprawka widoczności gamer-185; Engine MG260 z engine-142 zostaje w wersji v2.60.0) =====
    Ścieżka A: Ja Potencjalne (F-12w, istniejący ekran z bazy, tylko nowa nazwa) → Ty z przyszłości i Cień (F-A1)
    → Fala z planu + trajektoria DEMO (F-A2) → Lustro (F-16: Tarcze zdrowia rozbudowane łatką, karta „Twoja droga”)
    → Próba z odprawą i typem (F-A3) → Odczyt z Atlasem (F-A4).
@@ -18127,12 +18127,19 @@ var TX = {
   sz_ok:'Trener zatwierdził zmianę (symulacja). Od następnego tygodnia plan jest w nowej wersji. Poprzednie tygodnie zostają takie, jakie były.',
   sz_nie:'Trener został przy obecnym planie (symulacja). Nic się nie zmienia.',
   dr_h:'Twoja droga',
-  dr_p1:'Ty z przyszłości czeka na końcu tego etapu.',
-  dr_prob:'Następny tydzień: Próba.',
+  dr_tydz:'Tydzień {u} z {n}',
+  dr_nast:'Następne wydarzenie: Próba za {k} {t}.',
+  dr_prob_h:'Próba w tym tygodniu.',
+  dr_prob_p:'Zobacz odprawę i wybierz typ, zanim zrobisz test.',
+  dr_odcz_h:'Wynik Próby jest zapisany.',
+  dr_odcz_p:'W Odczycie zobaczysz pracę, ciało i cel.',
   dr_a1:'Ty z przyszłości i Cień',
   dr_a2:'Fala z planu',
   dr_a3:'Próba',
-  dr_a4:'Odczyt'
+  dr_a4:'Odczyt',
+  f12s_cta:'Dalej: Ty z przyszłości i Cień',
+  a2_cta_onb:'Przejdź do Lustra',
+  pasek_h:'Gra v2.60: Ścieżka A + Symulacja'
 };
 function tx(k){ return TX[k]; }
 
@@ -18182,7 +18189,8 @@ st.textContent='.g6-demo{display:inline-block;border:1px solid currentColor;colo
 '.g6-row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.3);font-size:15px}.g6-row:last-child{border-bottom:0}'+
 '.g6-scena{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.g6-scena p{margin:4px 0;font-size:13px}.g6-scena .mf2{height:210px}.g6-mini{height:130px!important}.g6-para{display:grid;grid-template-columns:1fr 1fr;gap:8px}'+
 '.simw .g6-sim{flex-basis:100%;width:100%}.g6-sim{border:1px dashed rgba(128,128,128,.6);border-radius:12px;padding:8px;margin:14px 0}.g6-sim small{font-size:12px;opacity:.85}.g6-sim button{min-height:44px;margin:3px;padding:6px 10px;background:transparent;color:inherit;font:inherit;border:1px solid rgba(128,128,128,.6);border-radius:10px;font-size:13px}'+
-'.g6-n{opacity:.82;font-size:13px}.g6-big{font-size:22px;color:#1b7f8f}.g6-chip{display:inline-block;border:1px solid #1b7f8f;border-radius:999px;padding:2px 10px;font-size:13px;color:#1b7f8f}';
+'.g6-kk{margin:8px 0}.g6-r1{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.g6-r1 b{font-size:16px}.g6-kk p{margin:4px 0;font-size:14px}.g6-rzad{display:flex;flex-wrap:wrap;gap:4px}.g6-cta{display:block;width:100%;min-height:48px;margin:6px 0 4px;padding:10px 14px;border:2px solid #1b7f8f;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:16px;font-weight:600}.g6-kk .tzr{margin-top:6px}'+
+'.g6-n{opacity:.82;font-size:13px}.g6-big{font-size:22px;color:#146472}.g6-chip{display:inline-block;border:1px solid #146472;border-radius:999px;padding:2px 10px;font-size:13px;color:#146472}';
 document.head.appendChild(st);
 
 /* ---------- 4. Fala z planu (SVG, praca zaplanowana na tydzień) i trajektoria DEMO ---------- */
@@ -18224,7 +18232,7 @@ function sync(){ // sprzęga symulator gry z Tarczami zdrowia (S.simW, S.tzBrk) 
 function panelSym(gdzie){
   var s=G(), r=wyn(), sz=r.szkicAdaptacji;
   var sc=E.scenariusze.map(function(k){ return '<button data-g260="sc|'+k.kod+'" title="'+esc(k.opis)+'"'+(s.scen===k.kod?' aria-pressed="true" style="border-color:#1b7f8f;box-shadow:inset 0 0 0 2px #1b7f8f"':'')+'>'+k.kod+'</button>'; }).join('');
-  var nav = gdzie==='pasek' ? '<div><small>Ścieżka A:</small> <button data-g260="go|F-12w">Ja Potencjalne</button><button data-g260="go|F-A1" id="g6-p-a1">Ty z przyszłości i Cień</button><button data-g260="go|F-A2">Fala</button><button data-g260="go|F-A3">Próba</button><button data-g260="go|F-A4" id="g6-p-a4">Odczyt</button></div>' : '';
+  var nav = gdzie==='pasek' ? '<div><b>'+esc(tx('pasek_h'))+'</b></div><div><small>Ścieżka A:</small><button data-g260="go|F-12w">Ja Potencjalne</button><button data-g260="go|F-A1" id="g6-p-a1">Ty z przyszłości i Cień</button><button data-g260="go|F-A2">Fala</button><button data-g260="go|F-A3">Próba</button><button data-g260="go|F-A4" id="g6-p-a4">Odczyt</button></div>' : '';
   var st=E.statusUdostepnienia(plan());
   return '<div class="g6-sim" data-tworca="1"'+(gdzie==='pasek'?' id="g6-sim-pasek"':'')+'><small>Symulacja gry v2.60 (test, tylko wersja twórcy) · tydzień '+s.tydz+' z '+nTyg()+' · '+(s.scen?'scenariusz '+s.scen+' (plan demonstracyjny engine-140)':'plan gracza')+(sz?' · klasa silnika: '+sz.klasa:'')+' · udostępnienie: '+st.poziom+'</small>'+nav+'<div>'+
     '<button data-g260="sim|tydz" id="g6-tydz">Następny tydzień</button><button data-g260="sim|pominiety">Pominięty trening</button><button data-g260="sim|nadprogram">Trening ponad plan</button><button data-g260="sim|przerwa_zdrowotna" id="g6-przerwa">Przerwa zdrowotna</button><button data-g260="sim|zmiana_planu">Zmiana planu (szkic)</button><button data-g260="sim|reset">Od nowa</button></div>'+
@@ -18259,7 +18267,7 @@ screens.push(
   return '<p>'+esc(tx('a1_lead'))+'</p><div class="g6-scena"><div>'+postac(cl,tx('a1_przysz'),false)+przyszH+'</div><div>'+postac(avB(),tx('a1_cien'),true)+cienH+'<p class="g6-n">'+esc(tx('a1_cien_zm'))+'</p></div></div>'+tydz;
  }},
 {id:'F-A2',stage:'Fala z planu',phase:-2,title:tx('a2_title'),skip:function(){return true},note:'v2.60 pakiet A: fala = praca zaplanowana na tydzień (z S.gen2Plan), trajektoria = MG260.trajektoria (DEMO, hipoteza, B-11), sylwetka tylko z pomiarów.',skills:[],
- cta:function(){return tx('a2_cta')},goFn:function(){return wroc()},
+ cta:function(){return G().onb===1?tx('a2_cta_onb'):tx('a2_cta')},goFn:function(){ G().onb=2; return wroc(); },
  r:function(){ var s=G(), c=celTekst(), tr=null; try{ tr=E.trajektoria(S,{kierunek:c.n}); }catch(e){}
   var st=E.statusUdostepnienia(plan());
   var kier='<div class="g6-para">'+postac(wiKlasa(),tx('a1_przysz'),false,true)+'<div><p><b>'+esc(tx('a1_kierunek'))+esc(c.n)+'</b></p>'+(c.t?'<p>'+esc(tx('a1_talia_cel'))+c.t+' cm</p>':'')+'<p class="g6-n">'+esc(tx('a1_nie_prog'))+'</p></div></div>';
@@ -18267,8 +18275,8 @@ screens.push(
   return '<p class="g6-n">'+esc(plan()?tx('a2_plan_ok'):tx('a2_plan_brak'))+' '+esc(tx('a2_lead'))+'</p><div class="g6-k">'+fala(s.tydz)+'</div>'+tj+'<div class="g6-k"><h3>'+esc(tx('a2_sylw_h'))+'</h3>'+kier+'<p class="g6-n">'+esc(tx('a2_sylw_t'))+esc(c.n)+'.</p></div>'+kartaSzkicu()+panelSym();
  }},
 {id:'F-A3',stage:'Próba',phase:-2,title:tx('a3_title'),skip:function(){return true},note:'v2.60 pakiet A: tydzień testowy jako wydarzenie z odprawą (≤5 faktów, V3 §3.1) i typem przed testem (V3 D22-4). ◆ i ranga bez zmian względem v2.59.',skills:[],
- cta:function(){return tx('a3_cta')},goFn:function(){ var s=G(); var t=testWs(); if(s.tydz<t[0]) s.tydz=t[0]; else if(s.tydz<t[1]) s.tydz=t[1]; sync(); return idz('F-16w'); },
- r:function(){ var s=G(), t=testWs(), w=s.tydz<t[0]?t[0]:t[1];
+ cta:function(){return tx('a3_cta')},goFn:function(){ var s=G(), t=testWs(), u=s.tydz+1; if(t.indexOf(u)<0) s.tydz=(u<t[0]?t[0]:t[1])-1; sync(); return idz('F-16w'); },
+ r:function(){ var s=G(), t=testWs(), w=(s.tydz+1)<=t[0]?t[0]:t[1];
   var osie=[['sila','Siła'],['wyd','Wydolność']];
   var typ=osie.map(function(o){ return '<p style="margin:8px 0 2px"><b>'+o[1]+'</b></p>'+['p','z','j'].map(function(k){ return '<button class="g6-op'+(s.typ[o[0]]===k?' on':'')+'" data-g260="typ|'+o[0]+'|'+k+'" aria-pressed="'+(s.typ[o[0]]===k)+'">'+esc(tx('a3_typ_'+k))+'<small>'+esc(tx('a3_typ_'+k+'_o'))+'</small></button>'; }).join(''); }).join('');
   return demo()+'<div class="g6-para">'+postac(avB(),tx('a1_cien'),true,true)+postac(wiKlasa(),tx('a1_przysz'),false,true)+'</div>'+
@@ -18288,7 +18296,8 @@ screens.push(
 function atlas(r){
   var s=G(), tw=testWs(), out='', tr=null; try{ tr=E.trajektoria(S,{}); }catch(e){}
   var ost=null; // ostatni test z wynikiem
-  var ix = s.tydz>=tw[1]?1:(s.tydz>=tw[0]?0:-1);
+  var uu = s.scen ? s.tydz : s.tydz+1; // tydzień bieżący (plan gracza) albo liczba tygodni scenariusza
+  var ix = uu>=tw[1]?1:(uu>=tw[0]?0:-1);
   if(ix<0) return '<div class="g6-k" id="g6-cialo"><h3>'+esc(tx('a4_ciało'))+'</h3><p>'+esc(tx('a4_brak_testu'))+'</p></div>';
   var os=[['sila','Siła','5 powtórzeń'],['wyd','Wydolność','Cooper']];
   var wiersze=os.map(function(o){
@@ -18315,16 +18324,39 @@ function atlas(r){
 /* ---------- 9. Lustro (F-16): karta „Twoja droga” OBOK kafelków i postaci (bez zmian w nich) ---------- */
 var f16=screens.find(function(x){return x.id==='F-16';});
 if(f16){
-  var r16=f16.r;
-  f16.r=function(){
-    var h=r16.apply(this,arguments), s=G(), w=s.tydz, t=testWs(), prob=(t.indexOf(w+1)>=0);
-    var karta='<div class="g6-k" id="g6-droga"><h3>'+esc(tx('dr_h'))+'</h3>'+demo()+'<p>Tydzień '+Math.min(nTyg(),w+1)+' z '+nTyg()+'. '+esc(prob?tx('dr_prob'):tx('dr_p1'))+'</p>'+
-      '<button class="g6-btn" data-g260="go|F-A1" id="g6-do-a1">'+esc(tx('dr_a1'))+'</button><button class="g6-btn" data-g260="go|F-A2" id="g6-do-a2">'+esc(tx('dr_a2'))+'</button>'+
-      '<button class="g6-btn" data-g260="go|'+(w>=t[0]&&Object.keys(s.wyn).length?'F-A4':'F-A3')+'" id="g6-do-a3">'+esc(w>=t[0]&&Object.keys(s.wyn).length?tx('dr_a4'):tx('dr_a3'))+'</button></div>';
-    return h+karta;
-  };
-  f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji v2.60.0 (pakiet A): F-12w to teraz Ja Potencjalne (trzy kierunki sylwetki i własny cel bez zmian, Wzorzec Mistrza zostaje w kontekście sportu); karta „Twoja droga” pod Lustrem prowadzi do ekranów Ty z przyszłości i Cień, Fala z planu, Próba, Odczyt. Tarcze zdrowia: stany uśpiona / budzi się / aktywna / czeka, czerwień tylko w Tarczach, przerwa zdrowotna z symulatora. Panel „Symulacja” tylko w wersji twórcy.';
+  /* v2.60.1: karta „Twoja droga” jest wstawiana ŁATKĄ BUDOWY zaraz pod nagłówkiem z postacią (MG260UI.karta), nie na końcu ekranu */
+  f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji v2.60.1 (pakiet A, poprawka widoczności): F-12w to Ja Potencjalne; zwarta karta „Twoja droga” stoi pod nagłówkiem z postacią (tydzień X z N, następne wydarzenie, Ty z przyszłości i Cień, Fala, Próba/Odczyt, skrót do Tarcz zdrowia); po Punkcie Startu pierwsze przejście prowadzi przez Ty z przyszłości i Cień oraz Falę. Tarcze zdrowia: stany uśpiona / budzi się / aktywna / czeka, czerwień tylko w Tarczach, przerwa zdrowotna z symulatora. Panel „Symulacja” tylko w wersji twórcy.';
 }
+
+function pl(n,a,b,c){ var m10=n%10,m100=n%100; return n===1?a:((m10>=2&&m10<=4&&!(m100>=12&&m100<=14))?b:c); }
+function stanDrogi(){ var s=G(), t=testWs(), u=Math.min(nTyg(),s.tydz+1), ix=t.indexOf(u), ost=-1;
+  Object.keys(s.wyn).forEach(function(k){ if(s.wyn[k]&&+k>ost) ost=+k; });
+  return {u:u, ix:ix, teraz:(ix>=0&&!s.wyn[ix]), odczytTeraz:(ix>=0&&!!s.wyn[ix]), maWynik:ost>=0, nxt:t.filter(function(x){return x>u;})[0]}; }
+/* Zwarta karta „Twoja droga” (v2.60.1): na pierwszym ekranie Lustra, pod nagłówkiem z postacią */
+function karta(){
+  var s=G(), st=stanDrogi(), n=nTyg(), h='<div class="g6-k g6-kk" id="g6-droga"><div class="g6-r1"><b>'+esc(tx('dr_h'))+'</b><span class="g6-chip" id="g6-tydz-chip">'+esc(tx('dr_tydz').replace('{u}',st.u).replace('{n}',n))+'</span></div>', wezw=false;
+  if(st.teraz){ wezw=true; h+='<p><b>'+esc(tx('dr_prob_h'))+'</b> '+esc(tx('dr_prob_p'))+'</p><button class="g6-cta" data-g260="go|F-A3" id="g6-do-a3">'+esc(tx('dr_a3'))+'</button>'; }
+  else if(st.odczytTeraz){ wezw=true; h+='<p><b>'+esc(tx('dr_odcz_h'))+'</b> '+esc(tx('dr_odcz_p'))+'</p><button class="g6-cta" data-g260="go|F-A4" id="g6-do-a4">'+esc(tx('dr_a4'))+'</button>'; }
+  else if(st.nxt){ var k=st.nxt-st.u; h+='<p>'+esc(tx('dr_nast').replace('{k}',k).replace('{t}',pl(k,'tydzień','tygodnie','tygodni')))+'</p>'; }
+  h+='<div class="g6-rzad"><button class="g6-btn" data-g260="go|F-A1" id="g6-do-a1">'+esc(tx('dr_a1'))+'</button><button class="g6-btn" data-g260="go|F-A2" id="g6-do-a2">'+esc(tx('dr_a2'))+'</button>';
+  if(!wezw) h+= st.maWynik ? '<button class="g6-btn" data-g260="go|F-A4" id="g6-do-a4">'+esc(tx('dr_a4'))+'</button>' : '<button class="g6-btn" data-g260="go|F-A3" id="g6-do-a3">'+esc(tx('dr_a3'))+'</button>';
+  h+='</div>';
+  try{ if(typeof tzRow==='function') h+=tzRow(); }catch(e){}
+  return h+'</div>';
+}
+
+/* Onboarding (v2.60.1): po „Twoja sytuacja” pierwsze przejście prowadzi przez Ty z przyszłości i Cień oraz Falę do Lustra.
+   Ekrany F-A1/F-A2 mają skip=true (poza zwykłym „Dalej”), więc wejście robi goFn ekranu F-12s tylko, gdy onboarding nie był skończony (onb<2). */
+var f12s=screens.find(function(x){return x.id==='F-12s';});
+if(f12s){ var cta0=f12s.cta, go0=f12s.goFn;
+  f12s.cta=function(){ return (!retTop() && (G().onb||0)<2) ? tx('f12s_cta') : cta0(); };
+  f12s.goFn=function(){ if(!retTop() && (G().onb||0)<2){ go0(); G().onb=1; return idz('F-A1'); } return go0(); };
+}
+var prev0=prev;
+prev=function(){ var id=screens[i].id;
+  if(G().onb===1 && id==='F-A1'){ S.gx=S.gq=null; return idz('F-12s'); }
+  if(G().onb===1 && id==='F-A2'){ S.gx=S.gq=null; return idz('F-A1'); }
+  return prev0.apply(this,arguments); };
 
 /* ---------- 10. Tarcze zdrowia: korekta stanu po przerwie (odbudowa 1–2 tyg., roboczo) – wołana z tzSt łatką ---------- */
 window.MG260TZ={korekta:function(d,o){ try{ var s=S.g260; if(s&&s.odb&&o&&o.s==='akt'&&d.cz<=14&&d.k!=='talia'&&d.k!=='paliwo') return {s:'bud',f:.5,at:0,done:o.done,odb:1}; }catch(e){} return o; }};
@@ -18341,7 +18373,7 @@ function akcja(v){
   if(a==='szk'){ s.szkic=b; return render(); }
   if(a==='sc'){ s.scen=b; s.zd=[]; s.szkic=''; s.wyn={}; s.tydz=b?8:0; if(b){ var pz=pauzy(wyn()); if(pz.length) s.tydz=pz[0]; } sync(); return render(); }
   if(a==='wynik'){
-    var tw=testWs(); if(s.tydz<tw[0]) s.tydz=tw[0]; var ix=s.tydz>=tw[1]?1:0; if(s.scen){ return render(); }
+    var tw=testWs(); if(s.scen){ return render(); } if(tw.indexOf(s.tydz+1)<0) s.tydz=((s.tydz+1)<tw[0]?tw[0]:tw[1])-1; var ix=(s.tydz+1)>=tw[1]?1:0;
     var q=wartosci(ix), res={}; Object.keys(q).forEach(function(k){ var x=q[k], rng=x.hi-x.lo, base=x.lo; res[k]= b==='w'?x.val : b==='nad'?x.hi+Math.max(1,Math.abs(rng)*0.5) : x.lo-Math.max(1,Math.abs(rng)*0.5); res[k]=Math.round(res[k]*10)/10; });
     s.wyn[ix]=res; s.zd.push({w:bwNow(),typ:'rekord',test:'rm5',wynik:res.sila}); sync(); return render();
   }
@@ -18354,9 +18386,13 @@ function akcja(v){
   }
 }
 function wiaz(){ document.querySelectorAll('[data-g260]').forEach(function(el){ el.onclick=function(ev){ ev.preventDefault(); akcja(el.getAttribute('data-g260')); }; }); }
-var R0=render; render=function(){ var x=R0.apply(this,arguments); try{ wiaz(); }catch(e){} return x; };
+/* v2.60.1: karta „Twoja droga” zawsze zaraz pod nagłówkiem z postacią. Karta „Kamień Śladu” (v2.56) wstawia się po renderze
+   zaraz za nagłówkiem i wypychała kartę poza pierwszy ekran; przenosimy ją przed Kamień (kolejność: nagłówek → Twoja droga → reszta). */
+function kartaPodNaglowek(){ var el=document.getElementById('screen'); if(!el||screens[i].id!=='F-16') return;
+  var k=el.querySelector('#g6-droga'), hh=el.querySelector('.hh'); if(k&&hh&&hh.nextElementSibling!==k) hh.insertAdjacentElement('afterend',k); }
+var R0=render; render=function(){ var x=R0.apply(this,arguments); try{ kartaPodNaglowek(); wiaz(); }catch(e){} return x; };
 /* TYLKO WERSJA TWÓRCY: MG260UI.panel znika w wersji testera razem z prgBar() */
-window.MG260UI={akcja:akcja, wyn:wyn, idz:idz, kl:wiKlasa, panel:function(gd){ try{ return panelSym(gd||'pasek'); }catch(e){ return ''; } }};
+window.MG260UI={akcja:akcja, wyn:wyn, idz:idz, kl:wiKlasa, karta:function(){ try{ return karta(); }catch(e){ return ''; } },panel:function(gd){ try{ return panelSym(gd||'pasek'); }catch(e){ return ''; } }};
 })();
 
 </script>
