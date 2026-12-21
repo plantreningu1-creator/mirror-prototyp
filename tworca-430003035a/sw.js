@@ -10,13 +10,26 @@
  *  - kasuje wyłącznie własne, starsze pamięci podręczne (nazwa zaczyna się od PREFIKS). */
 const WARIANT = 'tworca';
 const PREFIKS = 'mirror-pwa-' + WARIANT + '-';
-const APP_VERSION = 'v2.60.2';   // standard wersji twórcy: ten sam numer co w index.html
+const APP_VERSION = 'v2.60.3';   // standard wersji twórcy: ten sam numer co w index.html
 const WERSJA = APP_VERSION;
 const CACHE = PREFIKS + WERSJA;
 const WYKLUCZ = 'lab/'; // v2.59.3: Laboratorium poza SW (wcześniej każda ramka lab/ dostawała główną stronę twórcy)
 /* gamer-096 (v2.49.1): bez './' obok './index.html'. To był ten sam ~13,8 MB plik pobierany dwa razy przy instalacji SW (27 MB na telefonie);
  * nawigacje (także start_url „./”) i tak są obsługiwane kopią pod kluczem index.html (KLUCZ_HTML). */
-const POWLOKA = ['./index.html', './manifest.webmanifest', './ikony/icon-192.png', './ikony/icon-512.png', './ikony/icon-maskable-192.png', './ikony/icon-maskable-512.png', './ikony/apple-touch-icon-180.png'];
+const POWLOKA = ['./index.html', './manifest.webmanifest', './ikony/icon-192.png', './ikony/icon-512.png', './ikony/icon-maskable-192.png', './ikony/icon-maskable-512.png', './ikony/apple-touch-icon-180.png',
+  './kolekcja-b/kbk01.webp',
+  './kolekcja-b/kbk02.webp',
+  './kolekcja-b/kbk03.webp',
+  './kolekcja-b/kbk04.webp',
+  './kolekcja-b/kbk05.webp',
+  './kolekcja-b/kbk06.webp',
+  './kolekcja-b/kbm01.webp',
+  './kolekcja-b/kbm02.webp',
+  './kolekcja-b/kbm03.webp',
+  './kolekcja-b/kbm04.webp',
+  './kolekcja-b/kbm05.webp',
+  './kolekcja-b/kbm06.webp'
+];
 const KLUCZ_HTML = new URL('./index.html', self.registration.scope).href;
 const CZEKAJ_NA_SIEC_MS = 5000;
 
