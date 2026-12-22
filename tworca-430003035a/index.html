@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.62.1-w2 · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.62.1-w2">
-<script>window.APP_VERSION='v2.62.1-w2';</script>
+<title>Mirror · v2.63.1-w3b · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.63.1-w3b">
+<script>window.APP_VERSION='v2.63.1-w3b';</script><script>window.k8mb=window.k8mb||function(){return''};</script>
 <style>
 
 :root{--bg:#0a0a0f;--card:#0f1117;--card2:#161b27;--ink:#f1f5f9;--muted:#94a3b8;--line:rgba(255,255,255,.08);--accent:rgba(0,229,255,.3);--cyan:#00e5ff;--cyanDim:#0090a8;--warn:#f59e0b;--draft:#f59e0b}
@@ -3047,9 +3047,9 @@ const w35Pend=()=>{const G=S.w35G||{};const k=Object.keys(G).filter(w=>!G[w].ope
 const w35Votes=()=>Object.values(S.w35R||{}).reduce((a,l)=>a+(l>=2?3:1),0);
 const w35Used=()=>Object.values(S.w35V||{}).reduce((a,b)=>a+b,0);
 const w35Left=()=>Math.max(0,w35Votes()-w35Used());
-const w35Wk=(w,ok)=>{w35Rec(w,ok);if(!(ok>0))return '';const g=(S.w35G||{})[w];return `<div class="w25b w35g"><small>Prezent i głosy za tydzień ${w}</small><p class="sub n" style="margin:4px 0"><b>🎁 Prezent tygodnia czeka gdzieś na mapie ⟦G⟧.</b> ${g&&g.open?'Odebrany.':'Co jest w środku, zobaczysz po otwarciu.'}</p><p class="sub n" style="margin:4px 0">🗳 <b>+${ok>=2?3:1} ${ok>=2?'głosy':'głos'}</b> na nakładkę sezonu (${ok>=2?'co najmniej 80% planu':'tydzień według planu'}).</p><button class="link" style="padding-left:0" data-k="gor" data-v="F-20">${g&&!g.open?'Szukaj prezentu na mapie ›':'Mapa miasta ›'}</button> <button class="link" data-k="gor" data-v="F-20s">Głosuj ›</button></div>`};
+const w35Wk=(w,ok)=>{w35Rec(w,ok);if(!(ok>0))return '';const g=(S.w35G||{})[w];return `<div class="w25b w35g"><small>Prezent i głosy za tydzień ${w}</small><p class="sub n" style="margin:4px 0"><b>🎁 Prezent tygodnia czeka gdzieś na mapie ⟦G⟧.</b> ${g&&g.open?'Odebrany.':'Co jest w środku, zobaczysz po otwarciu.'}</p><p class="sub n" style="margin:4px 0">🗳 <b>+${ok>=2?3:1} ${ok>=2?'głosy':'głos'}</b> na nakładkę sezonu (${ok>=2?'co najmniej 80% planu':'od połowy planu'}).</p><button class="link" style="padding-left:0" data-k="gor" data-v="F-20">${g&&!g.open?'Szukaj prezentu na mapie ›':'Mapa miasta ›'}</button> <button class="link" data-k="gor" data-v="F-20s">Głosuj ›</button></div>`};
 const w35Reveal=()=>{const g=w35Pend();if(!S.w35Op)return '';if(!g){const b=w36Bon();if(!b)return '';const B=W36B[b.k];return `<div class="w35g"><small>Niespodzianka w środku tygodnia · ${W35PL[b.place]||'⟦N⟧'}</small><p style="margin:6px 0"><b>${B[1]}</b></p><p class="sub n" style="margin:0 0 8px">${B[2]}</p><button class="btn" data-k="w36Take" data-v="${b.w}|${B[0]}">${B[0]==='zapr'?'Wyślij zaproszenie (test)':'Odbierz'}</button></div>`}
- const hd=`<small>Prezent za tydzień ${g.w} · ${W35PL[g.place]||'⟦N⟧'}</small>`,why='Za tydzień według planu.';
+ const hd=`<small>Prezent za tydzień ${g.w} · ${W35PL[g.place]||'⟦N⟧'}</small>`,why='Za tydzień od połowy planu.';
  if(g.kind==='wal')return `<div class="w35g">${hd}<p style="margin:6px 0"><b>+${g.amt} ◆ waluty</b></p><p class="sub n" style="margin:0 0 8px">${why} Po odebraniu masz ${w35Wal()+g.amt} ◆.</p><button class="btn" data-k="w35Take" data-v="${g.w}">Odbierz</button></div>`;
  if(g.kind==='pet')return `<div class="w35g">${hd}<p style="margin:6px 0"><b>Prezent dla pupila: wybierz jeden z trzech</b></p><p class="sub n" style="margin:0">${why} Tylko wygląd, bez przewagi.</p><div class="w35p">${W36PET.map((p,q)=>`<button data-k="w36Pet" data-v="${g.w}|${q}"><i style="color:#ffd54a"></i>${p[0]}</button>`).join('')}</div></div>`;
  if(g.kind==='partner')return `<div class="w35g">${hd}<p style="margin:6px 0"><b>Zniżka 10% u partnera ⟦Z⟧</b></p><p class="sub n" style="margin:0 0 8px">${why} Kawiarnia przy Rynku (przykładowy partner, w prototypie bez prawdziwej zniżki). Kod pokażesz przy kasie.</p><button class="btn" data-k="w36Take" data-v="${g.w}|partner">Zapisz kod</button></div>`;
@@ -3083,7 +3083,7 @@ const w29Nx=()=>{const o=w29Ok();const p=KIT().pl.find(p=>p.t==='out'&&!o.includ
 const w29Cnt=()=>Math.round(w28N3()*0.7);
 const w29Lt=(w,lv)=>{if(!w29Sw()||!lv)return '';const L=(S.w29L||{})[w];const full=lv>=2;
  const tg=S.wkEnd?`<div class="dayt"><small>Realizacja tygodnia (test):</small><button class="${S.w29H?'':'on'}" data-k="w29H" data-v="0">80% planu</button><button class="${S.w29H?'on':''}" data-k="w29H" data-v="1">co najmniej połowa</button></div>`:'';
- return `<div class="w25b w29b"><small>Wieczór Świateł · niedziela 19:00–21:00</small>${L?`<p class="sub n" style="margin:4px 0"><i class="w29i ${L===2?'full':''}"></i> <b>${L===2?'Twoje pełne światło płonie':'Twoje światło płonie'}</b> razem z ${w29Cnt()} światłami ⟦W⟧ (przykład). Twoje światło: ${w33Sg()}${(S.w33V||'mi')==='mi'?'':', widzi je '+(S.w33V==='ja'?'tylko Ty':'Twoja Ekipa')}.</p>`:`<button class="w25c" data-k="w29L" data-v="${w}|${full?2:1}"><b><i class="w29i ${full?'full':''}"></i> ${full?'Zapal pełne światło':'Zapal swoje światło'}</b><span>${full?'co najmniej 80% planu tygodnia':'tydzień według planu'}</span></button>`}<p class="sub n" style="margin:4px 0 0">${w29Win()?'Trwa Wieczór Świateł: zapalasz razem z innymi.':'Możesz zapalić teraz; wspólną chwilę zobaczysz w niedzielę wieczorem.'}${full?'':' Pełne światło zapala się od 80% planu tygodnia.'} Bez punktów i bez waluty.</p>${tg}</div>`};
+ return `<div class="w25b w29b"><small>Wieczór Świateł · niedziela 19:00–21:00</small>${L?`<p class="sub n" style="margin:4px 0"><i class="w29i ${L===2?'full':''}"></i> <b>${L===2?'Twoje pełne światło płonie':'Twoje światło płonie'}</b> razem z ${w29Cnt()} światłami ⟦W⟧ (przykład). Twoje światło: ${w33Sg()}${(S.w33V||'mi')==='mi'?'':', widzi je '+(S.w33V==='ja'?'tylko Ty':'Twoja Ekipa')}.</p>`:`<button class="w25c" data-k="w29L" data-v="${w}|${full?2:1}"><b><i class="w29i ${full?'full':''}"></i> ${full?'Zapal pełne światło':'Zapal swoje światło'}</b><span>${full?'co najmniej 80% planu tygodnia':'od połowy planu tygodnia'}</span></button>`}<p class="sub n" style="margin:4px 0 0">${w29Win()?'Trwa Wieczór Świateł: zapalasz razem z innymi.':'Możesz zapalić teraz; wspólną chwilę zobaczysz w niedzielę wieczorem.'}${full?'':' Pełne światło zapala się od 80% planu tygodnia.'} Bez punktów i bez waluty.</p>${tg}</div>`};
 const w29Map=()=>w29Sw()?Array.from({length:w29Cnt()},(_,k)=>{const s=KIT().sek[k%KIT().sek.length];return `<i class="w29d" style="left:${s[1]+((k*37)%9-4)}%;top:${s[2]+((k*53)%9-4)}%"></i>`}).join('')+w33Me():'';
 const w28Card=()=>{const K=KIT(),P=K.prog,m=simW()>P.mies,n=w28N3();const og=K.pl.filter(p=>p.t==='gym').length,oo=K.pl.filter(p=>p.t==='out').length;
  const row=(a,b,ok)=>`<div class="w28r ${ok?'ok':''}"><i>${ok?'✓':'·'}</i><span><b>${a}</b><small>${b}</small></span></div>`;
@@ -4385,7 +4385,7 @@ const ETP=[
  {e:'E9',cl:'Najmocniejsze tygodnie',cy:'Transformacja',w:'tydzień 9–10',a:9,b:10,t:'Najwyższe obciążenie etapu. W treningu pojawia się zapowiedź kolejnego etapu.',ar:[]},
  {e:'E10',cl:'Tydzień utrwalenia',cy:'Droga Powrotna',w:'tydzień 11',a:11,b:11,t:'Połowa objętości. Ciało utrwala zmiany z całego etapu.',ar:[]},
  {e:'E11',cl:'Test końcowy',cy:'Odrodzenie Potencjału',w:'tydzień 12',a:12,b:12,pt:1,t:'Ten sam test co na starcie. Porównujesz się ze sobą.',ar:[]},
- {e:'E12',cl:'Podsumowanie etapu',cy:'Powrót z Eliksirem',w:'koniec etapu',a:13,b:13,pt:1,t:'Co zyskałeś poza celem. Nowy, wyższy Punkt Startu.',ar:[],rk:2}];
+ {e:'E12',cl:'Podsumowanie etapu',cy:'Powrót z Eliksirem',w:'koniec etapu',a:13,b:13,pt:1,t:'Co zyskałeś poza celem. Nowy Punkt Startu. Nie musi być wyższy, ma być prawdziwy.',ar:[],rk:2}];
 const PLC=[[50.4,50.5,'Rynek i ratusz','Rynek · Portal Lustra'],[36.3,33.7,'Park Miejski nad Obrą','Kanał Obry'],[79.3,30.7,'Wieża ciśnień','Wieża Sygnału'],[83,20,'Podejście w góry','Strefa Próby'],[89,13,'Przełęcz','Węzeł Zwrotu'],[85,7,'Szczyt','Szczyt Sygnału'],[63.5,73,'Dolina Obry','Dolina Odnowy'],[20.7,80.9,'Arena MOSiR','Arena'],[50.4,50.5,'Powrót na Rynek','Powrót przez Lustro']];
 const rankN=w=>S.w33Rt||(w>MPLAN.koniec()?2:1);
 const kNow=w=>{const p=ETP.findIndex(x=>x.pt&&x.a===w&&x.a>0);if(p>=0)return p;for(let k=0;k<ETP.length;k++){const x=ETP[k];const done=x.b<w||(x.a===0);if(!done&&x.a<=w&&w<=x.b)return k}return ETP.length-1};
@@ -4509,25 +4509,26 @@ const w30Wk=({w,c,l,j})=>{const R=[];
  if(c&&c.c==='dar')R.push(['🎁','Dar dla przybysza','Pocztówka czeka w Pakiecie przybysza na osobę, która dopiero zaczyna ⟦W⟧.'])
  if(c&&c.c==='ksi')R.push(['📖','Wpis do kroniki','Ten tydzień zapisany w Twojej kronice.'])
  if(c&&c.c==='dz')R.push(['✨','Światło w Dziele miasta','„'+W29D.n+'”: Twoje światło pomaga sprawdzić kolejną siłownię plenerową.'])
- if(l)R.push([`<i class="w29i ${l===2?'full':''}"></i>`,l===2?'Pełne światło':'Światło','Wieczór Świateł: '+(l===2?'co najmniej 80% planu tygodnia.':'tydzień według planu.')])
+ if(l)R.push([`<i class="w29i ${l===2?'full':''}"></i>`,l===2?'Pełne światło':'Światło','Wieczór Świateł: '+(l===2?'co najmniej 80% planu tygodnia.':'od połowy planu tygodnia.')])
  ;(S.w33Hs||[]).forEach((h,q,A)=>{if(h.w!==w)return;const F=h.f?W33F[h.f]:null;const last=q===A.length-1;R.push([F?w33H(h.f,22):'✦',F?(q?'Zmiana frakcji: ':'Wybór frakcji: ')+F.n:'Gra bez frakcji',F&&last&&S.w33F===h.f&&S.w33Bo?'„Wybieram '+F.k+', bo '+esc(S.w33Bo)+'”':F?'Dwie odmiany odwagi: '+F.v.toLowerCase()+'.':'Frakcję możesz wybrać ponownie w menu „Ty”.'])});
  j.forEach(x=>R.push(['🔎',x[3],'Dziennik odkryć · '+x[2]]));
  return `<div class="w30w"><p class="lab">Tydzień ${w}${w===Math.min(simW(),13)?' · teraz':''}</p>${R.map(([i,b,s])=>`<div class="jr w30r"><i class="w30i">${i}</i><div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div>`};
 const w30Sum=()=>{const n=w30N(),ok=w29Ok().map(id=>(CTYF().find(x=>x.id===id)||{}).n).filter(Boolean);const T=[['📮',n.odk,'pocztówki'],['🎁',n.dar,'dary w Pakiecie przybysza'],['📖',n.ksi,'wpisy do kroniki'],['✨',n.sw+n.full,'zapalone światła'+(n.full?' (pełne: '+n.full+')':'')]];if(n.dz||ok.length)T.push(['🏛',n.dz,'Twoje światła w Dziele miasta']);
  return `<div class="w30s">${T.map(([i,v,s])=>`<div><b>${i} ${v}</b><span>${s}</span></div>`).join('')}</div>${ok.length?`<p class="sub n" style="margin:4px 0 0">Dzięki Dziełu miasta sprawdzone: <b>${ok.join(', ')}</b>.</p>`:''}`};
 const w30Tg=()=>`<div class="simw"><small>Kronika (test):</small><button data-k="w30Ex" data-v="1">Przykładowe tygodnie</button><button data-k="w30Ex" data-v="0">Wyczyść</button></div>`;
-const w25Commit=w=>{const c=(S.w25Sel||{})[w];if(!c||(S.w25C||{})[w])return;S.w25C=Object.assign({},S.w25C);const o={c};if(c==='odk')o.p=w25Pick();S.w25C[w]=o;S.w25Sel=Object.assign({},S.w25Sel);delete S.w25Sel[w]};
+const w25Commit=w=>{if(window.MIRROR_W3B)MIRROR_W3B.zamknij(w);const c=(S.w25Sel||{})[w];if(!c||(S.w25C||{})[w])return;S.w25C=Object.assign({},S.w25C);const o={c};if(c==='odk')o.p=w25Pick();S.w25C[w]=o;S.w25Sel=Object.assign({},S.w25Sel);delete S.w25Sel[w]};
 const w25Pick=()=>{const used=Object.values(S.w25C||{}).map(o=>o.p);const P=CTYF().filter(x=>x.t==='out').concat(CTYF().filter(x=>x.t==='gym'));const f=P.find(x=>!used.includes(x.id));return (f||P[used.length%P.length]).id};
 const w25Ses=()=>{const H=w25Hand();if(!H.length)return `<p class="sub n" style="margin:6px 0 2px">Nie masz kart na ten etap. <button class="link zsl" data-k="gor" data-v="F-16wk">Wybierz karty ›</button></p>`;
  const d=dzis();return `<p class="sub n" style="margin:6px 0 2px"><b>Twoje karty „gdy…, to…”</b></p>${H.map(id=>{const c=w25Cd(id);const on=(S.w25L||[]).some(x=>x.id===id&&x.d===d);return `<div class="w25s"><span>${c.ico} <b>${c.n}.</b> ${esc(w25Txt(c))}</span>${on?'<em class="ca">zagrana dziś ✓</em>':`<button class="fxc" data-k="w25P" data-v="${id}">Gram tę kartę</button>`}</div>`}).join('')}<p class="sub n" style="margin:4px 0 8px">Za kartę na treningu nie ma punktów. To, że przeszkoda została pokonana z planem, zobaczysz na karcie tygodnia. <button class="link zsl" data-k="gor" data-v="F-16wk">Twoje karty ›</button></p>`};
-const w25Wk=(w,ok)=>w33Blk(w)+(w26Off()&&w>=2?`<div class="w25b"><small>Towarzysz</small>${w26Tw(0)}<p class="sub n" style="margin:8px 0 4px"><b>Kogo zabierasz?</b></p><div class="w25g"><button class="w25c" data-k="w26" data-v="take"><b>🐕 Pies</b><span>szczeniak → młody pies → partner</span></button><button class="w25c" data-k="w26" data-v="cat"><b>🐈 Kot</b><span>kocię → młody kot → dorosły</span></button></div><div class="w26b"><button class="fxc" data-k="w26" data-v="no">Idę dalej bez towarzysza</button></div><p class="sub n" style="margin:4px 0 0">Zmienisz to w każdej chwili w menu „Ty”. Więcej zwierząt: menu „Ty” → Towarzysz.</p></div>`+w25Wk0(w,ok):w25Wk0(w,ok));
+const w25WkStary=(w,ok)=>w33Blk(w)+(w26Off()&&w>=2?`<div class="w25b"><small>Towarzysz</small>${w26Tw(0)}<p class="sub n" style="margin:8px 0 4px"><b>Kogo zabierasz?</b></p><div class="w25g"><button class="w25c" data-k="w26" data-v="take"><b>🐕 Pies</b><span>szczeniak → młody pies → partner</span></button><button class="w25c" data-k="w26" data-v="cat"><b>🐈 Kot</b><span>kocię → młody kot → dorosły</span></button></div><div class="w26b"><button class="fxc" data-k="w26" data-v="no">Idę dalej bez towarzysza</button></div><p class="sub n" style="margin:4px 0 0">Zmienisz to w każdej chwili w menu „Ty”. Więcej zwierząt: menu „Ty” → Towarzysz.</p></div>`+w25Wk0(w,ok):w25Wk0(w,ok));
+const w25Wk=(w,ok)=>window.MIRROR_W3B?MIRROR_W3B.scena(w,ok):w25WkStary(w,ok);/* gamer-204 W3b */
 const w25Wk0=(w,ok)=>{const M=w25M(w);const pt=S.pet?w27I(1):'';
  const wa=M.length?`<div class="w25b"><small>Warsztat w tym tygodniu</small>${M.map(id=>{const c=w25Cd(id);return `<p class="sub n" style="margin:4px 0">${c.ico} <b>Przeszkoda pokonana z planem: ${c.n}</b> · ${c.sk}</p>`}).join('')}<p class="sub n" style="margin:4px 0 0">Robocze: czy gra uznaje karty, rozstrzyga trener.</p></div>`:'';
  if(!ok)return wa+'<div class="w25b"><p class="sub n" style="margin:0">W tym tygodniu bez wyboru: zapisano mniej niż połowę planu. Nic nie tracisz.</p></div>';
  const C0=(S.w25C||{})[w],Pd=!C0&&(S.w25Sel||{})[w],C=C0||(Pd?{c:Pd,p:Pd==='odk'?w25Pick():null}:null);const who=S.pet?w27().w:'';
  const O=[['odk','Odkrycie','pocztówka z prawdziwym miejscem do trenowania ⟦W⟧'],['dar','Dar dla przybysza','pocztówka dla osoby, która dopiero zaczyna'],['ksi','Wpis do kroniki','tydzień zapisany w Twojej kronice; to pełnoprawny wybór']];
  const res=!C?'':C.c==='odk'?(()=>{const p=CTYF().find(x=>x.id===C.p);return p?`<p class="sub n w25r">📮 Pocztówka: <b>${p.n}</b> · ${p.d}. ${p.t==='gym'?'Siłownia':'Siłownia plenerowa'} ⟦W⟧.</p>`:''})():C.c==='dz'?`<p class="sub n w25r">✨ Twoje światło ${C0?'jest':'trafi'} w Dziele „${W29D.n}”. Gdy Dzieło zbierze ${W29D.cel} świateł, Mirror sprawdza kolejną siłownię plenerową ze zgłoszonych (zdjęcia i opis sprzętu): ${w29Nx()}. Sprawdzony sprzęt może trafić do planów.</p>`:C.c==='dar'?'<p class="sub n w25r">🎁 '+(C0?'Pocztówka czeka w Pakiecie przybysza.':'Pocztówka trafi do Pakietu przybysza.')+' Dostanie ją osoba, która dopiero zaczyna ⟦W⟧ (w prototypie nie ma jeszcze innych osób).</p>':`<p class="sub n w25r">📖 Tydzień ${w} ${C0?'zapisany w Twojej kronice':'trafi do Twojej kroniki'}.</p>`;
- return `${wa}${w29Lt(w,ok)}${w35Wk(w,ok)}<div class="w25b"><small>Twój wybór tygodnia${who?' · '+who+' zaniesie go za Ciebie':''}</small><div class="w25o">${pt?`<i class="${pt}"></i>`:''}<div>${O.map(([c,n,d])=>`<button class="w25c ${C&&C.c===c?'on':''}" data-k="w25C" data-v="${w}|${c}" ${C0?'disabled':''}><b>${n}</b><span>${d}</span></button>`).join('')}${w29Dz()?`<button class="w25c ${C&&C.c==='dz'?'on':''}" data-k="w25C" data-v="${w}|dz" ${C0?'disabled':''}><b>Dzieło miasta</b><span>„${W29D.n}”: ${w29Pr().v} z ${W29D.cel} świateł (przykład)</span></button>`:`<button class="w25c" disabled><b>Dzieło miasta</b><span>śpi: obudzi się z Archipelagiem, po pierwszym miesiącu i od ${KIT().prog.dz} osób w mieście</span></button>`}</div></div>${res}<p class="sub n" style="margin:4px 0 0">${C0?'<b>Wybór tego tygodnia zapisany.</b> ':Pd?'<b>Wybrane, jeszcze niezapisane.</b> Zapiszesz przyciskiem poniżej; do tego czasu możesz zmienić albo odznaczyć. ':'Możesz klikać i zmieniać; wybór zapisze się, gdy zaczniesz kolejny tydzień. '}Jeden wybór na tydzień, bez punktów i bez waluty. Możesz też nic nie wybierać.</p></div>`};
+ return `${wa}${w29Lt(w,ok)}${w35Wk(w,ok)}<div class="w25b"><small>Twój wybór tygodnia${who?' · '+who+' zaniesie go za Ciebie':''}</small><div class="w25o">${pt?`<i class="${pt}"></i>`:''}<div>${O.map(([c,n,d])=>`<button class="w25c ${C&&C.c===c?'on':''}" data-k="w25C" data-v="${w}|${c}" ${C0?'disabled':''}><b>${n}</b><span>${d}</span></button>`).join('')}${w29Dz()?`<button class="w25c ${C&&C.c==='dz'?'on':''}" data-k="w25C" data-v="${w}|dz" ${C0?'disabled':''}><b>Dzieło miasta</b><span>„${W29D.n}”: ${w29Pr().v} z ${W29D.cel} świateł (przykład)</span></button>`:`<button class="w25c" disabled><b>Dzieło miasta</b><span>śpi: obudzi się z Archipelagiem, po pierwszym miesiącu i od ${KIT().prog.dz} osób w mieście</span></button>`}</div></div>${res}<p class="sub n" style="margin:4px 0 0">${C0?'<b>Wybór tego tygodnia zapisany.</b> ':Pd?'<b>Wybrane, jeszcze niezapisane.</b> Zapiszesz przyciskiem poniżej; do tego czasu możesz zmienić albo odznaczyć. ':'Możesz klikać i zmieniać; wybór zapisze się, gdy zaczniesz kolejny tydzień. '}Jeden wybór na tydzień. Sam wybór nie daje punktów ani waluty; ◆ wpływa za domknięty tydzień. Możesz też nic nie wybierać.</p></div>`};
 const w25View=()=>{const E=w25E(),H=w25Hand(),hint=E===1?w25Hint():[];const F=w25First(),cw=w25W();
  const sw=`<div class="simw"><small>Etap (test):</small>${[1,2].map(v=>`<button class="${E===v?'on':''}" data-k="w25E" data-v="${v}">etap ${v}</button>`).join('')}</div>`;
  const top=E===1?`<p class="sub">Na etap 1 karty podpowiada Twój wywiad. Potwierdź je albo zmień. Od etapu 2 wybierasz sam${g('a','')}.</p>${S.w25Ok?'<p class="sub n"><b class="ca">Karty na etap 1 ustalone.</b> Możesz je zmienić w każdej chwili.</p>':`<div class="blk"><b class="lab">Podpowiedź z wywiadu</b>${hint.map(([id,why])=>`<p class="sub n" style="margin:4px 0">${w25Cd(id).ico} <b>${w25Cd(id).n}</b>: ${why}.</p>`).join('')}<button class="btn m1b" style="margin-top:8px" data-k="w25Ok" data-v="1">Potwierdzam karty</button></div>`}`:`<p class="sub">Etap 2: ${g('sama','sam')} wybierasz do 3 kart na ten etap. Zostają do końca etapu.</p>`;
@@ -15201,7 +15202,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.62.1-w2';
+  var WARIANT = 'tworca', BUILD = 'v2.63.1-w3b';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -15472,7 +15473,7 @@ window.ppThread=thread;
 window.ppSafe=()=>S.lim==='yes'?(S.cons==='ok'?'Masz zgodę specjalisty, więc możemy zaczynać.':`Najpierw konsultacja: ${W('zaznaczyłaś','zaznaczyłeś')} ograniczenie zdrowotne. Plan jest gotowy, a pierwszy trening odblokujesz po zgodzie lekarza lub fizjoterapeuty.`):'Bezpieczny start sprawdzony.';
 
 /* ---------- Karta „Teraz” na Lustrze (R1) ---------- */
-function mom(){if(S.ppMoment)return S.ppMoment;if(gap()>=7)return 'ret';const w=simW();const P=typeof pmDays==='function'?pmDays():null;if(P&&P.nt===4&&P.n<=7&&!S.pm1o)return 'pre';if(w===4&&S.pm1o)return null;if(w>=2&&w<=3)return 'prog';const dow=(new Date().getDay()+6)%7;if(dow===6&&!sim())return 'close';if(!(S.ppOpen||{})[w])return 'open';return null}
+function mom(){if(S.ppMoment)return S.ppMoment;if(gap()>=7)return 'ret';const w=simW();const P=typeof pmDays==='function'?pmDays():null;if(P&&P.nt===4&&P.n<=7&&!S.pm1o)return 'pre';if(w===4&&S.pm1o)return null;if(w>=2&&w<=3&&!window.MIRROR_W3B)return 'prog';const dow=(new Date().getDay()+6)%7;if(dow===6&&!sim())return 'close';if(!(S.ppOpen||{})[w])return 'open';return null}
 window.ppHideRet=()=>mom()==='ret'&&!ppLater('ret');
 const lk=m=>wk()+':'+m;
 const ppLater=m=>(S.ppLat||{})[lk(m)];
@@ -15488,7 +15489,7 @@ window.ppTeraz=function(){const m=mom();if(!m||ppLater(m))return '';const w=wk()
 /* ---------- Pytanie tygodnia (NR-03) i dane tygodnia ---------- */
 const QW={1:{q:'Ile treningów z planu domkniesz w tym tygodniu?',o:[['all','Wszystkie'],['most','Większość'],['few','Jeden albo dwa']],ans:()=>'all',a:{all:'Wszystkie: 3 z 3.',most:'',few:''}},
  2:{q:'Czy ocena „jak się czujesz po treningu” będzie wyższa niż w tygodniu 1?',o:[['up','Wyższa'],['eq','Taka sama'],['dn','Niższa']],ans:()=>'up',a:{up:'Średnia ocena: 3,5 / 5, w tygodniu 1 było 3,1 / 5.'}},
- 3:{q:'W tym tygodniu dochodzi seria. Czy domkniesz wszystkie treningi?',o:[['all','Tak'],['most','Większość'],['few','Raczej nie']],ans:()=>'most',a:{most:'Domknięte 2 z 3. Jeden trening przesunięty, tydzień według planu nadal się liczy.'}}};
+ 3:{q:'Czy w tym tygodniu domkniesz wszystkie treningi z planu?',o:[['all','Tak'],['most','Większość'],['few','Raczej nie']],ans:()=>'most',a:{most:'Domknięte 2 z 3. Jeden trening przesunięty, tydzień według planu nadal się liczy.'}}};
 const qOf=w=>QW[w]||{q:'Ile treningów z planu domkniesz w tym tygodniu?',o:QW[1].o,ans:()=>'all',a:{all:'Wszystkie według planu.'}};
 const OL=(q,k)=>((q.o.find(x=>x[0]===k)||[])[1]||'').toLowerCase();
 function know(key,txt){S.ppKnow=Object.assign({},S.ppKnow);if(!S.ppKnow[key])S.ppKnow[key]={w:wk(),t:txt}}
@@ -15509,22 +15510,23 @@ screens.push(scr({id:'F-PPw',stage:'Otwarcie tygodnia',title:'Otwarcie tygodnia'
   return `${head(`Tydzień ${w} · otwarcie`,`Po co ten tydzień`,String(wctx()))}
   <div class="blk ppk"><b class="lab">1 · Twój plan</b><p>${daysTxt()}</p><p class="sub n">Plan ułożył trener według Twoich odpowiedzi. Gra go nie zmienia.</p></div>
   <div class="blk ppk"><b class="lab">2 · Pytanie tygodnia</b><p><b>${q.q}</b></p><div class="row ppqs">${q.o.map(([k,t])=>`<button class="opt mini ${a===k?'sel':''}" data-pp="q|${w}|${k}"><b>${t}</b></button>`).join('')}</div><p class="sub n">${a?'Zapisane. Odpowiedź przyjdzie w niedzielę, z Twoich zapisów.':'Odpowiadasz o sobie, nie o planie. Możesz pominąć.'}</p></div>
-  ${j?`<div class="blk ppk"><b class="lab">3 · Jedna ciekawa rzecz · ${j[2]}</b><p><b>${j[3]}</b></p><p class="sub">${j[4]}</p></div>`:''}
+  ${window.MIRROR_W3B?MIRROR_W3B.otwarcie(w):''}${j&&!window.MIRROR_W3B?`<div class="blk ppk"><b class="lab">3 · Jedna ciekawa rzecz · ${j[2]}</b><p><b>${j[3]}</b></p><p class="sub">${j[4]}</p></div>`:''}
   ${thread('open')}
   <p class="sub n ppend">To wszystko na start tygodnia. Trening czeka w zakładce Trening.</p>
   ${note('Rytm tygodnia jako druga zachęta (10_ODPOWIEDZ_GPT pkt 1). Scena ma początek i koniec: jedno pytanie, jedna ciekawa rzecz z istniejącego Dziennika odkryć, domknięcie („ochłonięcie”, s. 683–684). Pytanie dotyczy zachowania i odczuć, które da się sprawdzić w zapisach, nie adaptacji.')}`}}));
 
 screens.push(scr({id:'F-PPd',stage:'Domknięcie tygodnia',title:'Domknięcie tygodnia',
- cta:()=>`Otwórz tydzień ${Math.min(wk()+1,12)}`,goFn:()=>{const w=wk();S.ppClosed=Object.assign({},S.ppClosed);S.ppClosed[w]=1;if(sim()){S.simW=Math.min(w+1,12);S.ppMoment='open'}return goBack()},
- r:()=>{const w=wk();const q=qOf(w);const a=(S.ppQ||{})[w];const ans=sim()?q.ans():null;let res='';
-  if(!a)res=`<p class="sub">W poniedziałek nie ${W('zapisałaś','zapisałeś')} przewidywania. Odpowiedź i tak jest tutaj: ${sim()?(q.a[ans]||q.a.all||'')+' '+X:'pojawi się, gdy zapiszesz treningi tego tygodnia.'}</p>`;
-  else if(!sim())res='<p class="sub">Odpowiedź pojawi się, gdy zapiszesz treningi tego tygodnia. Liczymy tylko prawdziwe zapisy.</p>';
+ cta:()=>`Otwórz tydzień ${Math.min(wk()+1,12)}`,goFn:()=>{const w=wk();if(typeof w25Commit==='function')w25Commit(w);S.ppClosed=Object.assign({},S.ppClosed);S.ppClosed[w]=1;if(sim()){S.simW=Math.min(w+1,12);S.ppMoment='open'}return goBack()},
+ r:()=>{const w=wk();const q=qOf(w);const a=(S.ppQ||{})[w];const B3=window.MIRROR_W3B;const ans=B3?B3.odp(w):(sim()?q.ans():null);const ot=B3?B3.odpTxt(w):(q.a[ans]||'');let res='';
+  if(!a)res=`<p class="sub">W poniedziałek nie ${W('zapisałaś','zapisałeś')} przewidywania. Odpowiedź i tak jest tutaj: ${ans?ot:'pojawi się, gdy zapiszesz treningi tego tygodnia.'}</p>`;
+  else if(!ans)res='<p class="sub">Odpowiedź pojawi się, gdy zapiszesz treningi tego tygodnia. Liczymy tylko prawdziwe zapisy.</p>';
   else{const hit=a===ans;if(hit)know('q'+w,`Tydzień ${w}: przewidywanie „${OL(q,a)}” trafione.`);else know('q'+w,`Tydzień ${w}: ${W('przewidywałaś','przewidywałeś')} „${OL(q,a)}”, wyszło „${OL(q,ans)}”.`);
-   res=`<p><b>${hit?'Trafione.':'Teraz wiesz o sobie więcej.'}</b> ${q.a[ans]||''} ${X}</p><p class="sub n">${W('Przewidywałaś','Przewidywałeś')}: ${OL(q,a)}. Wpis trafia do Dziennika odkryć jako to, czego ${W('dowiedziałaś','dowiedziałeś')} się o sobie.</p>`}
-  const done=sim()?(w===3?'2 z 3':'3 z 3'):null;
+   res=`<p><b>${hit?'Trafione.':'Teraz wiesz o sobie więcej.'}</b> ${ot}</p><p class="sub n">${W('Przewidywałaś','Przewidywałeś')}: ${OL(q,a)}. Wpis trafia do Dziennika odkryć jako to, czego ${W('dowiedziałaś','dowiedziałeś')} się o sobie.</p>`}
+  const done=B3?B3.krokTxt(w):null;
   return `${head(`Tydzień ${w} · domknięcie`,'Co pokazał ten tydzień','Bez oceniania: co zapisane, co z tego wynika, co dalej.')}
   <div class="blk ppk"><b class="lab">Pytanie tygodnia</b><p><b>${q.q}</b></p>${res}</div>
-  ${echo(done?`Zapisane treningi: ${done} ${X}. To praca, nie jeszcze zmiana w ciele: zmianę pokaże pomiar w tygodniu 4.`:'Zapisane treningi tego tygodnia pojawią się tutaj.',pain()?fem(PAIN[pain()].open()[1]):'',S.ppJoin==='tak'||sim()?`Twój domknięty tydzień to jeden z tygodni Zimowej warty ⟦W⟧. Do wspólnej sprawy trafia tylko „tydzień domknięty”, nigdy Twoje wyniki.`:'')}
+  ${echo(done?`Zapisane treningi: ${done}. To praca, nie jeszcze zmiana w ciele: zmianę pokaże pomiar z planu.`:'W tym tygodniu nie ma zapisanych treningów. Nic się nie zmieniło. Następny tydzień zaczyna się normalnie.',pain()?fem(PAIN[pain()].open()[1]):'',S.ppJoin==='tak'&&B3&&B3.domkniecie(w).swiatlo>=1?`Twój domknięty tydzień to jeden z tygodni Zimowej warty ⟦W⟧. Do wspólnej sprawy trafia tylko „tydzień domknięty”, nigdy Twoje wyniki.`:'')}
+  ${B3?B3.scena(w,0):''}
   <p class="sub n ppend">Na dziś to wszystko. W poniedziałek otwarcie kolejnego tygodnia.</p>
   ${note('Domknięcie łączy trzy zachęty jednym zdarzeniem: odpowiedź na pytanie tygodnia (Rytm), wkład we front (Wspólna sprawa), materiał do Bramy (Odkrycie). Echo w trzech płaszczyznach zamiast trzech filarów (10_ODPOWIEDZ_GPT pkt 2). Uwaga: Ciało mówi o pracy, nie o adaptacji (lintCopy).')}`}}));
 
@@ -15805,12 +15807,12 @@ const WIN={
   w:'Domknij tydzień według swojego planu. 2 treningi według planu to ten sam tydzień co 4.'},
  cisza:{n:'Cisza po pomiarze',weeks:[4,5],ring:71,ey:'Po Pomiarze 1',h:'Cisza po pomiarze: nic nowego nie błyska',
   p:'Po pierwszym pomiarze zwykle robi się spokojniej. Plan dalej pracuje, nawet gdy dzieje się mało.',
-  w:'Domknij kolejny tydzień według planu. Tyle wystarczy.'},
+  w:'Domknij kolejny tydzień. Od połowy planu tydzień się liczy. Tyle wystarczy.'},
  ret:{n:'Powrót po przerwie',weeks:null,ring:80,ey:'Po przerwie',h:'Powrót: to on jest tu wkładem',
   p:'Przerwa nie kasuje tego, co zapisane. Plan wie, od czego wracasz.',
   w:'Wkładem jest sam powrót, w tempie, które plan dla Ciebie przygotował.'}};
 const KEYS=['prog','cisza','ret'];
-const cur=()=>{if(gapD()>=7||S.ppMoment==='ret')return 'ret';const w=simW();if(w>=2&&w<=3)return 'prog';if(S.pm1o&&w>=4&&w<=5)return 'cisza';return null};
+const cur=()=>{if(gapD()>=7||S.ppMoment==='ret')return 'ret';const w=simW();if(w>=2&&w<=3&&!window.MIRROR_W3B)return 'prog';if(S.pm1o&&w>=4&&w<=5)return 'cisza';return null};
 const weeksOf=k=>k==='ret'?[wk()]:WIN[k].weeks;
 const darIn=k=>{const W=weeksOf(k);return SP().filter(x=>x.id==='dar'&&W.indexOf(x.w)>=0).length};
 /* stan tygodnia z drugim nośnikiem (tekst) */
@@ -21257,7 +21259,7 @@ function rozwHTML(){
  if(!O.length||!(n>0))return h+'<p class="w2c-teraz">'+BRAK+'.</p>';
  var cur=O.find(function(o){return o.stan==='tu'})||O[O.length-1];
  var zs=cur.s?zd1(ZBR[sIdx(cur.s)]?ZBR[sIdx(cur.s)][1]:'')[0]:'',cz=cechyTeraz(),kd=cz.length?zd1(CDESC[cz[0]])[0]:'';
- var t='Teraz: <b>'+e2(cur.typ==='test'?'tydzień pomiaru':cur.typ==='przejscie'?'przejście po planie':nazwaS(cur))+'</b> ('+e2(w>n?'po planie':'tydzień '+w+' z '+n)+').';
+ var t='Teraz: <b>'+e2(cur.typ==='test'?'tydzień pomiaru':cur.typ==='przejscie'?'przejście po planie':nazwaS(cur))+'</b>'+(cur.typ==='przejscie'&&w>n?'':' ('+e2(w>n?'po planie':'tydzień '+w+' z '+n)+')')+'.';
  if(cur.typ==='trening'){t+=' '+(cur.s?(zs?'Mięśnie: '+e2(zs.charAt(0).toLowerCase()+zs.slice(1)):'Siła: '+e2(NAZ_S[cur.s])+'.'):'Siła: '+BRAK+'.');
   t+=' '+(kd?'Serce i płuca: '+e2(kd.charAt(0).toLowerCase()+kd.slice(1)):'Kondycja: '+BRAK+'.')}
  h+='<p class="w2c-teraz">'+t+'</p>';
@@ -21459,7 +21461,7 @@ var SC={
    'Pierwszy krok: trening z karty dnia na Home.']},
   teraz:function(){return 'Teraz: mapa zostaje w Lustrze (Szlak). Pierwszy krok czeka na Home.'}},
  pierwszy:{nazwa:'Pierwszy trening',blok:true,kron:function(){return 'Pierwszy trening: '+data()},
-  kroki:function(){return ['Koniec pierwszej sesji. Trening zapisany: to „zrobione”.','Trzy gesty: oddech, woda, krótkie rozciąganie.','Uff. Pierwszy raz jest za Tobą.',
+  kroki:function(){return ['Koniec pierwszej sesji. Trening zapisany: to „zrobione”.','Trzy gesty, jeden po drugim: punkt pracy wpada do tygodnia, krok na szlaku, segment tarczy.','Uff. Pierwszy raz jest za Tobą.',
    'Pierwszy krok na szlaku. „Potwierdzone” pokaże dopiero pomiar'+(nastPom()?' w tygodniu '+nastPom():'')+'; trening tego nie zmienia.']},
   teraz:function(){return 'Teraz: odpoczynek. Następny trening jest w planie.'}},
  faza:{nazwa:'Zmiana fazy',blok:true,kron:function(){return 'Zmiana fazy: tydzień '+tw()},
@@ -21594,5 +21596,413 @@ try{render()}catch(x){blad('start',x)}
 </script>
 <script id="mirror-w2d-nota">try{const s=screens.find(x=>x.id==='F-16');if(s)s.note=(s.note?s.note+' ':'')+'Notatka wersji v2.62.0-w2 (22.12.2026, W2d): po ostatnim tygodniu planu zaczyna się Etap 2 (teksty tygodnia i etapu, pasek symulacji, skok; nigdzie „tydzień 13 z 12”). Sześć scen jako zastępniki (Przekazanie mapy, Pierwszy trening, Zmiana fazy, Domknięcie tygodnia z Doliną, Pomiar, Powrót): liczba kroków, Dalej / Później, wpis w kronice, bez dźwięku i grafik, w symulacji same, przy wstrzymaniu karta blokady; sceny nie płacą ◆. Home: nagłówek MIRROR LADY / MIRROR MAN. Pasek: ikona Lustra „Portal”. Żywienie w trzech stanach, tydzień na partie (F-12c), Dziennik odkryć ↔ Mapa ciała, czytelne „bez zakresu”, ramki stanu w kolumnie. Bez zmian: sesja, plan, dawka, ROT, generator, hold(), księga i wypłaty, MIRROR_KEY.'}catch(e){}</script>
 <script id="mirror-202-nota">try{window.MIRROR_202={wersja:'v2.62.1-w2',naprawy:['N1','N2','N3']};const s=screens.find(x=>x.id==='F-16');if(s)s.note=(s.note?s.note+' ':'')+'Notatka wersji v2.62.1-w2 (22.12.2026, poprawka W2): Trening: lista „Zanim zaczniesz” zostaje obowiązkowa (DD-919), ale chowa już tylko bloki; „Ten tydzień”, „Zobacz kalendarz etapu” i pasek postępu misji są widoczne od razu, bloki z ćwiczeniami i odhaczaniem serii pojawiają się po odhaczeniu listy. Stan serii gotowy od początku treningu. Home: przy pierwszym wejściu trener jest rozwinięty, przy powrocie z innej zakładki zwinięty jak dotąd. Bez zmian: Home, pasek, Ty, sesja, plan, dawka, ROT, generator, hold(), księga, MIRROR_KEY.'}catch(e){}</script>
+<style id="mirror-w3a-css">
+/* W3a: czarne płaskie tło, kolor tylko w danych. */
+.w3k3{margin:4px 0 0;font-size:13px;line-height:1.3}
+.w3k3 dt{float:left;clear:left;margin:0 5px 0 0;color:var(--muted,#94a3b8);font-weight:600}
+.w3k3 dt::after{content:":"}
+.w3k3 dd{margin:0}
+.w3a-wolne{margin:12px 0}
+.w3a-wolne>p{margin:0 0 2px;font-size:13px;color:var(--muted,#94a3b8)}
+.w3a-seq{margin:12px 0 4px}
+.w3g{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.w3g li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;padding:12px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.16))}
+.w3g.w3anim li{animation:w3in .5s ease both}
+.w3g.w3anim li:nth-child(2){animation-delay:.6s}.w3g.w3anim li:nth-child(3){animation-delay:1.2s}
+.w3g .k8slad{margin:8px 0 0}
+.w3g .w3z{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line,rgba(255,255,255,.3));font-weight:700}
+.w3g b{display:block}
+.w3g small{display:block;color:var(--muted,#94a3b8);font-size:13px;margin-top:2px}
+.w3bar{height:6px;border-radius:3px;background:var(--line,rgba(255,255,255,.14));margin-top:6px;overflow:hidden}
+.w3bar i{display:block;height:100%;background:#22d3ee}
+.w3ch{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.w3ch span{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.2));white-space:nowrap}
+.w3ch .w3ok{border-color:#34d399;color:#34d399}
+.w3ch .w3cz{border-color:#fbbf24;color:#fbbf24}
+.th-c .w3ch .w3ok{border-color:#047857;color:#047857}.th-c .w3ch .w3cz{border-color:#92400e;color:#92400e}
+@keyframes w3in{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.w3g li{animation:none}}
+.w3a-uff{margin:14px 0 6px;padding:16px 14px;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.16));text-align:center}
+.w3a-uff b{display:block;font-size:28px;line-height:1.2}
+.w3a-uff p{margin:6px 0 0}
+.w3a-lk{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:8px 0 0}
+.w3a-lk button,.w3a-lk summary{background:transparent;border:0;color:var(--muted,#94a3b8);font:inherit;font-size:14px;text-decoration:underline;min-height:44px;padding:0 4px;cursor:pointer}
+.w3a-echo{width:100%}
+.w3a-echo[open]>summary{margin:0 auto}
+.w3a-wiecej{margin-top:14px}
+.w3a-skr{margin:4px 0 0;font-size:12px;color:var(--muted,#94a3b8)}
+/* W2d drobne: hologram w jasnym motywie bez czarnego prostokąta */
+.th-c .bsil{filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply}
+/* W2d drobne: stan na kafelkach Home w jednej linii (360 px) */
+.phone .lev3 .lev span.st3{white-space:nowrap!important;padding:2px 8px!important;font-size:12px!important;line-height:18px!important;min-height:0!important;width:auto!important;display:inline-block}
+/* W2d drobne: stary pasek „Symulacja gry v2.60” na Treningu ukryty (narzędzie twórcy zostaje w Lustrze) */
+.simw > .g6-sim{display:none!important}
+</style>
+<script id="mirror-w3a">
+/* gamer-201 · W3a (v2.63.0-w3a). Szczegóły w gamer/w3/NOTATKA_WERSJI_v2.63.0-w3a.md. */
+(function(){
+'use strict';
+function e2(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W3a.'+m+':'+String(x&&x.message||x))}
+function tw(){try{return Math.min(simW(),99)}catch(x){return 1}}
+function rodzaj(){return S.road==='aerob'?'Kondycja':'Siła'}
+function odpoczynek(){try{return isRest()}catch(x){return false}}
+function blok(){try{return !!hold()}catch(x){return true}}
+function n0(v){v=+v;return isFinite(v)?v:0}
+
+/* ---------- 1. karta dnia: Co / Po co / Po czym poznam ---------- */
+function trzy(t){
+ var w=tw(),tr='';try{tr=window.MROZW?MROZW.teraz():''}catch(x){}
+ var tr1=String(tr||'').split(' · ')[0].replace(/\.$/,'');
+ var poCoTr=tr1?'tydzień '+w+' · '+tr1+'.':'tydzień '+w+' Twojego planu.';
+ var min=0;try{min=Math.round(trPlan().reduce(function(x,b){return x+(+b.min||0)},0))}catch(x){}
+ if(t==='trening')return ['trening z planu'+(min>0?', '+min+' min':'')+'.',poCoTr,'„Misja zamknięta ✓” na końcu.'];
+ if(t==='test')return ['pomiar w tych samych warunkach co na starcie.','pokazuje, co już się zmieniło.','wynik dostaje datę i znak 📏.'];
+ if(t==='regeneracja')return ['odpoczynek: sen, woda, spokojny ruch.','ciało przebudowuje się po treningu.','nic nie trzeba odhaczać.'];
+ if(t==='przerwa'){var d='';try{d=MDZIEN.przerwaDo()}catch(x){}
+  return ['przerwa w treningach'+(d?' do '+d.split('-').reverse().join('.'):'')+'.','Twój rytm poczeka.','po przerwie karta znów pokaże trening.']}
+ if(t==='zrobiony'){var r=odpoczynek();
+  return [r?'odnowa zapisana.':'trening z planu zapisany.',r?'odpoczynek jest częścią planu.':poCoTr,'dzień jest domknięty.']}
+ return null}
+function dl(a){return '<dl class="w3k3"><dt>Co</dt><dd>'+e2(a[0])+'</dd><dt>Po co</dt><dd>'+e2(a[1])+'</dd><dt>Po czym poznam</dt><dd>'+e2(a[2])+'</dd></dl>'}
+function domHome(){
+ var sc=document.getElementById('screen');if(!sc)return;
+ sc.querySelectorAll('.w2k[data-w2k]').forEach(function(k){
+  if(k.querySelector('.w3k3'))return;var a=trzy(k.getAttribute('data-w2k'));if(!a)return;
+  var p=k.querySelector(':scope > p.sub.n');var box=document.createElement('div');box.innerHTML=dl(a);
+  if(p)p.replaceWith(box.firstChild);else{var h2=k.querySelector('h2');if(h2)h2.after(box.firstChild)}});
+ /* dzień regeneracji: świat dobrowolnie (bez liczników, bez blokad, bez kar) */
+ var t='';try{t=MDZIEN.tryb()}catch(x){}
+ if((t==='regeneracja'||(t==='zrobiony'&&odpoczynek()))&&!sc.querySelector('.w3a-wolne')){
+  var k=sc.querySelector('.w2k[data-w2k="'+t+'"]');if(!k)return;
+  var d=document.createElement('div');d.className='w3a-wolne';
+  d.innerHTML='<p>Jeśli masz ochotę (nic nie trzeba):</p>'+
+   '<button class="w2row" data-k="gor" data-v="F-20"><span><b>Mapa miasta</b><small>Kto teraz trenuje, gdzie są siłownie i basen</small></span><em>›</em></button>'+
+   '<button class="w2row" data-k="gor" data-v="F-16ks"><span><b>Twoja kronika</b><small>To, co już za Tobą</small></span><em>›</em></button>';
+  var op=sc.querySelector('.opb2');(op||k).after(d)}}
+
+/* ---------- 2–3. Odprawa i sesja ---------- */
+function trwa(){try{if(S.mdone)return false;return n0(sesDone().d)>0}catch(x){return false}}
+function domSesja(s){
+ var sc=document.getElementById('screen');if(!sc)return;
+ var hd=false;try{hd=!!hold()}catch(x){}
+ if(s.id==='F-17t'&&!S.mdone&&!hd){
+  /* sesja: bez liczników nagród przy ćwiczeniach (DD-1180); serie, kg, powtórzenia, przerwy, kcal i postęp zostają */
+  document.querySelectorAll('small.exq').forEach(function(x){x.remove()});
+  if(trwa()){
+   document.querySelectorAll('.trch').forEach(function(ch){Array.prototype.slice.call(ch.children).forEach(function(x){if(/^\s*\+\s*\d/.test(x.textContent||''))x.remove()})});
+   document.querySelectorAll('.w2c-cod,.w2c-codd').forEach(function(x){x.remove()})}}
+ /* zapowiedź na Odprawie (F-18) i przed pierwszą serią (F-17t) */
+ var cod=sc.querySelector('.w2c-cod small');
+ if(cod&&!/Wynik zobaczysz po sesji/.test(cod.textContent))cod.insertAdjacentText('beforeend',' Wynik zobaczysz po sesji.')}
+
+/* ---------- 4. F-14b: koniec -> trzy gesty -> Uff -> Gotowe ---------- */
+var K14={klucz:'',k:0};
+function kl(){var d='';try{d=dzis()}catch(x){}return d+':'+((S.sesLog||[]).length)}
+function aktywna(){var sc=document.getElementById('screen');if(!sc)return null;if(blok()||S.rescue)return null;
+ var dc=sc.querySelector('.donec');if(!dc||(dc.textContent||'').trim()!=='✓')return null;return dc}
+function gest1(){var D={sila:0,kond:0},T={sila:0,silaCel:0,kond:0,kondCel:0};
+ try{D=MPUNKTY.dzien()}catch(x){}try{T=MPUNKTY.tydzien()}catch(x){}
+ var g=[];if(n0(D.sila)>0)g.push('Siła +'+n0(D.sila));if(n0(D.kond)>0)g.push('Kondycja +'+n0(D.kond));
+ var s=rodzaj()==='Siła'&&n0(T.silaCel)>0,a=s?n0(T.sila):n0(T.kond),b=s?n0(T.silaCel):n0(T.kondCel),p=b>0?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
+ return '<li><span class="w3z" aria-hidden="true">+</span><span><b>Punkt pracy wpada do tygodnia</b><small>'+e2(g.length?g.join(' · '):'Trening zapisany w tygodniu')+(b>0?' · w tym tygodniu '+(s?'Siła':'Kondycja')+' '+a+' z '+b:'')+'</small>'+(b>0?'<span class="w3bar" role="img" aria-label="'+a+' z '+b+'"><i style="width:'+p+'%"></i></span>':'')+'</span></li>'}
+function gest2(){var w=tw(),m=null;try{m=MSZLAK.miejsca().filter(function(x){return MSZLAK.gdzie(x,w)==='tu'})[0]||null}catch(x){}
+ var t=m&&m.miejsce?'Jesteś przy: '+String(m.miejsce).replace(/^Odcinek:\s*/,'')+' · tydzień '+w:'Tydzień '+w+' z planu';
+ return '<li><span class="w3z" aria-hidden="true">›</span><span><b>Krok na szlaku</b><small>'+e2(t)+'</small></span></li>'}
+function gest3(){var Z=null;try{Z=TBZ()}catch(x){}var c='';
+ if(Z&&Z.S3){var L=Z.L||{};c=Object.keys(Z.S3).map(function(k){var o=Z.S3[k]||{};var cl=o.st==='full'?'w3ok':o.st==='part'?'w3cz':'';return '<span class="'+cl+'">'+e2((o.n||k)+': '+(L[o.st]||o.st||''))+'</span>'}).join('')}
+ return '<li><span class="w3z" aria-hidden="true">◐</span><span><b>Segment tarczy</b><small>Tu widzisz, co tydzień dostał z planu.</small>'+(c?'<span class="w3ch">'+c+'</span>':'')+'</span></li>'}
+function zdanieUff(h1){var t='Zrobione. Ciało ma teraz czas na przebudowę.';
+ if(/Pierwszy trening/.test(h1))return 'Pierwszy raz jest za Tobą.';
+ try{var d=sesDone();if(n0(d.d)>0&&n0(d.d)<n0(d.t))return 'Zapisane to, co zrobione.'}catch(x){}return t}
+function domF14b(){
+ var dc=aktywna();if(!dc)return;var sc=document.getElementById('screen');
+ var k=kl();if(K14.klucz!==k){K14.klucz=k;K14.k=0}
+ var root=dc.parentNode;if(root.querySelector(':scope > .w3a-seq'))return;
+ var h1=root.querySelector(':scope > h1');
+ if(h1&&/^Misja zamknięta$/.test((h1.textContent||'').trim()))h1.textContent='Misja zamknięta ✓';
+ var kids=Array.prototype.slice.call(root.children);
+ var pc=kids.filter(function(x){return x.matches('p.center')})[0];
+ var cut=kids.filter(function(x){return x.matches('.w2c4,.fhero')||x.querySelector('.fhero')})[0];
+ if(!cut)return;
+ var iPc=pc?kids.indexOf(pc):kids.indexOf(h1),iCut=kids.indexOf(cut);
+ var echo=kids.slice(iPc+1,iCut),reszta=kids.slice(iCut);
+ /* reszta podsumowania: nic nie usunięte, zwinięte pod sekwencją */
+ var det=document.createElement('details');det.className='mor w3a-wiecej';det.innerHTML='<summary>Wszystko o tym treningu</summary>';
+ reszta.forEach(function(x){det.appendChild(x)});
+ det.querySelectorAll('.fglow').forEach(function(x){x.classList.remove('fglow')});
+ var seq=document.createElement('section');seq.className='w3a-seq';seq.setAttribute('data-w3a-krok',String(K14.k));seq.setAttribute('aria-live','polite');
+ var ht='';
+ if(K14.k>=1)ht+='<ol class="w3g'+(K14.k===1?' w3anim':'')+'" aria-label="Trzy gesty po treningu">'+gest1()+gest2()+gest3()+'</ol>';
+ if(K14.k>=2)ht+='<div class="w3a-uff"><b>Uff.</b><p>'+e2(zdanieUff(h1?h1.textContent:''))+'</p><div class="w3a-lk"></div></div>';
+ seq.innerHTML=ht;root.insertBefore(seq,iPc>=0&&kids[iPc]?kids[iPc].nextSibling:root.firstChild);
+ /* Echo świata (worldTop): przed Uff zwinięte w kolejności, po Uff link */
+ if(echo.length){var ed=document.createElement('details');ed.className='w3a-echo';ed.innerHTML='<summary>Echo</summary>';echo.forEach(function(x){ed.appendChild(x)});
+  var lk=seq.querySelector('.w3a-lk');if(lk)lk.appendChild(ed);else{ed.hidden=true;seq.after(ed)}}
+ /* gamer-203: ślad „Tydzień N na Twojej drodze” (R8-23, gamer-202) widoczny w geście „Krok na szlaku”, nie w zwiniętym Echu */
+ var sl=root.querySelector('.k8slad'),li2=seq.querySelector('.w3g li:nth-child(2) > span:last-child');
+ if(sl&&li2){li2.appendChild(sl);var sm=li2.querySelector('small');if(sm){if(/^Tydzień \d+ z planu$/.test(sm.textContent))sm.remove();else sm.textContent=sm.textContent.replace(/ · tydzień \d+$/,'')}
+  /* jeden licznik tygodnia na ekranie: paski Siły i Kondycji są w śladzie, więc gest 1 mówi tylko o tym treningu */
+  var g1=seq.querySelector('.w3g li:nth-child(1)');if(g1){var b1=g1.querySelector('.w3bar');if(b1)b1.remove();var s1=g1.querySelector('small');if(s1)s1.textContent=s1.textContent.replace(/ · w tym tygodniu .*$/,'')}var ed2=root.querySelector('details.w3a-echo');if(ed2&&!ed2.querySelector(':scope > :not(summary)'))ed2.remove()}
+ var lk2=seq.querySelector('.w3a-lk');if(lk2)lk2.insertAdjacentHTML('beforeend','<button data-k="gor" data-v="F-16ks">Kronika</button>');
+ seq.after(det);
+ var go=document.getElementById('go');if(go)go.textContent=ctaTxt()}
+function ctaTxt(){return K14.k>=2?'Gotowe':K14.k===1?'Dalej':'Zobacz, co się zmieniło'}
+try{var s14=screens.find(function(x){return x.id==='F-14b'});
+ if(s14){var c0=s14.cta,g0=s14.goFn;
+  s14.cta=function(){return aktywna()?ctaTxt():c0.apply(this,arguments)};
+  s14.goFn=function(){if(aktywna()&&K14.k<2){K14.k++;render();return true}K14.k=0;return g0.apply(this,arguments)}}}catch(x){blad('F-14b',x)}
+
+/* ---------- F-12c: skróty segmentów toru zamiast uciętych napisów ---------- */
+var SKR={'Adaptacja':'AD','Wytrzymałość siłowa':'WS','Budowa mięśni':'BM','Siła maksymalna':'SM'};
+function skrot(t){if(SKR[t])return SKR[t];var w=t.split(/\s+/).filter(function(x){return /[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]/.test(x)});return (w.length>1?w.map(function(x){return x.charAt(0)}).join(''):t.slice(0,3)).toUpperCase().slice(0,3)}
+function domF12c(){var sc=document.getElementById('screen');if(!sc)return;var uz={};
+ sc.querySelectorAll('.w2c-sg').forEach(function(g){var t=(g.getAttribute('data-w3a-pelna')||g.textContent||'').trim();if(!t||t==='📏')return;
+  if(g.scrollWidth>g.clientWidth+1){g.setAttribute('data-w3a-pelna',t);g.setAttribute('aria-label',(g.getAttribute('title')||t));
+   var war=[skrot(t),skrot(t).charAt(0),''];for(var j=0;j<war.length;j++){g.textContent=war[j];if(g.scrollWidth<=g.clientWidth+1||!war[j])break}
+   if(g.textContent)uz[g.textContent]=t;else g.setAttribute('data-w3a-pusty','1')}});
+ var ks=Object.keys(uz);if(!ks.length)return;
+ sc.querySelectorAll('.w2c-lg').forEach(function(lg){if(lg.nextElementSibling&&lg.nextElementSibling.classList.contains('w3a-skr'))return;
+  var p=document.createElement('p');p.className='w3a-skr';p.textContent='Skróty: '+ks.map(function(s){return s+' = '+uz[s]}).join(' · ');lg.after(p)})}
+
+/* przyciski wstawione po render() nie mają onclick z render(): ta sama ścieżka co data-k="gor" (z bzClick = straż hold), jak wiaz() w W2d */
+function wiaz(){[].forEach.call(document.querySelectorAll('#screen .w3a-wolne [data-k="gor"],#screen .w3a-lk [data-k="gor"]'),function(b){if(b.onclick)return;b.onclick=function(){var v=b.getAttribute('data-v');
+  try{if(typeof bzClick==='function'&&bzClick('gor',v))return}catch(x){}
+  S.menu=0;S.rets=S.rets||[];S.rets.push(screens[i].id);S.cd=null;var n=screens.findIndex(function(x){return x.id===v});if(n<0)return;
+  i=n;render();var w=document.getElementById('wrap');if(w)w.scrollTop=0}})}
+
+/* ---------- render ---------- */
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);
+ try{var s=screens[i];if(!s)return r;
+  if(s.id==='F-16')domHome();
+  if(s.id==='F-17t'||s.id==='F-18')domSesja(s);
+  if(s.id==='F-14b')domF14b();
+  if(s.id==='F-12c')domF12c();
+  wiaz();
+ }catch(x){blad('render',x)}
+ return r};
+
+window.MIRROR_W3A={wersja:'v2.63.0-w3a',K14:function(){return {klucz:K14.klucz,k:K14.k}},reset:function(){K14.klucz='';K14.k=0},trzy:trzy};
+try{render()}catch(x){blad('start',x)}
+})();
+</script>
+<script id="mirror-w3a-nota">try{const s=screens.find(x=>x.id==='F-16');if(s)s.note=(s.note?s.note+' ':'')+'Notatka wersji v2.63.0-w3a (22.12.2026, W3a Pętla dnia): karta dnia z trzema odpowiedziami (Co, Po co, Po czym poznam) w każdym trybie dnia; Odprawa zapowiada punkty z planu i mówi, że wynik będzie po sesji; w sesji od pierwszej serii bez punktów i liczników nagród (DD-1180), serie, kg, kcal i postęp zostają; po sesji: Misja zamknięta ✓, trzy gesty (punkt pracy do tygodnia, krok na szlaku, segment tarczy), Uff, Gotowe; reszta podsumowania zwinięta w „Wszystko o tym treningu”; dzień regeneracji: dobrowolnie mapa miasta i kronika, bez liczników. Drobne z W2d: hologram w jasnym motywie, skróty toru na F-12c, kafelki Home w jednej linii, bez dubletu „(po planie)”, stary pasek symulacji v2.60 ukryty na Treningu. Dotknięte ekrany (DEC-112): F-16, F-18, F-17t, F-14b, F-12c, F-16m, scena „Pierwszy trening”. Plan, dawka, ROT, strażnik zdrowia i zapis bez zmian.'}catch(e){}</script>
+<style id="mirror-w3b-css">
+/* W3b: czarne płaskie tło, kolor tylko w danych. */
+.w25b.w3b-sk ul{list-style:none;margin:6px 0 0!important;padding:0!important;display:grid;gap:8px}
+.w3b-sk li{margin:0!important;padding:8px 10px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.16))}
+.w3b-sk li b{display:inline}
+.w3b-sk li em{display:block;font-style:normal;font-size:13px;color:var(--muted,#94a3b8);margin-top:2px}
+.w3b-sk .w3b-zaw{margin:6px 0 0}
+.w3b-nw{margin:8px 0 4px;font-size:13px}
+.w3b-etap{margin:2px 0 6px;font-size:13px}
+.w3b-nw b{color:#fbbf24}
+.th-c .w3b-nw b{color:#92400e}
+.w3b-dec{margin-top:6px}
+.w3b-fakt p{margin:4px 0 0}
+</style>
+<script id="mirror-w3b">
+/* gamer-204 · W3b (v2.63.0-w3b). Szczegóły w gamer/w3/NOTATKA_WERSJI_v2.63.0-w3b.md. */
+(function(){
+'use strict';
+function e2(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W3b.'+m+':'+String(x&&x.message||x))}
+function G(f,m){try{return g(f,m)}catch(x){return m}}
+var MIES1=4;
+/* kwota robocza (DD-1206 odłożone): stała, raz za tydzień, z sufitem księgi */
+function KW(){try{var t=window.MWALUTA&&MWALUTA.ROBOCZE&&+MWALUTA.ROBOCZE.TYDZIEN;return t>0?t:50}catch(x){return 50}}
+function nPlan(){try{var n=+mains(target());return n>0?n:0}catch(x){return 0}}
+/* te same zapisy, które liczy karta tygodnia (wkAuto): siła z serią albo kondycja z odcinkiem */
+function sesW(w){return (S.sesLog||[]).filter(function(x){return x&&x.week===w&&((x.sila&&x.sila.done>0)||(x.kond&&x.kond.rowsDone>0))})}
+function R(w){var E=sesW(w),n=nPlan();if(!E.length||!n)return null;try{return w34R(E,n)}catch(x){blad('R',x);return null}}
+function poziom(w){var r=R(w);return r?(+r.poziom||0):0}
+function wykonany(w){var r=R(w);return !!(r&&r.tydzienWykonany)}
+function tr(n){return n===1?'treningu':'treningów'}
+function placone(w){try{return MKSIEGA.jest('tydzien:'+w)}catch(x){return false}}
+
+/* ---------- nowość tygodnia w miesiącu 1 (P-E5-06: jeden tydzień = najwyżej jedno nowe pojęcie) ---------- */
+var NOWE={1:{id:'frakcja',n:'Frakcja',t:'Na koniec tygodnia możesz dołączyć do jednej z dwóch frakcji albo grać bez frakcji.'},
+ 2:{id:'towarzysz',n:'Towarzysz',t:'Na koniec tygodnia możesz zabrać towarzysza albo iść dalej bez niego.'},
+ 3:{id:'wybor',n:'Wybór tygodnia',t:'Na koniec tygodnia wybierasz jedną rzecz: odkrycie, dar dla przybysza albo wpis do kroniki.'},
+ 4:{id:'prog',n:'zapowiedź wspólnej sprawy miasta',t:'W pierwszych tygodniach wiele osób przerywa, dlatego miasto trzyma ten etap razem. Wspólna sprawa otworzy się w miesiącu 2. Teraz nic nie trzeba robić.'}};
+function nowosc(w){return w>=1&&w<=MIES1?NOWE[w]:null}
+function nwTag(w){var o=nowosc(w);return o?'<p class="sub n w3b-nw" data-nowe="'+o.id+'"><b>Nowe w tym tygodniu: '+e2(o.n)+'.</b> '+e2(o.t)+'</p>':''}
+
+/* ---------- jedna decyzja w domknięciu ---------- */
+function bramkaFrakcji(w){return w===1&&(wykonany(1)||(typeof W33_BRAMKA!=='undefined'&&W33_BRAMKA==='minal'))}
+function decyzja(w){var lv=poziom(w);
+ if(w===1)return bramkaFrakcji(1)&&!S.w33F&&!S.w33D?'frakcja':null;
+ if(w===2)return (typeof w26Off==='function'&&w26Off())?'towarzysz':null;
+ return lv>=1?'wybor':null}
+
+/* ---------- fakt miasta: tylko z tego, co się stało ---------- */
+function faktMiasta(w){var C=(S.w25C||{})[w],P=!C&&(S.w25Sel||{})[w],c=C?C.c:P,z=!!C;
+ try{if(c==='odk'){var id=C?C.p:w25Pick(),p=CTYF().find(function(x){return x.id===id});return p?'Na Twojej mapie '+(z?'jest':'będzie')+' nowe miejsce do trenowania: '+p.n+'.':null}}catch(x){}
+ if(c==='dar')return 'W Pakiecie przybysza '+(z?'czeka':'zaczeka')+' Twoja pocztówka dla osoby, która dopiero zaczyna.';
+ if(c==='dz')return 'Twoje światło '+(z?'jest':'trafi')+' w Dziele miasta.';
+ return null}
+
+/* ---------- wynik domknięcia (czysta funkcja, bez zapisu) ---------- */
+function domkniecie(w){var E=sesW(w),n=nPlan(),D=n?Math.min(E.length,n):E.length,lv=poziom(w);
+ return {w:w,stan:!E.length?'pusty':lv>=1?'domkniety':'zawieszony',krok:{zrobione:D,plan:n},swiatlo:lv,
+  waluta:lv>=1?{kwota:KW(),wyplacone:placone(w)}:null,fakt:lv>=1?faktMiasta(w):null,decyzja:decyzja(w),nowosc:nowosc(w)}}
+function krokTxt(w){var d=domkniecie(w);return d.krok.zrobione?d.krok.zrobione+' z '+d.krok.plan+' '+tr(d.krok.plan):null}
+
+/* ---------- zapis skutków przy domknięciu (raz; księga pilnuje duplikatu) ---------- */
+function zamknij(w){try{var lv=poziom(w);if(lv<1)return 0;
+ S.w29L=Object.assign({},S.w29L);if(!S.w29L[w])S.w29L[w]=lv;
+ var a=MKSIEGA.wyplac('tydzien:'+w,'tydzien',KW());if(a>0)S.w35Wal=(+S.w35Wal||0)+a;return a}catch(x){blad('zamknij',x);return 0}}
+
+/* ---------- scena ---------- */
+function li(k,b,t,co){return '<li data-w3b="'+k+'"><b>'+b+'</b> '+t+'<em>Co to znaczy: '+co+'</em></li>'}
+/* P-E2-14: „Próg wejścia” w karcie tygodnia 3 i 4 jako nazwa etapu (osobny wiersz, nie w nagłówku i nie jako nowość tygodnia 3) */
+function skutki(d){var w=d.w,K=d.krok,pr=w>=3&&w<=MIES1?'<p class="sub n w3b-etap" data-etap="prog">Etap tygodni 3–4: Próg wejścia. To nazwa etapu, nie nowe zadanie.</p>':'';
+ var zr='';try{zr=' '+MSTANY.html('zrob',{tekst:'zrobione'})}catch(x){}
+ var krok=li('krok','Krok:',K.zrobione+' z '+K.plan+' '+tr(K.plan)+zr,'tyle treningów z planu jest zapisanych. To praca; zmianę w ciele pokaże dopiero pomiar.');
+ if(d.stan==='pusty')return '<div class="w25b w3b-sk" data-w3b-stan="pusty"><small>Tydzień '+w+'</small>'+pr+'<p class="sub n w3b-zaw"><b>W tym tygodniu nie zapisano treningów.</b> Nic się nie zmieniło. Ten tydzień zostawiamy. Następny zaczyna się normalnie.</p></div>';
+ if(d.stan==='zawieszony')return '<div class="w25b w3b-sk" data-w3b-stan="zawieszony"><small>Tydzień '+w+'</small>'+pr+'<p class="sub n w3b-zaw"><b>Ten tydzień zostawiamy. Następny zaczyna się normalnie.</b></p><ul>'+krok+
+  li('swiatlo','Światło:','tym razem się nie zapala.','zapala się od połowy planu tygodnia. Zapisane treningi zostają w Twojej historii.')+'</ul></div>';
+ var W=d.waluta,f=d.fakt;
+ return '<div class="w25b w3b-sk" data-w3b-stan="domkniety"><small>Co zostaje po tygodniu '+w+'</small>'+pr+'<ul>'+krok+
+  li('swiatlo','Światło:',d.swiatlo>=2?'pełne światło.':'zapalone.',d.swiatlo>=2?'pełne światło zapala się od 80% planu tygodnia. To znak tygodnia, nie waluta.':'światło zapala się od połowy planu tygodnia, pełne od 80%. To znak tygodnia, nie waluta.')+
+  li('waluta','Waluta:','+'+W.kwota+' ◆ '+(W.wyplacone?'w portfelu.':'trafi do portfela, gdy zaczniesz kolejny tydzień.'),'stała kwota (robocza) raz za tydzień od połowy planu. Ponad plan nie ma premii.')+
+  li('miasto','Miasto:',f?e2(f):'w tym tygodniu bez nowego faktu.',f?'to skutek Twojego wyboru tygodnia, nie przykład.':'Mirror nie dopisuje zdarzeń, których nie było.')+
+  '</ul></div>'}
+function towarzysz(){return '<div class="w25b"><small>Towarzysz</small>'+w26Tw(0)+'<p class="sub n" style="margin:8px 0 4px"><b>Kogo zabierasz?</b></p><div class="w25g"><button class="w25c" data-k="w26" data-v="take"><b>🐕 Pies</b><span>szczeniak → młody pies → partner</span></button><button class="w25c" data-k="w26" data-v="cat"><b>🐈 Kot</b><span>kocię → młody kot → dorosły</span></button></div><div class="w26b"><button class="fxc" data-k="w26" data-v="no">Idę dalej bez towarzysza</button></div><p class="sub n" style="margin:4px 0 0">Zmienisz to w każdej chwili w menu „Ty”.</p></div>'}
+function bez(s,x){return x?s.split(x).join(''):s}
+function scena(w,ok){try{var d=domkniecie(w),dec=d.decyzja,lv=d.swiatlo,h=skutki(d),x='';
+ /* prezent i głosy (w35) liczą się jak dotąd; w scenie nie ma drugiej decyzji ani linków */
+ if(lv>=1){try{w35Wk(w,lv)}catch(e){}}
+ var wa='';try{wa=bez(w25Wk0(w,0),'<div class="w25b"><p class="sub n" style="margin:0">W tym tygodniu bez wyboru: zapisano mniej niż połowę planu. Nic nie tracisz.</p></div>')}catch(e){}
+ if(dec==='frakcja')x=w33Blk(1);
+ else if(dec==='towarzysz')x=towarzysz();
+ else if(dec==='wybor'){var s=w25Wk0(w,lv);try{s=bez(s,w29Lt(w,lv))}catch(e){}try{s=bez(s,w35Wk(w,lv))}catch(e){}if(wa&&s.indexOf(wa)===0)s=s.slice(wa.length);x=s}
+ else if(w===1&&(S.w33F||S.w33D))x=w33Blk(1);
+ var nw=w<=MIES1?nwTag(w):'';
+ return h+wa+(x?nw+'<div class="w3b-dec" data-w3b-dec="'+(dec||'brak')+'">'+x+'</div>':nw)}catch(e){blad('scena',e);try{return w25WkStary(w,ok)}catch(e2){return ''}}}
+
+/* ---------- pytanie tygodnia: odpowiedź tylko z zapisów ---------- */
+function ocena(w){var A=sesW(w).map(function(x){return +(x.ocena!=null?x.ocena:x.feel!=null?x.feel:NaN)}).filter(function(v){return isFinite(v)&&v>0});
+ return A.length?A.reduce(function(a,b){return a+b},0)/A.length:null}
+function odp(w){var d=domkniecie(w),D=d.krok.zrobione,n=d.krok.plan;
+ if(w===2){var a=ocena(2),b=ocena(1);if(a==null||b==null)return null;return a>b+.05?'up':a<b-.05?'dn':'eq'}
+ if(!D||!n)return null;return D>=n?'all':D*2>=n?'most':'few'}
+function f1(v){return String(Math.round(v*10)/10).replace('.',',')}
+function odpTxt(w){var k=odp(w);if(!k)return '';var d=domkniecie(w);
+ if(w===2)return 'Średnia ocena: '+f1(ocena(2))+' / 5, w tygodniu 1: '+f1(ocena(1))+' / 5.';
+ var L={all:'Wszystkie',most:'Większość',few:'Mniej niż połowa'}[k];
+ return L+': zapisane '+d.krok.zrobione+' z '+d.krok.plan+' '+tr(d.krok.plan)+'.'}
+
+/* ---------- otwarcie: jeden prawdziwy fakt ---------- */
+function typ(n){try{return MPLAN.typTygodnia(n)}catch(x){return null}}
+function fakt(w){
+ if(typ(w)==='test')return {z:'plan',t:'W tym tygodniu plan ma pomiar. Wynik dostanie datę i znak 📏: to stan „potwierdzone pomiarem”.'};
+ try{var Z=MPLAN.zmianyDawki();if(Z&&Z.some(function(z){return +(z&&typeof z==='object'?(z.w!=null?z.w:z.tydzien!=null?z.tydzien:z.od):z)===w}))return {z:'plan',t:'W tym tygodniu trener zmienia dawkę w planie.'}}catch(x){}
+ try{var a=MPLAN.faza(w),b=w>1?MPLAN.faza(w-1):null;if(a&&b&&a!==b&&(a.nazwa||a.typ))return {z:'plan',t:'Od tego tygodnia nowa faza planu: '+(a.nazwa||a.typ)+'.'}}catch(x){}
+ var t0=typ(w),t1=w>1?typ(w-1):null;if(t0&&t1&&t0!==t1)return {z:'plan',t:t0==='przejscie'?'Plan się skończył: to tydzień przejścia.':'Po tygodniu '+(t1==='test'?'pomiarów':'przejścia')+' plan wraca do treningu.'};
+ if(w>1){var d=domkniecie(w-1);if(d.krok.zrobione)return {z:'ty',t:'Tydzień '+(w-1)+': zapisane '+d.krok.zrobione+' z '+d.krok.plan+' '+tr(d.krok.plan)+(d.swiatlo>=2?', pełne światło.':d.swiatlo>=1?', światło zapalone.':'.')}}
+ return null}
+function otwarcie(w){var f=fakt(w);
+ return (f?'<div class="blk ppk w3b-fakt" data-w3b-fakt="'+f.z+'"><b class="lab">Nowy fakt</b><p>'+e2(f.t)+'</p></div>':'')+(w<=MIES1?nwTag(w):'')}
+
+window.MIRROR_W3B={wersja:'v2.63.0-w3b',MIES1:MIES1,domkniecie:domkniecie,scena:scena,zamknij:zamknij,nowosc:nowosc,fakt:fakt,otwarcie:otwarcie,odp:odp,odpTxt:odpTxt,krokTxt:krokTxt,KW:KW};
+try{render()}catch(x){blad('start',x)}
+})();
+</script>
+<script id="mirror-w3b-nota">try{const s=screens.find(x=>x.id==='F-16');if(s)s.note=(s.note?s.note+' ':'')+'Notatka wersji v2.63.0-w3b (22.12.2026, W3b Tydzień): domknięcie tygodnia to jedna scena z jedną decyzją (tydzień 1 frakcja, 2 towarzysz, od 3 wybór tygodnia) i skutkami ze zdarzeń tygodnia: krok (zapisane treningi), światło (od połowy planu, pełne od 80%), waluta (stała kwota robocza, raz za tydzień), fakt miasta tylko z wyboru tygodnia; każdy skutek z jednym zdaniem „co to znaczy”. Mniej niż połowa planu: „Ten tydzień zostawiamy. Następny zaczyna się normalnie”. Tydzień bez zapisów: komunikat zgodny z prawdą. Otwarcie tygodnia: jeden prawdziwy fakt z planu albo z zapisów poprzedniego tygodnia, bez faktu sam plan. Miesiąc 1: jedna nowość na tydzień; Próg wejścia to nazwa etapu tygodni 3–4, nie nowość. PN-07: „od połowy planu” (także wezwanie „Domknij kolejny tydzień”). Wybór tygodnia sam nie daje waluty; ◆ za domknięty tydzień.F-PPd bez wymyślonych liczb. Dotknięte ekrany (DEC-112): Lustro (karta tygodnia, Teraz), F-PPw, F-PPd, F-16 (karta tygodnia w symulacji), kronika tygodnia, Wieczór Świateł, prezent tygodnia. Plan, dawka, ROT, strażnik zdrowia, sesja i MIRROR_KEY bez zmian.'}catch(e){}</script>
+<style id="mirror-wiz2212-css">
+/* gamer-206 · poprawki wizualne Home (v2.63.1-w3b) */
+/* 1. kafle „plan dnia”: pełna linia w kolorze kafla zamiast przerywanej obwódki */
+.lev3 .lev.w2plan{outline:none!important}
+/* obwódka kafla to warstwa border-box tła (v2.59: gradient .75 -> .10, u dołu zanikał); tu jeden kolor na całym obwodzie */
+.phone .lev3 .lev.lg1,.phone .lev3 .lev.lc1,.phone .lev3 .lev.lv1{--wzb:rgba(34,197,94,.6);--wzt:rgba(34,197,94,.05);border:1.5px solid transparent!important;
+ background:linear-gradient(180deg,var(--wzt),transparent 55%) padding-box,linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(var(--wzb),var(--wzb)) border-box!important;background-size:100% 100%!important}
+.phone .lev3 .lev.lc1{--wzb:rgba(0,229,255,.55);--wzt:rgba(0,229,255,.05)}
+.phone .lev3 .lev.lv1{--wzb:rgba(167,139,250,.65);--wzt:rgba(167,139,250,.05)}
+.phone.th-c .lev3 .lev.lg1{--wzb:rgba(22,163,74,.6)}
+.phone.th-c .lev3 .lev.lc1{--wzb:rgba(14,116,144,.55)}
+.phone.th-c .lev3 .lev.lv1{--wzb:rgba(124,58,237,.55)}
+.lev3 .lev .st3-plan{border-style:solid!important}
+/* 2. ring „Stwórz postać”: cały w nagłówku (nie ucina go .hh, nie dotyka karty dnia) */
+.phone.phone .hh.hhc .hhbg.hst.hemp{background-position:center 6px!important;height:128px!important}
+.phone.phone .hh.hhc .hhbg.hst.hemp .hemp-t{top:6px}
+.phone .hh.hhc:has(> .hhbg.hemp){min-height:142px}
+/* wąski ekran (<360 px): tekst pod nagłówkiem zawija się przed ringiem zamiast wchodzić pod niego */
+@media (max-width:359px){.phone .hh.hhc:has(> .hhbg.hemp) > :is(.hgo,.dln,.hr244){max-width:calc(100% - 128px)}}
+/* 3. ring z głową w lewym górnym rogu: wejście do „Ty” */
+@property --wzk{syntax:'<angle>';inherits:false;initial-value:0deg}
+.thav.w2ty.wz-ring{position:relative;overflow:visible!important;border:0!important;border-radius:50%!important;padding:3px!important;
+ background:conic-gradient(from var(--wzk),#22c55e,#00e5ff,#a78bfa,#22c55e)!important;
+ box-shadow:0 0 8px rgba(167,139,250,.28);animation:wzKrag 9s linear infinite,wzBlask 3.6s ease-in-out infinite}
+.thav.w2ty.wz-ring .wz-glowa{display:block;width:38px;height:38px;border-radius:50%;background-color:#0b0f17;background-repeat:no-repeat;
+ background-size:auto 420%;background-position:50% 3%;box-shadow:inset 0 0 0 1.5px #0b0f17}
+.thav.w2ty.wz-ring .wz-menu{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:#0b0f17;
+ border:1.5px solid #a78bfa;display:flex;align-items:center;justify-content:center;color:#f1f5f9;pointer-events:none}
+.thav.w2ty.wz-ring .wz-menu svg{width:10px;height:10px}
+.th-c .thav.w2ty.wz-ring .wz-menu{background:#ffffff;color:#0f172a;border-color:#7c3aed}
+.thav.w2ty.wz-ring.wz-nowy{animation:wzKrag 9s linear infinite,wzNowy 2.4s ease-out infinite}
+.thav.w2ty.wz-ring:focus-visible{outline:2px solid #00e5ff;outline-offset:3px}
+@keyframes wzKrag{to{--wzk:360deg}}
+@keyframes wzBlask{0%,100%{box-shadow:0 0 6px rgba(167,139,250,.22)}50%{box-shadow:0 0 12px rgba(34,197,94,.34)}}
+@keyframes wzNowy{0%{box-shadow:0 0 0 0 rgba(167,139,250,.5)}100%{box-shadow:0 0 0 11px rgba(167,139,250,0)}}
+@media (prefers-reduced-motion:reduce){.thav.w2ty.wz-ring,.thav.w2ty.wz-ring.wz-nowy{animation:none!important;box-shadow:0 0 8px rgba(167,139,250,.3)}}
+</style>
+<script id="mirror-wiz2212">
+/* gamer-206 · v2.63.1-w3b: ring z głową (wejście do „Ty”), bez prostokąta podpowiedzi na ekranach z ringiem.
+   Kadr głowy liczony z tej samej grafiki co pełna sylwetka (klasa avB()+'-hq'); bez sieci (grafiki osadzone albo kolekcja-b obok). */
+(function(){
+var KADR={};      /* url -> {size,pos} */
+var MENU_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>';
+function blad(m,x){try{console.error('mirror-wiz2212 '+m+': '+(x&&x.message||x))}catch(e){}}
+function klasaHq(){var k='im-ka';try{k=(typeof avB==='function'?avB():k)}catch(x){}return k+'-hq'}
+function urlGrafiki(kl){
+ /* sonda poza .phone: reguły ringu kolekcji (g2606) dotyczą tylko elementów w .phone */
+ var p=document.createElement('span');p.className=kl;p.style.cssText='position:absolute;left:-9999px;top:0;width:10px;height:10px';
+ document.body.appendChild(p);var bi=getComputedStyle(p).backgroundImage||'';p.remove();
+ var m=bi.match(/url\((?:"[^"]*"|'[^']*'|[^)]*)\)/);return m?m[0]:''}
+function src(u){var s=u.replace(/^url\(/,'').replace(/\)$/,'');if(/^["']/.test(s))s=s.slice(1,-1);return s}
+function policz(u,el){
+ if(KADR[u]){if(KADR[u].size)zastosuj(el,KADR[u]);return}
+ KADR[u]={};var im=new Image();
+ im.onload=function(){var W=im.naturalWidth,H=im.naturalHeight;if(!W||!H)return;
+  var top=0.04*H,bot=0.97*H,cx=W/2;
+  try{ /* szukamy sylwetki: piksele nieprzezroczyste i nieczarne (grafiki .jpg mają czarne tło) */
+   var w=96,hh=Math.max(1,Math.round(96*H/W)),c=document.createElement('canvas');c.width=w;c.height=hh;
+   var g=c.getContext('2d');g.drawImage(im,0,0,w,hh);var d=g.getImageData(0,0,w,hh).data;
+   var jest=function(x,y){var o=(y*w+x)*4;return d[o+3]>60&&(d[o]+d[o+1]+d[o+2])>110};
+   var t=-1,b=-1;for(var y=0;y<hh&&t<0;y++)for(var x=0;x<w;x++)if(jest(x,y)){t=y;break}
+   for(var y2=hh-1;y2>=0&&b<0;y2--)for(var x2=0;x2<w;x2++)if(jest(x2,y2)){b=y2;break}
+   if(t>=0&&b>t){var hgl=Math.round((b-t)*0.10),sx=0,n=0;
+    for(var y3=t;y3<=t+hgl;y3++)for(var x3=0;x3<w;x3++)if(jest(x3,y3)){sx+=x3;n++}
+    top=t*H/hh;bot=b*H/hh;if(n)cx=(sx/n+0.5)*W/w}
+  }catch(x){/* grafika z pliku obok (file://) może być niedostępna dla canvas: zostają proporcje domyślne */}
+  var fig=Math.max(1,bot-top),D=38;
+  var s=(D*0.52)/(fig*0.135);                 /* głowa ≈ 13,5% wysokości sylwetki, zajmuje ok. połowę koła */
+  var glowaY=top+fig*0.075;                    /* środek głowy */
+  var bw=W*s,bh=H*s,px=D/2-cx*s,py=D*0.47-glowaY*s;
+  KADR[u]={size:Math.round(bw)+'px '+Math.round(bh)+'px',pos:Math.round(px)+'px '+Math.round(py)+'px'};
+  document.querySelectorAll('.wz-glowa[data-wz-url]').forEach(function(e){if(e.getAttribute('data-wz-url')===u)zastosuj(e,KADR[u])})};
+ im.onerror=function(){};im.src=src(u)}
+function zastosuj(el,k){el.style.backgroundSize=k.size;el.style.backgroundPosition=k.pos;el.setAttribute('data-wz-kadr','1')}
+function ring(){
+ var b=document.querySelector('#screen .thd .thav.w2ty');if(!b)return;
+ var kl=klasaHq(),u=urlGrafiki(kl);
+ var sp=b.querySelector('.wz-glowa');
+ if(!sp||sp.getAttribute('data-wz-kl')!==kl){
+  b.innerHTML='<span class="wz-glowa" aria-hidden="true"></span><i class="wz-menu" aria-hidden="true">'+MENU_SVG+'</i>';sp=b.querySelector('.wz-glowa')}
+ sp.setAttribute('data-wz-kl',kl);
+ if(u){sp.style.backgroundImage=u;sp.setAttribute('data-wz-url',u);policz(u,sp)}
+ b.classList.add('wz-ring');b.classList.toggle('wz-nowy',!S.mhint);
+ b.setAttribute('aria-label','Otwórz menu „Ty”: postać, ustawienia, pomoc');b.removeAttribute('title');
+ /* prostokąt podpowiedzi zastępuje ring (pkt 4): na ekranach z ringiem go nie ma */
+ document.querySelectorAll('#screen .mtip').forEach(function(t){t.remove()})}
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);try{var s=screens[i];if(s&&s.home)ring()}catch(x){blad('render',x)}return r};
+window.MIRROR_WIZ2212={wersja:'v2.63.1-w3b',ring:ring,kadr:function(){return KADR},klasaHq:klasaHq};
+try{render()}catch(x){blad('start',x)}
+})();
+</script>
+<script id="mirror-wiz2212-nota">try{const s=screens.find(x=>x.id==='F-16');if(s)s.note=(s.note?s.note+' ':'')+'Notatka wersji v2.63.1-w3b (22.12.2026, poprawki wizualne Home): trzy kafle planu dnia z pełną linią w kolorze kafla zamiast przerywanej obwódki; ring „Stwórz postać” w całości nad kartą dnia; w lewym górnym rogu ring w barwach Mirror z głową Twojej postaci (ta sama grafika co sylwetka, także kolekcja) i znaczkiem menu, otwiera „Ty”: postać, ustawienia, pomoc; prostokąt podpowiedzi zdjęty, do pierwszego otwarcia ring pulsuje wyraźniej. Nagłówek MIRROR LADY / MIRROR MAN, pełna sylwetka po prawej, Portal przy Lustrze, funkcje W1–W3b, strażnik zdrowia, plan i MIRROR_KEY bez zmian.'}catch(e){}</script>
 </body>
 </html>
