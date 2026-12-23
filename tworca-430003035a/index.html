@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.67.1-w7a · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.67.1-w7a">
-<script>window.APP_VERSION='v2.67.1-w7a';</script><script id="mirror-w4a-tol">
+<title>Mirror · v2.67.2-w7a · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.67.2-w7a">
+<script>window.APP_VERSION='v2.67.2-w7a';</script><script id="mirror-w4a-tol">
 /* gamer-210 · v2.64.0-w4a: tolerancja zmian (DEC-160 pkt 4, progi ROBOCZE) i data pomiaru dla Odbicia. Bez zapisu i bez sieci. */
 window.MW4=(function(){
 var TOL={'':2,'powt.':2,'cm':1,'kg':1,'kgmax':2.5},PROC={'m':0.03,'km':0.03};
@@ -4123,7 +4123,7 @@ ${[['inv','Przyjmuję zaproszenia na wspólny trening'],['sup','Chcę dostawać 
 <div class="blk"><b>Twoja prywatność</b><p class="sub" style="margin:0">Nikt nie widzi Twojej wagi, obwodów, zdjęć ani miejsca, w którym trenujesz.</p></div>`}
 const wNow=()=>+S.wNow||+S.w||72;
 const TABS=[['F-16','Lustro'],['F-17t','Trening'],['','Żywienie'],['','Wsparcie']];
-function tabHead(){const cur=screens[i].id;return `<div class="thd"><button class="thav hamb w7b-ty" data-k="gor" data-v="F-TY" aria-label="Ty: postać, Twoja kronika, Szafa i Gablota"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tnm"><b>${g('Gotowa','Gotowy')} na działanie?</b><small data-k="gor" data-v="F-16e" role="button" style="cursor:pointer">${(window.MW6&&MW6.etapTxt)?MW6.etapTxt():'Tydzień '+Math.min(simW(),12)+' · Etap 1'} ›</small></div><div class="thi"><button data-k="gor" data-v="F-16c" aria-label="Kalendarz etapu"><span class="emo" aria-hidden="true">📅</span></button><button data-k="go" data-v="F-17w" aria-label="Powiadomienia z grupy wsparcia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="ndot"></i></button><button class="hamb w7b-menu" data-k="menu" data-v="1" aria-label="Menu: ustawienia i pomoc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>${S.mhint?'':`<div class="mtip"><span>Menu: odnowa, ustawienia, pomoc</span><button data-k="mhint" data-v="1" aria-label="Zamknij podpowiedź">✕</button></div>`}`}
+function tabHead(){const cur=screens[i].id;return `<div class="thd"><button class="thav hamb w7b-ty" data-k="gor" data-v="F-TY" aria-label="Ty: postać, Twoja kronika, Szafa i Gablota"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tnm"><b>${g('Gotowa','Gotowy')} na działanie?</b><small data-k="gor" data-v="F-16e" role="button" style="cursor:pointer">${(window.MW6&&MW6.etapTxt)?MW6.etapTxt():'Tydzień '+Math.min(simW(),12)+' · Etap 1'} ›</small></div><div class="thi"><button data-k="gor" data-v="F-16c" aria-label="Kalendarz etapu"><span class="emo" aria-hidden="true">📅</span></button><button data-k="go" data-v="F-17w" aria-label="Powiadomienia z grupy wsparcia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="ndot"></i></button></div></div>${S.mhint?'':`<div class="mtip"><span>Menu: odnowa, ustawienia, pomoc</span><button data-k="mhint" data-v="1" aria-label="Zamknij podpowiedź">✕</button></div>`}`}
 const ptabs=c=>`<div class="seg2 ptb" style="display:flex;margin:0 0 12px">${[['F-12s','Sytuacja'],['F-16g','Cel'],['F-16q','Cechy i pomiary'],['F-7p','Zdrowie']].map(([v,l])=>`<button class="${v===c?'on':''}" style="flex:1" data-k="ptab" data-v="${v}">${l}</button>`).join('')}</div>`;
 function menuHTML(){const it=(t,sub,at,lk)=>`<button class="mi ${lk?'lk':''}" ${lk?'disabled':at}>${k8mb(t)?`<i class="mib">${k8mb(t)}</i>`:''}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><i>${lk?'🔒':'›'}</i></button>`;
  const lab=(location.protocol==='file:'||/\/tworca-[^/]*\//.test(location.pathname));
@@ -15222,7 +15222,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.67.1-w7a';
+  var WARIANT = 'tworca', BUILD = 'v2.67.2-w7a';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -23483,7 +23483,7 @@ function tyHTML(){
   wiersz('F-16ks','Twoja kronika','Kto co powiedział w tym tygodniu i po co · Twoja droga',' data-w7b="ty-kronika"')+
   wiersz('F-GB','Szafa i Gablota','Rzeczy z datą i zdarzeniem',' data-w7b="ty-gablota"')+
   wiersz('F-AV','Wygląd postaci i towarzysza','Twoja postać na mapie i w aplikacji',' data-w7b="ty-wyglad"')+
-  '<p class="w7b-nt">Ustawienia i pomoc są pod ☰ w prawym górnym rogu.</p>'}
+  ((window.MW7C&&MW7C.funkcje)?MW7C.funkcje():'')}
 screens.push({id:'F-TY',stage:'Ty',phase:-2,title:'Ty',skip:function(){return true},note:'gamer-217 · W7 poprawka: ekran „Ty” (ring z twarzą): postać, Twoja kronika, Szafa i Gablota. Jedno główne miejsce tych funkcji; ☰ ma tylko ustawienia i pomoc.',skills:[],
  cta:function(){return retTop()?(RETL[retTop()]||'Wróć'):'Wróć do Home'},
  goFn:function(){if(retTop()){goRet();return true}i=screens.findIndex(function(x){return x.id==='F-16'});render();return true},
@@ -23505,6 +23505,140 @@ render=function(){var r=R0.apply(this,arguments);
  return r};
 window.MW7B={wersja:V,ekran:'F-TY',drogaKronika:['ring (F-TY)','Twoja kronika (F-16ks)'],tyHTML:tyHTML};
 try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (poprawka po W6 i W7a): ☰ bez Szafy i Gabloty i bez Twojej kroniki; ring z twarzą otwiera ekran „Ty” (postać, Twoja kronika, Szafa i Gablota); ☰ ma osobną ikonę po prawej; „Kto co powiedział i po co” w 2 dotknięciach; pola dotyku Szafy i Gabloty co najmniej 44 px.'}catch(x){blad('note',x)}
+try{render()}catch(x){blad('render0',x)}
+})();
+</script>
+<style id="mirror-w7c-css">/* gamer-218 · v2.67.2-w7a: okrąg Home = geometria F-LU, ring z twarzą zawsze z twarzą, funkcje na „Ty” (bez ☰). Czarne płaskie tło, kolor tylko w danych. */
+/* 1. Okrąg Mirror na Home. Wzorzec F-LU: postać i var(--rgN) są dwiema warstwami tła jednego pudełka 2:3, obie contain + center.
+   Ta sama reguła na Home: okrąg (.wz2-portal) wypełnia to samo pudełko 2:3 co postać, ta sama grafika, contain + center.
+   Postać nad okręgiem (z-index), tak jak pierwsza warstwa tła na F-LU. Bez osobnych liczb dla K, M, kolekcji i postaci własnej. */
+.phone.phone.phone.phone.phone.phone .wz2-hero > .hh.hhc > .hhbg.hst:not(.hemp){background-size:contain!important;background-position:center!important}
+.phone.phone.phone.phone.phone.phone .wz2-hero > .hh.hhc > .wz2-portal{left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;transform:none!important;background:var(--rgN) center/contain no-repeat!important;opacity:1!important}
+/* 2. ring z twarzą: tło bez powtarzania (kadr liczy mirror-w7c) */
+.phone .thav.w2ty .wz-glowa[data-w7c]{background-repeat:no-repeat!important}
+/* 3. „Ty”: funkcje oddzielone od treści (linia i nagłówek sekcji); te same pozycje co panel ustawień i pomocy */
+.phone .w7c-fn{margin:18px 0 0;padding-top:4px;border-top:1px solid var(--line,rgba(148,163,184,.25))}
+.phone .w7c-fn h3.w7b-sek{margin:14px 0 2px;font-weight:600}
+.phone .w7c-fn .mlab{font-size:12px;margin:12px 8px 2px}
+.th-c .w7c-fn .mlab{color:#334155}
+.phone .w7c-fn .mi small{font-size:12px}
+.th-c .w7c-fn .mi small{color:#334155}
+.phone .w7c-fn .seg2 button,.phone .w7c-fn .seg2 [data-k]{min-height:44px!important}
+</style>
+<script id="mirror-w7c">
+/* gamer-218 · v2.67.2-w7a. Nie zmienia planu, dawki, ROT, kontraktu planu, strażnika zdrowia, sesji treningowej, wypłat ani MIRROR_KEY. */
+(function(){
+'use strict';
+var V='v2.67.2-w7a';
+function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W7c.'+m+':'+String(x&&x.message||x))}
+var URLS=/url\((?:"[^"]*"|'[^']*'|[^)]*)\)/g;
+function phone(){return document.querySelector('.phone')||document.body}
+/* ---------- 2. ring z twarzą ---------- */
+/* Przyczyna pustego koła (gamer-217): wiz2212 sondował grafikę POZA .phone. Zmienne grafik (--avc, --avx1..6, --oka, --okb)
+   i reguły kolekcji są tylko w .phone, więc dla Kc/Kd/Ke, M x1..6 i kolekcji tło sondy było puste (u=''), a koło zostawało ciemne. */
+function sonda(css,kl){
+ var p=document.createElement('span');if(kl)p.className=kl;p.setAttribute('aria-hidden','true');
+ p.style.cssText='position:absolute;left:-9999px;top:0;width:10px;height:15px;visibility:hidden;pointer-events:none'+(css?';'+css:'');
+ var bi='';try{phone().appendChild(p);bi=getComputedStyle(p).backgroundImage||''}catch(x){}
+ try{p.remove()}catch(x){}
+ return bi.match(URLS)||[]}
+function pomin(){ /* warstwy, które nie są postacią: okrąg i dodatki (pies, drzewo) */
+ var s={};['--rgN','--rg','--rgSq','--pdog','--ptree'].forEach(function(v){sonda('background-image:var('+v+')').forEach(function(u){s[u]=1})});return s}
+function warstwy(kl){var P=pomin();return sonda('',kl).filter(function(u){return !P[u]})}
+function avb(){try{return typeof avB==='function'?avB():''}catch(x){return ''}}
+function plec(){try{return S&&S.gender==='m'?'m':'k'}catch(x){return 'k'}}
+function domyslna(){return plec()==='m'?['im-ma-hq','im-ma']:['im-ka-hq','im-ka']}
+function wybierz(){
+ var a=avb(),kand=[];
+ if(a&&S&&S.av){kand.push(a+'-hq',a);var bez=a.replace(/^(im-[a-z]+\d*?)[dt]$/,'$1');if(bez!==a)kand.push(bez+'-hq',bez)}
+ for(var j=0;j<kand.length;j++){var w=warstwy(kand[j]);if(w.length)return {u:w,kl:kand[j],zr:'postac'}}
+ var d=domyslna();for(var k=0;k<d.length;k++){var w2=warstwy(d[k]);if(w2.length)return {u:w2,kl:d[k],zr:'domyslna'}}
+ return {u:[],kl:'',zr:'brak'}}
+var KADR={};
+function src(u){var s=u.replace(/^url\(/,'').replace(/\)$/,'');if(/^["']/.test(s))s=s.slice(1,-1);return s}
+function licz(W,H,top,bot,cx,D){var fig=Math.max(1,bot-top),s=(D*0.52)/(fig*0.135),gY=top+fig*0.075;
+ return {size:Math.round(W*s)+'px '+Math.round(H*s)+'px',pos:Math.round(D/2-cx*s)+'px '+Math.round(D*0.47-gY*s)+'px'}}
+function zastosuj(el,k,n){var r=function(a){var o=[];for(var j=0;j<n;j++)o.push(a);return o.join(',')};
+ el.style.backgroundSize=r(k.size);el.style.backgroundPosition=r(k.pos);el.setAttribute('data-wz-kadr','1')}
+function kadr(el,w){
+ var u=w.u[w.u.length-1],D=el.clientWidth||32,n=w.u.length;
+ /* kadr domyślny od razu (grafiki postaci 2:3): bez czarnego rogu przed wczytaniem */
+ if(!KADR[u])zastosuj(el,licz(560,840,0.04*840,0.97*840,280,D),n);else{zastosuj(el,KADR[u],n);return}
+ KADR[u]={wait:1};var im=new Image();
+ im.onload=function(){var W=im.naturalWidth,H=im.naturalHeight;if(!W||!H)return;var top=0.04*H,bot=0.97*H,cx=W/2;
+  try{var cw=96,ch=Math.max(1,Math.round(96*H/W)),c=document.createElement('canvas');c.width=cw;c.height=ch;
+   var g=c.getContext('2d');g.drawImage(im,0,0,cw,ch);var d=g.getImageData(0,0,cw,ch).data;
+   var jest=function(x,y){var o=(y*cw+x)*4;return d[o+3]>60&&(d[o]+d[o+1]+d[o+2])>110};
+   var t=-1,b=-1,x,y;for(y=0;y<ch&&t<0;y++)for(x=0;x<cw;x++)if(jest(x,y)){t=y;break}
+   for(y=ch-1;y>=0&&b<0;y--)for(x=0;x<cw;x++)if(jest(x,y)){b=y;break}
+   if(t>=0&&b>t){var hg=Math.round((b-t)*0.10),sx=0,m=0;for(y=t;y<=t+hg;y++)for(x=0;x<cw;x++)if(jest(x,y)){sx+=x;m++}
+    top=t*H/ch;bot=b*H/ch;if(m)cx=(sx/m+0.5)*W/cw}
+  }catch(x){/* plik obok (file://) może być niedostępny dla canvas: zostają proporcje domyślne */}
+  KADR[u]=licz(W,H,top,bot,cx,D);
+  document.querySelectorAll('#screen .wz-glowa[data-w7c-u]').forEach(function(e){if(e.getAttribute('data-w7c-u')===u)zastosuj(e,KADR[u],(e.style.backgroundImage.match(URLS)||[1]).length)})};
+ im.onerror=function(){ /* plik postaci się nie wczytał: twarz domyślnej postaci K/M, nigdy puste koło */
+  delete KADR[u];document.querySelectorAll('#screen .wz-glowa[data-w7c-u]').forEach(function(e){if(e.getAttribute('data-w7c-u')!==u)return;
+   var d=domyslna(),w2=warstwy(d[0]);if(!w2.length)w2=warstwy(d[1]);if(!w2.length)return;
+   ustaw(e,{u:w2,kl:d[0],zr:'domyslna'})})};
+ im.src=src(u)}
+function ustaw(sp,w){
+ sp.style.backgroundImage=w.u.join(',');sp.style.backgroundRepeat='no-repeat';
+ sp.setAttribute('data-w7c',w.zr);sp.setAttribute('data-w7c-kl',w.kl);
+ sp.setAttribute('data-w7c-u',w.u[w.u.length-1]);sp.setAttribute('data-wz-url',w.u[0]);
+ kadr(sp,w)}
+/* ---------- 1. postać na Home w geometrii F-LU ---------- */
+/* g2606 bezPierscienia() przypina inline (!important) rozmiar postaci z chwili PRZED zbudowaniem pudełka wiz2 (90% auto, center 6px).
+   Wspólna reguła: każda warstwa postaci contain + center w pudełku 2:3, tak jak na F-LU. Jedna funkcja dla K, M, kolekcji i własnej. */
+function figura(){
+ var el=document.querySelector('#screen .wz2-hero > .hh.hhc > .hhbg.hst:not(.hemp)');if(!el)return;
+ var n=(el.style.backgroundImage||getComputedStyle(el).backgroundImage||'').match(URLS);n=n&&n.length?n.length:1;
+ var r=function(a){var o=[];for(var j=0;j<n;j++)o.push(a);return o.join(', ')};
+ el.style.setProperty('background-size',r('contain'),'important');el.style.setProperty('background-position',r('center'),'important');
+ el.style.setProperty('background-repeat',r('no-repeat'),'important');el.setAttribute('data-w7c-fig','flu')}
+function ring(){
+ var b=document.querySelector('#screen .thd .thav.w2ty');if(!b)return;
+ var sp=b.querySelector('.wz-glowa');
+ if(!sp){ /* ring bez wiz2212 (ekran bez flagi home): ten sam span głowy */
+  b.innerHTML='<span class="wz-glowa" aria-hidden="true"></span>';sp=b.querySelector('.wz-glowa')}
+ var w=wybierz();if(!w.u.length){sp.setAttribute('data-w7c','brak');blad('ring','brak grafiki postaci i domyślnej');return}
+ ustaw(sp,w)}
+/* ---------- 3. funkcje na „Ty” ---------- */
+/* Lista funkcji to pozycje tego samego menuHTML() (jedno źródło, panel bez zmian), bez nagłówka panelu, bez odnowy
+   (jest w Treningu, W2a), bez „Twoja postać” (treść: Lustro w pasku i postać na górze „Ty”) i bez narzędzi twórcy (zostają w panelu). */
+function funkcje(){
+ var t=document.createElement('div'),body='';
+ try{t.innerHTML=menuHTML()}catch(x){blad('menuHTML',x)}
+ var p=t.querySelector('.mpan');
+ if(p){p.querySelectorAll('.mhd,.mbk,details.g26bnt,.mout,[data-g2606="odnowa"],[data-v="F-LU"],[data-v="F-16ks"],[data-v="F-GB"]').forEach(function(x){x.remove()});
+  [].slice.call(p.querySelectorAll('.mlab')).forEach(function(l){var n=l.nextElementSibling;if(!n||n.classList.contains('mlab'))l.remove()});
+  body=p.innerHTML}
+ return '<section class="w7c-fn" data-w7c="ty-funkcje" aria-label="Ustawienia i pomoc"><h3 class="w7b-sek">Ustawienia i pomoc</h3>'+body+
+  '<button class="mi" data-k="menu" data-v="1" data-w7c="ty-menu"><span><b>Wszystkie ustawienia i pomoc</b><small>Cały panel, także narzędzia twórcy</small></span><i>›</i></button></section>'}
+function naglowek(){
+ var b=document.querySelector('#screen .thd .thav.w2ty');
+ if(b){b.classList.remove('hamb','pulse');b.setAttribute('aria-label','Ty: postać, Twoja kronika, Szafa i Gablota, ustawienia i pomoc')}
+ document.querySelectorAll('#screen .thd .w7b-menu').forEach(function(x){x.remove()});
+ document.querySelectorAll('#screen .mtip').forEach(function(t){t.remove()});
+ var pan=document.querySelector('#menu .mpan');
+ if(pan){pan.setAttribute('aria-label','Ustawienia i pomoc');var t=pan.querySelector('.w2tyh');if(t&&t.textContent!=='Ustawienia i pomoc')t.textContent='Ustawienia i pomoc'}}
+/* Panel (#menu) render() wypełnia tylko na ekranach z flagą home. „Ty” (F-TY) nie ma tej flagi, więc tam ten sam panel
+   (ten sam menuHTML(), bez zmian treści) wstawiamy po render() i podpinamy przyciski tym samym bind(). */
+function panelNaTy(){
+ var s=screens[i];if(!S.menu||!s||s.home||s.id!=='F-TY')return;
+ var mn=document.getElementById('menu');if(!mn||mn.querySelector('.mpan'))return;
+ mn.innerHTML=menuHTML();
+ mn.querySelectorAll('[data-g2606="odnowa"]').forEach(function(x){x.remove()}); /* jak na Home (W2a): odnowa jest w Treningu */
+ if(typeof bind==='function')bind()}
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);
+ try{panelNaTy()}catch(x){blad('panelNaTy',x)}
+ try{naglowek()}catch(x){blad('naglowek',x)}
+ try{ring()}catch(x){blad('ring',x)}
+ try{figura()}catch(x){blad('figura',x)}
+ return r};
+window.MW7C={wersja:V,ring:ring,figura:figura,wybierz:wybierz,funkcje:funkcje,drogaKronika:['ring (F-TY)','Twoja kronika (F-16ks)'],drogaFunkcji:['ring (F-TY)','funkcja z listy „Ustawienia i pomoc”']};
+try{var ty=screens.find(function(x){return x.id==='F-TY'});if(ty)ty.note='gamer-218 · v2.67.2-w7a: ekran „Ty” (ring z twarzą): postać, Twoja kronika, Szafa i Gablota, a niżej, oddzielone, „Ustawienia i pomoc” (te same pozycje co panel). Bez ☰.'}catch(x){blad('note',x)}
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (poprawka po gamer-217): okrąg Mirror na Home w tej samej geometrii co na Lustrze (głowa nad okręgiem, okrąg do ud, stopy poniżej); ring z twarzą zawsze z twarzą bieżącej albo domyślnej postaci; bez ☰: ring otwiera „Ty”, a tam są ustawienia i pomoc.'}catch(x){blad('note',x)}
 try{render()}catch(x){blad('render0',x)}
 })();
 </script>
