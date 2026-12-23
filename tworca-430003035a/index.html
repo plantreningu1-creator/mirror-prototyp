@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.66.0-w6a · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.66.0-w6a">
-<script>window.APP_VERSION='v2.66.0-w6a';</script><script id="mirror-w4a-tol">
+<title>Mirror · v2.67.1-w7a · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.67.1-w7a">
+<script>window.APP_VERSION='v2.67.1-w7a';</script><script id="mirror-w4a-tol">
 /* gamer-210 · v2.64.0-w4a: tolerancja zmian (DEC-160 pkt 4, progi ROBOCZE) i data pomiaru dla Odbicia. Bez zapisu i bez sieci. */
 window.MW4=(function(){
 var TOL={'':2,'powt.':2,'cm':1,'kg':1,'kgmax':2.5},PROC={'m':0.03,'km':0.03};
@@ -3053,8 +3053,8 @@ const W35RING=[['#ffd54a','Złoty'],['#c86bff','Fioletowy'],['#3ee06a','Zielony'
 const W35O=[{id:'zima',n:'Zima nad Obrą',d:'Śnieg na dachach, szron na kanałach, para z oddechu na Rynku.',c:'linear-gradient(135deg,#e8f4ff,#5b7da8 60%,#1b2433)',b:41},{id:'jesien',n:'Złota jesień',d:'Liście w parkach, ciepłe światło latarni, mgła nad Obrą.',c:'linear-gradient(135deg,#ffd27a,#b8641e 55%,#2a1608)',b:33}];
 const W36PET=[['Świecąca obroża','obroża w barwie Twojego pierścienia'],['Piłka z neonem','zabawka, którą zobaczysz przy pupilu'],['Legowisko','miejsce odpoczynku w Twoim pokoju']];
 const W36SK=[['Złoty pierścień','#ffd54a'],['Fioletowy pierścień','#c86bff'],['Zielony pierścień','#3ee06a'],['Pomarańczowy pierścień','#ff8a2a']];
-const w36Kind=h=>{const r=h%100;return r<35?'wal':r<60?'pick':r<80?(S.pet?'pet':'pick'):r<95?'partner':'card'};
-const W36B=[['wal','+15 ◆ waluty','Mały bonus za to, że w tym tygodniu idziesz z planem.'],['nakl','Naklejka do kroniki','Neonowy znaczek przy tym tygodniu w Twojej kronice.'],['przys','Przysmak dla pupila','Twój towarzysz dostaje coś dobrego. Tylko wygląd i radość.'],['zapr','Specjalny prezent: zaproszenie','Zwykle za miesiąc za 0 zł trzeba przyprowadzić 3 osoby z abonamentem. Ten prezent wystarczy na 1 osobę: gdy ktoś przyjdzie z Twojego zaproszenia i wykupi abonament, dostaniesz jednorazowo miesiąc za 0 zł.']];
+const w36Kind=h=>{const r=h%100;return r<45?'wal':r<75?'pick':(S.pet?'pet':'pick')};/* W7 PN-04: w losowaniu tylko rzeczy cyfrowe (DD-146, DD-1146) */
+const W36B=[['wal','+15 ◆ waluty','Mały bonus za to, że w tym tygodniu idziesz z planem.'],['nakl','Naklejka do kroniki','Neonowy znaczek przy tym tygodniu w Twojej kronice.'],['przys','Przysmak dla pupila','Twój towarzysz dostaje coś dobrego. Tylko wygląd i radość.']];
 const w36Bon=()=>{const w=simW();if(S.w36Bt==='0')return null;const h=((w+11)*2246822519>>>0);if(S.w36Bt==null&&!(w>=2&&h%5<2))return null;const k=S.w36Bt&&S.w36Bt!=='auto'?W36B.findIndex(b=>b[0]===S.w36Bt):(h>>>4)%W36B.length;if((S.w36Bo||{})[w])return null;const P=w36Pl();return {w,k:Math.max(0,k),place:P.length?P[(h>>>7)%P.length]:null}};
 const W35START=100;
 const w35Wal=()=>W35START+(+S.w35Wal||0);
@@ -3064,21 +3064,20 @@ const w35Votes=()=>Object.values(S.w35R||{}).reduce((a,l)=>a+(l>=2?3:1),0);
 const w35Used=()=>Object.values(S.w35V||{}).reduce((a,b)=>a+b,0);
 const w35Left=()=>Math.max(0,w35Votes()-w35Used());
 const w35Wk=(w,ok)=>{w35Rec(w,ok);if(!(ok>0))return '';const g=(S.w35G||{})[w];return `<div class="w25b w35g"><small>Prezent i głosy za tydzień ${w}</small><p class="sub n" style="margin:4px 0"><b>🎁 Prezent tygodnia czeka gdzieś na mapie ⟦G⟧.</b> ${g&&g.open?'Odebrany.':'Co jest w środku, zobaczysz po otwarciu.'}</p><p class="sub n" style="margin:4px 0">🗳 <b>+${ok>=2?3:1} ${ok>=2?'głosy':'głos'}</b> na nakładkę sezonu (${ok>=2?'co najmniej 80% planu':'od połowy planu'}).</p><button class="link" style="padding-left:0" data-k="gor" data-v="F-20">${g&&!g.open?'Szukaj prezentu na mapie ›':'Mapa miasta ›'}</button> <button class="link" data-k="gor" data-v="F-20s">Głosuj ›</button></div>`};
-const w35Reveal=()=>{const g=w35Pend();if(!S.w35Op)return '';if(!g){const b=w36Bon();if(!b)return '';const B=W36B[b.k];return `<div class="w35g"><small>Niespodzianka w środku tygodnia · ${W35PL[b.place]||'⟦N⟧'}</small><p style="margin:6px 0"><b>${B[1]}</b></p><p class="sub n" style="margin:0 0 8px">${B[2]}</p><button class="btn" data-k="w36Take" data-v="${b.w}|${B[0]}">${B[0]==='zapr'?'Wyślij zaproszenie (test)':'Odbierz'}</button></div>`}
+const w35Reveal=()=>{const g=w35Pend();if(!S.w35Op)return '';if(!g){const b=w36Bon();if(!b)return '';const B=W36B[b.k];return `<div class="w35g"><small>Niespodzianka w środku tygodnia · ${W35PL[b.place]||'⟦N⟧'}</small><p style="margin:6px 0"><b>${B[1]}</b></p><p class="sub n" style="margin:0 0 8px">${B[2]}</p><button class="btn" data-k="w36Take" data-v="${b.w}|${B[0]}">Odbierz</button></div>`}
  const hd=`<small>Prezent za tydzień ${g.w} · ${W35PL[g.place]||'⟦N⟧'}</small>`,why='Za tydzień od połowy planu.';
  if(g.kind==='wal')return `<div class="w35g">${hd}<p style="margin:6px 0"><b>+${g.amt} ◆ waluty</b></p><p class="sub n" style="margin:0 0 8px">${why} Po odebraniu masz ${w35Wal()+g.amt} ◆.</p><button class="btn" data-k="w35Take" data-v="${g.w}">Odbierz</button></div>`;
  if(g.kind==='pet')return `<div class="w35g">${hd}<p style="margin:6px 0"><b>Prezent dla pupila: wybierz jeden z trzech</b></p><p class="sub n" style="margin:0">${why} Tylko wygląd, bez przewagi.</p><div class="w35p">${W36PET.map((p,q)=>`<button data-k="w36Pet" data-v="${g.w}|${q}"><i style="color:#ffd54a"></i>${p[0]}</button>`).join('')}</div></div>`;
- if(g.kind==='partner')return `<div class="w35g">${hd}<p style="margin:6px 0"><b>Zniżka 10% u partnera ⟦Z⟧</b></p><p class="sub n" style="margin:0 0 8px">${why} Kawiarnia przy Rynku (przykładowy partner, w prototypie bez prawdziwej zniżki). Kod pokażesz przy kasie.</p><button class="btn" data-k="w36Take" data-v="${g.w}|partner">Zapisz kod</button></div>`;
- if(g.kind==='card')return `<div class="w35g">${hd}<p style="margin:6px 0"><b>Karta podarunkowa 20 zł (przykład: Rossmann)</b></p><p class="sub n" style="margin:0 0 8px">${why} Rzadki prezent. W prototypie to tylko przykład, bez prawdziwej karty.</p><button class="btn" data-k="w36Take" data-v="${g.w}|card">Odbierz (test)</button></div>`;
+ if(g.kind==='partner'||g.kind==='card')g.kind='pick';/* W7 PN-04: stary zapis zniżki lub karty pokazuje wybór pierścienia */
  const opts=W36SK.filter(r=>r[1]!==(S.w35Ring||'')).slice(0,3);return `<div class="w35g">${hd}<p style="margin:6px 0"><b>Dodatek graficzny: wybierz jeden z trzech</b></p><p class="sub n" style="margin:0">${why} Pierścień Twojej postaci na mapie. Tylko wygląd, bez przewagi.</p><div class="w35p">${opts.map(([n,c])=>`<button data-k="w35Pick" data-v="${g.w}|${c}" style="color:${c}"><i></i>${n}</button>`).join('')}</div></div>`};
-const w35GiftTg=()=>`<div class="dayt"><small>Prezent (test):</small>${[["wal","50 ◆"],["pick","dodatek"],["pet","dla pupila"],["partner","partner"],["card","karta"],["0","bez"]].map(([v,n])=>`<button data-k="w35T" data-v="${v}">${n}</button>`).join("")}</div><div class="dayt"><small>Niespodzianka w tygodniu (test):</small>${[["auto","losowo"],["wal","15 ◆"],["nakl","naklejka"],["przys","przysmak"],["zapr","zaproszenie"],["0","bez"]].map(([v,n])=>`<button class="${(S.w36Bt||"auto")===v?"on":""}" data-k="w36Bt" data-v="${v}">${n}</button>`).join("")}</div>`;
+const w35GiftTg=()=>`<div class="dayt"><small>Prezent (test):</small>${[["wal","50 ◆"],["pick","dodatek"],["pet","dla pupila"],["0","bez"]].map(([v,n])=>`<button data-k="w35T" data-v="${v}">${n}</button>`).join("")}</div><div class="dayt"><small>Niespodzianka w tygodniu (test):</small>${[["auto","losowo"],["wal","15 ◆"],["nakl","naklejka"],["przys","przysmak"],["0","bez"]].map(([v,n])=>`<button class="${(S.w36Bt||"auto")===v?"on":""}" data-k="w36Bt" data-v="${v}">${n}</button>`).join("")}</div>`;
 const w35Vote=()=>{const L=w35Left(),T=w35Votes(),N=w34Nn(),k=N/150;const tot=W35O.map(o=>Math.round(o.b*k*3)+((S.w35V||{})[o.id]||0));const mx=Math.max(1,...tot);
  return `<p class="eyebrow">Głosowanie · tydzień ${((simW()-1)%4)+1} z 4</p><h1>Jaki klimat dostanie mapa?</h1><p class="sub">Gracze ⟦W⟧ wybierają nakładkę na następny sezon. Nakładka zmienia tylko wygląd mapy, bez przewagi.</p>
- <div class="w35g"><b>Twoje głosy: ${T}</b>${T?` · do oddania: ${L}`:''}<p class="sub n" style="margin:6px 0 0">Głosy zdobywasz treningiem według planu: tydzień z pełnym światłem (co najmniej 80% planu) daje 3 głosy, tydzień według planu (co najmniej połowa) daje 1 głos. Głosu nie da się kupić walutą.${T?'':' Pierwsze głosy dostaniesz po pierwszym tygodniu według planu.'}</p></div>
+ <div class="w35g"><b>Twoje głosy: ${T}</b>${T?` · do oddania: ${L}`:''}<p class="sub n" style="margin:6px 0 0">Głosy zdobywasz treningiem według planu: tydzień z pełnym światłem (co najmniej 80% planu) daje 3 głosy, tydzień od połowy planu daje 1 głos. Głosu nie da się kupić walutą.${T?'':' Pierwsze głosy dostaniesz po pierwszym tygodniu od połowy planu.'}</p></div>
  ${W35O.map((o,q)=>{const my=(S.w35V||{})[o.id]||0;return `<div class="w35o"><span class="sw" style="background:${o.c}"></span><div><b>${o.n}</b><small>${o.d}</small><small>Twoje głosy: ${my}${N?` · w mieście: ${tot[q]} (przykład)`:''}</small>${N?`<span class="bar"><i style="width:${Math.round(tot[q]/mx*100)}%"></i></span>`:''}</div><button data-k="w35V" data-v="${o.id}" ${L?'':'disabled'}>+1</button></div>`}).join('')}
  <p class="sub n">${N?'Liczby miasta są przykładowe (przełącznik testowy na mapie miasta).':'W prototypie widzisz tylko swoje głosy; gdy ⟦W⟧ będą inni gracze, pojawią się sumy miasta.'} Oddanego głosu nie cofasz. Głosowanie trwa 4 tygodnie; wynik ogłaszamy w ostatnią niedzielę w Wieczór Świateł, a zwycięska nakładka zostaje na mapie przez kolejny miesiąc.</p>
  <p class="sub n">Portfel: <b>${w35Wal()} ◆</b> (pakiet startowy ${W35START} ◆, kwota robocza). <button class="link" data-k="gor" data-v="F-MGp">Twój portfel ›</button></p>
- <div class="dayt"><small>Głosy (test):</small><button data-k="w35Vt" data-v="2">+ tydzień pełny</button><button data-k="w35Vt" data-v="1">+ tydzień według planu</button><button data-k="w35Vt" data-v="0">wyczyść</button></div>`};
+ <div class="dayt"><small>Głosy (test):</small><button data-k="w35Vt" data-v="2">+ tydzień pełny</button><button data-k="w35Vt" data-v="1">+ tydzień od połowy planu</button><button data-k="w35Vt" data-v="0">wyczyść</button></div>`};
 const w34Tg=()=>`<div class="dayt"><small>Twoje miasto (test):</small>${MIASTA.miasta.map(c=>`<button class="${(S.city||'koscian')===c.id?'on':''}" data-k="city" data-v="${c.id}">${c.n}</button>`).join('')}</div><div class="dayt"><small>Gracze w mieście (test):</small>${W34N.map(n=>`<button class="${(w34Nn())===n?'on':''}" data-k="w34N" data-v="${n}">${n?n.toLocaleString('pl-PL'):'pusto'}</button>`).join('')}<button data-k="w34In" data-v="0">Wejście jeszcze raz</button></div>`;
 const W34PLK={dom:'Trening w domu',AF:'Art Fitness',XT:'Xtreme Fitness',PL:'Pływalnia MOSiR',SP1:'siłownia plenerowa (Łazienki)',SP2:'siłownia plenerowa',SP3:'siłownia plenerowa',PA:'Park Miejski'};
 const trPlace=()=>S.plDom&&!S.plSiłownia?'dom':(S.gym&&GYM[S.gym]&&!/^(inna|later)$/.test(S.gym)?GYM[S.gym]:'');
@@ -4116,7 +4115,7 @@ function wsView(){const L=[['Rytm Twojej drogi','Anonimowy status rytmu innych o
  const T=[[cyw('Iskra Powrotu','Wsparcie na powrót'),'Pomaga komuś wrócić po przerwie: odblokowuje mu lżejszą misję.'],[cyw('Owoc Sygnału','Słowo uznania'),'„Ktoś z Twojej grupy widzi Twój wysiłek.”'],[cyw('Wieczór Świateł','Wspólny wieczór treningu'),'Sygnał dla wszystkich w okolicy, że dziś trenujecie razem.']];
  return `<h2 style="margin-top:8px">Wsparcie</h2><p class="sub">Trenujesz razem z innymi. Bez porównań i bez pokazywania ciała.</p><div class="wsg"><div class="line" style="border:0;padding:0"><b>Twoja drużyna</b><span class="wsp">${S.team?'1 osoba':'jeszcze nie masz'}</span></div><p class="sub" style="margin:0">${S.team?'Drużyna utworzona. Zaproś znajomych, z którymi chcesz trenować.':'Trenujcie razem: wspólny rytm tygodnia i wspólne zadania miasta.'}</p><div class="row" style="margin-top:8px"><button class="opt mini" data-k="invf" data-v="1"><b>Zaproś znajomych</b></button>${S.team?'':'<button class="opt mini" data-k="team" data-v="1"><b>Stwórz drużynę</b></button>'}</div>${S.invf?'<p class="sub n">Link z zaproszeniem skopiowany (prototyp). Wyślij go przez Messengera, WhatsAppa albo SMS.</p>':''}</div>
 <p class="lab">Jak widzą Cię inni na mapie</p><div class="row">${[['inc','Incognito','bez imienia'],['nick','Nick','nazwa, którą wybierzesz'],['name','Imię i nazwisko','pełna widoczność']].map(([v,t,d])=>`<button class="opt mini ${(S.vis||'inc')===v?'sel':''}" data-k="vis" data-v="${v}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>${S.vis==='nick'?`<label class="field">Twój nick<input type="text" value="${esc(S.nick||'')}" oninput="S.nick=this.value" placeholder="np. Pionierka_K"></label>`:''}
-${[['inv','Przyjmuję zaproszenia na wspólny trening'],['shl','Pokazuję swoją ligę'],['sup','Chcę dostawać wsparcie, gdy wracam po przerwie']].map(([k,t])=>`<button class="zyl ${S[k]?'on':''}" data-k="${k}" data-v="1" aria-pressed="${!!S[k]}"><i>${S[k]?'✓':''}</i><span>${t}</span><b></b></button>`).join('')}<p class="sub n">Wszystko jest domyślnie wyłączone. Zmienisz to w każdej chwili.</p><button class="trlk" data-k="gor" data-v="F-20">⟦N⟧ teraz: mapa miasta ›</button>
+${[['inv','Przyjmuję zaproszenia na wspólny trening'],['sup','Chcę dostawać wsparcie, gdy wracam po przerwie']].map(([k,t])=>`<button class="zyl ${S[k]?'on':''}" data-k="${k}" data-v="1" aria-pressed="${!!S[k]}"><i>${S[k]?'✓':''}</i><span>${t}</span><b></b></button>`).join('')}<p class="sub n">Wszystko jest domyślnie wyłączone. Zmienisz to w każdej chwili.</p><button class="trlk" data-k="gor" data-v="F-20">⟦N⟧ teraz: mapa miasta ›</button>
 
 <div class="wsg"><div class="line" style="border:0;padding:0"><b>${cyw('Twój Oddział','Twoja grupa')}</b><span class="wsp">Przykład · po 4 tygodniach</span></div><p class="sub" style="margin:0">Osoby z tą samą drogą i tym samym etapem. Widzisz tylko, kto dziś zamknął trening.</p><div class="wsd">${[1,1,0,1,0,0,1].map(x=>`<i class="${x?'on':''}"></i>`).join('')}</div><p class="wst">4 z 7 osób zamknęło dziś trening. Jesteście razem w rytmie.</p></div>
 <p class="lab">Jak to się otwiera</p><p class="sub" style="margin-top:-4px">Każdy krok włączasz sam. Możesz go wyłączyć w każdej chwili.</p>${L.map(([t,d,u],n)=>`<div class="wsl"><i>${n+1}</i><div><b>${t}</b><small>${d}</small></div><em>🔒 ${u}</em></div>`).join('')}
@@ -4124,11 +4123,11 @@ ${[['inv','Przyjmuję zaproszenia na wspólny trening'],['shl','Pokazuję swoją
 <div class="blk"><b>Twoja prywatność</b><p class="sub" style="margin:0">Nikt nie widzi Twojej wagi, obwodów, zdjęć ani miejsca, w którym trenujesz.</p></div>`}
 const wNow=()=>+S.wNow||+S.w||72;
 const TABS=[['F-16','Lustro'],['F-17t','Trening'],['','Żywienie'],['','Wsparcie']];
-function tabHead(){const cur=screens[i].id;return `<div class="thd"><button class="thav hamb ${S.mhint?'':'pulse'}" data-k="menu" data-v="1" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tnm"><b>${g('Gotowa','Gotowy')} na działanie?</b><small data-k="gor" data-v="F-16e" role="button" style="cursor:pointer">Tydzień ${Math.min(simW(),12)} · Etap 1 ›</small></div><div class="thi"><button data-k="gor" data-v="F-16c" aria-label="Kalendarz etapu"><span class="emo" aria-hidden="true">📅</span></button><button data-k="go" data-v="F-17w" aria-label="Powiadomienia z grupy wsparcia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="ndot"></i></button></div></div>${S.mhint?'':`<div class="mtip"><span>Menu: odnowa, ustawienia, pomoc</span><button data-k="mhint" data-v="1" aria-label="Zamknij podpowiedź">✕</button></div>`}`}
+function tabHead(){const cur=screens[i].id;return `<div class="thd"><button class="thav hamb w7b-ty" data-k="gor" data-v="F-TY" aria-label="Ty: postać, Twoja kronika, Szafa i Gablota"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tnm"><b>${g('Gotowa','Gotowy')} na działanie?</b><small data-k="gor" data-v="F-16e" role="button" style="cursor:pointer">${(window.MW6&&MW6.etapTxt)?MW6.etapTxt():'Tydzień '+Math.min(simW(),12)+' · Etap 1'} ›</small></div><div class="thi"><button data-k="gor" data-v="F-16c" aria-label="Kalendarz etapu"><span class="emo" aria-hidden="true">📅</span></button><button data-k="go" data-v="F-17w" aria-label="Powiadomienia z grupy wsparcia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="ndot"></i></button><button class="hamb w7b-menu" data-k="menu" data-v="1" aria-label="Menu: ustawienia i pomoc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>${S.mhint?'':`<div class="mtip"><span>Menu: odnowa, ustawienia, pomoc</span><button data-k="mhint" data-v="1" aria-label="Zamknij podpowiedź">✕</button></div>`}`}
 const ptabs=c=>`<div class="seg2 ptb" style="display:flex;margin:0 0 12px">${[['F-12s','Sytuacja'],['F-16g','Cel'],['F-16q','Cechy i pomiary'],['F-7p','Zdrowie']].map(([v,l])=>`<button class="${v===c?'on':''}" style="flex:1" data-k="ptab" data-v="${v}">${l}</button>`).join('')}</div>`;
 function menuHTML(){const it=(t,sub,at,lk)=>`<button class="mi ${lk?'lk':''}" ${lk?'disabled':at}>${k8mb(t)?`<i class="mib">${k8mb(t)}</i>`:''}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><i>${lk?'🔒':'›'}</i></button>`;
  const lab=(location.protocol==='file:'||/\/tworca-[^/]*\//.test(location.pathname));
- return `<div class="mbk" data-k="menu" data-v="0"></div><nav class="mpan" aria-label="Menu dodatkowe"><div class="mhd"><div class="ah ${figCls()}" data-k="gor" data-v="F-LU" role="button" aria-label="Twoje Lustro" style="cursor:pointer"></div><div data-k="gor" data-v="F-LU" style="cursor:pointer"><b>${g('Gotowa','Gotowy')} na działanie?</b><small>Tydzień ${Math.min(simW(),12)} · Etap 1 · Twoje Lustro ›</small></div><button class="mx" data-k="menu" data-v="0" aria-label="Zamknij menu">✕</button></div>`+
+ return `<div class="mbk" data-k="menu" data-v="0"></div><nav class="mpan" aria-label="Menu dodatkowe"><div class="mhd"><div class="ah ${figCls()}" data-k="gor" data-v="F-LU" role="button" aria-label="Twoje Lustro" style="cursor:pointer"></div><div data-k="gor" data-v="F-LU" style="cursor:pointer"><b>${g('Gotowa','Gotowy')} na działanie?</b><small>${(window.MW6&&MW6.etapTxt)?MW6.etapTxt():'Tydzień '+Math.min(simW(),12)+' · Etap 1'} · Twoje Lustro ›</small></div><button class="mx" data-k="menu" data-v="0" aria-label="Zamknij menu">✕</button></div>`+
  `<p class="mlab">Odnowa</p>${it('Odnowa biologiczna','Prysznic, kąpiel, sen, spokojny ruch','data-g2606="odnowa"')}`+
  `<p class="mlab">Twój rozwój</p>${it('Twoja postać','Lustro: postać, ciało i Wzorzec Mistrza','data-k="gor" data-v="F-LU"')}${it('Tarcze zdrowia','Co chroni Twoje ciało','data-k="gor" data-v="F-16z"')}${it('Co trenujesz','Ten etap: siła, kondycja i strefy tętna','data-k="gor" data-v="F-12c"')}${it('Skala siły i kondycji','Zakresy ciężaru i strefy tętna','data-k="gor" data-v="F-16q"')}`+
  `<p class="mlab">Twoje ustawienia</p>${it('Jak prowadzę','Zasady przewodnika i ton rozmowy','data-k="gor" data-v="F-PPg"')}${it('Zdrowie i ograniczenia',lims().length?lims().length+' zaznaczone':'Nic nie zaznaczone','data-k="gor" data-v="F-7p"')}${S.chol==='tak'?it('Cholesterol i trening','Co działa i jak to sprawdzić','data-k="gor" data-v="F-16ch"'):''}${it('Miejsce treningu',(places().map(k=>PLBL[k]).join(', ')||'Siłownia, plener albo dom'),'data-k="gor" data-v="F-5a"')}<div class="mset"><span>Wygląd</span><div class="seg2">${[['0','Ciemny'],['1','Jasny']].map(([v,t])=>`<button class="${(!!S.lm)===(v==='1')?'on':''}" data-k="mlm" data-v="${v}">${t}</button>`).join('')}</div></div>`+
@@ -4686,11 +4685,11 @@ const avPill=()=>{const [n,d,c]=avState();return `<div class="hs avst ${c}"><but
 const BRT={t:'F-17t',d:'F-17z',u:'F-17u',r:'F-17u'};
 function brGo(v){if(hold()&&v!=='d'){bzGo();return}if(v==='t'&&!trReady()){gateTr();return}if(v==='r'&&isMod()){S.rcard=null;S.odnOpen=1;S.rets=[];i=screens.findIndex(x=>x.id==='F-16');render();return}S.rcard=null;S.menu=0;S.cd=null;S.rets=(v==='u'||v==='r')?['F-16']:[];i=screens.findIndex(x=>x.id===BRT[v]);render();const w=document.getElementById('wrap');if(w)w.scrollTop=0}
 const wvWin=()=>{const f=calData().firstT%7;const a=getWk();const m=(assign(a)||a).slice().sort((x,y)=>x-y);const nx=m.find(d=>d>f)??m[0];const gap=(nx-f+7)%7||7;return {f,nx,gap,inW:gap>=2&&gap<=4,lab:`${DN[(f+2)%7]}–${DN[(f+4)%7]}`}};
-const sesPts=()=>{if(S.m1a)return silPlanSess();const p=w31Pl().pts;return p>0?Math.max(1,Math.round(p)):0};
+const sesPts=()=>{if(S.m1a)return Math.round(silPlanSess());/* W7: bez 33.333… na ekranie */const p=w31Pl().pts;return p>0?Math.max(1,Math.round(p)):0};
 function brView(){const v=S.brf||'t';const red=rReady();const cy=S.world==='cy';const w=simW();const n=kNow(w);const pl=PLC[n];const where=`Etap 1 · tydzień ${Math.min(w,12)} z 12`;
  const q=(l,b)=>`<div class="brq"><small>${l}</small>${b}</div>`;
  if(v==='t'){const P=trPlan();const tot=Math.round(P.reduce((x,b)=>x+b.min,0));const parts=[...new Set(P.filter(b=>b.ex).flatMap(b=>b.ex.map(e=>e.p)))];const kon=S.road==='aerob';const pn=kon?'Kondycji':'Siły';const cur=fPts(w,kon?'k':'s');const W=wvWin();
-  return `${simSw()}<p class="eyebrow">${cyt('Odprawa','Plan na dziś')}</p><h1>${kon?'Kondycja':'Siła'}${parts.length?': '+parts.slice(0,3).join(', '):''}</h1>`+q('Gdzie jesteś',`<b>${where}</b><div class="brtq"><i class="ah im-dawid" aria-hidden="true"></i><span>„${wctx()}”<small>Dawid · Twój trener</small></span></div>`)+q('Misja',`<b>${tot} min · ${P.length} ${P.length===1?'blok':'bloki'}</b>${simW()>1?'':`<span>${P.map(b=>b.n).join(' · ')}</span>`}${(+S.brk||0)>=7?'<span class="ca" data-w6a-glos="trener">Po przerwie lżej: 3 serie zamiast 4, żeby wejść w rytm. <small>Dawid · Twój trener</small></span>':''}`)+q('Punkty gry za ten trening',`${cChips(trC(),kon?0:sesPts())}<span>Dostajesz je za wykonanie planu. Pokazują pracę, nie obiecują efektu. Trening 1 z ${(assign(getWk())||getWk()).length} w tym tygodniu.${red?` Da ok. ${kTrain()} kcal z zapasu.`:''}</span>`)+q('Kiedy koniec',`<span>Gdy odhaczysz ostatnią serię i dotkniesz „Zakończ misję”.</span>`)+(S.mdone?'':`<div class="blk brcb ${BRC.every((x,n)=>(S.brc||{})[n])?'all':''}" style="margin-top:12px"><div class="brch"><b>Zanim zaczniesz</b><span>${BRC.filter((x,n)=>(S.brc||{})[n]).length} z ${BRC.length}</span></div><p class="brcs">Potwierdź każdy punkt. To Twoje bezpieczeństwo na dziś.</p>${BRC.map(([a,b],n)=>`<button class="brc${(S.brc||{})[n]?' on':''}" data-k="brc" data-v="${n}"><i>${(S.brc||{})[n]?'✓':''}</i><span>${a}${b?`<small>${b}</small>`:''}</span></button>`).join('')}${window.mpilneBrc?mpilneBrc():''}<button class="link" style="padding-left:0;text-align:left" data-k="brBol" data-v="1">${S.brBol?'Boli mnie ⌃':'Boli mnie ›'}</button>${mlkCard(BRC.every((x,n)=>(S.brc||{})[n]))}${S.brBol?`<p class="sub n" style="margin:2px 0 0">Nie trenuj na siłę tej części ciała, która boli. Zrób dziś Misję ratunkową (spokojny ruch) albo w treningu zamień ćwiczenie. Gdy ból wraca, skonsultuj się ze specjalistą.</p><p class="sub n" style="margin:6px 0 0;color:var(--warn)">${RFLAG}</p>`:''}</div>`)}
+  return `${simSw()}<p class="eyebrow">${cyt('Odprawa','Plan na dziś')}</p><h1>${kon?'Kondycja':'Siła'}${parts.length?': '+parts.slice(0,3).join(', '):''}</h1>`+q('Gdzie jesteś',`<b>${where}</b><div class="brtq"><i class="ah im-dawid" aria-hidden="true"></i><span>„${wctx()}”<small>Dawid · Twój trener</small></span></div>`)+q('Misja',`<b>${tot} min · ${P.length} ${P.length===1?'blok':'bloki'}</b>${simW()>1?'':`<span>${P.map(b=>b.n).join(' · ')}</span>`}${(+S.brk||0)>=7?'<span class="ca" data-w6a-glos="trener">Po przerwie lżej: 3 serie zamiast 4, żeby wejść w rytm. <small>Dawid · Twój trener</small></span>':''}`)+q('Punkty gry za ten trening',`${cChips(trC(),kon?0:sesPts())}<span>Dostajesz je za zrobiony plan. Pokazują pracę, nie obiecują efektu. Trening 1 z ${(assign(getWk())||getWk()).length} w tym tygodniu.${red?` Da ok. ${kTrain()} kcal z zapasu.`:''}</span>`)+q('Kiedy koniec',`<span>Gdy odhaczysz ostatnią serię i dotkniesz „Zakończ misję”.</span>`)+(S.mdone?'':`<div class="blk brcb ${BRC.every((x,n)=>(S.brc||{})[n])?'all':''}" style="margin-top:12px"><div class="brch"><b>Zanim zaczniesz</b><span>${BRC.filter((x,n)=>(S.brc||{})[n]).length} z ${BRC.length}</span></div><p class="brcs">Potwierdź każdy punkt. To Twoje bezpieczeństwo na dziś.</p>${BRC.map(([a,b],n)=>`<button class="brc${(S.brc||{})[n]?' on':''}" data-k="brc" data-v="${n}"><i>${(S.brc||{})[n]?'✓':''}</i><span>${a}${b?`<small>${b}</small>`:''}</span></button>`).join('')}${window.mpilneBrc?mpilneBrc():''}<button class="link" style="padding-left:0;text-align:left" data-k="brBol" data-v="1">${S.brBol?'Boli mnie ⌃':'Boli mnie ›'}</button>${mlkCard(BRC.every((x,n)=>(S.brc||{})[n]))}${S.brBol?`<p class="sub n" style="margin:2px 0 0">Nie trenuj na siłę tej części ciała, która boli. Zrób dziś Misję ratunkową (spokojny ruch) albo w treningu zamień ćwiczenie. Gdy ból wraca, skonsultuj się ze specjalistą.</p><p class="sub n" style="margin:6px 0 0;color:var(--warn)">${RFLAG}</p>`:''}</div>`)}
  if(v==='r'){const md=isMod();const red=rReady();return `<p class="eyebrow">${cyt('Odprawa','Plan na dziś')} · dzień regeneracji</p><h1>Regeneracja: ciało się przebudowuje</h1>`+q('Gdzie jesteś',`<b>${where}</b><span>Dzień między treningami. Następny trening: ${nextTr()}.</span>`)+q('Misja',`<b>${md?'Odnowa i żywienie':'Lekki ruch i dieta'}</b>${md?'<span>1. Białko w każdym posiłku.</span><span>2. Suplementy według planu (wkrótce).</span><span>3. Odnowa: letni prysznic, ciepła kąpiel wieczorem, dobry sen.</span>':`<span>1. Misja dodatkowa: spacer lub rower, ok. 30 min, spokojnie.</span>${red?`<span>2. Dieta: odejmij z talerza ok. ${kDietR()} kcal.</span>`:'<span>2. Dieta: białko w posiłkach i warzywa.</span>'}<span>3. Regeneracja: sen i spokojny wieczór.</span>`}`)+q('Co to da',`<span>Trening dał bodziec, a mięśnie budują się teraz, w przerwie. Lekki ruch przyspiesza regenerację, a nie dokłada ciężkiego bodźca. Tak przygotowujesz się na kolejny trening w oknie fali.</span>${red?`<span>Kcal z zapasu z ruchu i diety domykają dzisiejszą Operację dnia.</span>`:''}`)+q('Kiedy koniec',`<span>${md?'Gdy odhaczysz odnowę na ekranie głównym.':'Gdy zapiszesz spokojny ruch i dzisiejszą dietę.'}</span>`)}
  if(v==='d'){const t=kDay(),dd=isRest()?kDietR():kDietT();return `<p class="eyebrow">${cyt('Odprawa','Plan na dziś')}</p><h1>Dieta: energia z zapasu</h1>`+q('Gdzie jesteś',`<b>Operacja dnia: ${kDone()} z ${t} kcal z zapasu</b><span>Dieta ${dd} · trening ${kTrain()} · ruch ${kSupp()}</span>`)+q('Misja',`<b>Odejmij z talerza ok. ${dd} kcal</b><span>Wybierz produkty, z których dziś zrezygnujesz albo weźmiesz mniej.</span>`)+q('Co to da',`<span>Ciało codziennie zużywa energię. Gdy zjesz mniej, niż zużywa, różnicę weźmie z zapasu. To są kcal z zapasu.</span><span class="amb2">Bezpieczna granica: nie więcej niż połowa tego, co zwykle jesz (dziś ok. ${kLim()} kcal). Większy deficyt może spowolnić przemianę materii.</span><span>Gdy chce Ci się jeść bardziej niż zwykle, to nie słaba wola. Przy chudnięciu ciało wydziela więcej hormonu głodu. Trening działa w drugą stronę: obniża go i wzmacnia uczucie sytości.</span><span>Co pomaga na głód: białko w każdym posiłku, pół talerza warzyw, posiłki co 3–5 godzin i sen.</span><span>Sięgasz po jedzenie, gdy jesteś ${g('zmęczona','zmęczony')} albo ${g('zestresowana','zestresowany')}? To częste i to nie słaba wola. Zanim zjesz, zapytaj siebie: jestem ${g('głodna','głodny')} czy ${g('zmęczona','zmęczony')}?</span><span>Dziś: białko ok. ${protR()[0]}–${protR()[1]} g, woda ok. ${fl1(watL(!isRest()))} l.</span>`)+q('Kiedy koniec',`<span>Gdy zaznaczysz, co odejmujesz, i dotkniesz „Zapisz”.</span>`)}
  const um=isRest()?umN():'Dołóż ruch';return `<p class="eyebrow">${cyt('Odprawa','Plan na dziś')}</p><h1>${um}</h1>`+q('Gdzie jesteś',`<b>${where}</b>`)+q('Misja',`<b>Spokojny ruch, ok. 30 min</b><span>Spacer, rower albo basen. Możesz swobodnie rozmawiać.</span>`)+q('Co to da',`<span>Chroni rytm tygodnia i pomaga mięśniom się odbudować (aktywna regeneracja). Nie dokłada ciężkiego bodźca.</span>${red?`<span>Da ok. ${kSupp()} kcal z zapasu.</span>`:''}`)+q('Kiedy koniec',`<span>Gdy zapiszesz aktywność.</span>`)}
@@ -4728,7 +4727,7 @@ const FEED=()=>[['pl','Nowa osoba dołączyła do Pionierów Kościana','Os. Pia
 const feedRow=([t,a,b])=>`<div class="cfd"><i class="cpin ct-${t==='help'?'pl help':t}"></i><span><b>${a}</b><small>${b}</small></span></div>`;
 const cityLeg=(f)=>`<div class="cleg">${(w28P()?['pl','gym','out','spec','task']:['gym','out']).map(t=>f?`<button class="${ctOn(t)?'on':''}" data-k="mf" data-v="${t}"><i class="cpin ct-${t}"></i>${CTL[t]}</button>`:`<span><i class="cpin ct-${t}"></i>${CTL[t]}</span>`).join('')}</div>`;
 function pinSheet(){const p=CTYF().find(x=>x.id===S.pin);if(!p)return '';const dn=a=>(S.pinD||{})[p.id+a];let nb=0;const act=(a,lab,done)=>dn(a)?`<p class="cok">${done}</p>`:`<button class="${nb++?'btn2':'btn'}" data-k="cpa" data-v="${p.id}|${a}">${lab}</button>`;let b='';
- if(p.t==='pl'){b=`<p class="sub" style="margin:0">${p.z} · położenie przybliżone</p>${p.lg?`<p class="clg"><i class="emb im-${(LGS.find(l=>l[1]===p.lg)||['lg-3'])[0]}"></i>${p.lg}</p>`:'<p class="sub n" style="margin:0">Liga ukryta przez gracza</p>'}<p class="cst ${p.st}">${p.st==='help'?'Sygnał wymaga wsparcia':'Sygnał aktywny'}</p>`;
+ if(p.t==='pl'){b=`<p class="sub" style="margin:0">${p.z} · położenie przybliżone</p><p class="cst ${p.st}">${p.st==='help'?'Sygnał wymaga wsparcia':'Sygnał aktywny'}</p>`;
   if(p.st==='help')b+=act('spark',cyw('Wyślij Iskrę Powrotu','Wyślij wsparcie na powrót'),cyw('Iskra Powrotu wysłana. Dotrze jako gotowy sygnał wsparcia, bez Twoich danych.','Wsparcie wysłane. Dotrze jako gotowy sygnał, bez Twoich danych.'));
   if(p.inv)b+=act('inv','Zaproś na wspólny trening','Zaproszenie wysłane. Ta osoba przyjmuje zaproszenia, odpowie w aplikacji.');
   if(p.n!=='Incognito')b+=act('team','Zaproś do drużyny','Zaproszenie do drużyny wysłane.');
@@ -5148,7 +5147,7 @@ const screens=[
 {id:'F-16z',stage:'Tarcze zdrowia',phase:-2,title:'Tarcze zdrowia',skip:()=>true,note:'',skills:[],cta:()=>retTop()?RETL[retTop()]||'Wróć':'Wróć do Lustra',goFn:()=>{if(retTop()){goRet();return true}i=screens.findIndex(x=>x.id==='F-16');render();return true},
  r:()=>{const sel=TZD.find(d=>d.k===S.tzo)||TZD.find(d=>tzSt(d).s!=='odk')||TZD[0];return `${simSw()}<div class="simw"><small>Przerwa (test):</small>${[0,10,20,30].map(v=>`<button class="${(+S.tzBrk||0)===v?'on':''}" data-k="tzBrk" data-v="${v}">${v?v+' dni':'brak'}</button>`).join('')}</div><p class="eyebrow">Twoja postać</p><h2>Tarcze zdrowia</h2>${mgSim()?'<p class="sub n"><b>PODGLĄD symulowanego tygodnia:</b> stany tarcz są przykładowe, nie Twoje wyniki.</p>':''}<p class="sub">Każda tarcza pokazuje, czy dajesz ciału dawkę ruchu, która w badaniach chroni zdrowie. Tarcze nie diagnozują i nie zastępują lekarza.</p><div class="tzg">${TZD.map(d=>{const t=tzSt(d);return `<button class="${d===sel?'on':''}" data-k="tzo" data-v="${d.k}">${tzHex(d,t,52)}<b>${d.n}</b><small>${TZL[t.s]}</small></button>`}).join('')}</div>${tzCard(sel)}<p class="sub n">Tarcza buduje się z tygodni z dawką. Nie musisz mieć ich pod rząd, a przerwa niczego nie kasuje: tarcza tylko czeka.</p>`}},
 {id:'F-21k',stage:'Ty z przyszłości',phase:-2,title:'Ty z przyszłości',skip:()=>true,note:'',skills:[],cta:()=>retTop()?'Wróć':'Wróć do Lustra',goFn:()=>{if(retTop()){goRet();return true}i=screens.findIndex(x=>x.id==='F-16');render();return true},
- r:()=>{const F=FUT(),d=fDate(),L=fLeft();return `${simSw()}${(simW()>4||mgSim())?mgPrev():''}<p class="eyebrow">Ty z przyszłości</p><div class="fut ${futCls()}" style="opacity:${futOp()}"><div class="fcl"><b>${d?fmD(d):'Bez daty'}</b>${L!==null?`<small>${L===1?'1 dzień':L+' dni'} do spotkania</small>`:''}</div></div><p class="voice">„${futVoice()}”</p><div class="blk"><div class="ftab"><span class="h"></span><span class="h">start</span><span class="h">teraz</span><span class="h">kierunek</span>${F.rows.map(r=>`<span><b>${r[0]}</b><br><small class="sub" style="font-size:11px">${r[1]}</small></span><span>${r[2]}</span><span>${r[3]}</span><span class="fu">${r[4]}</span>`).join('')}</div><p class="sub n" style="margin-top:8px">Prognoza to zakres, nie obietnica. Od pierwszego odczytu liczy się z Twojego tempa i z każdym odczytem jest dokładniejsza. Talia to Twój Wzorzec Mistrza.${F.demo?'':' Kolumna „teraz” wypełnia się po pomiarach (Pomiar 1 w tygodniu 4).'}</p>${F.demo?'<div class="info demo"><b>To jest demonstracja, nie Twoje wyniki.</b> Wartości z plakietką „przykład” pokazują tylko, jak będzie wyglądać Twój postęp. <button class="mini2" data-k="futDemo" data-v="0">Ukryj przykład</button></div>':F.gaps.length?`<div class="info demo"><b>Brak pomiarów:</b> ${F.gaps.join(', ')}. Gdy je zapiszesz, pojawi się tu Twój start. <button class="mini2" data-k="futDemo" data-v="1">Pokaż przykład</button></div>`:''}</div>${(()=>{const B=futBod(),tot=B.se+B.zb,totP=B.seP+B.zbP;const bar=(v,p,col)=>`<em class="cbar"><u style="width:${Math.min(100,Math.round(v/(p||1)*100))}%;background:${col}"></u></em>`;return `<div class="blk fbod"><b class="lab">Punkty do spotkania</b><div class="crh"><span>Razem</span><b>${tot} <small>z ${totP}</small></b></div>${bar(tot,totP,'linear-gradient(90deg,#FDE68A,#AFC9EE,var(--cyan))')}<div class="crh" style="margin-top:8px"><span><i style="background:#f472b6"></i>Kondycja</span><b>${B.se} <small>z ${B.seP}</small></b></div>${bar(B.se,B.seP,'#f472b6')}${B.zbP?`<div class="crh" style="margin-top:8px"><span><i style="background:var(--cyan)"></i>Siła</span><b>${B.zb} <small>z ${B.zbP}</small></b></div>${bar(B.zb,B.zbP,'var(--cyan)')}`:''}<p class="voice" style="margin:10px 0 4px">„Każdy trening z planu to sygnał, który do mnie dociera. Punkty mówią, ile pracy już za nami.”</p><p class="sub n" style="margin:0">Tyle punktów daje Twój plan ${B.L!=null?'do dnia spotkania':'na ten etap'}. Każdy zaplanowany trening przybliża spotkanie, a kolejny etap dopisze nowy odcinek drogi. Trening ponad plan nie dodaje punktów do celu.</p><button class="link" style="padding-left:0" data-k="gor" data-v="F-16q">Co buduje w Tobie bodziec ›</button></div>`})()}<button class="lgrow" data-k="gor" data-v="F-21l"><i class="im-${LGS[lgN()][0]}"></i><span><b>${LGS[lgN()][1]}</b><small>Nagroda za kolejne tygodnie planu</small></span><em>›</em></button><p class="sub n">To postać, którą ${g('wybrałaś','wybrałeś')}. Możesz ją zmienić w każdej chwili: zmieniasz kierunek, a nie zaczynasz od nowa. Punkty, Ślad i prognoza zostają.</p><div class="nav3"><button data-k="gor" data-v="F-21a">Data spotkania ›</button><button data-k="gor" data-v="F-21p">Co, gdy zrobię przerwę? ›</button></div>`}},
+ r:()=>{const F=FUT(),d=fDate(),L=fLeft();return `${simSw()}${(simW()>4||mgSim())?mgPrev():''}<p class="eyebrow">Ty z przyszłości</p><div class="fut ${futCls()}" style="opacity:${futOp()}"><div class="fcl"><b>${d?fmD(d):'Bez daty'}</b>${L!==null?`<small>${L===1?'1 dzień':L+' dni'} do spotkania</small>`:''}</div></div><p class="voice">„${futVoice()}”</p><div class="blk"><div class="ftab"><span class="h"></span><span class="h">start</span><span class="h">teraz</span><span class="h">kierunek</span>${F.rows.map(r=>`<span><b>${r[0]}</b><br><small class="sub" style="font-size:11px">${r[1]}</small></span><span>${r[2]}</span><span>${r[3]}</span><span class="fu">${r[4]}</span>`).join('')}</div><p class="sub n" style="margin-top:8px">Prognoza to zakres, nie obietnica. Od pierwszego odczytu liczy się z Twojego tempa i z każdym odczytem jest dokładniejsza. Talia to Twój Wzorzec Mistrza.${F.demo?'':' Kolumna „teraz” wypełnia się po pomiarach (Pomiar 1 w tygodniu 4).'}</p>${F.demo?'<div class="info demo"><b>To jest demonstracja, nie Twoje wyniki.</b> Wartości z plakietką „przykład” pokazują tylko, jak będzie wyglądać Twój postęp. <button class="mini2" data-k="futDemo" data-v="0">Ukryj przykład</button></div>':F.gaps.length?`<div class="info demo"><b>Brak pomiarów:</b> ${F.gaps.join(', ')}. Gdy je zapiszesz, pojawi się tu Twój start. <button class="mini2" data-k="futDemo" data-v="1">Pokaż przykład</button></div>`:''}</div>${(()=>{const B=futBod(),tot=B.se+B.zb,totP=B.seP+B.zbP;const bar=(v,p,col)=>`<em class="cbar"><u style="width:${Math.min(100,Math.round(v/(p||1)*100))}%;background:${col}"></u></em>`;return `<div class="blk fbod"><b class="lab">Punkty do spotkania</b><div class="crh"><span>Razem</span><b>${tot} <small>z ${totP}</small></b></div>${bar(tot,totP,'linear-gradient(90deg,#FDE68A,#AFC9EE,var(--cyan))')}<div class="crh" style="margin-top:8px"><span><i style="background:#f472b6"></i>Kondycja</span><b>${B.se} <small>z ${B.seP}</small></b></div>${bar(B.se,B.seP,'#f472b6')}${B.zbP?`<div class="crh" style="margin-top:8px"><span><i style="background:var(--cyan)"></i>Siła</span><b>${B.zb} <small>z ${B.zbP}</small></b></div>${bar(B.zb,B.zbP,'var(--cyan)')}`:''}<p class="voice" style="margin:10px 0 4px">„Każdy trening z planu to sygnał, który do mnie dociera. Punkty mówią, ile pracy już za nami.”</p><p class="sub n" style="margin:0">Tyle punktów daje Twój plan ${B.L!=null?'do dnia spotkania':'na ten etap'}. Każdy zaplanowany trening przybliża spotkanie, a kolejny etap dopisze nowy odcinek drogi. Trening ponad plan nie dodaje punktów do celu.</p><button class="link" style="padding-left:0" data-k="gor" data-v="F-16q">Co buduje w Tobie bodziec ›</button></div>`})()}<p class="sub n">To postać, którą ${g('wybrałaś','wybrałeś')}. Możesz ją zmienić w każdej chwili: zmieniasz kierunek, a nie zaczynasz od nowa. Punkty, Ślad i prognoza zostają.</p><div class="nav3"><button data-k="gor" data-v="F-21a">Data spotkania ›</button><button data-k="gor" data-v="F-21p">Co, gdy zrobię przerwę? ›</button></div>`}},
 {id:'F-21a',stage:'Ty z przyszłości',phase:-2,title:'Pierwszy kontakt i data spotkania',skip:()=>true,note:'',skills:[],cta:()=>retTop()?'Wróć':'Wróć do Lustra',goFn:()=>{if(retTop()){goRet();return true}i=screens.findIndex(x=>x.id==='F-16');render();return true},
  r:()=>{const d=fDate();const tooSoon=d&&(d-MSTAN.teraz())<28*864e5;return `<p class="eyebrow">Po drugiej stronie Lustra</p><div class="fut ${S.h&&S.waist?wmCls():futCls()}"></div><p class="lab" style="margin:-2px 0 0;color:var(--cyan)">Ty z przyszłości</p><p class="voice">„Jestem Tobą z dnia, który wybierzesz. Siłę, kondycję i sylwetkę budujesz Ty, krok po kroku z planem. Wybierz, kiedy ma to być.”</p><h2>Kiedy chcesz być w najlepszej formie?</h2><p class="sub">Jak w sporcie: plan kończy się szczytem formy w wybranym dniu. Ostatnie dwa tygodnie to odnowa i test.</p><button class="opt ${!S.fdate&&!S.fnone?'sel':''}" data-k="fdset" data-v="def"><i class="stp r">Polecane</i><b>Koniec sezonu: ${fmD(FDEF())}</b><span>Dwa pełne etapy, około pół roku.</span></button><button class="opt ${S.fdate&&!S.fnone?'sel':''}" data-k="fdset" data-v="own"><b>Własna data</b><span>Urlop, ślub, zawody, urodziny.</span></button>${S.fown?`<div class="fdt"><input type="date" value="${S.fdate||''}" onchange="S.fdate=this.value;S.fnone=0;render()" aria-label="Data spotkania"></div>`:''}${tooSoon?`<div class="info">To mniej niż 4 tygodnie. Ciało potrzebuje co najmniej tyle, żeby zareagować na trening. Proponuję późniejszą datę.</div>`:''}<button class="opt ${S.fnone?'sel':''}" data-k="fdset" data-v="none"><b>Bez daty</b><span>Postać i tak będzie czekać. Możesz dodać datę później.</span></button>`}},
 {id:'F-21p',stage:'Ty z przyszłości',phase:-2,title:'Przerwa (podgląd)',skip:()=>true,note:'',skills:[],cta:()=>retTop()?'Wróć':'Wróć do Lustra',goFn:()=>{if(retTop()){goRet();return true}i=screens.findIndex(x=>x.id==='F-16');render();return true},
@@ -15223,7 +15222,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.66.0-w6a';
+  var WARIANT = 'tworca', BUILD = 'v2.67.1-w7a';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -15747,9 +15746,18 @@ const scr=(o)=>Object.assign({phase:-2,skip:()=>true,note:'',skills:[],cta:back,
 const SP=()=>S.mgSp||[];
 const spend=(id,amt,o)=>{if(w35Wal()<amt)return false;S.w35Wal=(+S.w35Wal||0)-amt;S.mgSp=SP().concat([Object.assign({id,amt,w:Math.min(simW(),13)},o||{})]);return true};
 const cnt=id=>SP().filter(x=>x.id===id).length;
+/* W7 (gamer-216), roboczo:true: cennik w tygodniach treningu (P-E3-12; DD-1142 metoda, kwoty DD-203/MG-D-11 otwarte). */
+const W7ST=25;/* roboczo: ok. 25 ◆ za tydzień od połowy planu (prezent 50 ◆ mniej więcej co drugi tydzień + niespodzianki 15 ◆) */
+const W7KAT={dar:'dar',kol:'drobne'};/* P-E3-12: drobne ok. 2 tyg., dar 1–2, zwykłe 4–5, rzadkie 1 etap, sezonowe 1 sezon */
+const w7Tyg=c=>{const t=Math.max(1,Math.round(c/W7ST));return 'ok. '+t+' '+(t===1?'tydzień':t<5?'tygodnie':'tygodni')+' treningu'};
+/* PN-02: dar tylko z ◆ zarobionych (bez pakietu startowego): zarobione = saldo − pakiet + wszystko wydane − wydane na dar */
+const w7Zar=()=>{const B=w35Wal(),wyd=SP().reduce((a,x)=>a+(+x.amt||0),0),dar=SP().filter(x=>x.id==='dar').reduce((a,x)=>a+(+x.amt||0),0);return Math.max(0,Math.min(B,B-W35START+wyd-dar))};
+/* PN-B9 roboczo: kolory z portfela są inne niż kolory z prezentu tygodnia, więc jedna rzecz nie ma dwóch dróg */
+const W7SK=[['Turkusowy pierścień','#2ad4d4'],['Srebrny pierścień','#c9d1d9'],['Różowy pierścień','#ff6fa8']];
+window.MW7E={STAWKA:W7ST,KAT:W7KAT,tyg:w7Tyg,zarobione:w7Zar,KOLORY:W7SK,roboczo:true};
 const SINK={
  dar:{n:'Powitanie dla przybysza',c:25,d:'Twoje ◆ trafiają do Pakietu przybysza ⟦W⟧. Ktoś, kto dopiero zaczyna, dostaje je na start, a na mapie przy Rynku zapala się Twoje światło powitania.'},
- kol:{n:'Kolor Twojego światła na mapie',c:40,d:'Pierścień Twojej postaci na mapie dostaje nowy kolor. Tylko wygląd, bez przewagi.'},
+ kol:{n:'Kolor Twojego światła na mapie',c:40,d:'Pierścień Twojej postaci na mapie dostaje nowy kolor. Tylko wygląd, bez przewagi. Te trzy kolory są tylko tutaj; kolory z prezentów tygodnia dostajesz za darmo.'},
  ram:{n:'Wyróżnienie tygodnia w kronice',c:15,d:'Wybrany tydzień dostaje w kronice złotą ramkę. Tydzień, do którego chcesz wracać.'}};
 const hist=()=>{const L=[['Pakiet startowy',W35START,0]];
  Object.keys(S.w35G||{}).filter(w=>+w<90).sort((a,b)=>a-b).forEach(w=>{const g=S.w35G[w];if(g.open&&/◆/.test(g.got||''))L.push(['Prezent za tydzień '+w,g.amt,+w])});
@@ -15762,18 +15770,17 @@ const wks=()=>Object.keys(S.w25C||{}).map(Number).filter(w=>w>0).sort((a,b)=>a-b
 screens.push(scr({id:'F-MGp',stage:'Ty',title:'Twój portfel',
  note:'v2.53-g2: obieg waluty. Dopływy z istniejących prezentów; odpływy tylko wymiany bez przewagi (PP s. 916, 931–934). Kwoty robocze do decyzji MG-D-11.',
  r:()=>{const B=w35Wal();const H=hist();const inn=H.filter(x=>x[1]>0).reduce((a,x)=>a+x[1],0),out=-H.filter(x=>x[1]<0).reduce((a,x)=>a+x[1],0);
-  const card=(id,body)=>{const s=SINK[id];const ok=B>=s.c;return `<div class="blk mgS"><div class="mgSh"><b>${s.n}</b><span>${s.c} ◆</span></div><p class="sub n">${s.d}</p>${body||''}${body?'':`<button class="mini2" data-mg="buy|${id}" ${ok?'':'disabled'}>${ok?'Wymieniam '+s.c+' ◆':'Brakuje '+(s.c-B)+' ◆'}</button>`}</div>`};
-  const kol=W36SK.filter(r=>r[1]!==(S.w35Ring||''));
+  const card=(id,body)=>{const s=SINK[id];const ok=B>=s.c;return `<div class="blk mgS"><div class="mgSh"><b>${s.n}</b><span>${s.c} ◆</span></div><p class="sub n" data-w7="cena">Cena: ${w7Tyg(s.c)}${W7KAT[id]?' ('+W7KAT[id]+')':''}</p><p class="sub n">${s.d}</p>${body||''}${body?'':`<button class="mini2" data-mg="buy|${id}" ${ok?'':'disabled'}>${ok?'Wymieniam '+s.c+' ◆':'Brakuje '+(s.c-B)+' ◆'}</button>`}</div>`};
+  const kol=W7SK.filter(r=>r[1]!==(S.w35Ring||''));
   const colB=`<div class="mgCol">${kol.map(([n,c])=>`<button class="mgDot" data-mg="kol|${c}" ${B>=SINK.kol.c?'':'disabled'} title="${n}"><i style="background:${c};box-shadow:0 0 10px ${c}"></i><small>${n.replace(' pierścień','')}</small></button>`).join('')}</div>`;
   const W=wks().filter(w=>!(S.mgFr||{})[w]);
   const ramB=W.length?`<div class="dayt">${W.map(w=>`<button data-mg="ram|${w}" ${B>=SINK.ram.c?'':'disabled'}>tydz. ${w}</button>`).join('')}</div>`:`<p class="sub n">Najpierw domknij tydzień z wyborem tygodnia.</p>`;
-  return `<p class="eyebrow">Ty</p><h1>Twój portfel</h1><p class="sub">◆ dostajesz za tygodnie według planu: prezent czeka na mapie po domknięciu tygodnia. Wydajesz je tylko na rzeczy, które nie zmieniają treningu ani wyniku.</p>
+  return `<p class="eyebrow">Ty</p><h1>Twój portfel</h1><p class="sub">◆ dostajesz za tygodnie od połowy planu: prezent czeka na mapie po domknięciu tygodnia. Wydajesz je tylko na rzeczy, które nie zmieniają treningu ani wyniku. Ceny podajemy w tygodniach treningu.</p>
   <div class="blk mgBal"><div><small>Masz</small><b>${B} ◆</b></div><div><small>${g('Dostałaś','Dostałeś')}</small><b>+${inn}</b></div><div><small>${g('Wymieniłaś','Wymieniłeś')}</small><b>−${out}</b></div></div>
-  <p class="sub n">Kwoty robocze, do ustalenia przed startem. Tygodnie w prototypie są symulowane.</p>
-  ${card('dar',`<p class="sub n">Twoje powitania: <b>${cnt('dar')}</b>${cnt('dar')?' · widać je przy Rynku na mapie':''}</p><button class="mini2" data-mg="buy|dar" ${B>=25?'':'disabled'}>${B>=25?'Wymieniam 25 ◆':'Brakuje '+(25-B)+' ◆'}</button>`)}
+  <p class="sub n">Kwoty robocze, do ustalenia przed startem: 1 tydzień treningu to ok. ${W7ST} ◆. Tygodnie w prototypie są symulowane.</p>
+  ${card('dar',`<p class="sub n" data-w7="dar-z">Tylko z waluty zarobionej treningiem, nie z pakietu startowego. Zarobione: <b>${w7Zar()} ◆</b>.</p><p class="sub n">Twoje powitania: <b>${cnt('dar')}</b>${cnt('dar')?' · widać je przy Rynku na mapie':''}</p><button class="mini2" data-mg="buy|dar" ${w7Zar()>=25?'':'disabled'}>${w7Zar()>=25?'Wymieniam 25 ◆':'Z waluty zarobionej: brakuje '+(25-w7Zar())+' ◆'}</button>`)}
   ${card('kol',colB)}
-  ${card('ram',ramB)}
-  <div class="blk mgS"><b>Czego nie kupisz</b><p class="sub n">Głosów na sezon, punktów Siły i Kondycji, rangi, Śladu, tygodni planu ani zmian w treningu. To zdobywasz tylko treningiem według planu.</p></div>
+  <div class="blk mgS"><b>Czego nie kupisz</b><p class="sub n">Głosów na sezon, punktów Siły i Kondycji, rangi, Śladu, miejsca ani wyróżnienia w kronice, tygodni planu ani zmian w treningu. To zdobywasz tylko treningiem według planu.</p></div>
   <details class="mor"><summary>Historia portfela</summary>${H.map(([t,a])=>`<p class="sub n mgH"><span>${t}</span><b class="${a<0?'neg':''}">${a>0?'+':''}${a} ◆</b></p>`).join('')}</details>
   <button class="link" data-k="gor" data-v="F-20">Mapa miasta ›</button>`}}));
 
@@ -15782,9 +15789,9 @@ function kron(){if(screens[i].id!=='F-16ks')return;const F=S.mgFr||{};if(!Object
  document.querySelectorAll('#screen *').forEach(el=>{if(el.children.length)return;const m=/^Tydzień (\d+)$/.exec((el.textContent||'').trim());if(m&&F[m[1]]&&!el.querySelector('.mgStar')){el.classList.add('mgFrW');el.insertAdjacentHTML('beforeend',' <span class="mgStar">★ wyróżniony</span>')}})}
 /* akcje */
 function act(){document.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>{const [a,v]=b.dataset.mg.split('|');
- if(a==='buy'&&v==='dar'){if(spend('dar',25)){S.mgDar=(+S.mgDar||0)+1}}
- if(a==='kol'){if(spend('kol',40,{c:v}))S.w35Ring=v}
- if(a==='ram'){if(spend('ram',15,{fw:+v})){S.mgFr=Object.assign({},S.mgFr);S.mgFr[v]=1}}
+ if(a==='buy'&&v==='dar'){if(w7Zar()>=25&&spend('dar',25)){S.mgDar=(+S.mgDar||0)+1}}
+ if(a==='kol'&&W7SK.some(r=>r[1]===v)){if(spend('kol',40,{c:v}))S.w35Ring=v}
+ if(a==='ram'&&false){if(spend('ram',15,{fw:+v})){S.mgFr=Object.assign({},S.mgFr);S.mgFr[v]=1}}
  render()})}
 const R1=render;render=function(){R1.apply(this,arguments);try{act();kron()}catch(e){console.error(e)}};
 /* mapa: światła powitania przy Rynku */
@@ -21224,9 +21231,9 @@ function potwHTML(){var P=potw(),h='';
  return h}
 /* punkty W PLANIE na dziś (Odprawa „Co to da”): te same funkcje co chipy zakładki Trening (sesPts, ptsK, trC, w31Pl, w31Rnd, zSub) */
 function planDnia(){var s=0,k=0,K={baza:0,wytr:0,moc:0};
- try{if(S.road!=='aerob')s=num(sesPts())}catch(x){}
- try{k=num(ptsK())}catch(x){}
- try{var c=trC();for(var q in K)K[q]=num(c&&c[q])}catch(x){}
+ try{if(S.road!=='aerob')s=Math.round(num(sesPts()))}catch(x){}/* W7: punkty całkowite (było 33.333…) */
+ try{k=Math.round(num(ptsK()))}catch(x){}
+ try{var c=trC();for(var q in K)K[q]=Math.round(num(c&&c[q]))}catch(x){}
  var prz={og:0,ws:0,bm:0,sm:0};try{if(s>0)prz=zSub(s)}catch(x){}
  var partie=null;try{var P=w31Pl();if(s>0&&P&&P.pts>0&&Math.max(1,Math.round(P.pts))===s)partie=w31Rnd(P.by,s)}catch(x){}
  var nazwy=[];try{nazwy=Array.from(new Set(trPlan().filter(function(b){return b.ex}).reduce(function(a,b){return a.concat(b.ex.map(function(e){return String(e.p||'')}))},[]).filter(Boolean)))}catch(x){}
@@ -23214,6 +23221,290 @@ render=function(){var r=R0.apply(this,arguments);
  return r};
 /* notatka wersji (panel twórcy) */
 try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (W6 krok 1/2): jeden głos na zdarzenie (odprawa F-18 mówi tylko trener, zmiana planu po przerwie podpisana przez trenera), rejestry języka zamiast przełącznika świata (ROBOCZO, KP-01: cyw = świat, cyt = trener), nazwy dla graczki: Odbicie, Wzorzec Mistrza, Ty z przyszłości, Wieczór Świateł; język graczki („zrobiłaś”, „przerwałaś, bo bolało”) zamiast „zapisano” i „wykonano”.'}catch(x){blad('note',x)}
+try{render()}catch(x){blad('render0',x)}
+})();
+</script>
+<style id="mirror-w6-css">
+/* gamer-215 · v2.66.0-w6: Szafa i Gablota, karta przedmiotu, kronika etapu, głosy tygodnia, etap 2. Czarne płaskie tło, kolor tylko w danych (kolor pierścienia). */
+.phone .w6-pz{border:1px solid var(--line,rgba(255,255,255,.16));border-radius:12px;margin:0 0 8px;padding:0}
+.phone .w6-pz>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;cursor:pointer}
+.phone .w6-pz>summary::-webkit-details-marker{display:none}
+.phone .w6-pz>summary b{flex:1;font-size:15px}
+.phone .w6-pz>summary small{font-size:12px;opacity:.85;white-space:nowrap}
+.phone .w6-pz>summary:after{content:'›';opacity:.7;transition:transform .15s}
+.phone .w6-pz[open]>summary:after{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.phone .w6-pz>summary:after{transition:none}}
+.phone .w6-gl{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line,rgba(255,255,255,.24));border-radius:50%;font-size:14px;flex:none}
+.phone .w6-kol{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.phone .w6-pz dl{margin:0;padding:0 12px 8px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;line-height:1.4}
+.phone .w6-pz dt{opacity:.8;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.phone .w6-pz dd{margin:0}
+.phone .w6-pz .link{margin:0 4px 6px;min-height:44px}
+.phone .w6-leg{margin:10px 0 0;font-size:14px}
+.phone .w6-leg summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.phone .w6-leg p{margin:4px 0}
+.phone .w6-gls{margin:6px 0 14px}
+.phone .w6-g{padding:8px 10px;margin:0 0 8px;border-left:3px solid var(--line,rgba(255,255,255,.3))}
+.phone .w6-g small{display:block;font-size:12px;opacity:.85;margin-bottom:2px}
+.phone .w6-g p{margin:2px 0;font-size:15px;line-height:1.4}
+.phone .w6-g .w6-po{font-size:14px;opacity:.9}
+.phone .w6-kr{list-style:none;margin:4px 0 10px;padding:0}
+.phone .w6-kr li{display:grid;grid-template-columns:84px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.1));font-size:14px;line-height:1.4}
+.phone .w6-kr time{font-size:12px;opacity:.85;padding-top:2px}
+.phone .w6-kr details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.phone .w6-e2{margin:8px 0 14px;padding:12px 14px;border:1px solid var(--line,rgba(255,255,255,.2));border-radius:12px}
+.phone .w6-e2 h2{margin:2px 0 8px}
+.phone .w6-e2 .w6-cz{margin:0 0 10px}
+.phone .w6-e2 .w6-cz>small{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#94a3b8);margin:0 0 2px}
+.th-c .w6-e2 .w6-cz>small{color:#334155}
+.phone .w6-e2 .w6-cz p{margin:0;font-size:15px;line-height:1.45}
+.phone .w6-e2 .w6-pod{font-size:12px;opacity:.85;margin:4px 0 10px}
+.phone .w6-e2 button{min-height:48px;width:100%}
+</style>
+<script id="mirror-w6">
+/* gamer-215 · v2.66.0-w6: Szafa i Gablota (F-GB), pochodzenie i karta przedmiotu, kronika etapu i głosy tygodnia (F-16ks), etap 2 (Home, menu).
+   Nie zmienia planu, dawki, ROT, kontraktu planu, strażnika zdrowia, sesji treningowej ani wypłat. Rzeczy nie dają punktów, waluty ani przewagi. */
+(function(){
+'use strict';
+var V='v2.66.0-w6';
+function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W6.'+m+':'+String(x&&x.message||x))}
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function G(a,b){try{return g(a,b)}catch(x){return a}}
+var MSC=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+function dPL(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||''));return m?(+m[3])+' '+MSC[+m[2]-1]+' '+m[1]:''}
+function isoTyg(w){var p=null;try{p=progStart()}catch(x){}if(!p||!(w>0))return '';var d=new Date(String(p).slice(0,10)+'T12:00:00');if(isNaN(d))return '';d.setDate(d.getDate()+(w-1)*7);
+ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dTyg(w){try{var s=MSZLAK.dataTyg(w);if(s)return s}catch(x){}return dPL(isoTyg(w))}
+function K(){try{return S.ksiega||{}}catch(x){return {}}}            /* tylko odczyt: render niczego nie zapisuje */
+function tw(){try{return +MSTAN.tydzien()}catch(x){try{return +simW()}catch(y){return 1}}}
+function hb(){try{return !!hold()}catch(x){return false}}
+function dzien(){try{return MSTAN.dzis()}catch(x){return ''}}
+function dlugosc(){var L=null;try{L=MPLAN.tygodnie()}catch(x){}return (L>0&&isFinite(L))?+L:null}
+
+/* ---------- pochodzenie rzeczy (P-E4-14): trzy źródła, które dziś istnieją w grze ---------- */
+var POCH={
+ zasluzona:{gl:'★',n:'Zasłużona',opis:'za trening albo tydzień z planem'},
+ frakcyjna:{gl:'⬡',n:'Frakcyjna',opis:'z Twojego wyboru frakcji'},
+ pamiatka:{gl:'✦',n:'Pamiątka',opis:'z ważnego momentu drogi: powrót, nowy etap'}};
+
+function nazwaPierscienia(c){var r=null;try{r=W36SK.filter(function(x){return x[1]===c})[0]}catch(x){}return r?r[0]:'Pierścień'}
+function nazwaFrakcji(f){try{return W33F[f].k}catch(x){return ''}}
+function lista(){var A=[],k=K();
+ /* 1. pierwszy trening z planu */
+ var tr=Object.keys(k).filter(function(x){return k[x]&&k[x].typ==='trening'}).map(function(x){return k[x].data||''}).filter(Boolean).sort();
+ var ft=S.ft1||tr[0]||null;
+ if(ft)A.push({id:'pierwszy-trening',nazwa:'Znak pierwszego treningu',poch:'zasluzona',data:ft,zd:G('Zrobiłaś','Zrobiłeś')+' pierwszy trening z planu.'});
+ /* 2. prezenty tygodnia: pierścień i rzeczy dla towarzysza (waluta, zniżki i karty to nie rzeczy) */
+ var GG=S.w35G||{};Object.keys(GG).map(Number).filter(function(w){return w>0&&w<90}).sort(function(a,b){return a-b}).forEach(function(w){var p=GG[w];if(!p||!p.open||!p.got)return;
+  var m=/^pierścień (.+)$/.exec(p.got);
+  if(m)A.push({id:'pierscien-'+w,nazwa:nazwaPierscienia(m[1]),poch:'zasluzona',w:w,kolor:m[1],nosisz:S.w35Ring===m[1],
+   zd:'Prezent za tydzień '+w+' z planem, '+G('znalazłaś','znalazłeś')+' go na mapie miasta. Kolor '+G('wybrałaś sama','wybrałeś sam')+'.'});
+  else if((typeof W36PET!=='undefined'?W36PET:[]).some(function(r){return r[0]===p.got}))
+   A.push({id:'pet-'+w,nazwa:p.got,poch:'zasluzona',w:w,nosisz:!!S.pet,zd:'Prezent za tydzień '+w+' z planem, dla Twojego towarzysza.'})});
+ /* 3. znaki frakcji: każdy wybór zostaje w historii */
+ var H=S.w33Hs||[];H.forEach(function(x,q){if(!x||!x.f||!nazwaFrakcji(x.f))return;var ost=q===H.length-1;
+  A.push({id:'frakcja-'+x.f+'-'+x.w+'-'+q,nazwa:'Znak frakcji '+nazwaFrakcji(x.f),poch:'frakcyjna',w:+x.w||1,nosisz:ost&&S.w33F===x.f,
+   zd:G('Wybrałaś','Wybrałeś')+' frakcję '+nazwaFrakcji(x.f)+' w tygodniu '+(+x.w||1)+'.'})});
+ /* 4. pamiątki: powrót po przerwie, nowy etap */
+ Object.keys(k).filter(function(x){return k[x]&&k[x].typ==='powrot'}).sort().forEach(function(x){var r=k[x],od=(r.dane&&r.dane.od)||x.split(':')[1]||'';
+  A.push({id:'powrot-'+od,nazwa:'Znak powrotu',poch:'pamiatka',data:r.data,zd:G('Wróciłaś','Wróciłeś')+' do treningu po przerwie.'})});
+ if(S.w6E2&&S.w6E2.d)A.push({id:'etap-'+S.w6E2.L,nazwa:'Znak etapu 1',poch:'pamiatka',data:S.w6E2.d,zd:'Etap 1 planu za Tobą; '+G('zaczęłaś','zacząłeś')+' etap 2.'});
+ /* data z chwili przyznania ma pierwszeństwo; bez niej tydzień (uczciwie: bez zgadywania dnia) */
+ A.forEach(function(p){var r=k['przedmiot:'+p.id];if(r&&r.data){p.data=r.data;p.dz='dzien'}else if(p.data){p.dz='dzien'}else{p.dz='tydzien';p.data=isoTyg(p.w)}
+  p.gdzie=p.nosisz?'szafa':'gablota';p.zapisany=!!r});
+ return A}
+function kiedy(p){if(p.dz==='dzien'&&p.data)return dPL(p.data);var t=p.w?dTyg(p.w):'';return 'tydzień '+(p.w||'?')+(t?' · od '+t:'')}
+/* zapis w chwili przyznania: tylko po kliknięciu graczki, nigdy przy ładowaniu ani w render */
+function przyznaj(przed){var n=0;if(!window.MKSIEGA)return 0;przed=przed||[];
+ lista().forEach(function(p){if(przed.indexOf(p.id)>=0||p.zapisany)return;
+  if(MKSIEGA.zapisz({klucz:'przedmiot:'+p.id,typ:'przedmiot',dane:{nazwa:p.nazwa,poch:p.poch,zd:p.zd}}))n++});
+ if(n)try{zapisz()}catch(x){}return n}
+var snap=null;
+document.addEventListener('click',function(){try{snap=lista().map(function(p){return p.id})}catch(x){snap=null;return}
+ var s=snap;setTimeout(function(){try{przyznaj(s)}catch(x){blad('przyznaj',x)}},0)},true);
+
+/* ---------- karta przedmiotu ---------- */
+function karta(p){var P=POCH[p.poch]||POCH.zasluzona;
+ return '<details class="w6-pz" data-w6-przedmiot="'+e(p.id)+'" data-poch="'+e(p.poch)+'"><summary><span class="w6-gl" aria-hidden="true">'+P.gl+'</span><b>'+
+  (p.kolor?'<i class="w6-kol" style="background:'+e(p.kolor)+'" aria-hidden="true"></i>':'')+e(p.nazwa)+'</b><small>'+e(kiedy(p))+'</small></summary>'+
+  '<dl><dt>Skąd</dt><dd>'+e(P.n)+': '+e(P.opis)+'</dd><dt>Kiedy</dt><dd data-w6="data">'+e(kiedy(p))+'</dd><dt>Za co</dt><dd data-w6="zdarzenie">'+e(p.zd)+'</dd>'+
+  '<dt>Gdzie</dt><dd>'+(p.nosisz?'W Szafie: nosisz to teraz.':'W Gablocie.')+'</dd></dl>'+
+  '<button class="link" data-k="gor" data-v="F-16ks">Zobacz w kronice ›</button></details>'}
+function gablotaHTML(){var A=lista(),N=A.filter(function(p){return p.nosisz}),Z=A.filter(function(p){return !p.nosisz}).sort(function(a,b){return String(b.data||'').localeCompare(String(a.data||''))});
+ var h='<h1 class="ht">Szafa i Gablota</h1><p class="sub">Szafa to to, co nosisz. Gablota to to, co zasłużone. Każda rzecz ma datę i zdarzenie, z którego pochodzi.</p>';
+ h+='<h2 class="st" data-w6="szafa">Szafa · nosisz teraz</h2>'+(N.length?N.map(karta).join(''):'<p class="lu-note">Na razie nic nie nosisz. Pierścień albo rzecz dla towarzysza możesz dostać w prezencie za tydzień z planem.</p>')+
+  '<button class="link lu-l" data-k="gor" data-v="F-AV">Wygląd postaci i towarzysza ›</button>';
+ h+='<h2 class="st" data-w6="gablota">Gablota · zasłużone</h2>'+(N.length?'<p class="lu-note">To, co nosisz, jest wyżej w Szafie, z tą samą datą i zdarzeniem.</p>':'')+(Z.length?Z.map(karta).join(''):(A.length?'':'<p class="lu-note">Pierwsza rzecz trafi tu po pierwszym treningu z planu.</p>'))+
+  '<p class="lu-note">Nic stąd nie znika, także po przerwie. Rzeczy nie dają punktów ani przewagi.</p>';
+ h+='<details class="w6-leg"><summary>Skąd są rzeczy ›</summary>'+Object.keys(POCH).map(function(x){var P=POCH[x];return '<p><span class="w6-gl" aria-hidden="true">'+P.gl+'</span> <b>'+P.n+'</b>: '+P.opis+'</p>'}).join('')+'</details>';
+ return h}
+screens.push({id:'F-GB',stage:'Szafa i Gablota',phase:-2,title:'Szafa i Gablota',skip:function(){return true},note:'gamer-215 · W6: Szafa (to, co nosisz) i Gablota (to, co zasłużone); każda rzecz z datą i zdarzeniem (P-E4-14).',skills:[],
+ cta:function(){return retTop()?(RETL[retTop()]||'Wróć'):'Wróć do Lustra'},
+ goFn:function(){if(retTop()){goRet();return true}i=screens.findIndex(function(x){return x.id==='F-16'});render();return true},
+ r:function(){return gablotaHTML()}});
+try{RETL['F-GB']='Wróć do Szafy i Gabloty'}catch(x){}
+/* menu ☰: ikony nowych pozycji z tej samej rodziny (bd + IC), reszta bez zmian */
+try{var KB0=window.k8mb;if(KB0&&!KB0.__w6){window.k8mb=function(t){try{if(/^Szafa i Gablota$/.test(t))return bd('hex','#c86bff');if(/^Twoja kronika$/.test(t))return bd('clock','#38bdf8')}catch(x){}return KB0.apply(this,arguments)};window.k8mb.__w6=1}}catch(x){blad('k8mb',x)}
+/* Lustro › „Ty w grze”: link do Szafy i Gabloty (ten sam wzór co Towarzysz i Portfel) */
+try{var LT0=window.g26bLustroTy;if(LT0&&!LT0.__w6){window.g26bLustroTy=function(){var s=LT0.apply(this,arguments);return s+'<button class="link lu-l w6-lt" data-k="gor" data-v="F-GB">Szafa i Gablota ›</button>'};window.g26bLustroTy.__w6=1}}catch(x){blad('lustroTy',x)}
+
+/* ---------- kronika etapu (P-E4-19): zdarzenia z datą, bez punktów i waluty ---------- */
+function kronika(){var k=K(),A=[],POW={};try{POW=MIRROR_W3C.POWODY||{}}catch(x){}
+ Object.keys(k).forEach(function(x){var r=k[x];if(!r)return;var t=r.typ,d=r.data||'',D=r.dane||{};
+  if(t==='trening')A.push({d:d,t:G('Zrobiłaś','Zrobiłeś')+' trening z planu'+(D.serie?' · serie: '+D.serie:'')+'.',r:'trening'});
+  else if(t==='ratunek')A.push({d:d,t:G('Zrobiłaś','Zrobiłeś')+' krótki trening na trudny dzień.',r:'trening'});
+  else if(t==='trening-przerwany')A.push({d:d,t:G('Przerwałaś','Przerwałeś')+' trening, bo pojawiły się objawy. To była dobra decyzja.',r:'bezpieczenstwo'});
+  else if(t==='przerwa')A.push({d:D.od||d,t:'Przerwa'+(D.od?' od '+dPL(D.od):'')+(D.do?' do '+dPL(D.do):'')+(POW[D.powod]?' · '+POW[D.powod]:'')+'.',r:'przerwa'});
+  else if(t==='powrot')A.push({d:d,t:G('Wróciłaś','Wróciłeś')+' do treningu po przerwie.',r:'powrot'});
+  else if(t==='tydzien'){var m=/^tydzien:(\d+)$/.exec(x);A.push({d:d,t:'Tydzień '+(m?m[1]:'')+' z planem domknięty.',r:'tydzien'})}
+  else if(t==='przedmiot')A.push({d:d,t:'Do Gabloty trafiło: '+(D.nazwa||'rzecz')+'.',r:'przedmiot'})});
+ (S.w25L||[]).forEach(function(c){var cd=null;try{cd=w25Cd(c.id)}catch(x){}if(cd)A.push({d:c.d||isoTyg(c.w),w:c.w,t:G('Zagrałaś','Zagrałeś')+' kartę „'+cd.n+'”: '+w25Txt(cd),r:'karta'})});
+ var H=S.w33Hs||[];H.forEach(function(x,q){if(!x)return;var ost=q===H.length-1,f=nazwaFrakcji(x.f);
+  A.push({d:isoTyg(+x.w||1),w:+x.w||1,t:f?G('Wybrałaś','Wybrałeś')+' frakcję '+f+(ost&&S.w33Bo&&S.w33F===x.f?': „'+String(S.w33Bo).slice(0,140)+'”':'')+'.':G('Wyszłaś','Wyszedłeś')+' z frakcji.',r:'frakcja',dz:'tydzien'})});
+ if(S.w6E2&&S.w6E2.d)A.push({d:S.w6E2.d,t:'Początek etapu 2.',r:'etap'});
+ A.sort(function(a,b){return String(b.d||'').localeCompare(String(a.d||''))});return A}
+function wpisKr(a){var dt=a.dz==='tydzien'?('tydz. '+a.w):(dPL(a.d)||(a.w?'tydz. '+a.w:''));
+ return '<li data-w6-wpis="'+e(a.r)+'"><time'+(a.d?' datetime="'+e(a.d)+'"':'')+'>'+e(dt)+'</time><span>'+e(a.t)+'</span></li>'}
+function kronikaHTML(){var A=kronika();if(!A.length)return '<section data-w6="kron-etap"><p class="eyebrow">Kronika etapu</p><p class="sub n">Pierwszy wpis pojawi się po pierwszym treningu z planu.</p></section>';
+ var N=A.slice(0,12),R=A.slice(12);
+ return '<section data-w6="kron-etap"><p class="eyebrow">Kronika etapu</p><ul class="w6-kr">'+N.map(wpisKr).join('')+'</ul>'+
+  (R.length?'<details class="w6-kr"><summary>Starsze wpisy ('+R.length+') ›</summary><ul class="w6-kr">'+R.map(wpisKr).join('')+'</ul></details>':'')+'</section>'}
+
+/* ---------- głosy tygodnia: kto co powiedział i po co (odbiór W6; ROBOCZO, KP-01) ---------- */
+function glosyTyg(w){w=w==null?tw():+w;var Z={lustro:'Ty z przyszłości',trener:'Dawid · Twój trener',miasto:'Kościan'};try{Z=MGLOS.zrodla||Z}catch(x){}
+ var out=[],k=K(),L=dlugosc(),typ=null;try{typ=MPLAN.typTygodnia(w)}catch(x){}
+ function add(gl,co,po){out.push({glos:gl,kto:Z[gl],co:co,poco:po})}
+ if(hb())add('trener','Plany są wstrzymane do zgody lekarza. Możesz przeglądać aplikację, konto nie wygasa.','Twoje zdrowie jest przed planem.');
+ else{var zm=false;try{zm=!!MW5B.zmiana(w)}catch(x){}
+  if(zm){var co='',dl='';try{co=MW5B.coTrening(w)||''}catch(x){}try{var d=MW5A.dlaczego(MW5A.kontrakt(),w);dl=d&&d.tekst||''}catch(x){}
+   add('trener','Od tego tygodnia zmienia się plan'+(co?': '+co.replace(/\.$/,''):'')+'.',dl||'Tak prowadzi Twój plan.')}
+  else if(typ==='test')add('trener','Ten tydzień jest testowy.','Test pokazuje, jak Twoje ciało odpowiada na plan.');
+  else if(typ==='przejscie'||(L&&w>L))add('trener','Plan etapu 1 za Tobą. Zaczynasz etap 2.','Plan etapu 2 układa trener.');
+  else add('trener','Plan na ten tydzień: tydzień '+w+(L?' z '+L:'')+'.',G('Żebyś wiedziała','Żebyś wiedział')+', co i ile robić.')}
+ var od=isoTyg(w),doo=isoTyg(w+1);
+ if(od&&Object.keys(k).some(function(x){var r=k[x];return r&&r.typ==='trening-przerwany'&&r.data>=od&&r.data<doo}))
+  add('trener',G('Przerwałaś','Przerwałeś')+' trening, bo pojawiły się objawy. To była dobra decyzja.','Bezpieczeństwo jest przed planem.');
+ if(!hb()){var n=(S.sesLog||[]).filter(function(x){return x&&+x.week===w}).length;
+  if(k['tydzien:'+w])add('lustro','Tydzień domknięty. Widzę każdy trening, który '+G('zrobiłaś','zrobiłeś')+'.',G('Żebyś widziała','Żebyś widział')+' swoją pracę, a nie wynik.');
+  else if(n>0)add('lustro','Widzę '+n+' '+(n===1?'trening':n<5?'treningi':'treningów')+' z tego tygodnia.',G('Żebyś widziała','Żebyś widział')+' swoją pracę, a nie wynik.')}
+ if((S.w29L||{})[w])add('miasto','Twoje światło świeci na mapie miasta.',G('Żebyś widziała','Żebyś widział')+', że trenujesz razem z innymi.');
+ return out}
+function glosyHTML(w){w=w==null?tw():w;var A=glosyTyg(w),sa=A.some(function(x){return x.glos==='lustro'});
+ return '<section class="w6-gls" data-w6="glosy" data-tyg="'+w+'"><p class="eyebrow">Ten tydzień · tydzień '+w+'</p><h2 class="st">Kto co powiedział i po co</h2>'+
+  A.map(function(x){return '<div class="w6-g" data-w6a-glos="'+x.glos+'" data-w6-glos="'+x.glos+'"><small>'+e(x.kto)+'</small><p>'+e(x.co)+'</p><p class="w6-po"><b>Po co:</b> '+e(x.poco)+'</p></div>'}).join('')+
+  (!sa&&!hb()?'<p class="sub n" data-w6="lustro-cisza">Ty z przyszłości odezwie się po Twoim pierwszym treningu w tym tygodniu.</p>':'')+'</section>'}
+function domKron(){var sc=document.getElementById('screen');if(!sc||sc.querySelector('[data-w6="glosy"]'))return;
+ var x=glosyHTML()+kronikaHTML(),hd=sc.querySelector('h1');if(hd)hd.insertAdjacentHTML('afterend',x);else sc.insertAdjacentHTML('afterbegin',x);
+ try{MW6A.napraw(sc)}catch(y){}}
+
+/* ---------- etap 2: ponowne wprowadzenie (P-E4-20), raz na etap, głos trenera ---------- */
+function etap2(){var L=dlugosc();if(!L)return null;var w=tw();if(!(w>L))return null;if(S.w6E2&&S.w6E2.L===L)return null;return {L:L,w:w,nr:w-L}}
+function etapTxt(){var L=dlugosc(),w=0;try{w=+simW()}catch(x){}if(L&&w>L)return 'Etap 2 · tydzień '+(w-L);return 'Tydzień '+Math.min(w,12)+' · Etap 1'}
+function etap2HTML(E){
+ return '<section class="w6-e2" data-w6="etap2" data-w6a-glos="trener" role="region" aria-labelledby="w6-e2-h"><p class="eyebrow">Etap 2 · tydzień '+E.nr+'</p><h2 id="w6-e2-h">Zaczynasz etap 2</h2>'+
+  '<div class="w6-cz"><small>Co zostaje</small><p>Etap 1 za Tobą. Nic nie przepada: kronika, Szafa, Gablota i Twoje światła na mapie zostają.</p></div>'+
+  '<div class="w6-cz"><small>Skąd ruszasz</small><p>Wyniki ostatniego testu etapu 1 to Twój nowy Punkt Startu. Nie muszą być lepsze od poprzednich: pokazują, skąd ruszasz teraz.</p></div>'+
+  '<div class="w6-cz"><small>Co nowe</small><p>'+(hb()?'Plany są wstrzymane do zgody lekarza. Możesz przeglądać aplikację, konto nie wygasa.':'Plan etapu 2 układa trener. Zobaczysz go w zakładce Trening.')+'</p></div>'+
+  '<div class="w6-cz"><small>Gdzie co jest</small><p>Trening: plan na dziś. Lustro: Twój postęp. Ty (Twoja twarz w lewym górnym rogu) › Szafa i Gablota i Twoja kronika.</p></div>'+
+  '<p class="w6-pod">Dawid · Twój trener</p><button class="btn w2main" data-w6="etap2-ok">Rozumiem</button></section>'}
+function etap2Ok(){var E=etap2();if(!E)return false;var przed=lista().map(function(p){return p.id});S.w6E2={L:E.L,d:dzien(),w:E.w};przyznaj(przed);return true}
+function domHome(){var sc=document.getElementById('screen');if(!sc||sc.querySelector('[data-w6="etap2"]'))return;var E=etap2();if(!E)return;
+ /* pełna szerokość: przed nagłówkiem „Operacja dnia” (pod pierścieniem i linią stanu, nad planem dnia); zapasowo przed blokiem odkryć */
+ var x=etap2HTML(E),ref=sc.querySelector('.ophd')||sc.querySelector('.w2d-odk');
+ if(ref){while(ref.parentNode&&ref.parentNode!==sc&&sc.clientWidth&&ref.offsetWidth<sc.clientWidth*0.8)ref=ref.parentNode;ref.insertAdjacentHTML('beforebegin',x)}
+ else{var p=sc.querySelector('h2');p=p&&p.nextElementSibling&&p.nextElementSibling.matches('p')?p.nextElementSibling:p;if(p)p.insertAdjacentHTML('afterend',x);else sc.insertAdjacentHTML('afterbegin',x)}
+ var b=sc.querySelector('[data-w6="etap2-ok"]');if(b)b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();try{etap2Ok()}catch(y){blad('etap2',y)}try{render()}catch(y){blad('render',y)}}}
+
+/* ---------- render: na końcu łańcucha (po W6a: jeden głos i nazwy) ---------- */
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);
+ try{var s=screens[i],id=s&&s.id;if(id==='F-16')domHome();else if(id==='F-16ks')domKron()}catch(x){blad('render',x)}
+ return r};
+window.MW6={wersja:V,roboczo:true,robocze:['głosy tygodnia: rekonstrukcja z zapisanych zdarzeń (KP-01)','karta etapu 2: treść i warunek „tydzień > długość planu etapu 1”','pochodzenia rzeczy: 3 źródła (zasłużona, frakcyjna, pamiątka)','nagłówek menu „Etap 2 · tydzień N”'],
+ POCH:POCH,lista:lista,przyznaj:przyznaj,kronika:kronika,glosyTyg:glosyTyg,etap2:etap2,etap2Ok:etap2Ok,etapTxt:etapTxt,kiedy:kiedy,dPL:dPL};
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (W6 krok 2/2): Szafa i Gablota (menu › Twój rozwój, Lustro › Ty w grze), każda rzecz z datą i zdarzeniem, zapis w chwili przyznania; Twoja kronika: „Kto co powiedział i po co” w tym tygodniu i kronika etapu bez punktów; karta trenera na początku etapu 2 (ROBOCZO).'}catch(x){blad('note',x)}
+try{render()}catch(x){blad('render0',x)}
+})();
+</script>
+<style id="mirror-w7a-css">/* W7: wyłączony przycisk nie udaje aktywnego (dar z samym pakietem) */
+.mini2[data-mg^="buy|"]:disabled{background:none;border:1px solid var(--line);color:var(--muted);cursor:default}
+</style>
+<script id="mirror-w7a">
+/* gamer-216 · v2.67.0-w7a (W7 krok 1/2): punkty bez ułamków, ekonomia bez skrótów (PN-02…04, PN-06, PN-07, PN-B3, PN-B9), cennik w tygodniach treningu.
+   Nie zmienia planu, dawki, ROT, kontraktu planu, strażnika zdrowia, sesji treningowej ani wypłat. */
+(function(){
+'use strict';
+var V='v2.67.0-w7a';
+window.MW7A={wersja:V,roboczo:true,robocze:[
+ 'cennik: 1 tydzień treningu ≈ 25 ◆; dar 25 ◆ ≈ 1 tydzień (dar), kolor 40 ◆ ≈ 2 tygodnie (drobne) — DD-1142, DD-203, MG-D-11',
+ 'dar dla przybysza tylko z ◆ zarobionych (pakiet startowy nie płaci) — PN-02',
+ 'kolory pierścienia w portfelu (turkus, srebro, róż) inne niż kolory z prezentu — PN-B9, DD-1142',
+ 'wyróżnienie tygodnia w kronice: zdjęte z portfela, wcześniej kupione zostają — PN-B3 (S-15 §5.3 pkt 7)',
+ 'losowanie prezentu: 45% ◆, 30% pierścień, 25% towarzysz albo pierścień — PN-04'],
+ bezUlamkow:function(t){return !/\d[.,]\d{3,}/.test(String(t||''))}};
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (W7 krok 1/2): punkty w planie na dziś bez ułamków; portfel z ceną w tygodniach treningu; dar tylko z ◆ zarobionych; bez wyróżnienia w kronice za ◆; prezent losowy bez zniżki i karty; bez zaproszenia „1 osoba = miesiąc”; ligi tylko w Narzędziach twórcy; „od połowy planu” (ROBOCZO).'}catch(x){}
+})();
+</script>
+<style id="mirror-w7b-css">/* gamer-217 · v2.67.1-w7a: ekran „Ty”, osobny ☰, pola dotyku F-GB >= 44 px. Czarne płaskie tło, kolor tylko w danych. */
+.phone .thav.w7b-ty{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.phone .thi button.w7b-menu{width:44px;height:44px}
+.phone .thi button.w7b-menu .ico{width:24px;height:24px}
+.phone .w7b-hd{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.phone .w7b-hd .ah{width:56px;height:56px;flex:none}
+.phone .w7b-hd b{display:block;font-size:17px}
+.phone .w7b-hd small{display:block;font-size:13px;color:var(--muted,#94a3b8);margin-top:2px}
+.th-c .w7b-hd small{color:#334155}
+.phone .w7b-sek{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#94a3b8);margin:16px 0 4px}
+.th-c .w7b-sek{color:#334155}
+.phone .w7b-r b{display:block;font-size:16px}
+.phone .w7b-nt{font-size:13px;color:var(--muted,#94a3b8);margin:14px 2px 0}
+.th-c .w7b-nt{color:#334155}
+/* F-GB: każde pole dotyku co najmniej 44 px, także linki w kartach i w jasnym motywie */
+.phone #screen .w6-pz>summary,.phone #screen .w6-leg>summary,.phone #screen details.w6-kr>summary{min-height:48px!important;display:flex!important;align-items:center}
+.phone #screen .w6-pz .link,.phone #screen .w6-lt,.phone #screen .lu-l[data-v="F-AV"],.phone #screen button.link[data-v="F-16ks"]{display:flex!important;align-items:center;min-height:44px!important;min-width:44px;padding:10px 8px!important;box-sizing:border-box}
+</style>
+<script id="mirror-w7b">
+/* gamer-217 · v2.67.1-w7a: ☰ nie miesza treści z funkcjami (reguła Dawida 21.12). Szafa i Gablota oraz Twoja kronika mają jedno główne
+   miejsce: ekran „Ty” (F-TY), który otwiera ring z twarzą. ☰ (ustawienia i pomoc) ma osobną ikonę po prawej. Wejścia kontekstowe zostają.
+   Nie zmienia planu, dawki, ROT, kontraktu planu, strażnika zdrowia, sesji treningowej, wypłat ani MIRROR_KEY. */
+(function(){
+'use strict';
+var V='v2.67.1-w7a';
+function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W7b.'+m+':'+String(x&&x.message||x))}
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function G(a,b){try{return g(a,b)}catch(x){return a}}
+var MENU_SVG='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+function etap(){try{return (window.MW6&&MW6.etapTxt)?MW6.etapTxt():'Tydzień '+Math.min(simW(),12)+' · Etap 1'}catch(x){return ''}}
+function fc(){try{return figCls()}catch(x){return ''}}
+function wiersz(v,tyt,pod,at){return '<button class="w2row w7b-r" data-k="gor" data-v="'+v+'"'+(at||'')+'><span><b>'+tyt+'</b><small>'+pod+'</small></span><em aria-hidden="true">›</em></button>'}
+function tyHTML(){
+ return '<h2>Ty</h2>'+
+  '<div class="w7b-hd" data-w7b="postac"><span class="ah '+e(fc())+'" aria-hidden="true"></span><div><b>'+G('Gotowa','Gotowy')+' na działanie?</b><small>'+e(etap())+'</small></div></div>'+
+  wiersz('F-16ks','Twoja kronika','Kto co powiedział w tym tygodniu i po co · Twoja droga',' data-w7b="ty-kronika"')+
+  wiersz('F-GB','Szafa i Gablota','Rzeczy z datą i zdarzeniem',' data-w7b="ty-gablota"')+
+  wiersz('F-AV','Wygląd postaci i towarzysza','Twoja postać na mapie i w aplikacji',' data-w7b="ty-wyglad"')+
+  '<p class="w7b-nt">Ustawienia i pomoc są pod ☰ w prawym górnym rogu.</p>'}
+screens.push({id:'F-TY',stage:'Ty',phase:-2,title:'Ty',skip:function(){return true},note:'gamer-217 · W7 poprawka: ekran „Ty” (ring z twarzą): postać, Twoja kronika, Szafa i Gablota. Jedno główne miejsce tych funkcji; ☰ ma tylko ustawienia i pomoc.',skills:[],
+ cta:function(){return retTop()?(RETL[retTop()]||'Wróć'):'Wróć do Home'},
+ goFn:function(){if(retTop()){goRet();return true}i=screens.findIndex(function(x){return x.id==='F-16'});render();return true},
+ r:function(){return tyHTML()}});
+try{RETL['F-TY']='Wróć do „Ty”'}catch(x){}
+
+/* ring = „Ty”, ☰ = osobna ikona (oba z tabHead). Po domTy (W2a) i ring() (wiz2212): ring zostaje wejściem do „Ty”, bez znaczka menu i bez klasy hamb. */
+function naglowek(){
+ var b=document.querySelector('#screen .thd .thav.w7b-ty');
+ if(b){b.classList.remove('hamb','pulse','wz-nowy');b.setAttribute('data-k','gor');b.setAttribute('data-v','F-TY');
+  b.setAttribute('aria-label','Ty: postać, Twoja kronika, Szafa i Gablota');var m=b.querySelector('.wz-menu');if(m)m.remove()}
+ document.querySelectorAll('#screen .mtip').forEach(function(t){t.remove()});
+ /* panel ☰ to już nie „Ty”: nagłówek „Menu” (bez drugiego miejsca o tej samej nazwie) */
+ var pan=document.querySelector('#menu .mpan');
+ if(pan){pan.setAttribute('aria-label','Menu: ustawienia i pomoc');var t=pan.querySelector('.w2tyh');if(t&&t.textContent!=='Menu')t.textContent='Menu'}}
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);
+ try{var s=screens[i];if(s&&s.home)naglowek()}catch(x){blad('render',x)}
+ return r};
+window.MW7B={wersja:V,ekran:'F-TY',drogaKronika:['ring (F-TY)','Twoja kronika (F-16ks)'],tyHTML:tyHTML};
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (poprawka po W6 i W7a): ☰ bez Szafy i Gabloty i bez Twojej kroniki; ring z twarzą otwiera ekran „Ty” (postać, Twoja kronika, Szafa i Gablota); ☰ ma osobną ikonę po prawej; „Kto co powiedział i po co” w 2 dotknięciach; pola dotyku Szafy i Gabloty co najmniej 44 px.'}catch(x){blad('note',x)}
 try{render()}catch(x){blad('render0',x)}
 })();
 </script>
