@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.71.0-w9m · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.71.0-w9m">
-<script>window.APP_VERSION='v2.71.0-w9m';</script><script id="mirror-w4a-tol">
+<title>Mirror · v2.72.0-w9k · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.72.0-w9k">
+<script>window.APP_VERSION='v2.72.0-w9k';</script><script id="mirror-w4a-tol">
 /* gamer-210 · v2.64.0-w4a: tolerancja zmian (DEC-160 pkt 4, progi ROBOCZE) i data pomiaru dla Odbicia. Bez zapisu i bez sieci. */
 window.MW4=(function(){
 var TOL={'':2,'powt.':2,'cm':1,'kg':1,'kgmax':2.5},PROC={'m':0.03,'km':0.03};
@@ -15246,7 +15246,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.71.0-w9m';
+  var WARIANT = 'tworca', BUILD = 'v2.72.0-w9k';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -24603,36 +24603,187 @@ html.w8b .phone .g6-sim button[aria-pressed="true"],html.w8b .phone .g9-sym butt
  <feGaussianBlur in="a" stdDeviation="0.5" result="b"/>
  <feComposite in="SourceGraphic" in2="b" operator="in"/>
 </filter></defs></svg>
+<style id="mirror-w9k-css">
+/* W9k (gamer-227): jedna podróż, kotwice miejsc. Oprawa z w9v/w9m (ramka, poświata błękitu), bez płaskich kart. */
+.w9m-sz text.w9k-k{font-weight:500;fill:#94a3b8;font-size:3.4px}
+.w9m-sz .w9k-pod{fill:none;stroke:#00e5ff;stroke-width:.5;stroke-dasharray:.6 1.4;opacity:.55}
+.w9m-sz .w9k-zn{fill:#05080c;stroke:#94a3b8;stroke-width:.45}
+.w9k-lst{list-style:none;margin:0;padding:4px 10px 0;display:grid;gap:2px}
+.w9k-lst button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;width:100%;min-height:44px;padding:6px 6px;border-bottom:1px solid #0f1b24;font-size:13px;line-height:1.3;color:#94a3b8;cursor:pointer}
+.w9k-lst button b{color:#cbd5e1;font-weight:600;display:block}
+.w9k-lst button span{display:block;font-size:12px;color:#94a3b8}
+.w9k-lst button i{font-style:normal;font-size:12px;white-space:nowrap;color:#94a3b8}
+.w9k-lst button.za b{color:#00e5ff}
+.w9k-lst button.tu{box-shadow:inset 2px 0 0 #00e5ff}
+.w9k-lst button[aria-pressed="true"]{background:#071219}
+.w9k-lst button:focus-visible{outline:2px solid #00e5ff;outline-offset:-2px}
+.w9k-karta{margin:10px 10px 4px;border:1px solid rgba(0,229,255,.32);border-radius:14px;background:#03070a;overflow:hidden;box-shadow:0 0 16px rgba(0,229,255,.1)}
+.w9k-sc{position:relative;height:184px;background-color:#05080c;background-size:cover;background-position:center;overflow:hidden}
+.w9k-sc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#03070a 2%,rgba(3,7,10,0) 45%)}
+.w9k-sc[data-sc="park"]{filter:hue-rotate(-38deg) saturate(.9)}
+.w9k-sc[data-sc="brama"]{filter:hue-rotate(160deg) saturate(.8) brightness(.95)}
+.w9k-sc[data-sc="przelecz"]{filter:hue-rotate(60deg) saturate(.85)}
+.w9k-sc[data-sc="szczyt"]{filter:hue-rotate(200deg) saturate(.9) brightness(1.05)}
+.w9k-sc[data-sc="arena"]{filter:hue-rotate(120deg) saturate(.8)}
+.w9k-sc[data-sc="dolina"]{filter:hue-rotate(-12deg) saturate(.7) brightness(.85)}
+.w9k-sc[data-sc="podejscie"],.w9k-sc[data-sc="pomiar"]{filter:saturate(.4) brightness(.6)}
+.w9k-sc[data-sc="powrot"]{filter:sepia(.35) hue-rotate(-20deg) saturate(1.2) brightness(1.05)}
+.w9k-sc.w9k-url{filter:none}
+.w9k-av{position:absolute;left:50%;bottom:0;width:96px;height:150px;transform:translateX(-50%);background-size:contain!important;background-repeat:no-repeat!important;background-position:bottom center!important;z-index:1;filter:drop-shadow(0 0 6px rgba(0,229,255,.35))}
+.w9k-tr{padding:10px 12px 4px}
+.w9k-tr h3{margin:0;font-size:16px;line-height:1.3;color:#e2e8f0;font-weight:650}
+.w9k-tr .w9k-tyg{font-size:12px;color:#94a3b8;margin-top:2px}
+.w9k-tr p{margin:6px 0 0;font-size:13px;line-height:1.4;color:#cbd5e1}
+.w9k-mia{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center;padding:6px 12px 12px}
+.w9k-mia p{margin:0;font-size:13px;line-height:1.4;color:#cbd5e1}
+.w9k-mia p b{color:#00e5ff;font-weight:600}
+.w9k-kand{display:inline-block;margin-left:4px;padding:1px 6px;border:1px dashed #fbbf24;border-radius:8px;color:#fbbf24;font-size:12px;font-weight:500}
+.w9k-mm{display:block;width:92px;height:64px;border:1px solid #13212b;border-radius:8px;background:#05080c}
+.w9k-mm text{font:400 6.4px system-ui,sans-serif;fill:#94a3b8}
+.w9k-zas{padding:2px 12px 10px;font-size:12px;line-height:1.35;color:#94a3b8}
+</style>
+<script id="mirror-w9k">
+/* W9k (gamer-227, v2.72.0-w9k): jedna podróż z jednym przejściem. Role miejsc wyłącznie z MSZLAK.miejsca(),
+   stała tabela 9 miejsc -> 7 scen, kotwice miasta z kotwice.json (polecenie kotwice). Bez punktów, waluty, kar,
+   poza ekranem treningu, bez wymogu wizyty i bez lokalizacji graczki. Klucz zapisów i SW bez zmian. */
+(function(){
+'use strict';
+function blad(n,x){try{if(typeof window.blad==='function')window.blad('W9k '+n,x);else console.warn('W9k',n,x)}catch(e){}}
+/*W9K-RDZEN*/
+var RDZEN=(function(){
+ var KOTWICE={koscian:{"miasto":"koscian","nazwa":"Kościan","wersja_reguł":1,"srodek":{"lat":52.086325,"lon":16.645,"zrodlo":"miasto.json:lat/lon"},"wykluczenia_pamieci":[{"nazwa":"Szpital neuropsychiatryczny w Kościanie (teren i park szpitalny)","potwierdzone":false},{"nazwa":"Miejsca pamięci ofiar 1939–1940 (pomniki, tablice, mogiły)","potwierdzone":false}],"akcent_portal":null,"role":{"portal":{"scena":"m2-portal","kotwica":{"nazwa":"Rynek i ratusz","lat":52.086325,"lon":16.645,"x":540.0,"y":540.2,"status":"kandydat","regula":"środek miasta z PRG/miasto.json (Rynek wg ekran_startowy)","zrodlo":"miasto.json:lat/lon"},"kandydaci":[{"nazwa":"Rynek i ratusz","lat":52.086325,"lon":16.645,"x":540.0,"y":540.2,"regula":"środek miasta z PRG/miasto.json (Rynek wg ekran_startowy)","zrodlo":"miasto.json:lat/lon"}]},"park":{"scena":"m2-park","kotwica":{"nazwa":"Park Miejski","lat":52.09297,"lon":16.6341,"x":322.0,"y":324.8,"status":"kandydat","regula":"leisure=park ≤2 km + alejka/ścieżka","zrodlo":"miasto.json:P1"},"kandydaci":[{"nazwa":"Park Miejski","lat":52.09297,"lon":16.6341,"x":322.0,"y":324.8,"regula":"leisure=park ≤2 km + alejka/ścieżka","zrodlo":"miasto.json:P1"},{"nazwa":"Zieleń miejska (bez nazwy w danych)","lat":52.092457,"lon":16.638957,"x":419.1,"y":341.4,"regula":"zapas: największa zieleń ≤2 km (geometria)","zrodlo":"warstwa_mapy.json:gp","wymaga_id_osm":true},{"nazwa":"Zieleń miejska (bez nazwy w danych)","lat":52.101496,"lon":16.648514,"x":610.2,"y":48.4,"regula":"zapas: największa zieleń ≤2 km (geometria)","zrodlo":"warstwa_mapy.json:gp","wymaga_id_osm":true}]},"brama":{"scena":"m2-brama","kotwica":{"nazwa":"Ściana wspinaczkowa w Wieży Ciśnień","lat":52.094691,"lon":16.658568,"x":811.3,"y":269.0,"status":"kandydat","regula":"man_made=water_tower (nazwa)","zrodlo":"_POTENCJALNI_PARTNERZY_I_INNE_OBIEKTY:X4","wymaga_id_osm":true},"kandydaci":[{"nazwa":"Ściana wspinaczkowa w Wieży Ciśnień","lat":52.094691,"lon":16.658568,"x":811.3,"y":269.0,"regula":"man_made=water_tower (nazwa)","zrodlo":"_POTENCJALNI_PARTNERZY_I_INNE_OBIEKTY:X4","wymaga_id_osm":true},{"nazwa":"Lodowisko MOSiR","lat":52.083923,"lon":16.645745,"x":554.9,"y":618.0,"regula":"zapas: wejście do obiektu sportowego","zrodlo":"_POTENCJALNI_PARTNERZY_I_INNE_OBIEKTY:X15","wymaga_id_osm":true},{"nazwa":"Park Miejski","lat":52.09297,"lon":16.6341,"x":322.0,"y":324.8,"regula":"zapas: wejście do parku","zrodlo":"miasto.json:P1"}]},"szczyt":{"scena":"m2-szczyt","kotwica":{"nazwa":"Ściana wspinaczkowa w Wieży Ciśnień","lat":52.094691,"lon":16.658568,"x":811.3,"y":269.0,"status":"kandydat","regula":"zapas: kotwica Bramy (brak viewpoint/peak w danych)","zrodlo":"_POTENCJALNI_PARTNERZY_I_INNE_OBIEKTY:X4","wymaga_id_osm":true},"kandydaci":[{"nazwa":"Ściana wspinaczkowa w Wieży Ciśnień","lat":52.094691,"lon":16.658568,"x":811.3,"y":269.0,"regula":"zapas: kotwica Bramy (brak viewpoint/peak w danych)","zrodlo":"_POTENCJALNI_PARTNERZY_I_INNE_OBIEKTY:X4","wymaga_id_osm":true}]},"przelecz":{"scena":"m2-przelecz","kotwica":{"nazwa":"Most nad ciekiem (przecięcie drogi z wodą)","lat":52.087225,"lon":16.646411,"x":568.2,"y":511.0,"status":"kandydat","regula":"bridge: przecięcie drogi z waterway (geometria, bez id OSM)","zrodlo":"warstwa_mapy.json:wl×r","wymaga_id_osm":true},"kandydaci":[{"nazwa":"Most nad ciekiem (przecięcie drogi z wodą)","lat":52.087225,"lon":16.646411,"x":568.2,"y":511.0,"regula":"bridge: przecięcie drogi z waterway (geometria, bez id OSM)","zrodlo":"warstwa_mapy.json:wl×r","wymaga_id_osm":true},{"nazwa":"Most nad ciekiem (przecięcie drogi z wodą)","lat":52.086813,"lon":16.642167,"x":483.3,"y":524.4,"regula":"bridge: przecięcie drogi z waterway (geometria, bez id OSM)","zrodlo":"warstwa_mapy.json:wl×r","wymaga_id_osm":true},{"nazwa":"Most nad ciekiem (przecięcie drogi z wodą)","lat":52.084621,"lon":16.643138,"x":502.7,"y":595.4,"regula":"bridge: przecięcie drogi z waterway (geometria, bez id OSM)","zrodlo":"warstwa_mapy.json:wl×r","wymaga_id_osm":true}]},"arena":{"scena":"m2-arena","kotwica":{"nazwa":"Pływalnia MOSiR","lat":52.07337,"lon":16.63152,"x":270.4,"y":960.1,"status":"kandydat","osm":"node/883360762","regula":"publiczna pływalnia","zrodlo":"miasto.json:B1"},"kandydaci":[{"nazwa":"Pływalnia MOSiR","lat":52.07337,"lon":16.63152,"x":270.4,"y":960.1,"osm":"node/883360762","regula":"publiczna pływalnia","zrodlo":"miasto.json:B1"},{"nazwa":"Lodowisko MOSiR","lat":52.083923,"lon":16.645745,"x":554.9,"y":618.0,"regula":"publiczna hala / stadion","zrodlo":"_POTENCJALNI_PARTNERZY_I_INNE_OBIEKTY:X15","wymaga_id_osm":true},{"nazwa":"MKKS Obra, MOSiR","lat":52.082535,"lon":16.649266,"x":625.3,"y":663.0,"regula":"publiczna hala / stadion","zrodlo":"_POTENCJALNI_PARTNERZY_I_INNE_OBIEKTY:X11","wymaga_id_osm":true}]},"dolina":{"scena":"m2-dolina","kotwica":{"nazwa":"Woda w dolinie (ok. 2.9 ha, bez nazwy w danych)","lat":52.076428,"lon":16.651329,"x":666.5,"y":861.0,"status":"kandydat","regula":"natural=water (geometria, bez id OSM)","zrodlo":"warstwa_mapy.json:wp","wymaga_id_osm":true},"kandydaci":[{"nazwa":"Woda w dolinie (ok. 2.9 ha, bez nazwy w danych)","lat":52.076428,"lon":16.651329,"x":666.5,"y":861.0,"regula":"natural=water (geometria, bez id OSM)","zrodlo":"warstwa_mapy.json:wp","wymaga_id_osm":true},{"nazwa":"Woda w dolinie (ok. 0.4 ha, bez nazwy w danych)","lat":52.101122,"lon":16.619368,"x":27.3,"y":60.5,"regula":"natural=water (geometria, bez id OSM)","zrodlo":"warstwa_mapy.json:wp","wymaga_id_osm":true}]}}}};
+ var ZASADA='Za Lustrem jest świat Twojej drogi. Po tej stronie jest prawdziwe miasto.';
+ var NR={portal:'Portal',park:'Park',brama:'Brama',podejscie:'Podejście',pomiar:'Punkt pomiaru',przelecz:'Przełęcz',szczyt:'Szczyt',arena:'Arena',dolina:'Dolina',powrot:'Powrót'};
+ /* Stała tabela (wspólna dla miast): rola MSZLAK -> scena (slot m2-*) i rola kotwicy. Podejście i pomiar bez kotwicy. */
+ /* Park = pierwszy odcinek szlaku (Brama w MSZLAK to pierwszy test, zwykle tydz. 1, więc odcinek „przed Bramą” prawie nie występuje); kolejne odcinki = Podejście. */
+ function sceny(L){var park=false;return (L||[]).map(function(m){var r=m.rola,s;
+  if(r==='rynek')s={sr:'portal',sc:'m2-portal',kr:'portal'};
+  else if(r==='odcinek'){if(!park){park=true;s={sr:'park',sc:'m2-park',kr:'park'}}else s={sr:'podejscie',sc:null,kr:null}}
+  else if(r==='brama')s={sr:'brama',sc:'m2-brama',kr:'brama'};
+  else if(r==='pomiar')s={sr:'pomiar',sc:null,kr:null,zn:1};
+  else if(r==='przelecz')s={sr:'przelecz',sc:'m2-przelecz',kr:'przelecz'};
+  else if(r==='szczyt')s={sr:'szczyt',sc:'m2-szczyt',kr:'szczyt'};
+  else if(r==='arena')s={sr:'arena',sc:'m2-arena',kr:'arena'};
+  else if(r==='dolina')s={sr:'dolina',sc:'m2-dolina',kr:'dolina'};
+  else s={sr:'podejscie',sc:null,kr:null};
+  var o={};for(var k in m)o[k]=m[k];o.scenaRola=s.sr;o.scena=s.sc;o.kotwicaRola=s.kr;o.znacznik=!!s.zn;return o})}
+ function dane(miasto){var z=window.MIRROR_KOTWICE;return (z&&z[miasto])||KOTWICE[miasto]||null}
+ /* Kotwica do pokazania: zaakceptowana zawsze; kandydat tylko w trybie Twórcy; Szczyt bez własnej -> kotwica Bramy (zapas). */
+ function kotwica(miasto,rola,tw){var K=dane(miasto);if(!K||!rola||!K.role)return null;var R=K.role[rola],k=R&&R.kotwica;
+  if((!k||k.status==='brak'||k.status==='odrzucona')&&rola==='szczyt'){var b=kotwica(miasto,'brama',tw);return b?Object.assign({},b,{zapas:'brama'}):null}
+  if(!k||!k.nazwa)return null;if(k.status==='zaakceptowana')return Object.assign({},k,{kandydat:false});
+  if(k.status==='kandydat'&&tw)return Object.assign({},k,{kandydat:true});return null}
+ /* Blokada startu publicznego nowego miasta: każda rola zaakceptowana (z osm albo wpisem z miasto.json) albo świadome „brak”. */
+ function gotoweDoStartu(miasto){var K=typeof miasto==='string'?dane(miasto):miasto;if(!K||!K.role)return false;
+  return ['portal','park','brama','szczyt','przelecz','arena','dolina'].every(function(r){var k=K.role[r]&&K.role[r].kotwica;if(!k)return false;
+   if(k.status==='zaakceptowana')return !!k.akceptowal&&(!!k.osm||/^miasto\.json/.test(String(k.zrodlo||'')));
+   if(k.status==='brak')return !!k.akceptowal;return false})}
+ function slotFn(GPT,ZAST){return function(id){if(!id)return null;return GPT[id]?{url:GPT[id]}:(ZAST[id]?{kl:ZAST[id]}:null)}}
+ return {KOTWICE:KOTWICE,ZASADA:ZASADA,NR:NR,sceny:sceny,dane:dane,kotwica:kotwica,gotoweDoStartu:gotoweDoStartu,slotFn:slotFn};
+})();
+/*W9K-RDZEN-KONIEC*/
+
+/* Sloty scen M2 (00_POLECENIA_GPT_M2.md): plik w MIRROR_GRAFIKI_GPT['m2-<rola>'] działa bez zmiany kodu.
+   Do tego czasu zastępnik: obecna grafika Portalu (swiat-portal.png) z innym światłem z kodu. */
+var GPT=window.MIRROR_GRAFIKI_GPT||{};
+var ZAST={'m2-portal':'im-portal','m2-park':'im-portal','m2-brama':'im-portal','m2-przelecz':'im-portal','m2-szczyt':'im-portal','m2-arena':'im-portal','m2-dolina':'im-portal'};
+var slot=RDZEN.slotFn(GPT,ZAST);
+function tworca(){try{if(window.MIRROR_TWORCA===false)return false;if(window.MIRROR_TWORCA||window.MIRROR_DEMO)return true;
+ if(/wersja twórcy/.test(document.title))return true;if(location.protocol==='file:'||/\/(lab|tworca-[^/]*)\//.test(location.pathname))return true;
+ return !!(window.MIRROR_PWA&&window.MIRROR_PWA.wariant==='tworca')}catch(x){return false}}
+function miasto(){try{return (S&&S.miasto)||'koscian'}catch(x){return 'koscian'}}
+function tydz(){try{return typeof simW==='function'?simW():(+S.w||0)}catch(x){return 0}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function gdzie(m,w){try{return MSZLAK.gdzie(m,w)}catch(x){return 'przed'}}
+function powrot(){try{return !!(S.w6E2&&S.w6E2.d)}catch(x){return false}}
+function szlak(){var L=[];try{L=MSZLAK.miejsca()||[]}catch(x){L=[]}var M=miasto(),tw=tworca(),w=tydz();
+ return RDZEN.sceny(L).map(function(m){m.kotwica=m.kotwicaRola?RDZEN.kotwica(M,m.kotwicaRola,tw):null;m.gdzie=gdzie(m,w);return m})}
+/* położenie na planszy: kotwice z xy mapy miasta; miejsca bez kotwicy między sąsiadami */
+function uloz(L){var K=RDZEN.dane(miasto()),P=[];
+ if(K&&K.role)Object.keys(K.role).forEach(function(r){(K.role[r].kandydaci||[]).concat([K.role[r].kotwica]).forEach(function(k){if(k&&k.x!=null)P.push([k.x,k.y])})});
+ if(!P.length)P=[[0,0],[100,72]];
+ var x0=Math.min.apply(0,P.map(function(p){return p[0]})),x1=Math.max.apply(0,P.map(function(p){return p[0]})),y0=Math.min.apply(0,P.map(function(p){return p[1]})),y1=Math.max.apply(0,P.map(function(p){return p[1]}));
+ var sw=Math.max(1,x1-x0),sh=Math.max(1,y1-y0),H=Math.max(60,Math.min(118,100*sh/sw)),sk=Math.min(84/sw,(H-14)/sh);
+ var ox=(100-sw*sk)/2,oy=(H-sh*sk)/2;
+ var pos=L.map(function(m){var k=m.kotwica;return k&&k.x!=null?[ox+(k.x-x0)*sk,oy+(k.y-y0)*sk]:null});
+ if(!pos[0])pos[0]=[50,H/2];
+ for(var i=0;i<pos.length;i++)if(!pos[i]){var a=i-1,b=i+1;while(b<pos.length&&!pos[b])b++;var A=pos[a],B=pos[b]||[Math.min(94,A[0]+12),Math.min(H-6,A[1]+8)],t=1/(b-a);
+  for(var j=i;j<b;j++){var u=(j-a)*t;pos[j]=[A[0]+(B[0]-A[0])*u+(j%2?3:-3),A[1]+(B[1]-A[1])*u+(j%2?-2:2)]}i=b-1}
+ for(var q=1;q<pos.length;q++)for(var r=0;r<q;r++)if(Math.abs(pos[q][0]-pos[r][0])<2&&Math.abs(pos[q][1]-pos[r][1])<2)pos[q]=[pos[q][0],pos[q][1]-6];
+ return {pos:pos,H:H}}
+var WYB=null;
+function etyk(m){return RDZEN.NR[m.scenaRola]||m.scenaRola}
+function podpis(m){if(m.scenaRola==='podejscie'){var K=RDZEN.dane(miasto()),u=K&&K.podejscie_ulice&&K.podejscie_ulice[m.od];return 'Podejście'+(u?' · ul. '+u:'')}
+ return etyk(m)+(m.kotwica?' · '+m.kotwica.nazwa:'')}
+function mapa(L,U){var H=U.H,P=U.pos,s='<svg viewBox="0 0 100 '+H.toFixed(1)+'" role="img" aria-label="Mapa miasta: szlak Twojej drogi">';
+ s+='<defs><radialGradient id="w9m-mgla"><stop offset="0" stop-color="#94a3b8" stop-opacity=".28"/><stop offset="1" stop-color="#94a3b8" stop-opacity="0"/></radialGradient></defs>';
+ for(var g=10;g<100;g+=10)s+='<path d="M'+g+' 0V'+H.toFixed(1)+'" stroke="#0f1b24" stroke-width=".3"/>';
+ for(var g2=10;g2<H;g2+=10)s+='<path d="M0 '+g2+'H100" stroke="#0f1b24" stroke-width=".3"/>';
+ var pk=function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)};
+ s+='<polyline class="w9m-dal" points="'+P.map(pk).join(' ')+'"/>';
+ var lit=[],dl=0;for(var i=0;i<L.length;i++){if(L[i].gdzie==='przed')break;lit.push(P[i])}
+ for(var j=1;j<lit.length;j++)dl+=Math.hypot(lit[j][0]-lit[j-1][0],lit[j][1]-lit[j-1][1]);
+ if(lit.length>1)s+='<polyline class="w9m-lin w9m-sw" style="--dl:'+Math.ceil(dl)+'" points="'+lit.map(pk).join(' ')+'"/>';
+ var BOX=[];
+ function wolne(x0,y0,x1,y1){return x0>=1&&x1<=99&&y0>=1&&y1<=H-1&&!BOX.some(function(q){return x0<q[2]&&x1>q[0]&&y0<q[3]&&y1>q[1]})}
+ function miejsce(p,w){var DY=[0,7,-7,13,-13,19,-19];for(var d=0;d<DY.length;d++)for(var sd=0;sd<2;sd++){var lw=(p[0]>60)!==(sd===1)?-1:1,x=p[0]+3.2*lw,y=p[1]+DY[d];
+   var x0=lw<0?x-w:x,r=[x0,y-3.6,x0+w,y+5];if(wolne(r[0],r[1],r[2],r[3])){BOX.push(r);return {x:x,y:y,lw:lw}}}
+  var lw2=p[0]>60?-1:1;return {x:p[0]+3.2*lw2,y:p[1],lw:lw2}}
+ var uzyte={};
+ L.forEach(function(m,i){var p=P[i];if(m.scenaRola!=='podejscie'&&!m.znacznik)BOX.push([p[0]-2,p[1]-2,p[0]+2,p[1]+2])});
+ L.forEach(function(m,i){var p=P[i],on=m.gdzie!=='przed';
+  if(m.scenaRola==='podejscie'){s+='<circle class="w9k-pod" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="1.2"/>';return}
+  if(m.znacznik){s+='<rect class="w9k-zn" x="'+(p[0]-1.2).toFixed(1)+'" y="'+(p[1]-1.2).toFixed(1)+'" width="2.4" height="2.4" transform="rotate(45 '+p[0].toFixed(1)+' '+p[1].toFixed(1)+')"'+(on?' style="stroke:#00e5ff"':'')+'/>';return}
+  if(!on)s+='<circle class="w9m-mg" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="8"/>';
+  s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(on?2:1.5)+'" fill="'+(on?'#00e5ff':'#334155')+'" stroke="'+(on?'#e0fbff':'#64748b')+'" stroke-width=".4"'+(on?' style="filter:drop-shadow(0 0 1.5px #00e5ff)"':'')+'/>';
+  /* ta sama kotwica co wcześniejsze miejsce (np. Szczyt z zapasu Bramy): krótka etykieta „= Brama” */
+  var kn=m.kotwica?m.kotwica.nazwa:'',kd=kn&&uzyte[kn];if(kn&&!kd)uzyte[kn]=etyk(m);
+  var sub=kd?'= '+kd:(kn.length>24?kn.slice(0,23).replace(/\s+\S*$/,'')+'…':kn);
+  var w=Math.max(etyk(m).length*2.3,sub.length*1.75)+1,M=miejsce(p,w),tx=M.x.toFixed(1),an=M.lw<0?'end':'start';
+  s+='<text x="'+tx+'" y="'+(M.y+.2).toFixed(1)+'" text-anchor="'+an+'"'+(on?'':' class="w9m-r"')+'>'+esc(etyk(m))+'</text>';
+  if(sub)s+='<text class="w9k-k" x="'+tx+'" y="'+(M.y+4).toFixed(1)+'" text-anchor="'+an+'">'+esc(sub)+'</text>'});
+ return s+'</svg>'}
+function mini(m,U,i){var p=U.pos[i],H=U.H,x=Math.max(16,Math.min(84,p[0])),y=Math.max(12,Math.min(H-12,p[1]));
+ var vb=(x-16).toFixed(1)+' '+(y-11).toFixed(1)+' 32 22',s='<svg class="w9k-mm" viewBox="'+vb+'" aria-hidden="true">';
+ U.pos.forEach(function(q,j){if(j!==i)s+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r=".7" fill="#334155"/>'});
+ s+='<polyline points="'+U.pos.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')+'" fill="none" stroke="#1e3a46" stroke-width=".5"/>';
+ s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="1.6" fill="#00e5ff" style="filter:drop-shadow(0 0 1px #00e5ff)"/>';
+ s+='<text x="'+(x-15).toFixed(1)+'" y="'+(y+10).toFixed(1)+'" style="font-size:2.6px">© OpenStreetMap</text>';
+ return s+'</svg>'}
+function avKl(){try{if(typeof window.mbKlasa==='function'){var k=window.mbKlasa();if(k)return String(k)}}catch(x){}try{return S.gender==='m'?'im-kbm01':'im-kbk01'}catch(x){return 'im-kbk01'}}
+function karta(L,U,i){var m=L[i];if(!m)return '';var sr=m.scenaRola,pow=sr==='portal'&&powrot();
+ var sl=slot(m.scena||'m2-portal'),sc=pow?'powrot':sr;
+ var scH='<div class="w9k-sc'+(sl&&sl.kl?' '+esc(sl.kl):'')+(sl&&sl.url?' w9k-url':'')+'" data-sc="'+sc+'"'+(sl&&sl.url?' style="background-image:url('+esc(sl.url)+')"':'')+' aria-hidden="true"><div class="w9k-av '+esc(avKl())+'"></div></div>';
+ var tytul=pow?'Powrót · Portal Lustra':m.miejsce;
+ var mia=m.kotwica?'<p>W Twoim mieście: <b>'+esc(m.kotwica.nazwa)+'</b>'+(m.kotwica.kandydat?'<span class="w9k-kand" title="Kotwica czeka na akceptację (widoczne tylko w trybie Twórcy)">kandydat</span>':'')+'</p>':
+  '<p>'+(m.znacznik?'Znacznik na ścieżce, bez miejsca w mieście.':sr==='podejscie'?'Odcinek ścieżki między miejscami.':'Miejsce w świecie Twojej drogi.')+'</p>';
+ return '<div class="w9k-karta" data-w9k="karta" data-rola="'+esc(sr)+'">'+scH+'<div class="w9k-tr"><h3>'+esc(tytul)+'</h3><div class="w9k-tyg">'+esc(etyk(m))+' · '+esc(m.tyg||'')+'</div><p>'+esc(m.opis||'')+'</p></div>'+
+  '<div class="w9k-mia">'+mia+mini(m,U,i)+'</div></div>'}
+function domyslny(L){for(var i=0;i<L.length;i++)if(L[i].gdzie==='tu')return i;for(var j=0;j<L.length;j++)if(L[j].gdzie==='przed')return j;return Math.max(0,L.length-1)}
+function szlakHTML(){var L=szlak();if(!L.length)return '';var U=uloz(L),sel=WYB!=null&&WYB<L.length?WYB:domyslny(L);
+ var lst='<ol class="w9k-lst">'+L.map(function(m,i){return '<li><button type="button" class="'+m.gdzie+'" data-w9k-m="'+i+'" aria-pressed="'+(i===sel)+'"><span><b>'+esc(podpis(m))+'</b><span>'+esc(m.miejsce)+'</span></span><i>'+esc(m.tyg||'')+'</i></button></li>'}).join('')+'</ol>';
+ var K=RDZEN.dane(miasto());
+ return '<figure class="w9m-sz" data-w9m="szlak" data-w9k="szlak" data-miasto="'+esc(miasto())+'">'+mapa(L,U)+'<div data-w9k="kslot">'+karta(L,U,sel)+'</div>'+lst+
+  '<div class="w9k-zas">'+esc(RDZEN.ZASADA)+'</div><figcaption><span>Szlak idzie razem z planem.</span><span>Mapa: © OpenStreetMap</span></figcaption></figure>'}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-w9k-m]');if(!b)return;
+ try{WYB=+b.getAttribute('data-w9k-m');var f=b.closest('[data-w9k="szlak"]');if(!f)return;var L=szlak(),U=uloz(L),ks=f.querySelector('[data-w9k="kslot"]');
+  if(ks)ks.innerHTML=karta(L,U,WYB);f.querySelectorAll('[data-w9k-m]').forEach(function(x){x.setAttribute('aria-pressed',String(+x.getAttribute('data-w9k-m')===WYB))});
+  if(ks&&ks.scrollIntoView)try{ks.scrollIntoView({block:'nearest'})}catch(x){}}catch(x){blad('karta',x)}});
+window.MW9K={wersja:'v2.72.0-w9k',rdzen:RDZEN,szlak:szlak,szlakHTML:szlakHTML,slot:slot,tworca:tworca,
+ gotoweDoStartu:function(m){return RDZEN.gotoweDoStartu(m||miasto())},kotwica:function(r){return RDZEN.kotwica(miasto(),r,tworca())},zasada:RDZEN.ZASADA};
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji v2.72.0-w9k (gamer-227, kotwice miejsc wg Dawida 23.12): role miejsc wyłącznie z MSZLAK.miejsca() (bez listy 5 ról i heurystyki tygodni; plan bez intensyfikacji nie ma Przełęczy ani Szczytu), stała tabela 9 miejsc na 7 scen (sloty m2-*), Przełęcz z własną kotwicą (nie Park), kotwice Kościana z kotwice.json jako „kandydat” widoczne tylko w trybie Twórcy, karta miejsca ze sceną, postacią i linią „W Twoim mieście”, Powrót jako Portal w innym świetle.'}catch(x){blad('note',x)}
+})();
+</script>
 <script id="mirror-w9m">
-/* W9m (gamer-226, v2.71.0-w9m): materiały wizualne wg Dawida 23.12.
+/* W9m (gamer-226): materiały wizualne wg Dawida 23.12.
    Nie zmienia ROT, planu, dawki, ćwiczeń, ekranu sesji, menu dolnego, klucza zapisów ani service workera. Bez punktów, waluty i kar. */
 (function(){
 'use strict';
-var V='v2.71.0-w9m';
+var V='W9m (gamer-226)';
 function blad(n,x){try{if(typeof window.blad==='function')window.blad('W9m '+n,x);else console.warn('W9m',n,x)}catch(e){}}
 /*W9M-RDZEN*/
 var RDZEN=(function(){
- /* Konfiguracja szlaku jako dane miasta: rola miejsca -> miejsce. Współrzędne w % planszy (batch-05, PLC w prototypie;
-    miejsca z world/zbiory-069/koscian i MATERIALY_WIZUALNE_MIRROR.md). Inne miasto = nowy wpis, bez zmiany kodu. */
- var MIASTA={koscian:{nazwa:'Kościan',podpis:'Mapa: © OpenStreetMap',
-  miejsca:{
-   start:{n:'Rynek i ratusz',x:50.4,y:50.5},
-   brama:{n:'Wieża ciśnień',x:79.3,y:30.7},
-   przelecz:{n:'Park Miejski nad kanałem Obry',x:36.3,y:33.7},
-   dolina:{n:'Dolina Obry',x:63.5,y:73},
-   arena:{n:'Arena MOSiR',x:20.7,y:80.9}}}};
- /* Kolejność jak w MSZLAK.miejsca(): Rynek, Brama, Przełęcz, Arena, Dolina Odnowy (po planie). */
- var ROLE=[['start','Start','Punkt Startu i pierwszy trening'],['brama','Brama','Pierwszy pomiar'],['przelecz','Przełęcz','Zaczynają się najmocniejsze tygodnie'],['arena','Arena','Pomiar na koniec planu'],['dolina','Dolina','Lżejszy czas po planie']];
- /* Tygodnie ról z planu: start 0, brama = pierwszy test, arena = ostatni test, dolina = po planie, przełęcz = z planu (gra) albo środek.
-    zGry: {rola: tydzień} z MSZLAK.miejsca(), ma pierwszeństwo, gdy jest spójne. */
- function tygodnie(testy,koniec,zGry){testy=(testy||[]).filter(function(x){return x>0}).sort(function(a,b){return a-b});
-  var n=+koniec||12,a=testy[0]||Math.min(4,n),b=testy.length>1?testy[testy.length-1]:n;if(b<=a)b=Math.max(a+2,n);
-  var p=Math.max(a+1,Math.min(b-1,Math.round((a+b)/2))),d=Math.max(n,b)+1;zGry=zGry||{};
-  if(+zGry.przelecz>a&&+zGry.przelecz<b)p=+zGry.przelecz;if(+zGry.dolina>b)d=+zGry.dolina;
-  return {start:0,brama:a,przelecz:p,arena:b,dolina:d}}
- /* Postęp szlaku: tylko tydzień planu. Brak parametru wizyty/lokalizacji: szlak nie wymaga fizycznej wizyty. */
- function szlak(miasto,tydzien,testy,koniec,zGry){var M=MIASTA[miasto]||MIASTA.koscian,T=tygodnie(testy,koniec,zGry),w=+tydzien||0;
-  return ROLE.map(function(r){var m=M.miejsca[r[0]]||{};return {rola:r[0],nazwa:r[1],opis:r[2],miejsce:m.n||'',x:+m.x,y:+m.y,tydzien:T[r[0]],osiagniete:w>=T[r[0]]}})}
+ /* W9k (gamer-227): lista ról, tygodnie i miejsca szlaku usunięte; jedno źródło to MSZLAK.miejsca() + kotwice miasta (MW9K). */
  /* Ostrość obszaru Mapy ciała: wyłącznie z zapisanych pomiarów. Tydzień i liczba treningów nie mają wpływu. */
  function ostrosc(k,st){st=st||{};var p=st.pm1o?1:0,t=st.pmTo?1:0,n=k==='kondycja'?t:p+t;return n===0?'mgla':n===1?'kontur':'ostrosc'}
  /* Domyślna postać: kolekcja stylizowana, dopóki graczka sama nie wybierze innej (wybór zostaje). */
@@ -24649,15 +24800,13 @@ var RDZEN=(function(){
   kotwice:{bark:.24,talia:.52,biodro:.58,kostka:.93},
   zasada:'Warstwa ma to samo płótno i ten sam kadr co postać; warianty per sylwetka (r1, r2, kbk01–06, kbm01–06), bez skalowania w kodzie.',
   plik:function(id,warstwa){return 'grafiki/m3/'+id+'-'+warstwa+'.webp'}};
- return {MIASTA:MIASTA,ROLE:ROLE,tygodnie:tygodnie,szlak:szlak,ostrosc:ostrosc,domyslna:domyslna,oznaczPierwszy:oznaczPierwszy,pierwszaData:pierwszaData,pamiatkaPierwszy:pamiatkaPierwszy,ODZIEZ:ODZIEZ};
+ return {ostrosc:ostrosc,domyslna:domyslna,oznaczPierwszy:oznaczPierwszy,pierwszaData:pierwszaData,pamiatkaPierwszy:pamiatkaPierwszy,ODZIEZ:ODZIEZ};
 })();
 /*W9M-RDZEN-KONIEC*/
 
 /* Sloty grafik z §4 (M-1 medalion, M-2 winiety miejsc, M-3 warstwy). Pusta lista = zastępnik z istniejącej grafiki
    i zero żądań. Gdy Dawid doda pliki, wpisuje je tu (np. 'm2-start':'grafiki/m2/koscian-start.webp'). */
-var GPT=window.MIRROR_GRAFIKI_GPT||{};
-var ZAST={'m2-start':'im-portal'};
-function slot(id){return GPT[id]?{url:GPT[id]}:(ZAST[id]?{kl:ZAST[id]}:null)}
+function slot(id){return window.MW9K?MW9K.slot(id):null}
 
 /* --- 1. jedno źródło aktualnej postaci (avK woła window.mbWlasna/mbKlasa) --- */
 function kolOK(id){try{var s=document.getElementById('mb-avc');return !!(s&&(s.textContent||'').indexOf('kolekcja-b/'+id+'.webp')>=0)}catch(x){return false}}
@@ -24672,30 +24821,7 @@ function wyborF9(sc){var d=null;try{d=RDZEN.domyslna(S,kolOK)}catch(x){}if(!d)re
  b.classList.add('sel');b.setAttribute('aria-pressed','true')}
 
 /* --- 2. szlak Kościana na F-16e --- */
-/* Te same tygodnie co ekran szlaku gry (MSZLAK): testy, długość planu, przełęcz i dolina z faz planu. */
-function planTesty(){var T=[],n=12,g={};
- try{T=MSZLAK.testy().slice();n=+MSZLAK.dlug()||12;MSZLAK.miejsca().forEach(function(m){if((m.rola==='przelecz'||m.rola==='dolina')&&!g[m.rola])g[m.rola]=+m.od})}catch(x){}
- if(!T.length)try{for(var w=1;w<=n;w++)if(MPLAN.typTygodnia(w)==='test')T.push(w)}catch(x){}return {T:T,n:n,g:g}}
-function tydz(){try{return typeof simW==='function'?simW():(+S.w||0)}catch(x){return 0}}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function szlakHTML(){var p=planTesty(),w=tydz(),L=RDZEN.szlak((S&&S.miasto)||'koscian',w,p.T,p.n,p.g),M=RDZEN.MIASTA[(S&&S.miasto)||'koscian']||RDZEN.MIASTA.koscian;
- var pkt=function(a){return a.x.toFixed(1)+','+(a.y*0.72).toFixed(1)};
- var osi=L.filter(function(a){return a.osiagniete}),dl=0;
- for(var j=1;j<osi.length;j++){var dx=osi[j].x-osi[j-1].x,dy=(osi[j].y-osi[j-1].y)*0.72;dl+=Math.sqrt(dx*dx+dy*dy)}
- var s='<svg viewBox="0 0 100 72" role="img" aria-label="Szlak etapu na mapie miasta '+esc(M.nazwa)+'"><defs><radialGradient id="w9m-mgla"><stop offset="0" stop-color="#94a3b8" stop-opacity=".28"/><stop offset="1" stop-color="#94a3b8" stop-opacity="0"/></radialGradient></defs>';
- for(var g=10;g<100;g+=10)s+='<path d="M'+g+' 0V72M0 '+(g*0.72).toFixed(1)+'H100" stroke="#0f1b24" stroke-width=".3"/>';
- s+='<polyline class="w9m-dal" points="'+L.map(pkt).join(' ')+'"/>';
- if(osi.length>1)s+='<polyline class="w9m-lin w9m-sw" style="--dl:'+Math.ceil(dl)+'" points="'+osi.map(pkt).join(' ')+'"/>';
- L.forEach(function(a,q){var cx=a.x,cy=a.y*0.72,lw=a.x>70?-1:1;
-  if(!a.osiagniete)s+='<circle class="w9m-mg" cx="'+cx+'" cy="'+cy+'" r="9"/>';
-  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(a.osiagniete?2:1.5)+'" fill="'+(a.osiagniete?'#00e5ff':'#334155')+'" stroke="'+(a.osiagniete?'#e0fbff':'#64748b')+'" stroke-width=".4"'+(a.osiagniete?' style="filter:drop-shadow(0 0 1.5px #00e5ff)"':'')+'/>';
-  s+='<text x="'+(cx+3.4*lw)+'" y="'+(cy+1.4)+'" text-anchor="'+(lw<0?'end':'start')+'"'+(a.osiagniete?'':' class="w9m-r"')+'>'+esc(a.nazwa)+'</text>'});
- s+='</svg>';
- var lst='<ol class="w9m-lst">'+L.map(function(a){return '<li'+(a.osiagniete?' class="ok"':'')+'><b>'+esc(a.nazwa)+'</b><span>'+esc(a.miejsce)+'</span><i>'+(a.rola==='start'?'start':'tydz. '+a.tydzien)+'</i></li>'}).join('')+'</ol>';
- var nast=L.filter(function(a){return !a.osiagniete})[0];
- var wn=slot('m2-'+(nast?nast.rola:'arena')),wnH=wn?(wn.url?'<div class="w9m-wn" style="background-image:url('+esc(wn.url)+')" aria-hidden="true"></div>':'<div class="w9m-wn '+esc(wn.kl)+'" aria-hidden="true"></div>'):'';
- return '<figure class="w9m-sz" data-w9m="szlak" data-miasto="'+esc((S&&S.miasto)||'koscian')+'">'+s+wnH+lst+
-  '<figcaption><span>'+(nast?'Następne: <b>'+esc(nast.nazwa)+'</b> w tygodniu '+nast.tydzien+'. ':'<b>Szlak etapu przebyty.</b> ')+'Szlak idzie razem z planem. Nie musisz odwiedzać tych miejsc.</span><span>'+esc(M.podpis)+'</span></figcaption></figure>'}
+function szlakHTML(){return window.MW9K?MW9K.szlakHTML():''}
 function szlak(sc){if(sc.querySelector('[data-w9m="szlak"]'))return;var h2=null;
  sc.querySelectorAll('h2').forEach(function(x){if(!h2&&/Twój szlak/.test(x.textContent))h2=x});if(!h2)return;
  h2.insertAdjacentHTML('afterend',szlakHTML())}
@@ -24707,7 +24833,7 @@ render=function(){var r=R0.apply(this,arguments);
   if(sc){if(id==='F-16e')try{szlak(sc)}catch(x){blad('szlak',x)}
    if(sc.querySelector('button[data-k="av"]'))try{wyborF9(sc)}catch(x){blad('wyborF9',x)}}}catch(x){blad('render',x)}
  return r};
-window.MW9M={wersja:V,rdzen:RDZEN,szlak:RDZEN.szlak,ostrosc:RDZEN.ostrosc,domyslna:function(){return RDZEN.domyslna(S,kolOK)},
+window.MW9M={wersja:V,rdzen:RDZEN,szlak:function(){return window.MW9K?MW9K.szlak():[]},ostrosc:RDZEN.ostrosc,domyslna:function(){return RDZEN.domyslna(S,kolOK)},
  oznaczPierwszy:function(A,G){return RDZEN.oznaczPierwszy(A,G)},pamiatkaPierwszy:function(A,k,G){return RDZEN.pamiatkaPierwszy(A,k,G)},
  slot:slot,odziez:RDZEN.ODZIEZ,szlakHTML:szlakHTML};
 try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (gamer-226, materiały wizualne wg Dawida 23.12): postać stylizowana jako domyślna tożsamość (wybór graczki zostaje), krawędź postaci wygładzona filtrem alfy, Ty z przyszłości jako zarys w błękicie z aktualnej postaci, Odbicie jako lustrzana przygaszona postać, szlak na miejscach Kościana jako dane miasta (bez obowiązku wizyty), Mapa ciała ostrzeje tylko z pomiarów, pierwszy trening z datą w Kronice i Gablocie, ikona kalendarza liniowa.'}catch(x){blad('note',x)}
