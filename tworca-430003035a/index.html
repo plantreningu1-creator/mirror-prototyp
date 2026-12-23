@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.70.1-w9v · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.70.1-w9v">
-<script>window.APP_VERSION='v2.70.1-w9v';</script><script id="mirror-w4a-tol">
+<title>Mirror · v2.71.0-w9m · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.71.0-w9m">
+<script>window.APP_VERSION='v2.71.0-w9m';</script><script id="mirror-w4a-tol">
 /* gamer-210 · v2.64.0-w4a: tolerancja zmian (DEC-160 pkt 4, progi ROBOCZE) i data pomiaru dla Odbicia. Bez zapisu i bez sieci. */
 window.MW4=(function(){
 var TOL={'':2,'powt.':2,'cm':1,'kg':1,'kgmax':2.5},PROC={'m':0.03,'km':0.03};
@@ -4147,7 +4147,7 @@ ${[['inv','Przyjmuję zaproszenia na wspólny trening'],['sup','Chcę dostawać 
 <div class="blk"><b>Twoja prywatność</b><p class="sub" style="margin:0">Nikt nie widzi Twojej wagi, obwodów, zdjęć ani miejsca, w którym trenujesz.</p></div>`}
 const wNow=()=>+S.wNow||+S.w||72;
 const TABS=[['F-16','Lustro'],['F-17t','Trening'],['','Żywienie'],['','Wsparcie']];
-function tabHead(){const cur=screens[i].id;return `<div class="thd"><button class="thav hamb w7b-ty" data-k="gor" data-v="F-TY" aria-label="Ty: postać, Twoja kronika, Szafa i Gablota"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tnm"><b>${g('Gotowa','Gotowy')} na działanie?</b><small data-k="gor" data-v="F-16e" role="button" style="cursor:pointer">${(window.MW6&&MW6.etapTxt)?MW6.etapTxt():'Tydzień '+Math.min(simW(),12)+' · Etap 1'} ›</small></div><div class="thi"><button data-k="gor" data-v="F-16c" aria-label="Kalendarz etapu"><span class="emo" aria-hidden="true">📅</span></button><button data-k="go" data-v="F-17w" aria-label="Powiadomienia z grupy wsparcia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="ndot"></i></button></div></div>${S.mhint?'':`<div class="mtip"><span>Menu: odnowa, ustawienia, pomoc</span><button data-k="mhint" data-v="1" aria-label="Zamknij podpowiedź">✕</button></div>`}`}
+function tabHead(){const cur=screens[i].id;return `<div class="thd"><button class="thav hamb w7b-ty" data-k="gor" data-v="F-TY" aria-label="Ty: postać, Twoja kronika, Szafa i Gablota"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tnm"><b>${g('Gotowa','Gotowy')} na działanie?</b><small data-k="gor" data-v="F-16e" role="button" style="cursor:pointer">${(window.MW6&&MW6.etapTxt)?MW6.etapTxt():'Tydzień '+Math.min(simW(),12)+' · Etap 1'} ›</small></div><div class="thi"><button data-k="gor" data-v="F-16c" aria-label="Kalendarz etapu"><svg class="ico w9m-kal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M8 17h2"/></svg></button><button data-k="go" data-v="F-17w" aria-label="Powiadomienia z grupy wsparcia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="ndot"></i></button></div></div>${S.mhint?'':`<div class="mtip"><span>Menu: odnowa, ustawienia, pomoc</span><button data-k="mhint" data-v="1" aria-label="Zamknij podpowiedź">✕</button></div>`}`}
 const ptabs=c=>`<div class="seg2 ptb" style="display:flex;margin:0 0 12px">${[['F-12s','Sytuacja'],['F-16g','Cel'],['F-16q','Cechy i pomiary'],['F-7p','Zdrowie']].map(([v,l])=>`<button class="${v===c?'on':''}" style="flex:1" data-k="ptab" data-v="${v}">${l}</button>`).join('')}</div>`;
 function menuHTML(){const it=(t,sub,at,lk)=>`<button class="mi ${lk?'lk':''}" ${lk?'disabled':at}>${k8mb(t)?`<i class="mib">${k8mb(t)}</i>`:''}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><i>${lk?'🔒':'›'}</i></button>`;
  const lab=(location.protocol==='file:'||/\/tworca-[^/]*\//.test(location.pathname));
@@ -4603,7 +4603,7 @@ const g1View=()=>{const T=!!S.g1T,k=g1K(),op=g1Op(k),P=S.g1P||{};const w4h=x=>!w
   const pyt=`<div class="blk g1c" data-w4a="pytanie"><b class="lab">Nowe pytanie</b><p class="sub" style="margin:4px 0">${window.MW4B?MW4B.noweTekst(T):T?'Co pokaże pierwszy pomiar następnego etapu. Termin ustali trener razem z planem etapu.':'Co pokaże Test końcowy: siła, skład ciała i kondycja. Sprawdzimy '+(d12||'w tygodniu 12')+'.'}</p><button class="link" style="padding-left:0;text-align:left" data-k="gor" data-v="F-16d">Kolejka pytań w Dzienniku odkryć ›</button></div>`;
   const dBtn=n=>`<button class="btn m1b" style="margin-top:12px" data-k="w4Dalej" data-v="${n}">Dalej</button>`;
   return `${hd}<h2>${T?'Etap zamknięty: co pokazał test':'Brama: co pokazał Pomiar 1'}</h2><p class="sub">${T?'':'Swój postęp widzisz najpierw w pomiarze. '}Porównujesz się tylko ze sobą ze startu.</p>${typeof ppBramaTop==='function'?ppBramaTop():''}<div data-w4a="odslona" class="${kr===0?'w4a-ods':''}">${w4h('sila')?sila:''}${w4h('sklad')?sklad:''}${w4h('kondycja')?kond:''}</div>${odb}${kr<1?dBtn(1):praca+tr}${kr===1?dBtn(2):''}${kr>=2?ochl+pyt+dalej+atlas:''}`};
-const g1Fog=(a,w)=>a.k==='Siła'||a.k==='Skład ciała'?!S.pm1o&&!S.pmTo:a.k==='Serce i kondycja'?!S.pmTo:w<a.rv;
+const g1Fog=(a,w)=>a.k==='Siła'||a.k==='Skład ciała'?!S.pm1o&&!S.pmTo:a.k==='Serce i kondycja'?!S.pmTo:true;/* W9m: ostrość tylko z pomiarów, nie z czasu (Dawid 23.12 pkt 6) */
 const g1When=a=>a.k==='Siła'||a.k==='Skład ciała'?'po Pomiarze 1 (Brama)':a.k==='Serce i kondycja'?'po Teście końcowym':'w tygodniu '+a.rv;
 const AREAS=()=>{const m=S.gender==='m';const red=S.goal==='red';const W=S.waist||(m?96:87);return [
  {k:'Rytm',ic:IC.clock,rv:1,v:snap(['1 z 3 dni','11 z 12 dni','22 z 24 dni','33 z 36 dni']),d:'Domknięte dni treningowe w etapie.'},
@@ -15246,7 +15246,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.70.1-w9v';
+  var WARIANT = 'tworca', BUILD = 'v2.71.0-w9m';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -23341,7 +23341,7 @@ function lista(){var A=[],k=K();
  /* 4. pamiątki: powrót po przerwie, nowy etap */
  Object.keys(k).filter(function(x){return k[x]&&k[x].typ==='powrot'}).sort().forEach(function(x){var r=k[x],od=(r.dane&&r.dane.od)||x.split(':')[1]||'';
   A.push({id:'powrot-'+od,nazwa:'Znak powrotu',poch:'pamiatka',data:r.data,zd:G('Wróciłaś','Wróciłeś')+' do treningu po przerwie.'})});
- if(S.w6E2&&S.w6E2.d)A.push({id:'etap-'+S.w6E2.L,nazwa:'Znak etapu 1',poch:'pamiatka',data:S.w6E2.d,zd:'Etap 1 planu za Tobą; '+G('zaczęłaś','zacząłeś')+' etap 2.'});
+ if(S.w6E2&&S.w6E2.d)A.push({id:'etap-'+S.w6E2.L,nazwa:'Znak etapu 1',poch:'pamiatka',data:S.w6E2.d,zd:'Etap 1 planu za Tobą; '+G('zaczęłaś','zacząłeś')+' etap 2.'});try{if(window.MW9M)MW9M.pamiatkaPierwszy(A,k,G)}catch(x){}
  /* data z chwili przyznania ma pierwszeństwo; bez niej tydzień (uczciwie: bez zgadywania dnia) */
  A.forEach(function(p){var r=k['przedmiot:'+p.id];if(r&&r.data){p.data=r.data;p.dz='dzien'}else if(p.data){p.dz='dzien'}else{p.dz='tydzien';p.data=isoTyg(p.w)}
   p.gdzie=p.nosisz?'szafa':'gablota';p.zapisany=!!r});
@@ -23394,7 +23394,7 @@ function kronika(){var k=K(),A=[],POW={};try{POW=MIRROR_W3C.POWODY||{}}catch(x){
  (S.w25L||[]).forEach(function(c){var cd=null;try{cd=w25Cd(c.id)}catch(x){}if(cd)A.push({d:c.d||isoTyg(c.w),w:c.w,t:G('Zagrałaś','Zagrałeś')+' kartę „'+cd.n+'”: '+w25Txt(cd),r:'karta'})});
  var H=S.w33Hs||[];H.forEach(function(x,q){if(!x)return;var ost=q===H.length-1,f=nazwaFrakcji(x.f);
   A.push({d:isoTyg(+x.w||1),w:+x.w||1,t:f?G('Wybrałaś','Wybrałeś')+' frakcję '+f+(ost&&S.w33Bo&&S.w33F===x.f?': „'+String(S.w33Bo).slice(0,140)+'”':'')+'.':G('Wyszłaś','Wyszedłeś')+' z frakcji.',r:'frakcja',dz:'tydzien'})});
- if(S.w6E2&&S.w6E2.d)A.push({d:S.w6E2.d,t:'Początek etapu 2.',r:'etap'});
+ if(S.w6E2&&S.w6E2.d)A.push({d:S.w6E2.d,t:'Początek etapu 2.',r:'etap'});try{if(window.MW9M)MW9M.oznaczPierwszy(A,G)}catch(x){}
  A.sort(function(a,b){return String(b.d||'').localeCompare(String(a.d||''))});return A}
 function wpisKr(a){var dt=a.dz==='tydzien'?('tydz. '+a.w):(dPL(a.d)||(a.w?'tydz. '+a.w:''));
  return '<li data-w6-wpis="'+e(a.r)+'"><time'+(a.d?' datetime="'+e(a.d)+'"':'')+'>'+e(dt)+'</time><span>'+e(a.t)+'</span></li>'}
@@ -24554,5 +24554,165 @@ html.w8b .phone .g6-sim button[aria-pressed="true"],html.w8b .phone .g9-sym butt
 /* plakietka tętna w pigułce bloku sesji: wewnętrzny odstęp, „bpm” w drugiej linii zamiast tekstu przy krawędzi */
 #screen .zt>span{box-sizing:border-box;padding:3px 6px!important;line-height:1.25!important;text-align:center;overflow-wrap:normal}
 </style>
+<style id="mirror-w9m-css">
+/* W9m (gamer-226): materiały wizualne wg Dawida 23.12. Błękit #00e5ff główny; złoto, frakcje i kolory funkcji bez zmian. */
+/* 1. krawędź postaci stylizowanej i personalizowanej: filtr alfy (obcięcie resztek tła + wygładzenie 1 px) */
+.phone [class*="im-kbk0"],.phone [class*="im-kbm0"],.phone .im-avc{filter:url(#w9m-kraw)}
+/* 2. Ty z przyszłości: zarys z aktualnego awatara, światło rośnie z bliskością (--hbp 0–1), wypełnienie od stóp */
+.phone.phone.phone.phone.phone.phone.phone .hb-przysz:is([class*="im-kb"],.im-avc),
+.phone.phone.phone.phone.phone.phone.phone [data-g26k="przyszlosc"] .mf2:is([class*="im-kb"],.im-avc){
+ opacity:1!important;filter:url(#w9m-kraw) brightness(0) drop-shadow(0 0 1px #00e5ff) drop-shadow(0 0 1px #00e5ff) drop-shadow(0 0 calc(4px + 10px*var(--hbp,0)) rgba(0,229,255,calc(.35 + .5*var(--hbp,0))))!important;
+ -webkit-mask-image:linear-gradient(to top,#000 calc(var(--hbp,0)*100%),rgba(0,0,0,.55) calc(var(--hbp,0)*100% + 6%))!important;mask-image:linear-gradient(to top,#000 calc(var(--hbp,0)*100%),rgba(0,0,0,.55) calc(var(--hbp,0)*100% + 6%))!important}
+/* 3. Odbicie: ta sama postać, lustrzanie, przygaszona i znikająca ku dołowi (jak w tafli) */
+.phone.phone.phone.phone.phone.phone.phone .hb-cien:is([class*="im-kb"],.im-avc){opacity:.9!important;transform:scaleX(-1)!important;
+ filter:url(#w9m-kraw) grayscale(.55) brightness(.6) saturate(.8) drop-shadow(0 0 6px rgba(0,229,255,.18))!important;
+ -webkit-mask-image:linear-gradient(to bottom,#000 55%,rgba(0,0,0,.15) 100%)!important;mask-image:linear-gradient(to bottom,#000 55%,rgba(0,0,0,.15) 100%)!important}
+/* 4. Wzorzec M (JPEG bez alfy): prostokąt tła rozpływa się w czerni zamiast ostrej krawędzi */
+.phone [class*="wd-m-"],.phone [class*="wd-b-m-"]{-webkit-mask-image:radial-gradient(ellipse 64% 78% at 50% 48%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 64% 78% at 50% 48%,#000 60%,transparent 100%)}
+/* 5. Mapa ciała: sylwetka z alfą (WebP), ostrość z --rv = część zmierzonych obszarów */
+.phone .bsil{mix-blend-mode:screen;filter:blur(calc((1 - var(--rv,0))*1.2px)) brightness(calc(.8 + var(--rv,0)*.45))}
+.w9m-kal{width:22px;height:22px}
+/* 6. ring „Ty”: obramowanie i poświata błękitu */
+#screen .thd .thav.w2ty.wz-ring{box-shadow:0 0 0 1.5px #00e5ff,0 0 12px rgba(0,229,255,.4)}
+/* 7. Kronika: pierwszy trening wyróżniony */
+.w6-kr li[data-w6-wpis="pierwszy"]{border-left:2px solid #00e5ff;padding-left:8px;box-shadow:-6px 0 12px -8px rgba(0,229,255,.8)}
+.w6-kr li[data-w6-wpis="pierwszy"] span{font-weight:600}
+/* 8. Szlak Kościana */
+.w9m-sz{position:relative;margin:10px 0 14px;border:1px solid rgba(0,229,255,.28);border-radius:16px;background:#05080c;overflow:hidden;box-shadow:0 0 18px rgba(0,229,255,.08)}
+.w9m-sz svg{display:block;width:100%;height:auto}
+.w9m-sz .w9m-lin{fill:none;stroke:#00e5ff;stroke-width:1.1;stroke-linecap:round;filter:drop-shadow(0 0 1.2px #00e5ff)}
+.w9m-sz .w9m-dal{fill:none;stroke:#64748b;stroke-width:.7;stroke-dasharray:1.6 1.6;opacity:.8}
+.w9m-sz .w9m-sw{stroke-dasharray:var(--dl,300);stroke-dashoffset:var(--dl,300);animation:w9mSw 1.6s ease-out forwards}
+@keyframes w9mSw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.w9m-sz .w9m-sw{animation:none;stroke-dashoffset:0}}
+.w9m-sz text{font:600 4.2px system-ui,sans-serif;fill:#e2e8f0}
+.w9m-sz text.w9m-r{font-weight:500;fill:#94a3b8}
+.w9m-sz .w9m-lst{list-style:none;margin:0;padding:4px 12px 0;display:grid;gap:2px}
+.w9m-sz .w9m-lst li{display:grid;grid-template-columns:5.2em 1fr auto;gap:8px;align-items:baseline;font-size:13px;line-height:1.35;color:#94a3b8;padding:3px 0;border-bottom:1px solid #0f1b24}
+.w9m-sz .w9m-lst li b{color:#cbd5e1;font-weight:600}
+.w9m-sz .w9m-lst li.ok b{color:#00e5ff}
+.w9m-sz .w9m-lst li i{font-style:normal;font-size:12px;white-space:nowrap}
+.w9m-sz .w9m-mg{fill:url(#w9m-mgla)}
+.w9m-sz figcaption{display:flex;justify-content:space-between;gap:8px;padding:8px 12px 10px;font-size:12px;color:#94a3b8;line-height:1.35}
+.w9m-sz figcaption b{color:#e2e8f0;font-weight:600}
+.w9m-wn{position:absolute;right:10px;top:10px;width:64px;height:64px;border-radius:12px;background-size:cover;background-position:center;border:1px solid rgba(0,229,255,.35);box-shadow:0 0 10px rgba(0,229,255,.25)}
+</style>
+<svg id="w9m-defs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><defs>
+<filter id="w9m-kraw" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+ <feComponentTransfer in="SourceGraphic" result="a"><feFuncA type="table" tableValues="0 0 0.4 1 1 1"/></feComponentTransfer>
+ <feGaussianBlur in="a" stdDeviation="0.5" result="b"/>
+ <feComposite in="SourceGraphic" in2="b" operator="in"/>
+</filter></defs></svg>
+<script id="mirror-w9m">
+/* W9m (gamer-226, v2.71.0-w9m): materiały wizualne wg Dawida 23.12.
+   Nie zmienia ROT, planu, dawki, ćwiczeń, ekranu sesji, menu dolnego, klucza zapisów ani service workera. Bez punktów, waluty i kar. */
+(function(){
+'use strict';
+var V='v2.71.0-w9m';
+function blad(n,x){try{if(typeof window.blad==='function')window.blad('W9m '+n,x);else console.warn('W9m',n,x)}catch(e){}}
+/*W9M-RDZEN*/
+var RDZEN=(function(){
+ /* Konfiguracja szlaku jako dane miasta: rola miejsca -> miejsce. Współrzędne w % planszy (batch-05, PLC w prototypie;
+    miejsca z world/zbiory-069/koscian i MATERIALY_WIZUALNE_MIRROR.md). Inne miasto = nowy wpis, bez zmiany kodu. */
+ var MIASTA={koscian:{nazwa:'Kościan',podpis:'Mapa: © OpenStreetMap',
+  miejsca:{
+   start:{n:'Rynek i ratusz',x:50.4,y:50.5},
+   brama:{n:'Wieża ciśnień',x:79.3,y:30.7},
+   przelecz:{n:'Park Miejski nad kanałem Obry',x:36.3,y:33.7},
+   dolina:{n:'Dolina Obry',x:63.5,y:73},
+   arena:{n:'Arena MOSiR',x:20.7,y:80.9}}}};
+ /* Kolejność jak w MSZLAK.miejsca(): Rynek, Brama, Przełęcz, Arena, Dolina Odnowy (po planie). */
+ var ROLE=[['start','Start','Punkt Startu i pierwszy trening'],['brama','Brama','Pierwszy pomiar'],['przelecz','Przełęcz','Zaczynają się najmocniejsze tygodnie'],['arena','Arena','Pomiar na koniec planu'],['dolina','Dolina','Lżejszy czas po planie']];
+ /* Tygodnie ról z planu: start 0, brama = pierwszy test, arena = ostatni test, dolina = po planie, przełęcz = z planu (gra) albo środek.
+    zGry: {rola: tydzień} z MSZLAK.miejsca(), ma pierwszeństwo, gdy jest spójne. */
+ function tygodnie(testy,koniec,zGry){testy=(testy||[]).filter(function(x){return x>0}).sort(function(a,b){return a-b});
+  var n=+koniec||12,a=testy[0]||Math.min(4,n),b=testy.length>1?testy[testy.length-1]:n;if(b<=a)b=Math.max(a+2,n);
+  var p=Math.max(a+1,Math.min(b-1,Math.round((a+b)/2))),d=Math.max(n,b)+1;zGry=zGry||{};
+  if(+zGry.przelecz>a&&+zGry.przelecz<b)p=+zGry.przelecz;if(+zGry.dolina>b)d=+zGry.dolina;
+  return {start:0,brama:a,przelecz:p,arena:b,dolina:d}}
+ /* Postęp szlaku: tylko tydzień planu. Brak parametru wizyty/lokalizacji: szlak nie wymaga fizycznej wizyty. */
+ function szlak(miasto,tydzien,testy,koniec,zGry){var M=MIASTA[miasto]||MIASTA.koscian,T=tygodnie(testy,koniec,zGry),w=+tydzien||0;
+  return ROLE.map(function(r){var m=M.miejsca[r[0]]||{};return {rola:r[0],nazwa:r[1],opis:r[2],miejsce:m.n||'',x:+m.x,y:+m.y,tydzien:T[r[0]],osiagniete:w>=T[r[0]]}})}
+ /* Ostrość obszaru Mapy ciała: wyłącznie z zapisanych pomiarów. Tydzień i liczba treningów nie mają wpływu. */
+ function ostrosc(k,st){st=st||{};var p=st.pm1o?1:0,t=st.pmTo?1:0,n=k==='kondycja'?t:p+t;return n===0?'mgla':n===1?'kontur':'ostrosc'}
+ /* Domyślna postać: kolekcja stylizowana, dopóki graczka sama nie wybierze innej (wybór zostaje). */
+ function domyslna(st,kolOK){st=st||{};var id=st.gender==='m'?'kbm01':'kbk01';
+  if(st.w9mWyb)return null;if(st.av&&st.av!=='a')return null;return kolOK(id)?id:null}
+ function oznaczPierwszy(A){var tr=A.filter(function(x){return x&&x.r==='trening'&&x.d}).sort(function(a,b){return String(a.d).localeCompare(String(b.d))})[0];
+  if(tr){tr.t='Pierwszy trening. '+tr.t+' To początek Twojej historii w Mirror.';tr.r='pierwszy';tr.pierwszy=1}return tr||null}
+ function pierwszaData(k){var pd='';Object.keys(k||{}).forEach(function(x){var r=k[x];if(r&&r.typ==='trening'&&r.data&&(!pd||String(r.data)<pd))pd=String(r.data)});return pd}
+ function pamiatkaPierwszy(A,k,G){var pd=pierwszaData(k);if(!pd)return null;if(A.some(function(p){return p&&p.id==='pierwszy-trening'}))return null;
+  var g=typeof G==='function'?G:function(a){return a};
+  var p={id:'pierwszy-trening',nazwa:'Pierwszy trening',poch:'pamiatka',data:pd,w:1,zd:g('Zrobiłaś','Zrobiłeś')+' pierwszy trening z planu.'};A.push(p);return p}
+ /* Dopasowanie warstw odzieży (M-3, robi Dawid w GPT): płótno i kotwice na awatar. Wartości ROBOCZO, do pomiaru na plikach. */
+ var ODZIEZ={plotno:{r1:[341,512],r2:[341,512],kolekcja:'jak plik kolekcja-b/<id>.webp (to samo płótno co postać)'},
+  kotwice:{bark:.24,talia:.52,biodro:.58,kostka:.93},
+  zasada:'Warstwa ma to samo płótno i ten sam kadr co postać; warianty per sylwetka (r1, r2, kbk01–06, kbm01–06), bez skalowania w kodzie.',
+  plik:function(id,warstwa){return 'grafiki/m3/'+id+'-'+warstwa+'.webp'}};
+ return {MIASTA:MIASTA,ROLE:ROLE,tygodnie:tygodnie,szlak:szlak,ostrosc:ostrosc,domyslna:domyslna,oznaczPierwszy:oznaczPierwszy,pierwszaData:pierwszaData,pamiatkaPierwszy:pamiatkaPierwszy,ODZIEZ:ODZIEZ};
+})();
+/*W9M-RDZEN-KONIEC*/
+
+/* Sloty grafik z §4 (M-1 medalion, M-2 winiety miejsc, M-3 warstwy). Pusta lista = zastępnik z istniejącej grafiki
+   i zero żądań. Gdy Dawid doda pliki, wpisuje je tu (np. 'm2-start':'grafiki/m2/koscian-start.webp'). */
+var GPT=window.MIRROR_GRAFIKI_GPT||{};
+var ZAST={'m2-start':'im-portal'};
+function slot(id){return GPT[id]?{url:GPT[id]}:(ZAST[id]?{kl:ZAST[id]}:null)}
+
+/* --- 1. jedno źródło aktualnej postaci (avK woła window.mbWlasna/mbKlasa) --- */
+function kolOK(id){try{var s=document.getElementById('mb-avc');return !!(s&&(s.textContent||'').indexOf('kolekcja-b/'+id+'.webp')>=0)}catch(x){return false}}
+var W0=window.mbWlasna,K0=window.mbKlasa;
+if(typeof W0==='function'&&typeof K0==='function'){
+ window.mbWlasna=function(){if(W0.apply(this,arguments))return true;return !!RDZEN.domyslna(S,kolOK)};
+ window.mbKlasa=function(){if(!W0())try{var d=RDZEN.domyslna(S,kolOK);if(d)return 'im-'+d}catch(x){}return K0.apply(this,arguments)}}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-k="av"]');if(b)try{S.w9mWyb=1}catch(x){}},true);
+function wyborF9(sc){var d=null;try{d=RDZEN.domyslna(S,kolOK)}catch(x){}if(!d)return;
+ var b=sc.querySelector('button[data-k="av"][data-v="'+d+'"]');if(!b)return;
+ sc.querySelectorAll('button[data-k="av"].sel').forEach(function(x){if(x!==b){x.classList.remove('sel');x.setAttribute('aria-pressed','false')}});
+ b.classList.add('sel');b.setAttribute('aria-pressed','true')}
+
+/* --- 2. szlak Kościana na F-16e --- */
+/* Te same tygodnie co ekran szlaku gry (MSZLAK): testy, długość planu, przełęcz i dolina z faz planu. */
+function planTesty(){var T=[],n=12,g={};
+ try{T=MSZLAK.testy().slice();n=+MSZLAK.dlug()||12;MSZLAK.miejsca().forEach(function(m){if((m.rola==='przelecz'||m.rola==='dolina')&&!g[m.rola])g[m.rola]=+m.od})}catch(x){}
+ if(!T.length)try{for(var w=1;w<=n;w++)if(MPLAN.typTygodnia(w)==='test')T.push(w)}catch(x){}return {T:T,n:n,g:g}}
+function tydz(){try{return typeof simW==='function'?simW():(+S.w||0)}catch(x){return 0}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function szlakHTML(){var p=planTesty(),w=tydz(),L=RDZEN.szlak((S&&S.miasto)||'koscian',w,p.T,p.n,p.g),M=RDZEN.MIASTA[(S&&S.miasto)||'koscian']||RDZEN.MIASTA.koscian;
+ var pkt=function(a){return a.x.toFixed(1)+','+(a.y*0.72).toFixed(1)};
+ var osi=L.filter(function(a){return a.osiagniete}),dl=0;
+ for(var j=1;j<osi.length;j++){var dx=osi[j].x-osi[j-1].x,dy=(osi[j].y-osi[j-1].y)*0.72;dl+=Math.sqrt(dx*dx+dy*dy)}
+ var s='<svg viewBox="0 0 100 72" role="img" aria-label="Szlak etapu na mapie miasta '+esc(M.nazwa)+'"><defs><radialGradient id="w9m-mgla"><stop offset="0" stop-color="#94a3b8" stop-opacity=".28"/><stop offset="1" stop-color="#94a3b8" stop-opacity="0"/></radialGradient></defs>';
+ for(var g=10;g<100;g+=10)s+='<path d="M'+g+' 0V72M0 '+(g*0.72).toFixed(1)+'H100" stroke="#0f1b24" stroke-width=".3"/>';
+ s+='<polyline class="w9m-dal" points="'+L.map(pkt).join(' ')+'"/>';
+ if(osi.length>1)s+='<polyline class="w9m-lin w9m-sw" style="--dl:'+Math.ceil(dl)+'" points="'+osi.map(pkt).join(' ')+'"/>';
+ L.forEach(function(a,q){var cx=a.x,cy=a.y*0.72,lw=a.x>70?-1:1;
+  if(!a.osiagniete)s+='<circle class="w9m-mg" cx="'+cx+'" cy="'+cy+'" r="9"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(a.osiagniete?2:1.5)+'" fill="'+(a.osiagniete?'#00e5ff':'#334155')+'" stroke="'+(a.osiagniete?'#e0fbff':'#64748b')+'" stroke-width=".4"'+(a.osiagniete?' style="filter:drop-shadow(0 0 1.5px #00e5ff)"':'')+'/>';
+  s+='<text x="'+(cx+3.4*lw)+'" y="'+(cy+1.4)+'" text-anchor="'+(lw<0?'end':'start')+'"'+(a.osiagniete?'':' class="w9m-r"')+'>'+esc(a.nazwa)+'</text>'});
+ s+='</svg>';
+ var lst='<ol class="w9m-lst">'+L.map(function(a){return '<li'+(a.osiagniete?' class="ok"':'')+'><b>'+esc(a.nazwa)+'</b><span>'+esc(a.miejsce)+'</span><i>'+(a.rola==='start'?'start':'tydz. '+a.tydzien)+'</i></li>'}).join('')+'</ol>';
+ var nast=L.filter(function(a){return !a.osiagniete})[0];
+ var wn=slot('m2-'+(nast?nast.rola:'arena')),wnH=wn?(wn.url?'<div class="w9m-wn" style="background-image:url('+esc(wn.url)+')" aria-hidden="true"></div>':'<div class="w9m-wn '+esc(wn.kl)+'" aria-hidden="true"></div>'):'';
+ return '<figure class="w9m-sz" data-w9m="szlak" data-miasto="'+esc((S&&S.miasto)||'koscian')+'">'+s+wnH+lst+
+  '<figcaption><span>'+(nast?'Następne: <b>'+esc(nast.nazwa)+'</b> w tygodniu '+nast.tydzien+'. ':'<b>Szlak etapu przebyty.</b> ')+'Szlak idzie razem z planem. Nie musisz odwiedzać tych miejsc.</span><span>'+esc(M.podpis)+'</span></figcaption></figure>'}
+function szlak(sc){if(sc.querySelector('[data-w9m="szlak"]'))return;var h2=null;
+ sc.querySelectorAll('h2').forEach(function(x){if(!h2&&/Twój szlak/.test(x.textContent))h2=x});if(!h2)return;
+ h2.insertAdjacentHTML('afterend',szlakHTML())}
+
+/* --- render --- */
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);
+ try{var sc=document.getElementById('screen'),id=screens[i]&&screens[i].id;
+  if(sc){if(id==='F-16e')try{szlak(sc)}catch(x){blad('szlak',x)}
+   if(sc.querySelector('button[data-k="av"]'))try{wyborF9(sc)}catch(x){blad('wyborF9',x)}}}catch(x){blad('render',x)}
+ return r};
+window.MW9M={wersja:V,rdzen:RDZEN,szlak:RDZEN.szlak,ostrosc:RDZEN.ostrosc,domyslna:function(){return RDZEN.domyslna(S,kolOK)},
+ oznaczPierwszy:function(A,G){return RDZEN.oznaczPierwszy(A,G)},pamiatkaPierwszy:function(A,k,G){return RDZEN.pamiatkaPierwszy(A,k,G)},
+ slot:slot,odziez:RDZEN.ODZIEZ,szlakHTML:szlakHTML};
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (gamer-226, materiały wizualne wg Dawida 23.12): postać stylizowana jako domyślna tożsamość (wybór graczki zostaje), krawędź postaci wygładzona filtrem alfy, Ty z przyszłości jako zarys w błękicie z aktualnej postaci, Odbicie jako lustrzana przygaszona postać, szlak na miejscach Kościana jako dane miasta (bez obowiązku wizyty), Mapa ciała ostrzeje tylko z pomiarów, pierwszy trening z datą w Kronice i Gablocie, ikona kalendarza liniowa.'}catch(x){blad('note',x)}
+try{render()}catch(x){blad('render0',x)}
+})();
+</script>
 </body>
 </html>
