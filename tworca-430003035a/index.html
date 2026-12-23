@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.69.1-w8 · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.69.1-w8">
-<script>window.APP_VERSION='v2.69.1-w8';</script><script id="mirror-w4a-tol">
+<title>Mirror · v2.70.1-w9v · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.70.1-w9v">
+<script>window.APP_VERSION='v2.70.1-w9v';</script><script id="mirror-w4a-tol">
 /* gamer-210 · v2.64.0-w4a: tolerancja zmian (DEC-160 pkt 4, progi ROBOCZE) i data pomiaru dla Odbicia. Bez zapisu i bez sieci. */
 window.MW4=(function(){
 var TOL={'':2,'powt.':2,'cm':1,'kg':1,'kgmax':2.5},PROC={'m':0.03,'km':0.03};
@@ -15246,7 +15246,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.69.1-w8';
+  var WARIANT = 'tworca', BUILD = 'v2.70.1-w9v';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -20997,6 +20997,8 @@ function startMs(){var ps=null;try{ps=progStart()}catch(x){}
  if(ps){var t=new Date(String(ps).slice(0,10)+'T00:00').getTime();if(!isNaN(t))return t}
  var n;try{n=MSTAN.ms()}catch(x){n=Date.now()}return n-(tw()-1)*7*864e5}
 function dataTyg(w){var d=new Date(startMs()+(Math.max(1,w)-1)*7*864e5);return d.getDate()+' '+MSC_[d.getMonth()]}
+/* gamer-224 (a): termin zapowiadany graczce nigdy nie jest w przeszłości: gdy tydzień testu już trwa, „dziś” z zegara gry */
+function dataNast(w){var t=startMs()+(Math.max(1,w)-1)*7*864e5,n;try{n=+MSTAN.ms()}catch(x){n=NaN}if(!(n>0))n=Date.now();if(t<n){var d=new Date(n);return d.getDate()+' '+MSC_[d.getMonth()]}return dataTyg(w)}
 
 /* ---------- MSZLAK ---------- */
 function testy(){var z=zr();if(z==='brak')return [];var t=[];try{t=(MPLAN.testWs()||[]).slice()}catch(x){}
@@ -21042,7 +21044,7 @@ function ileP(k){var p=S.pm1o?1:0,t=S.pmTo?1:0;return k==='kondycja'?t:p+t}
 function stanO(k){var n=ileP(k);return n===0?'mgla':n===1?'kontur':'ostrosc'}
 function nastepny(k){var T=testy();if(!T.length)return {trener:1};var a=T[0],b=T[T.length-1];
  var w=k==='kondycja'?(S.pmTo?0:b):(!S.pm1o?a:(!S.pmTo&&b!==a?b:0));
- if(!w)return null;return {w:w,data:dataTyg(w),miejsce:w===a&&k!=='kondycja'?'Brama':'Arena'}}
+ if(!w)return null;return {w:w,data:dataNast(w),miejsce:w===a&&k!=='kondycja'?'Brama':'Arena'}}
 /* data zapisanego pomiaru: początek tygodnia testu z planu, nigdy później niż dziś (pomiar zrobiony wcześniej nie ma daty z przyszłości) */
 function dataPom(w){var t=startMs()+(Math.max(1,w)-1)*7*864e5;if(t>Date.now()){var d=new Date();return d.getDate()+' '+MSC_[d.getMonth()]}return dataTyg(w)}
 function ostatni(k){var T=testy();if(!T.length)return null;if(S.pmTo)return dataPom(T[T.length-1]);if(S.pm1o&&k!=='kondycja')return dataPom(T[0]);return null}
@@ -21077,7 +21079,7 @@ function ekranSzlak(){
    if(pomZap(m))x+=st('potw',{data:dataPom(m.od)});
    else if(blk)x+=st('wstrz',{tekst:'pomiar poczeka na zgodę lekarza'});
    else if(g==='za')x+=st('brak',{tekst:'Wynik nie jest jeszcze zapisany.'});
-   else x+=st('brak',{data:dataTyg(m.od)});
+   else x+=st('brak',{data:dataNast(m.od)});
    if(!blk&&(m.rola==='brama'||m.rola==='arena'))x+='<button class="link" style="padding-left:0;text-align:left" data-k="pmGo" data-v="'+(m.rola==='arena'?2:1)+'">'+(m.rola==='arena'?'Lista pomiaru końcowego':'Lista pierwszego pomiaru')+' ›</button><button class="link" style="padding-left:0;text-align:left" data-k="gor" data-v="F-16t">Jak wygląda test ›</button>';
   }else if(g==='przed')x+=st('plan');
   if(m.rola==='dolina'){
@@ -21095,7 +21097,7 @@ function kartaOb(k,A,blk){
  var os=ostatni(k),val=wartosc(k),nx=nastepny(k),h='';
  h+='<div class="w2b-ob w2b-'+s+'" data-ob="'+k+'" data-stan="'+s+'"><div class="w2b-oh"><i>'+ic+'</i><b>'+OB[k]+'</b><span class="w2b-sl">'+STN[s]+(s==='mgla'?' · jeszcze nie mierzone':'')+'</span></div>';
  h+='<p><small>Co go rozwija</small>'+ROZW[k]+'</p>';
- h+='<p><small>Ostatni pomiar</small>'+(os?st('potw',{data:os})+(val?' '+e2(val):''):(nx&&nx.data&&!blk?'Jeszcze nie wiemy. Sprawdzimy '+nx.data+'.':'Jeszcze nie było pomiaru.'))+'</p>';
+ h+='<p><small>Ostatni pomiar</small>'+(os?st('potw',{data:os})+(val?' '+e2(val):''):'Jeszcze nie było pomiaru.')+'</p>';
  h+='<p><small>Kiedy następny</small>'+(nx&&nx.trener?st('brak',{tekst:'Termin ustali trener.'}):nx?(blk?st('wstrz',{tekst:'po zgodzie lekarza'}):st('brak',{data:nx.data})+' '+e2(nx.miejsce)):'W tym planie nie ma już kolejnego pomiaru.')+'</p>';
  if(a.d)h+='<p class="sub">'+a.d+'</p>';
  return h+'</div>'}
@@ -21538,7 +21540,7 @@ var SC={
   teraz:function(){return 'Teraz: trening z nowego okresu, według planu.'}},
  domkniecie:{nazwa:'Domknięcie tygodnia',kron:function(k){return 'Tydzień '+k.w+' domknięty'+(k.dolina?' · koniec etapu 1 (Dolina)':'')},
   kroki:function(k){var w=k.w,z=zdTyg(w),a=[(z.length?'Tydzień '+w+': '+z.join(', ')+'.':'Tydzień '+w+' za Tobą. Podsumowanie z Twoich zdarzeń tego tygodnia.')+(z.indexOf('przerwa świadoma')>=0?' Przerwa była w planie gry. Bez winy.':''),
-   'Światło tygodnia płynie po szlaku do Rynku.','Jedna decyzja tygodnia: wybór na Home. Nagrodę wypłaca tylko księga, raz (kwoty ◆ to zastępniki).'];
+   'Niesiesz światło tygodnia szlakiem do Rynku.','Jedna decyzja tygodnia: wybór na Home. Nagrodę wypłaca tylko księga, raz (kwoty ◆ to zastępniki).'];
    if(k.dolina)a=a.concat(['Dolina: kronika etapu 1 z Twoich wpisów.','Nowy Punkt Startu. Nie musi być wyższy.','Pytanie na Etap 2: co chcesz w nim sprawdzić?']);
    else a.push('Następny: tydzień '+(w+1)+' z '+dl()+'.');return a},
   teraz:function(k){return k.dolina?'Teraz: Etap 2 · tydzień 1. Plan etapu 2 od trenera.':'Teraz: tydzień '+(k.w+1)+'.'},pozniej:'Domknę później'},
@@ -24090,6 +24092,19 @@ function ramki(sc){var n=0;
   if(!akcent&&px(cs.paddingLeft)>0&&e.parentNode&&!e.parentNode.classList.contains('w8-g')){e.style.setProperty('padding-left','0','important');e.style.setProperty('padding-right','0','important')}
   e.classList.add('w8-g');n++});
  return n}
+/* W9v (gamer-225): ramki zostają. Zdejmowana jest tylko ramka w ramce (obwódka wewnątrz obramowanego bloku). */
+function ramkiW9v(sc){var n=0;
+ var ob=function(e){var c=getComputedStyle(e);return px(c.borderTopWidth)>0&&px(c.borderRightWidth)>0&&px(c.borderBottomWidth)>0&&c.borderTopStyle!=='none'&&widac(c.borderTopColor)};
+ sc.querySelectorAll('div,section,article,aside,li,p,details,fieldset,figure').forEach(function(e){
+  if(e.closest('.btab,.tbar,.thd,svg,.w5b-sc,[id^="dm-"],.wz2-wsk,.trbar'))return;
+  if(e.matches('[data-k],[role="button"],[data-g26k],.hh,.hhbg,.mf2,.w7d-map,.dbar,.trbar')||e.querySelector(':scope > input,:scope > select,:scope > textarea,:scope > canvas'))return;
+  if(!ob(e))return;var cs=getComputedStyle(e);
+  if(px(cs.borderTopLeftRadius)>=e.offsetHeight/2-1)return;
+  var p=e.parentElement,w=false;while(p&&p!==sc){if(ob(p)&&getComputedStyle(p).display!=='contents'){w=true;break}p=p.parentElement}
+  if(!w)return;
+  ['border-top','border-right','border-bottom','border-left'].forEach(function(b){e.style.setProperty(b,'0','important')});
+  e.style.setProperty('box-shadow','none','important');e.classList.add('w9v-rwr');n++});
+ return n}
 /* zastępniki grafik: jawne id z LISTA_GRAFIK_DO_GPT.md */
 var GRAF=[['#screen .wz2-hero > .hh.hhc > .hhbg.hst:not(.hemp)','G-01'],['#screen .wz2-portal','G-02'],['#screen .k8a1 [data-g26k="przyszlosc"] .mf2','G-03'],['#screen .thd .thav.w2ty','G-04'],['#screen .mf2.hb-cien','G-05'],['#screen .w8-ik','G-06'],['#screen .w7d-map','G-07']];
 /* linia stanu w nagłówku: kropka przyklejona do poprzedniego słowa, więc wiersz nie zaczyna się od „·” */
@@ -24113,7 +24128,7 @@ render=function(){var r=R0.apply(this,arguments);
  if(EKR[id]){
   try{sc.setAttribute('data-w8-scena',EKR[id])}catch(x){}
   try{emoji(sc)}catch(x){blad('emoji',x)}
-  try{ramki(sc)}catch(x){blad('ramki',x)}
+  try{ramkiW9v(sc)}catch(x){blad('ramki',x)}
   }
  try{grafiki()}catch(x){blad('grafiki',x)}
  return r};
@@ -24318,5 +24333,226 @@ try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16
 try{render()}catch(x){blad('render0',x)}
 })();
 </script>
+<style id="mirror-w9-css">/* gamer-224 · W9 · ekosystem w minimalnej formie (KARTA_PROJEKTOWA_W9.md).
+   Czarne płaskie tło, kolor tylko w stanie przełącznika (#00e5ff = włączone). Partner i niepartner: ta sama klasa, ten sam wygląd. */
+html.w9 .phone .w9-blok{margin:14px 0 0;border-top:1px solid rgba(148,163,184,.18)}
+html.w9 .phone .w9-blok > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 0;cursor:pointer;list-style:none}
+html.w9 .phone .w9-blok > summary::-webkit-details-marker{display:none}
+html.w9 .phone .w9-blok > summary span{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.w9 .phone .w9-blok > summary b{font-size:15px;font-weight:600}
+html.w9 .phone .w9-blok > summary small,html.w9 .phone .w9-n{color:#94a3b8;font-size:13px;line-height:1.4}
+html.w9 .phone .w9-blok > summary i{font-style:normal;color:#94a3b8;font-size:18px}
+html.w9 .phone .w9-blok[open] > summary i{transform:rotate(90deg)}
+html.w9 .phone .w9-n{margin:4px 0 8px}
+html.w9 .phone .w9-p{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:8px 0;margin:0;background:none!important;border:0!important;border-top:1px solid rgba(148,163,184,.18)!important;border-radius:0!important;color:inherit;font:inherit;text-align:left;cursor:pointer}
+html.w9 .phone .w9-p > span{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.w9 .phone .w9-p small{color:#94a3b8;font-size:13px;line-height:1.35}
+html.w9 .phone .w9-p > i{font-style:normal;min-width:44px;text-align:center;padding:4px 6px;border-bottom:2px solid #64748b;color:#94a3b8;font-size:13px;flex:none}
+html.w9 .phone .w9-p[aria-pressed="true"] > i{border-bottom-color:#00e5ff;color:#00e5ff}
+html.w9 .phone .w9-p[aria-disabled="true"]{cursor:default}
+html.w9 .phone .w9-p[aria-disabled="true"] > i{border-bottom-style:dashed}
+html.w9 .phone .w9-pg{margin:6px 0 2px;padding:8px 0 8px 12px;border-left:2px solid #334155;color:#e2e8f0;font-size:14px;line-height:1.4}
+html.w9 .phone .w9-pg small{display:block;color:#94a3b8;font-size:12px;margin-bottom:2px}
+html.w9 .phone .w9-kod{display:flex;gap:8px;align-items:stretch;margin:6px 0}
+html.w9 .phone .w9-kod input{flex:1;min-width:0;min-height:44px;padding:0 10px;background:#000;color:#f1f5f9;border:1px solid #475569;border-radius:8px;font:inherit;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+html.w9 .phone .w9-kod button,html.w9 .phone .w9-l{min-height:44px;padding:0 12px;background:none;border:1px solid #475569;border-radius:8px;color:#e2e8f0;font:inherit;cursor:pointer}
+html.w9 .phone .w9-l{border:0;padding:0;color:#7dd3fc;text-align:left}
+html.w9 .phone .w9-war{margin:14px 0 2px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8;font-weight:600}
+html.w9 .phone .w9-kat{padding:10px 0;border-top:1px solid rgba(148,163,184,.18)}
+html.w9 .phone .w9-kat > b{display:block;font-size:15px;font-weight:600}
+html.w9 .phone .w9-kat > small{display:block;color:#94a3b8;font-size:13px;line-height:1.35;margin-top:2px}
+html.w9 .phone .w9-poz{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding:6px 0 6px 12px;border-left:2px dashed #475569;color:#cbd5e1;font-size:14px}
+html.w9 .phone .w9-poz small{color:#94a3b8;font-size:13px;flex:none}
+html.w9 .phone .w9-pam{display:block;min-height:44px;padding:0;margin:4px 0 0;background:none;border:0;color:#7dd3fc;font:inherit;text-align:left;cursor:pointer}
+html.w9 .phone .w9-pam-i{margin:2px 0 8px;color:#cbd5e1;font-size:14px;line-height:1.45}
+html.w9 .phone .w9-pam-i small{display:block;color:#94a3b8;font-size:12px;margin-top:4px}
+html.w9 .phone .w9-rob{color:#fbbf24;font-size:12px;letter-spacing:.03em}
+</style>
+<script id="mirror-w9">
+/* gamer-224 · W9 · ekosystem w minimalnej formie. Dekoratory po render(): Ty (wiadomości, zgody, kod), Wsparcie (3 warstwy), Szafa i Gablota (pamiątka).
+   Nic nie wychodzi z telefonu: ten blok nie ma żadnego wywołania sieci (sprawdza to łatka i test). „Wysyłka” to lokalna kolejka, i to tylko po zgodzie.
+   Nie zmienia planu, dawki, ROT, kontraktu planu, strażnika zdrowia, sesji treningowej (DEC-153), wypłat ◆, portfela ani klucza zapisów gry. */
+(function(){'use strict';
+var V=window.APP_VERSION;
+function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W9.'+m+':'+String(x&&x.message||x))}
+var R=document.documentElement;R.classList.add('w9');
+function wl(){return R.classList.contains('w9')}
+function ekran(){try{return screens[i]&&screens[i].id}catch(x){return ''}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+/*W9-LOGIKA-START*/
+/* Logika bez DOM (test Node uruchamia ją przez vm z własnym magazynem). Klucze tylko tej warstwy, nie klucz zapisów gry. */
+var W9L=(function(){
+ var KT='mirror-w9-tematy',KZ='mirror-w9-zgody',KK='mirror-w9-kod',KS='mirror-w9-sen';
+ /* P-E5-14: źródła powrotu = tematy wiadomości; graczka wybiera, domyślnie nic */
+ var TEMATY=[
+  {id:'odczyt',n:'zbliża się odczyt na szlaku',p:'Dzień przed pomiarem z Twojego planu.',pg:'Jutro na Twoim szlaku jest odczyt z planu. Termin i lista są w Mapie ciała.'},
+  {id:'swiatlo',n:'światło tygodnia czeka w Rynku',p:'Gdy tydzień z planu jest gotowy do domknięcia.',pg:'Tydzień z planu jest gotowy do domknięcia. Światło zaniesiesz, kiedy zechcesz.'},
+  {id:'miasto',n:'w mieście zmieni się coś prawdziwego',p:'Gdy Dzieło miasta ruszy dalej albo się zakończy.',pg:'Dzieło miasta ruszyło dalej. Zobacz, co zmieniło się na mapie.'},
+  {id:'towarzysz',n:'towarzysz ma coś nowego',p:'Po zdarzeniu z Twojej drogi, nigdy na zapas.',pg:'Towarzysz zapamiętał zdarzenie z Twojej drogi.'},
+  {id:'gablota',n:'w Gablocie pojawi się nowa rzecz',p:'Gdy rzecz z drogi trafi do Gabloty.',pg:'W Gablocie jest nowa rzecz z Twojej drogi, z datą i zdarzeniem.'}];
+ /* zgody na udostępnienie: domyślnie „nie”, cofalne; pola = jedyne dane, które mogą wyjść do odbiorcy */
+ var ZGODY=[
+  {id:'trener',n:'Trener, który prowadzi Twój plan',co:'serie, odczucia po sesji i pomiary z planu',pola:['serie','odczucia','pomiary']},
+  {id:'specjalista',n:'Specjalista, którego wskażesz',co:'karta sprawy i wybrane pomiary, w zakresie i czasie, które wybierzesz',pola:['karta','pomiary'],wyl:1,
+   why:'W prototypie wyłączone: podgląd dla specjalisty czeka na ocenę prawną (DD-188, DD-189).'},
+  {id:'znak',n:'Inne osoby w grze',co:'znak partnera przy Twojej postaci, jeśli go masz',pola:['znak']},
+  {id:'zespol',n:'Zespół Mirror',co:'anonimowo: które ekrany otwierasz, bez danych o ciele i treningu',pola:['ekrany']}];
+ function T(id){return TEMATY.filter(function(t){return t.id===id})[0]||null}
+ function Z(id){return ZGODY.filter(function(z){return z.id===id})[0]||null}
+ function api(st,teraz){
+  teraz=teraz||function(){return new Date()};
+  function cz(k){try{var o=JSON.parse(st.getItem(k)||'{}');return o&&typeof o==='object'?o:{}}catch(x){return {}}}
+  function za(k,o){try{st.setItem(k,JSON.stringify(o))}catch(x){}}
+  var KOLEJKA=[];
+  var A={
+   klucze:{tematy:KT,zgody:KZ,kod:KK,sen:KS},TEMATY:TEMATY,ZGODY:ZGODY,
+   tematy:function(){var o=cz(KT);return TEMATY.map(function(t){return {id:t.id,n:t.n,p:t.p,pg:t.pg,on:o[t.id]===1}})},
+   ustawTemat:function(id,on){if(!T(id))return false;var o=cz(KT);if(on)o[id]=1;else delete o[id];za(KT,o);return true},
+   chce:function(id){return cz(KT)[id]===1},
+   /* wiadomość powstaje tylko dla tematu wybranego przez graczkę; w prototypie zostaje w telefonie (podgląd) */
+   wiadomosc:function(id){return A.chce(id)&&T(id)?T(id).pg:null},
+   zgody:function(){var o=cz(KZ);return ZGODY.map(function(z){var r=o[z.id]||{};return {id:z.id,n:z.n,co:z.co,wyl:!!z.wyl,why:z.why||'',on:!z.wyl&&r.on===1,od:r.od||''}})},
+   ustawZgode:function(id,on){var z=Z(id);if(!z||z.wyl)return false;var o=cz(KZ);
+    if(on){var d=teraz();o[id]={on:1,od:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}}else delete o[id];za(KZ,o);return true},
+   mozna:function(odb){var z=Z(odb);if(!z||z.wyl)return false;var r=cz(KZ)[odb];return !!(r&&r.on===1)},
+   /* bramka: bez zgody nic (null); ze zgodą tylko pola z listy tej zgody */
+   ladunek:function(odb,dane){if(!A.mozna(odb)||!dane||typeof dane!=='object')return null;var z=Z(odb),w={},n=0;
+    z.pola.forEach(function(p){if(Object.prototype.hasOwnProperty.call(dane,p)){w[p]=dane[p];n++}});return n?w:null},
+   wyslij:function(odb,dane){var l=A.ladunek(odb,dane);if(!l)return false;KOLEJKA.push({do:odb,dane:l});return true},
+   kolejka:function(){return KOLEJKA.slice()},
+   /* kod Mirror Inside: atrapa (DD-667). Zmienia tylko miejsce startu na mapie, nic więcej. */
+   kodOk:function(k){return /^MI-[A-Z0-9]{4,8}$/.test(String(k||'').trim().toUpperCase())},
+   kod:function(){var k='';try{k=st.getItem(KK)||''}catch(x){}return A.kodOk(k)?k:''},
+   ustawKod:function(k){k=String(k||'').trim().toUpperCase();if(!k){try{st.removeItem(KK)}catch(x){}return true}if(!A.kodOk(k))return false;try{st.setItem(KK,k)}catch(x){}return true},
+   start:function(){return A.kod()?{typ:'partner',opis:'miejsce partnera z kodu (zastępnik)'}:{typ:'zwykly',opis:'Twoje miejsce treningu'}},
+   /* jedyne skutki kodu w grze: punkt startu; żadnych ◆, punktów, rangi, planu (KP-02) */
+   skutkiKodu:function(){return A.kod()?{start:'partner',waluta:0,punkty:0,ranga:0,plan:0}:{start:'zwykly',waluta:0,punkty:0,ranga:0,plan:0}},
+   sen:function(){try{return st.getItem(KS)==='1'}catch(x){return false}},
+   ustawSen:function(on){try{st.setItem(KS,on?'1':'0')}catch(x){}return true},
+   /* Specjaliści i miejsca: kolejność jawna (odległość, potem nazwa); pola „partner”, „platny”, „ocena” nie wpływają ani na kolejność, ani na wygląd */
+   kolejnosc:function(L){return (L||[]).slice().sort(function(a,b){var da=+a.odl,db=+b.odl;da=isNaN(da)?1e9:da;db=isNaN(db)?1e9:db;
+    return da-db||String(a.nazwa).localeCompare(String(b.nazwa),'pl')})},
+   pozycja:function(p){return '<div class="w9-poz" data-w9-poz><span>'+esc(p.nazwa)+'</span><small>'+(isNaN(+p.odl)||p.odl===''||p.odl==null?'odległość: brak danych':esc(p.odl)+' km')+'</small></div>'},
+   /* pamiątka (P-E5-16): tylko rzecz zasłużona albo pamiątka drogi, i tylko ta, którą graczka ma */
+   pamiatka:function(p){return !!(p&&p.mam===true&&(p.poch==='zasluzona'||p.poch==='pamiatka'))}};
+  return A}
+ return api})();
+/*W9-LOGIKA-KONIEC*/
+var L9=W9L((function(){try{return localStorage}catch(x){return {getItem:function(){return null},setItem:function(){},removeItem:function(){}}}})());
+
+/* ---------- Ty: Chcę wiedzieć, gdy… · Twoje dane i zgody · Kod Mirror Inside ---------- */
+function przel(attr,id,on,b,s,dis){return '<button type="button" class="w9-p" '+attr+'="'+esc(id)+'" aria-pressed="'+(on?'true':'false')+'"'+(dis?' aria-disabled="true"':'')+'><span><b>'+b+'</b><small>'+s+'</small></span><i aria-hidden="true">'+(dis?'wył.':on?'tak':'nie')+'</i></button>'}
+function wiadHTML(){var T=L9.tematy(),n=T.filter(function(t){return t.on}).length;
+ var h='<details class="w9-blok" data-w9="wiadomosci"><summary><span><b>Chcę wiedzieć, gdy…</b><small>'+(n?'Wybrane: '+n+' z '+T.length:'Nic nie wybrane · Mirror nic nie wysyła')+'</small></span><i aria-hidden="true">›</i></summary>'+
+  '<p class="w9-n">Ty wybierasz, o czym chcesz wiedzieć. Bez Twojego wyboru nie ma żadnej wiadomości. W wiadomościach nie ma liczb z ciała ani zachęt do zakupu czy wizyty.</p>';
+ T.forEach(function(t){h+=przel('data-w9-temat',t.id,t.on,'…'+esc(t.n),esc(t.p))});
+ var P=T.filter(function(t){return t.on});
+ if(P.length)h+=P.map(function(t){return '<p class="w9-pg" data-w9-podglad="'+t.id+'"><small>Podgląd wiadomości</small>'+esc(L9.wiadomosc(t.id))+'</p>'}).join('');
+ return h+'<p class="w9-n">W prototypie wiadomości są tylko podglądem w tym telefonie.</p></details>'}
+function zgodyHTML(){var Z=L9.zgody(),n=Z.filter(function(z){return z.on}).length;
+ var h='<details class="w9-blok" data-w9="zgody"><summary><span><b>Twoje dane i zgody</b><small>'+(n?'Udostępniasz: '+n+' '+(n===1?'odbiorcy':'odbiorcom'):'Niczego nie udostępniasz')+'</small></span><i aria-hidden="true">›</i></summary>'+
+  '<p class="w9-n">Bez Twojej zgody żadne dane nie wychodzą z tego telefonu. Każdą zgodę cofasz jednym dotknięciem. Po cofnięciu nic więcej nie wychodzi.</p>';
+ Z.forEach(function(z){h+=przel('data-w9-zgoda',z.id,z.on,esc(z.n),'Co: '+esc(z.co)+'.'+(z.wyl?' '+esc(z.why):z.on&&z.od?' Zgoda od '+esc(z.od)+'.':''),z.wyl)});
+ return h+'<p class="w9-n">Partner Mirror Inside nie dostaje żadnych Twoich danych o treningu ani o ciele.</p></details>'}
+function kodHTML(msg){var k=L9.kod();
+ return '<details class="w9-blok" data-w9="kod"'+(msg?' open':'')+'><summary><span><b>Kod Mirror Inside</b><small>'+(k?'Kod '+esc(k)+' · start w miejscu partnera':'Bez kodu · start w Twoim miejscu treningu')+'</small></span><i aria-hidden="true">›</i></summary>'+
+  '<p class="w9-n">Kod z karty partnera zmienia tylko miejsce, w którym Twoja droga zaczyna się na mapie. Nie daje ◆, punktów, rangi ani innego planu. Plan i dawka są takie same z kodem i bez kodu.</p>'+
+  '<div class="w9-kod"><label class="w9-n" for="w9-kod-in" style="position:absolute;left:-9999px">Kod Mirror Inside</label><input id="w9-kod-in" data-w9="kod-in" maxlength="11" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MI-XXXX" value="'+esc(k)+'"><button type="button" data-w9="kod-zapisz">Zapisz</button></div>'+
+  (k?'<button type="button" class="w9-l" data-w9="kod-usun">Usuń kod</button>':'')+
+  (msg?'<p class="w9-n" role="status">'+esc(msg)+'</p>':'')+
+  '<p class="w9-n"><span class="w9-rob">ROBOCZE</span> · W prototypie kod jest atrapą (DD-667): nic nie aktywuje i nigdzie nie jest wysyłany. Miejsce partnera to zastępnik, bez nazwy i adresu.</p></details>'}
+function ty(sc){var s=sc.querySelector('section[data-w7c="ty-funkcje"]');if(!s||sc.querySelector('[data-w9="ty"]'))return;
+ var d=document.createElement('section');d.className='w9-ty';d.setAttribute('data-w9','ty');d.setAttribute('aria-label','Wiadomości, zgody i kod');
+ d.innerHTML='<h3 class="w7b-sek">Wiadomości i dane</h3>'+wiadHTML()+zgodyHTML()+kodHTML();
+ s.parentNode.insertBefore(d,s)}
+function odswiez(sel,html){var o=document.querySelector(sel);if(!o)return;var op=o.open;var t=document.createElement('div');t.innerHTML=html;var n=t.firstChild;if(op&&!n.open)n.open=true;o.parentNode.replaceChild(n,o);return n}
+document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target:null;if(!t)return;var b;
+ if((b=t.closest('[data-w9-temat]'))){ev.preventDefault();ev.stopPropagation();L9.ustawTemat(b.getAttribute('data-w9-temat'),b.getAttribute('aria-pressed')!=='true');
+  var n=odswiez('[data-w9="wiadomosci"]',wiadHTML());var f=n&&n.querySelector('[data-w9-temat="'+b.getAttribute('data-w9-temat')+'"]');if(f)f.focus();return}
+ if((b=t.closest('[data-w9-zgoda]'))){ev.preventDefault();ev.stopPropagation();if(b.getAttribute('aria-disabled')==='true')return;
+  L9.ustawZgode(b.getAttribute('data-w9-zgoda'),b.getAttribute('aria-pressed')!=='true');var n2=odswiez('[data-w9="zgody"]',zgodyHTML());
+  var f2=n2&&n2.querySelector('[data-w9-zgoda="'+b.getAttribute('data-w9-zgoda')+'"]');if(f2)f2.focus();return}
+ if((b=t.closest('[data-w9="kod-zapisz"]'))){ev.preventDefault();ev.stopPropagation();var inp=document.querySelector('[data-w9="kod-in"]'),v=inp?inp.value:'';
+  var ok=L9.ustawKod(v);odswiez('[data-w9="kod"]',kodHTML(ok?(L9.kod()?'Zapisano. Twoja droga zacznie się w miejscu partnera. Nic poza tym się nie zmienia.':'Bez kodu.'):'Ten kod ma inny wygląd. Kod partnera zaczyna się od MI- i ma 4 do 8 liter lub cyfr.'));return}
+ if((b=t.closest('[data-w9="kod-usun"]'))){ev.preventDefault();ev.stopPropagation();L9.ustawKod('');odswiez('[data-w9="kod"]',kodHTML('Kod usunięty. Start w Twoim miejscu treningu.'));return}
+ if((b=t.closest('[data-w9="sen"]'))){ev.preventDefault();ev.stopPropagation();L9.ustawSen(!L9.sen());var s0=document.querySelector('[data-w9="sen"]');if(s0){var tt=document.createElement('div');tt.innerHTML=senHTML();s0.parentNode.replaceChild(tt.firstChild,s0)}return}
+ if((b=t.closest('[data-w9="pamiatka"]'))){ev.preventDefault();ev.stopPropagation();var inf=b.nextElementSibling;if(inf&&inf.classList.contains('w9-pam-i')){inf.hidden=!inf.hidden;b.setAttribute('aria-expanded',inf.hidden?'false':'true')}return}
+},true);
+
+/* ---------- Wsparcie: Specjaliści i miejsca w trzech warstwach (P-E5-15, DD-183) ---------- */
+/* Zastępniki bez osób, firm i adresów. Pozycja partnera ma te same pola i ten sam wygląd co każda inna (pole „partner” nie jest czytane przy rysowaniu). */
+var WARSTWY=[
+ {n:'Ludzie',k:[
+  {id:'specjalisci',n:'Specjaliści',o:'Lekarze i inne zawody medyczne. Lista neutralna: bez ofert i bez płatnej kolejności.',P:[{nazwa:'Miejsce na wpis (zastępnik)'}]},
+  {id:'trenerzy',n:'Trenerzy',o:'Osoby, które mogą prowadzić Twój plan.',P:[{nazwa:'Miejsce na wpis (zastępnik)'}]},
+  {id:'dietetycy',n:'Dietetycy',o:'Pomoc w jedzeniu wokół treningu.',P:[{nazwa:'Miejsce na wpis (zastępnik)'}]},
+  {id:'fizjoterapeuci',n:'Fizjoterapeuci',o:'Ruch po urazie i bólu.',P:[{nazwa:'Miejsce na wpis (zastępnik)'}]}]},
+ {n:'Miejsca',k:[
+  {id:'odnowa',n:'Odnowa biologiczna',o:'Miejsca do regeneracji po treningu.',P:[{nazwa:'Miejsce na wpis (zastępnik)'}]},
+  {id:'partnerzy',n:'Partnerzy',o:'Siłownie i miejsca z Mirror Inside. Wyglądają tak samo jak inne miejsca i stoją w tej samej kolejności.',
+   P:[{nazwa:'Miejsce na wpis A (zastępnik)',partner:1},{nazwa:'Miejsce na wpis B (zastępnik)'}]}]}];
+function senHTML(){var on=L9.sen();return '<button type="button" class="w9-p" data-w9="sen" aria-pressed="'+(on?'true':'false')+'"><span><b>Dziennik snu</b><small>'+(on?'Włączony · zapisujesz sen, kiedy chcesz. Bez punktów i bez waluty.':'Opcjonalny, wyłączony · bez punktów i bez waluty')+'</small></span><i aria-hidden="true">'+(on?'tak':'nie')+'</i></button>'}
+function ekoHTML(){
+ var h='<section class="w7e-sp w9-eko" data-w7e="specjalisci" data-w9="eko"><h3 class="w7e-h">Specjaliści i miejsca</h3>'+
+  '<p class="sub n">Trzy warstwy pomocy wokół treningu. Kolejność: odległość, potem alfabet. Nikt nie płaci za miejsce na liście ani na mapie. Za wizytę nie ma punktów ani waluty.</p>';
+ WARSTWY.forEach(function(w){h+='<p class="w9-war">'+w.n+'</p>';
+  w.k.forEach(function(k){h+='<div class="w9-kat" data-w7e-sekcja="'+k.id+'" data-w9-sekcja="'+k.id+'"><b>'+k.n+'</b><small>'+k.o+'</small>'+L9.kolejnosc(k.P).map(L9.pozycja).join('')+
+   (k.id==='partnerzy'?'<div class="w9-poz" data-w9-poz><span>Oferta partnera</span><small>otwiera ją Dzieło miasta</small></div><small class="w9-n" style="display:block;margin-top:4px">Gdy miasto ukończy Dzieło, oferta otwiera się tak samo dla każdej osoby, bez waluty i bez warunku wizyty. <span class="w9-rob">ROBOCZE</span> (DD-251).</small>':'')+'</div>'})});
+ h+='<p class="w9-war">Poza treningiem</p>'+senHTML()+
+  '<div class="w9-kat" data-w9-sekcja="jedzenie"><b>Jedzenie</b><small>Żywienie ma swoją zakładkę na dole. Jedzenie nie daje punktów ani waluty.</small></div>';
+ return h+'<p class="sub n" style="margin-top:8px">Wpisy pojawią się, gdy osoby i miejsca same się zgłoszą i zostaną sprawdzone. Na razie to zastępniki, bez nazw i adresów.</p></section>'}
+function wsparcie(sc){var s=sc.querySelector('section[data-w7e="specjalisci"]');if(!s||s.getAttribute('data-w9')==='eko')return;
+ var t=document.createElement('div');t.innerHTML=ekoHTML();s.parentNode.replaceChild(t.firstChild,s)}
+
+/* ---------- Szafa i Gablota: „Zamów pamiątkę” tylko przy rzeczy, którą graczka ma (P-E5-16, P-E5-20) ---------- */
+var KAT3='<p data-w9="kat3"><b>Rzeczy fizyczne (ROBOCZE)</b>: będą trzech rodzajów. Pamiątka osiągnięcia: tylko dla osoby, która je osiągnęła. Nagroda rzeczowa za fakt z drogi: od partnera, bez waluty. Produkty marki: dla każdego. Żadna z nich nie daje punktów, rangi ani przewagi w grze.</p>';
+function gablota(sc){
+ sc.querySelectorAll('details.w6-pz').forEach(function(d){if(d.querySelector('[data-w9="pamiatka"]'))return;
+  if(!L9.pamiatka({mam:true,poch:d.getAttribute('data-poch')}))return;
+  var b=document.createElement('button');b.type='button';b.className='w9-pam';b.setAttribute('data-w9','pamiatka');b.setAttribute('aria-expanded','false');b.innerHTML='Zamów pamiątkę <span class="w9-rob">ROBOCZE</span>';
+  var p=document.createElement('p');p.className='w9-pam-i';p.hidden=true;
+  p.innerHTML='Pamiątka to fizyczny odpowiednik tej rzeczy. Może ją mieć tylko osoba, która tę rzecz zdobyła na swojej drodze. W prototypie nic nie zamawiasz i nic nie płacisz.<small>Zamawianie czeka na ocenę prawną (DD-189). Pamiątka nie daje punktów ani przewagi.</small>';
+  var dl=d.querySelector('dl');if(dl){dl.insertAdjacentElement('afterend',b);b.insertAdjacentElement('afterend',p)}});
+ var lg=sc.querySelector('details.w6-leg');if(lg&&!lg.querySelector('[data-w9="kat3"]'))lg.insertAdjacentHTML('beforeend',KAT3)}
+
+/* F-16m (poprawka a z kontroli W8): to samo zdanie „Jeszcze nie wiemy. Sprawdzimy D.” najwyżej raz na ekranie; kolejne karty z tym samym terminem odsyłają wyżej */
+function razSprawdzimy(sc){var byl={};sc.querySelectorAll('.st3-brak').forEach(function(e){var m=/^Jeszcze nie wiemy\. Sprawdzimy (.+)\.$/.exec((e.textContent||'').trim());if(!m)return;
+ if(byl[m[1]]){e.textContent='Ten sam termin co wyżej.';e.setAttribute('data-w9','sprawdzimy-wyzej')}else byl[m[1]]=1})}
+
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);
+ if(!wl())return r;
+ var sc=document.getElementById('screen'),id=ekran();if(!sc)return r;
+ if(id==='F-TY')try{ty(sc)}catch(x){blad('ty',x)}
+ if(id==='F-17w')try{wsparcie(sc)}catch(x){blad('wsparcie',x)}
+ if(id==='F-GB')try{gablota(sc)}catch(x){blad('gablota',x)}
+ try{razSprawdzimy(sc)}catch(x){blad('sprawdzimy',x)}
+ return r};
+window.MW9={wersja:V,L:L9,ekoHTML:ekoHTML,wiadHTML:wiadHTML,zgodyHTML:zgodyHTML,kodHTML:kodHTML};
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (gamer-224, W9): w „Ty” Chcę wiedzieć, gdy… (wybrane wiadomości, domyślnie nic), zgody na udostępnienie (domyślnie nie, cofalne), kod Mirror Inside tylko jako miejsce startu; Wsparcie: Specjaliści i miejsca w trzech warstwach bez wyróżniania płacących; Gablota: „Zamów pamiątkę” tylko przy rzeczy zdobytej (ROBOCZE).'}catch(x){blad('note',x)}
+try{render()}catch(x){blad('render0',x)}
+})();
+</script>
+<style id="mirror-w9v-css">
+/* W9v (gamer-225): ramki funkcjonalne i estetyczne wracają; kolor, poświata i błękit Mirror bez zmian */
+html.w8 .phone .k8cmp{border:1px solid var(--line)!important;border-radius:14px!important;background:var(--card)!important}
+html.w8 .phone .w7c-fn .mi{border:1px solid var(--line)!important;border-radius:14px!important;background:var(--card)!important;margin:0 0 8px!important;padding-left:12px!important;padding-right:12px!important}
+html.w8b .phone .g6-sim button,html.w8b .phone .g9-sym button{border:1px solid rgba(148,163,184,.45)!important;border-radius:10px!important;background:var(--card)!important}
+html.w8b .phone .g6-sim button[aria-pressed="true"],html.w8b .phone .g9-sym button[aria-pressed="true"],html.w8b .phone .g6-sim button.on,html.w8b .phone .g9-sym button.on{border-color:#00e5ff!important;box-shadow:0 0 10px rgba(0,229,255,.25)!important}
+/* dolny panel misji: pełne tło, ramka i cień, żeby przyklejony panel nie leżał na treści */
+/* bottom 8px: odstęp od dolnego menu; dwa pełne cienie w kolorze tła zasłaniają treść pod narożnikami i dają 12 px odstępu nad panelem */
+.phone .trbar,#screen .trbar{background:var(--bg)!important;border:1px solid rgba(0,229,255,.22)!important;border-radius:14px!important;box-shadow:0 10px 0 6px var(--bg),0 -8px 0 6px var(--bg),0 -16px 24px rgba(0,0,0,.85),0 0 14px rgba(0,229,255,.08)!important;
+ grid-template-columns:minmax(0,1fr) auto!important;row-gap:8px!important;column-gap:10px!important;align-items:center!important;margin-top:16px!important;bottom:8px!important;z-index:5!important}
+#screen .trbar>div{min-width:0}
+#screen .trbar b{display:inline}
+#screen .trbar small{margin-top:6px;line-height:1.35}
+#screen .trbar .dbar{margin-top:8px}
+#screen .trbar .trdb,#screen .trbar .trok{white-space:nowrap}
+@media (max-width:420px){#screen .trbar{grid-template-columns:minmax(0,1fr)!important}
+ #screen .trbar .trdb{width:100%;min-height:44px}
+ #screen .trbar .trok{justify-self:start;display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border:1px solid rgba(52,211,153,.45);border-radius:999px;color:#34d399}}
+/* plakietka tętna w pigułce bloku sesji: wewnętrzny odstęp, „bpm” w drugiej linii zamiast tekstu przy krawędzi */
+#screen .zt>span{box-sizing:border-box;padding:3px 6px!important;line-height:1.25!important;text-align:center;overflow-wrap:normal}
+</style>
 </body>
 </html>
