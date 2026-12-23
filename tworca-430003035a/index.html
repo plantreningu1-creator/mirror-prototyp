@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.68.0-w7s · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.68.0-w7s">
-<script>window.APP_VERSION='v2.68.0-w7s';</script><script id="mirror-w4a-tol">
+<title>Mirror · v2.69.0-w8a · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.69.0-w8a">
+<script>window.APP_VERSION='v2.69.0-w8a';</script><script id="mirror-w4a-tol">
 /* gamer-210 · v2.64.0-w4a: tolerancja zmian (DEC-160 pkt 4, progi ROBOCZE) i data pomiaru dla Odbicia. Bez zapisu i bez sieci. */
 window.MW4=(function(){
 var TOL={'':2,'powt.':2,'cm':1,'kg':1,'kgmax':2.5},PROC={'m':0.03,'km':0.03};
@@ -15246,7 +15246,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.68.0-w7s';
+  var WARIANT = 'tworca', BUILD = 'v2.69.0-w8a';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -23721,7 +23721,7 @@ try{render()}catch(x){blad('render0',x)}
    Dane miasta lokalne (World zawieszony): liczy tylko to, co jest w tym telefonie. Światła innych osób są tylko w podglądzie (przykład). */
 (function(){
 'use strict';
-var V='v2.68.0-w7s';
+var V='v2.68.0-s';
 function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W7d.'+m+':'+String(x&&x.message||x))}
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lp(n,a,b,c){n=Math.abs(n|0);if(n===1)return a;var d=n%10,s=n%100;return d>=2&&d<=4&&(s<12||s>14)?b:c}
@@ -23920,7 +23920,7 @@ try{var f16b=screens.find(function(x){return x.id==='F-16'});if(f16b)f16b.note=(
 try{render()}catch(x){blad('render0',x)}
 })();
 </script>
-<style id="mirror-start-css">/* gamer-221 · v2.68.0-w7s: jeden motyw postępu. Czarne płaskie tło, kolor tylko w danych. */
+<style id="mirror-start-css">/* gamer-221 · v2.68.0-s: jeden motyw postępu. Czarne płaskie tło, kolor tylko w danych. */
 .phone .st-pr{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink,#e2e8f0)}
 .phone .st-pr.st-c{justify-content:center;margin-top:8px}
 .phone .st-r{width:22px;height:22px;border-radius:50%;flex:0 0 22px;background:conic-gradient(var(--cyan,#22d3ee) calc(var(--p)*1%),#334155 0);-webkit-mask:radial-gradient(circle,transparent 6px,#000 7px);mask:radial-gradient(circle,transparent 6px,#000 7px)}
@@ -23939,13 +23939,13 @@ try{render()}catch(x){blad('render0',x)}
 .phone .st-demo{font-size:12px;color:var(--muted,#94a3b8);border:1px dashed var(--line,#334155);border-radius:8px;padding:4px 8px;display:inline-block;margin:6px 0}
 </style>
 <script id="mirror-start">
-/* gamer-221 · v2.68.0-w7s · przebieg startu (PROPOZYCJA_PRZEBIEGU_STARTU.md + odpowiedzi Dawida 23.12):
+/* gamer-221 · v2.68.0-s · przebieg startu (PROPOZYCJA_PRZEBIEGU_STARTU.md + odpowiedzi Dawida 23.12):
    F-13 „Zapisz mój plan” -> od razu F-9 (bez Home i F-9i); kroki postaci z jednym motywem „Twoja postać · N%”;
    poziom 1 zamyka się na F-12 („Postać gotowa ✓”, jeden raz); pominięte obwody = wybór (100%), WM bez obwodów = tryb pokazowy;
    „Co jeszcze poznasz” (Lustro → Moje ciało) z terminami z planu (MPLAN.pomiary().testy), nie stałymi.
    Nie zmienia: hold()/F-BZ, F-7, F-7a, F-0b, planu, dawki, sesji treningowej, BTABS, menu, portfela. */
 (function(){'use strict';
-var V='v2.68.0-w7s';
+var V='v2.68.0-s';
 function blad(m,x){try{console.warn('mirror-start '+m,x)}catch(e){}}
 function idx(id){return screens.findIndex(function(x){return x.id===id})}
 var KROK={'F-9':'Tworzenie postaci','F-AVC':'Tworzenie postaci','F-10':'Tworzenie postaci','F-11':'Tworzenie postaci','F-12w':'Tworzenie postaci','F-9f':'Tworzenie postaci · Twój cel'};
@@ -23982,6 +23982,143 @@ render=function(){var r=R0.apply(this,arguments);
  return r};
 window.MSTART={wersja:V,odkrycia:function(){return stOdkr()},testy:function(){return stTesty()},kroki:KROK};
 try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (gamer-221, przebieg startu): po „Zapisz mój plan” od razu tworzenie postaci; jeden motyw postępu (pierścień + ✓/○); „Postać gotowa ✓” tylko na F-12; pominięte obwody liczą się jako wybór; Home: jeden wiersz „Następne odkrycie” z terminem z planu; Lustro → Moje ciało → „Co jeszcze poznasz”. W7: latarnie na mapie także w domu („punkt świata gry”), podpis bez kolizji, „Ty” bez podświetlenia Wsparcia, pokazane 50 ◆ wypłacone.'}catch(x){blad('note',x)}
+try{render()}catch(x){blad('render0',x)}
+})();
+</script>
+<style id="mirror-w8a-css">/* gamer-222 · v2.69.0-w8a · W8a kod wizualny świata (KARTA_PROJEKTOWA_W8.md).
+   Tło czarne płaskie, jeden krój, kolor tylko w danych (DEC-102), grupy przez odstęp i wyrównanie zamiast ramek (TW-r4-08). */
+html.w8{--w8-cichy:#94a3b8;--w8-linia:rgba(148,163,184,.18);--w8-blekit:#00e5ff;--w8-czas:#60a5fa;--w8-swiatlo:rgba(226,232,240,.38)}
+/* 1. grupy bez ramek (JS dodaje .w8-g; tu wygląd) */
+html.w8 .phone .w8-g{border-radius:0!important;box-shadow:none!important}
+html.w8 .phone .w8-g + .w8-g{margin-top:14px}
+html.w8 .phone .w8-gl{padding-left:12px!important}
+html.w8 .phone .k8cmp{border:0!important;border-radius:0!important}
+html.w8 .phone .w7c-fn .mi{border:0!important;border-top:1px solid var(--w8-linia)!important;border-radius:0!important;background:none!important;min-height:48px}
+/* 2. parametry na Home: jedno zdanie danych przy postaci, bez trzech kafli */
+/* separator „·” jest ::before KAŻDEGO wskaźnika; lista jest przesunięta o szerokość separatora w lewo i przycięta (clip-path),
+   więc kropka na początku wiersza jest niewidoczna, a wiersz nigdy nie zaczyna się od „·” */
+html.w8 .phone .wz2-wsk{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:0!important;grid-template-columns:none!important;border:0!important;background:none!important;padding:0!important;margin:0 0 2px -22px!important;clip-path:inset(-12px -12px -12px 22px);box-shadow:none!important}
+html.w8 .phone .wz2-wsk > .wz2-w{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:5px;width:auto!important;min-width:0!important;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:44px;white-space:nowrap;color:inherit;font:inherit;text-align:left}
+html.w8 .phone .wz2-wsk > button.wz2-w{cursor:pointer}
+html.w8 .phone .wz2-wsk > button.wz2-w > b{text-decoration:none}
+html.w8 .phone .wz2-wsk > button.wz2-w > b::after{content:'\00a0›';font-weight:400;color:var(--w8-cichy)}
+html.w8 .phone.phone.phone [data-w8-plec="m"] .wz2-hero > .hh.hhc > .hhbg.hst:not(.hemp){filter:contrast(1.3)!important}
+html.w8 .phone .wz2-wsk > .wz2-w > small{order:-1;font-size:13px!important;color:var(--w8-cichy)!important;opacity:1!important;margin:0!important}
+html.w8 .phone .wz2-wsk > .wz2-w > b{font-size:15px!important;font-weight:700;line-height:1.2;color:var(--w8-blekit)}
+html.w8 .phone .wz2-wsk > .wz2-w:nth-child(3) > b{color:var(--w8-czas)}
+html.w8 .phone .wz2-wsk > .wz2-w.wz2-zap > b{color:#e2e8f0;font-weight:600}
+html.w8 .phone .wz2-wsk > .wz2-w::before{content:'·';order:-2;display:inline-block;width:22px;text-align:center;color:var(--w8-cichy);margin:0}
+/* 3. większa sylwetka na Home (geometria jak w Lustrze zostaje: MW7C.figura) i brzeg grafiki bez prostokąta */
+html.w8 .phone .wz2-hero{grid-template-columns:minmax(0,1fr) clamp(156px,52%,236px)!important;gap:6px!important;margin-top:2px!important}
+html.w8 .phone.phone.phone .wz2-hero > .hh.hhc > .hhbg.hst:not(.hemp),
+html.w8 .phone.phone.phone .k8a1 .mf2,html.w8 .phone.phone.phone .w8-fig{
+ -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 94%,transparent 100%);
+ -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 94%,transparent 100%);mask-composite:intersect}
+/* 4. ring Mirror: twarz w błękitnym okręgu, oddech światła; bez ruchu przy prefers-reduced-motion */
+html.w8 .phone .thd .thav.w2ty{width:44px!important;height:44px!important;min-width:44px;border:2px solid var(--w8-blekit)!important;border-radius:50%!important;background-color:#000!important;animation:w8puls 4s ease-in-out infinite}
+@keyframes w8puls{0%,100%{box-shadow:0 0 3px 0 rgba(0,229,255,.22)}50%{box-shadow:0 0 13px 3px rgba(0,229,255,.5)}}
+@media (prefers-reduced-motion:reduce){html.w8 .phone .thd .thav.w2ty{animation:none!important;box-shadow:0 0 6px 1px rgba(0,229,255,.3)!important}}
+/* 5. Ty z przyszłości: zarys + słowo „kierunek”, światło neutralne (fiolet zostaje dla spokojnego ruchu, DEC-102) */
+/* zarys kierunku: postać przygaszona, krawędź obrysowana światłem (drop-shadow 1 px + poświata). Słowo „kierunek” daje już
+   istniejący opis („To kierunek, nie rywal…”), więc łatka nie dokłada drugiego napisu ani elementu do siatki subgrid. */
+html.w8 .phone.phone.phone.phone.phone.phone.phone .k8a1 .k8scena [data-g26k="przyszlosc"] .mf2{filter:saturate(.35) brightness(.62) drop-shadow(0 0 1px rgba(226,232,240,.95)) drop-shadow(0 0 1px rgba(226,232,240,.8)) drop-shadow(0 0 9px var(--w8-swiatlo))!important}
+/* 6. ikony zamiast emoji: jedna linia 2 px, kolor znaczenia z otoczenia */
+html.w8 .phone .w8-ik{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;margin-right:.3em;flex:none}
+html.w8 .phone .w8-ik svg{width:100%;height:100%;display:block}
+.th-c.w8 .phone .wz2-wsk > .wz2-w > b,.th-c .phone .wz2-wsk > .wz2-w > b{color:#0f172a}
+</style>
+<script id="mirror-w8a">
+/* gamer-222 · v2.69.0-w8a · oprawa. Tylko wygląd po render(): akcje (data-k), teksty danych, przebieg startu bez zmian.
+   Nie zmienia planu, dawki, ROT, kontraktu planu, strażnika zdrowia, sesji treningowej, wypłat, portfela ani MIRROR_KEY. */
+(function(){'use strict';
+var V='v2.69.0-w8a';
+function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W8a.'+m+':'+String(x&&x.message||x))}
+var R=document.documentElement;R.classList.add('w8');
+var EKR={'F-16':'home','F-LU':'lustro','F-17t':'trening','F-17w':'wsparcie','F-TY':'ty','F-A1':'a1','F-A2':'a2'};
+function ekran(){try{return screens[i]&&screens[i].id}catch(x){return ''}}
+function wl(){return R.classList.contains('w8')}
+/* ikony liniowe 2 px (styl Lucide, DEC-133), jedna ikona = jedno znaczenie (Z-64) */
+var P={
+ kalendarz:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ prezent:'<path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
+ list:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+ lapa:'<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+ hantel:'<path d="M6.5 6.5 17.5 17.5M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/>',
+ plomien:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+ serce:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+ cel:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ zegar:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ osoby:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ lisc:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>',
+ gwiazda:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+ ksiazka:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+ kropla:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+ ksiezyc:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+ punkt:'<circle cx="12" cy="12" r="3"/>'};
+var EMO={'📅':'kalendarz','🗓':'kalendarz','🎁':'prezent','📮':'list','✉':'list','📨':'list','💌':'list','🐕':'lapa','🐶':'lapa','🐾':'lapa','🏋':'hantel','💪':'hantel','🔥':'plomien','❤':'serce','💗':'serce','🎯':'cel','⏱':'zegar','⏰':'zegar','⌛':'zegar','⏳':'zegar','👥':'osoby','🤝':'osoby','🌿':'lisc','🥗':'lisc','🍎':'lisc','🌟':'gwiazda','⭐':'gwiazda','🏆':'gwiazda','📖':'ksiazka','📚':'ksiazka','💧':'kropla','🌙':'ksiezyc','😴':'ksiezyc'};
+var ZOST=/[⚠✓✔◆★]/; /* ostrzeżenie zawsze z ⚠, potwierdzenie ✓, waluta ◆ (PN-01) zostają */
+var RE=/(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍|\p{Emoji_Modifier}|(?:\p{Extended_Pictographic}))*/gu;
+function svg(n){return '<span class="w8-ik" aria-hidden="true" data-w8-ik="'+n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg></span>'}
+function emoji(sc){var w=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT,null),t,L=[];
+ while((t=w.nextNode())){var p=t.parentNode;if(!p||p.closest('script,style,svg,input,textarea,.btab,.tbar,[id^="dm-"]'))continue;RE.lastIndex=0;if(RE.test(t.nodeValue))L.push(t)}
+ var n=0;L.forEach(function(t){var s=t.nodeValue,html='',last=0,m;RE.lastIndex=0;var zm=0;
+  var esc=function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+  while((m=RE.exec(s))){if(ZOST.test(m[0]))continue;var k=m[0].replace(/[️‍]/g,'');var nm=EMO[k]||EMO[Array.from(k)[0]];
+   html+=esc(s.slice(last,m.index))+(nm?svg(nm):'');last=m.index+m[0].length;zm++}
+  if(!zm)return;html+=esc(s.slice(last));html=html.replace(/^\s+(?=<span class="w8-ik")/,'');
+  var sp=document.createElement('span');sp.setAttribute('data-w8','emoji');sp.innerHTML=html;
+  if(!sp.textContent.trim()&&!sp.querySelector('.w8-ik')){t.nodeValue='';return}
+  t.parentNode.replaceChild(sp,t);n+=zm});
+ return n}
+/* grupy bez ramek: kontenery nieklikalne z pełną obwódką tracą ramkę i tło; akcent lewej krawędzi (karta dnia) zostaje;
+   przyciski i wiersze z akcją zostają obrysowane („da się kliknąć”, DD-782); ostrzeżenia ⚠ zostają nietknięte */
+function px(v){return parseFloat(v)||0}
+function widac(c){return c&&c!=='transparent'&&!/rgba\([^)]*,\s*0\)$/.test(c)}
+function ramki(sc){var n=0;
+ sc.querySelectorAll('div,section,article,aside,li,p,details,fieldset,figure,header').forEach(function(e){
+  if(e.closest('.btab,.tbar,.thd,svg,.w5b-sc,[id^="dm-"],.wz2-wsk'))return;
+  if(e.matches('[data-k],[role="button"],[data-g26k],.hh,.hhbg,.mf2,.w7d-map')||e.querySelector(':scope > input,:scope > select,:scope > textarea,:scope > canvas'))return;
+  if(/⚠/.test(e.textContent||''))return;
+  var cs=getComputedStyle(e);if(cs.backgroundImage&&cs.backgroundImage!=='none')return;
+  var full=px(cs.borderTopWidth)>0&&px(cs.borderRightWidth)>0&&cs.borderTopStyle!=='none'&&widac(cs.borderTopColor);
+  var bg=widac(cs.backgroundColor)&&e.offsetWidth*e.offsetHeight>1200&&cs.backgroundColor!=='rgb(0, 0, 0)';
+  if(!full&&!bg)return;
+  var akcent=px(cs.borderLeftWidth)>=3&&px(cs.borderLeftWidth)>px(cs.borderTopWidth);
+  ['border-top','border-right','border-bottom'].forEach(function(b){e.style.setProperty(b,'0','important')});
+  if(!akcent)e.style.setProperty('border-left','0','important');else e.classList.add('w8-gl');
+  e.style.setProperty('background-color','transparent','important');
+  if(!akcent&&px(cs.paddingLeft)>0&&e.parentNode&&!e.parentNode.classList.contains('w8-g')){e.style.setProperty('padding-left','0','important');e.style.setProperty('padding-right','0','important')}
+  e.classList.add('w8-g');n++});
+ return n}
+/* zastępniki grafik: jawne id z LISTA_GRAFIK_DO_GPT.md */
+var GRAF=[['#screen .wz2-hero > .hh.hhc > .hhbg.hst:not(.hemp)','G-01'],['#screen .wz2-portal','G-02'],['#screen .k8a1 [data-g26k="przyszlosc"] .mf2','G-03'],['#screen .thd .thav.w2ty','G-04'],['#screen .mf2.hb-cien','G-05'],['#screen .w8-ik','G-06'],['#screen .w7d-map','G-07']];
+/* linia stanu w nagłówku: kropka przyklejona do poprzedniego słowa, więc wiersz nie zaczyna się od „·” */
+function stan(sc){sc.querySelectorAll('.thd .tnm small').forEach(function(e){if(e.children.length)return;var s=e.textContent,n=s.replace(/ · /g,' · ');if(n!==s)e.textContent=n})}
+function grafiki(){GRAF.forEach(function(g){document.querySelectorAll(g[0]).forEach(function(e){e.setAttribute('data-grafika',g[1])})})}
+/* licznik do oceny przed/po (tylko pomiar, nic nie zmienia) */
+function licz(){var sc=document.getElementById('screen');if(!sc)return null;var pr=0,ra=0,T={},pw=0;
+ sc.querySelectorAll('*').forEach(function(e){if(e.closest('.btab,.tbar,svg,[id^="dm-"],script,style'))return;if(!e.offsetWidth||!e.offsetHeight)return;
+  var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')return;
+  var full=px(cs.borderTopWidth)>0&&px(cs.borderRightWidth)>0&&px(cs.borderBottomWidth)>0&&cs.borderTopStyle!=='none'&&widac(cs.borderTopColor)&&px(cs.borderTopLeftRadius)<e.offsetHeight/2-1;
+  var bg=widac(cs.backgroundColor)&&cs.backgroundColor!=='rgb(0, 0, 0)'&&(!cs.backgroundImage||cs.backgroundImage==='none')&&e.offsetWidth*e.offsetHeight>1200;
+  if(full)ra++;if(full||bg)pr++;
+  if(!e.children.length){var s=(e.textContent||'').replace(/\s+/g,' ').trim();if(s.length>=10)T[s]=(T[s]||0)+1}});
+ for(var k in T)if(T[k]>1)pw+=T[k]-1;return {ekran:ekran(),prostokaty:pr,ramki:ra,powtorzenia:pw}}
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);
+ if(!wl())return r;
+ var sc=document.getElementById('screen'),id=ekran();if(!sc)return r;
+ try{sc.setAttribute('data-w8-plec',S&&S.gender==='m'?'m':'k')}catch(x){}
+ try{stan(sc)}catch(x){blad('stan',x)}
+ if(EKR[id]){
+  try{sc.setAttribute('data-w8-scena',EKR[id])}catch(x){}
+  try{emoji(sc)}catch(x){blad('emoji',x)}
+  try{ramki(sc)}catch(x){blad('ramki',x)}
+  }
+ try{grafiki()}catch(x){blad('grafiki',x)}
+ return r};
+window.MW8A={wersja:V,licz:licz,ramki:ramki,emoji:emoji,EMO:EMO,GRAF:GRAF,sceny:EKR};
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (gamer-222, W8a): kod wizualny świata: mniej ramek, parametry jednym zdaniem przy postaci, większa sylwetka bez krawędzi grafiki, ring Mirror w błękicie z oddechem światła, ikony zamiast emoji.'}catch(x){blad('note',x)}
 try{render()}catch(x){blad('render0',x)}
 })();
 </script>
