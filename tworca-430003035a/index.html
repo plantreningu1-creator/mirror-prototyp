@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.67.2-w7a · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.67.2-w7a">
-<script>window.APP_VERSION='v2.67.2-w7a';</script><script id="mirror-w4a-tol">
+<title>Mirror · v2.67.4-w7 · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.67.4-w7">
+<script>window.APP_VERSION='v2.67.4-w7';</script><script id="mirror-w4a-tol">
 /* gamer-210 · v2.64.0-w4a: tolerancja zmian (DEC-160 pkt 4, progi ROBOCZE) i data pomiaru dla Odbicia. Bez zapisu i bez sieci. */
 window.MW4=(function(){
 var TOL={'':2,'powt.':2,'cm':1,'kg':1,'kgmax':2.5},PROC={'m':0.03,'km':0.03};
@@ -2659,6 +2659,19 @@ window.MG_KB={"rules":{"schema":"mirror.plan-rules/0.1","status":"v0.1: baza reg
 });
 
 </script>
+<script id="mirror-ekon">
+/* gamer-220 · v2.67.4-w7 · MIRROR_EKON: JEDNO miejsce parametrów ROBOCZYCH (decyzja Dawida 23.12, kwoty do potwierdzenia).
+   Czytają stąd: MKSIEGA (wypłata tygodnia i sufit), MWALUTA.ROBOCZE (TYDZIEN, DAR), prezent tygodnia (w35Rec), portfel (W7ST, ceny),
+   tempo Dzieła (MW7D.TEMPO). Zmiana tych liczb NIE przelicza istniejących sald: S.w35Wal, S.mgSp i historia zostają bez zmian. */
+window.MIRROR_EKON=(function(){
+ var E={roboczo:true,
+  stawkaTydzien:25,           /* ◆ za 1 tydzień spełniający warunki nagrody (od połowy planu), raz za tydzień */
+  dzielo:{tyg:4,udzial:0.5,min:3}, /* cel Dzieła = max(min, ceil(aktywni × udział × tyg)) */
+  cenyTyg:{dar:1,kol:2,ram:0.6},   /* ceny w tygodniach pracy: dar 1 tydz., kolor światła 2 tyg. (P-E3-12 „drobne ok. 2 tyg.”), ramka 0,6 tydz. (bez zmiany kwoty 15 ◆) */
+  zrodlo:'Dawid 23.12 (gamer-220), roboczo; DD-1146 / DD-1064'};
+ E.cena=function(id){var t=E.cenyTyg[id];return t==null?null:Math.round(t*E.stawkaTydzien)};
+ return E})();
+</script>
 <script id="mirror-w1a-stan">
 /* Mirror v2.61.0-w1a (gamer-194, W1a, 22.12.2026). Stan drogi, księga zdarzeń, kontrakt planu.
    MSTAN: jedyne źródło czasu gry (teraz/ms/dzis). Przesunięcie S.mstanPrz (ms) zostawione dla W1b (symulacja), domyślnie 0.
@@ -2683,7 +2696,7 @@ window.MKSIEGA=(function(){
  var TABELA={
   trening:{punkty:'z sesji (60 × ukończenie)',krok:1,waluta:0},
   ratunek:{punkty:30,krok:0,waluta:0},
-  tydzien:{punkty:0,krok:0,waluta:50,sufit:50}
+  tydzien:{punkty:0,krok:0,waluta:window.MIRROR_EKON.stawkaTydzien,sufit:window.MIRROR_EKON.stawkaTydzien}
  };
  function K(){S.ksiega=S.ksiega||{};return S.ksiega}
  function jest(klucz){return !!K()[klucz]}
@@ -3058,7 +3071,7 @@ const W36B=[['wal','+15 ◆ waluty','Mały bonus za to, że w tym tygodniu idzie
 const w36Bon=()=>{const w=simW();if(S.w36Bt==='0')return null;const h=((w+11)*2246822519>>>0);if(S.w36Bt==null&&!(w>=2&&h%5<2))return null;const k=S.w36Bt&&S.w36Bt!=='auto'?W36B.findIndex(b=>b[0]===S.w36Bt):(h>>>4)%W36B.length;if((S.w36Bo||{})[w])return null;const P=w36Pl();return {w,k:Math.max(0,k),place:P.length?P[(h>>>7)%P.length]:null}};
 const W35START=100;
 const w35Wal=()=>W35START+(+S.w35Wal||0);
-const w35Rec=(w,ok)=>{if(!(ok>0))return;S.w35R=S.w35R||{};if(S.w35R[w]!=null)return;S.w35R[w]=ok;const h=(w*2654435761>>>0);const P=w35PlW();S.w35G=S.w35G||{};S.w35G[w]={place:P.length?P[h%P.length]:null,kind:w36Kind(h>>>5),amt:50,open:0}};
+const w35Rec=(w,ok)=>{if(!(ok>0))return;S.w35R=S.w35R||{};if(S.w35R[w]!=null)return;S.w35R[w]=ok;const h=(w*2654435761>>>0);const P=w35PlW();S.w35G=S.w35G||{};S.w35G[w]={place:P.length?P[h%P.length]:null,kind:w36Kind(h>>>5),amt:MIRROR_EKON.stawkaTydzien,open:0}};
 const w35Pend=()=>{const G=S.w35G||{};const k=Object.keys(G).filter(w=>!G[w].open).sort((a,b)=>a-b)[0];if(k==null)return null;const g=Object.assign({w:+k},G[k]);if(g.place&&!(g.place in W35PL)){const P=w35PlW();g.place=P.length?P[(+k)%P.length]:null}return g};
 const w35Votes=()=>Object.values(S.w35R||{}).reduce((a,l)=>a+(l>=2?3:1),0);
 const w35Used=()=>Object.values(S.w35V||{}).reduce((a,b)=>a+b,0);
@@ -3070,13 +3083,13 @@ const w35Reveal=()=>{const g=w35Pend();if(!S.w35Op)return '';if(!g){const b=w36B
  if(g.kind==='pet')return `<div class="w35g">${hd}<p style="margin:6px 0"><b>Prezent dla pupila: wybierz jeden z trzech</b></p><p class="sub n" style="margin:0">${why} Tylko wygląd, bez przewagi.</p><div class="w35p">${W36PET.map((p,q)=>`<button data-k="w36Pet" data-v="${g.w}|${q}"><i style="color:#ffd54a"></i>${p[0]}</button>`).join('')}</div></div>`;
  if(g.kind==='partner'||g.kind==='card')g.kind='pick';/* W7 PN-04: stary zapis zniżki lub karty pokazuje wybór pierścienia */
  const opts=W36SK.filter(r=>r[1]!==(S.w35Ring||'')).slice(0,3);return `<div class="w35g">${hd}<p style="margin:6px 0"><b>Dodatek graficzny: wybierz jeden z trzech</b></p><p class="sub n" style="margin:0">${why} Pierścień Twojej postaci na mapie. Tylko wygląd, bez przewagi.</p><div class="w35p">${opts.map(([n,c])=>`<button data-k="w35Pick" data-v="${g.w}|${c}" style="color:${c}"><i></i>${n}</button>`).join('')}</div></div>`};
-const w35GiftTg=()=>`<div class="dayt"><small>Prezent (test):</small>${[["wal","50 ◆"],["pick","dodatek"],["pet","dla pupila"],["0","bez"]].map(([v,n])=>`<button data-k="w35T" data-v="${v}">${n}</button>`).join("")}</div><div class="dayt"><small>Niespodzianka w tygodniu (test):</small>${[["auto","losowo"],["wal","15 ◆"],["nakl","naklejka"],["przys","przysmak"],["0","bez"]].map(([v,n])=>`<button class="${(S.w36Bt||"auto")===v?"on":""}" data-k="w36Bt" data-v="${v}">${n}</button>`).join("")}</div>`;
+const w35GiftTg=()=>`<div class="dayt"><small>Prezent (test):</small>${[["wal",MIRROR_EKON.stawkaTydzien+" ◆"],["pick","dodatek"],["pet","dla pupila"],["0","bez"]].map(([v,n])=>`<button data-k="w35T" data-v="${v}">${n}</button>`).join("")}</div><div class="dayt"><small>Niespodzianka w tygodniu (test):</small>${[["auto","losowo"],["wal","15 ◆"],["nakl","naklejka"],["przys","przysmak"],["0","bez"]].map(([v,n])=>`<button class="${(S.w36Bt||"auto")===v?"on":""}" data-k="w36Bt" data-v="${v}">${n}</button>`).join("")}</div>`;
 const w35Vote=()=>{const L=w35Left(),T=w35Votes(),N=w34Nn(),k=N/150;const tot=W35O.map(o=>Math.round(o.b*k*3)+((S.w35V||{})[o.id]||0));const mx=Math.max(1,...tot);
  return `<p class="eyebrow">Głosowanie · tydzień ${((simW()-1)%4)+1} z 4</p><h1>Jaki klimat dostanie mapa?</h1><p class="sub">Gracze ⟦W⟧ wybierają nakładkę na następny sezon. Nakładka zmienia tylko wygląd mapy, bez przewagi.</p>
  <div class="w35g"><b>Twoje głosy: ${T}</b>${T?` · do oddania: ${L}`:''}<p class="sub n" style="margin:6px 0 0">Głosy zdobywasz treningiem według planu: tydzień z pełnym światłem (co najmniej 80% planu) daje 3 głosy, tydzień od połowy planu daje 1 głos. Głosu nie da się kupić walutą.${T?'':' Pierwsze głosy dostaniesz po pierwszym tygodniu od połowy planu.'}</p></div>
  ${W35O.map((o,q)=>{const my=(S.w35V||{})[o.id]||0;return `<div class="w35o"><span class="sw" style="background:${o.c}"></span><div><b>${o.n}</b><small>${o.d}</small><small>Twoje głosy: ${my}${N?` · w mieście: ${tot[q]} (przykład)`:''}</small>${N?`<span class="bar"><i style="width:${Math.round(tot[q]/mx*100)}%"></i></span>`:''}</div><button data-k="w35V" data-v="${o.id}" ${L?'':'disabled'}>+1</button></div>`}).join('')}
  <p class="sub n">${N?'Liczby miasta są przykładowe (przełącznik testowy na mapie miasta).':'W prototypie widzisz tylko swoje głosy; gdy ⟦W⟧ będą inni gracze, pojawią się sumy miasta.'} Oddanego głosu nie cofasz. Głosowanie trwa 4 tygodnie; wynik ogłaszamy w ostatnią niedzielę w Wieczór Świateł, a zwycięska nakładka zostaje na mapie przez kolejny miesiąc.</p>
- <p class="sub n">Portfel: <b>${w35Wal()} ◆</b> (pakiet startowy ${W35START} ◆, kwota robocza). <button class="link" data-k="gor" data-v="F-MGp">Twój portfel ›</button></p>
+ <p class="sub n">Głosów nie kupuje się walutą. ◆ masz w portfelu w „Ty”. <button class="link" data-w7e="portfel">Twój portfel ›</button></p>
  <div class="dayt"><small>Głosy (test):</small><button data-k="w35Vt" data-v="2">+ tydzień pełny</button><button data-k="w35Vt" data-v="1">+ tydzień od połowy planu</button><button data-k="w35Vt" data-v="0">wyczyść</button></div>`};
 const w34Tg=()=>`<div class="dayt"><small>Twoje miasto (test):</small>${MIASTA.miasta.map(c=>`<button class="${(S.city||'koscian')===c.id?'on':''}" data-k="city" data-v="${c.id}">${c.n}</button>`).join('')}</div><div class="dayt"><small>Gracze w mieście (test):</small>${W34N.map(n=>`<button class="${(w34Nn())===n?'on':''}" data-k="w34N" data-v="${n}">${n?n.toLocaleString('pl-PL'):'pusto'}</button>`).join('')}<button data-k="w34In" data-v="0">Wejście jeszcze raz</button></div>`;
 const W34PLK={dom:'Trening w domu',AF:'Art Fitness',XT:'Xtreme Fitness',PL:'Pływalnia MOSiR',SP1:'siłownia plenerowa (Łazienki)',SP2:'siłownia plenerowa',SP3:'siłownia plenerowa',PA:'Park Miejski'};
@@ -6737,7 +6750,7 @@ function optStates(){const sc=document.getElementById('screen');sc.classList.add
   if(!b.querySelector('.rdo,.cbx'))b.insertAdjacentHTML('afterbegin',`<i class="${multi?'cbx':'rdo'}" aria-hidden="true"></i>`)})})}
 function bind(){
  optStates();
- document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const v=b.dataset.v;if(bzClick(k,v))return;if(k==='zoom'){podZoom(v,b);return}if(k==='przO'){S.przO=+v?1:0;render();return}if(k==='futDemo'){S.futDemo=+v?1:0;render();return}if(k==='prg'){S.prog=v||undefined;if(v==='kb')S.med='rower';S.tr=null;render();return}if(k==='prD'){S.prD=+v;S.tr=null;render();return}if(k==='twD'){S.twD=+v;render();return}if(k==='sitMore'){S.sitMore=!S.sitMore;render();return}if(k==='sitOK'){S.sitOK=S.sitOK?0:dzis();render();return}if(k==='tstH'){const P=trPlan();S.kgH=S.kgH||{};P.forEach(b=>{if(!b.ex)return;b.ex.forEach((e,j)=>{const b0=parseFloat(kgBase(e))||10;S.kgH[exNm(e)]=[{d:dAgo(21),kg:b0},{d:dAgo(14),kg:b0+1},{d:dAgo(7),kg:b0+2.5}]})});render();return}if(k==='tstB'){const n=+v;if(S.px&&(S.sesLog||[]).length){const sh=d=>{const t=new Date(d+'T00:00');t.setDate(t.getDate()-n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};S.sesLog.forEach(x=>{if(x&&x.day)x.day=sh(x.day)});['prStart','genStart','genAt'].forEach(q=>{if(S[q])S[q]=sh(S[q])});S.lastTr=sh(S.lastTr||dzis());delete S.ret;render();return}if(!S.prStart)S.prStart=dAgo(n+30);else if(dayN(S.prStart,dzis())<n+7)S.prStart=dAgo(n+30);S.lastTr=dAgo(n);delete S.ret;delete S.simW;render();return}if(k==='retGo'){const gp=brkGap();if(gp>=7){if(window.MGPLAN&&MGPLAN.powrot){MGPLAN.powrot.zastosuj(S,{gap:gp,ill:v==='c',dzis:dzis()})}else{S.pauseD=(+S.pauseD||0)+gp-1;S.ret={d:dzis(),from:S.lastTr,gap:gp,adapt:gp>=42,test:gp>=90,ill:v==='c'};if(gp>=90){const snap={};Object.keys(S).filter(x=>/^(tsk|tsr|tvk|tvo|tzd)\d/.test(x)||x==='coopD').forEach(x=>snap[x]=S[x]);S.testHist=(S.testHist||[]).concat([{d:dzis(),v:snap}])}}}render();return}if(k==='prStartToday'){S.prStart=dzis();delete S.simW;render();return}if(k==='prStartX'){delete S.prStart;render();return}if(k==='wipe'){if(confirm('Usunąć wszystkie Twoje dane z tego telefonu? Tego nie da się cofnąć.')){try{localStorage.removeItem(MIRROR_KEY)}catch(e){}try{window.MGB&&MGB.store&&MGB.store.clear()}catch(e){}for(const x in S)delete S[x];i=0;awarded={};render()}return}if(k==='hrInfo'){S.hrInfo=1;render();return}if(k==='tvM'){S.tvM=v||undefined;render();return}if(k==='tvo'){S['tvo'+v]=!S['tvo'+v];render();return}if(k==='ch'){chatPick(v);render();return}if(['dm','sd','sc','sm','sa'].includes(k)){sheetAct(k,v);render();return}if(k==='wd'){toggleDay(+v);render();return}if(k==='tw'){if(b.classList.contains('twok')){if(b.dataset.busy)return;const ins=/[|]ok[|]e[.]/.test(v)&&b.closest('.twq')?[...b.closest('.twq').querySelectorAll('input')]:[];if(ins.some(x=>!(+x.value>0))){twAct(v);render();return}b.dataset.busy=1;b.classList.add('ok');b.textContent='✓ '+b.dataset.done;setTimeout(()=>{twAct(v);render()},450);return}twAct(v);render();if(S._twTop){S._twTop=0;twTop()}return}if(k==='nav'){i=screens.findIndex(x=>x.id==='F-14');render();return}if(k==='gnw'){S.gnw=!S.gnw;render();return}if(k==='odnOpen'||/^odn\d$/.test(k)){S[k]=!S[k];render();return}if(k==='whyf'){S.whyf=!S.whyf;render();return}if(k==='g85More'){S.g85More=Object.assign({},S.g85More);S.g85More[v]=!S.g85More[v];render();return}if(k==='dmx'){S.dmx=!S.dmx;render();return}if(k==='xmv'){S.xmv=!S.xmv;render();return}if(k==='zajO'){S.zajO=1;const h=zajHint();if(h){S.zajT=h.t;if(!getWk().includes(h.d))S.zaj={t:h.t,d:h.d}}render();return}if(k==='zajT'){S.zajT=v;if(S.zaj)S.zaj={t:v,d:S.zaj.d};render();return}if(k==='zajD'){const d=+v;S.zajMsg='';if(getWk().includes(d))return;if(getWk().length>=6){S.zajMsg='Zostaw jeden dzień bez ruchu. Odznacz jeden dzień treningu.';render();return}S.zaj={t:S.zajT,d};render();return}if(k==='zajX'){S.zaj=null;S.zajT=null;S.zajO=0;S.zajDone=null;S.zajMsg='';render();return}if(k==='zajE'){S.zajE=+v;render();return}if(k==='zsO'){S.zsO=+v;render();return}if(k==='zsT'){S.zsT=v;render();return}if(k==='zs'){S.zsNx=nextTr();S.zajSw=S.zsT;S.zsOk=v;S.dayT='rest';S.zsO=0;render();return}if(k==='zsX'){S.zsOk=null;S.zajSw=null;S.dayT=null;S.zajDone=null;render();return}if(k==='zjM'){S.zjM=+v;render();return}if(k==='zjI'){S.zjI=v;render();return}if(k==='coopWh'){S.coopWh=v;render();return}if(k==='coopSk'){S.coopAt=+v;render();return}if(k==='xmvd'){const [d,x]=v.split(':');S.xmvd=Object.assign({},S.xmvd);S.xmvd[d]=S.xmvd[d]===x?null:x;render();return}if(k==='xmvp'){S.xmvp=v;render();return}if(k==='dmall'){S.mins=+v;getWk().forEach(d=>{dsetGet(d).m=+v});render();return}if(k.startsWith('eq')){const on=!S[k];if(k==='eqNic'&&on)Object.keys(S).filter(x=>x.startsWith('eq')).forEach(x=>S[x]=null);else if(on)S.eqNic=null;S[k]=on?v:null;render();return}if(k==='wgt'){S.wNow=Math.round((wNow()+0.1*(+v))*10)/10;S.wsv=0;render();return}if(k==='dwol'){S.dWol=v==='1'?1:0;S.dWolN=0;render();return}if(k==='dwn'){S.dWolN=1;render();return}if(k==='dwm'){S.uA=v;S.uM='30';S.rets=[];i=screens.findIndex(x=>x.id==='F-17u');render();document.getElementById('wrap').scrollTop=0;return}if(k==='zy'){zyAct(v);render();return}if(k==='zwy'||k==='znp'||k==='zcof'||k==='zrok'){ZYWU.klik(k,v);render();return}if(k==='zys'){S.dsave=1;award('diet',30);render();return}if(k==='tr'){if(v==='resc'){S.rescue=1;i=screens.findIndex(x=>x.id==='F-14');render();document.getElementById('wrap').scrollTop=0;return}if(v==='close'){S.rescue=0;i=screens.findIndex(x=>x.id==='F-14b');render();document.getElementById('wrap').scrollTop=0;return}trAct(v);render();return}if(k==='menu'){S.menu=v==='1'?1:0;S.mhint=1;render();return}if(k==='mlm'){S.lm=v==='1';render();return}if(k==='mws'){S.world=v;render();return}if(k==='fdset'){S.fown=v==='own'?1:0;S.fnone=v==='none'?1:0;if(v==='def'){S.fdate=null}if(v==='own'&&!S.fdate){const d=FDEF();S.fdate=d.toISOString().slice(0,10)}render();return}if(k==='tzo'){S.tzo=v;render();return}if(k==='tzBrk'){S.tzBrk=+v;render();return}if(k==='brk'){S.brk=+v;render();return}if(k==='coopM'){S.coopM=v;render();return}if(k==='coopW'){S.coopW=v;render();return}if(k==='brc'){S.brc=S.brc||{};S.brc[v]=!S.brc[v];if(+v===2&&S.brc[v])S.brBol=0;render();return}if(k==='brBol'){S.brBol=!S.brBol;if(S.brBol){S.brc=S.brc||{};S.brc[2]=false}render();return}if(k==='w27Buy'){S.w27Own=Object.assign({},S.w27Own);S.w27Own[v]=1;S.w26D=1;S.pet=v;render();return}if(k==='w36Bt'){S.w36Bt=v;S.w36Bo={};S.w35Op=0;render();return}if(k==='w36Pet'){const [w,q]=v.split('|');const g=S.w35G[w];if(g&&!g.open){g.open=1;S.w36PetG=(S.w36PetG||[]).concat([W36PET[q][0]]);g.got=W36PET[q][0]}S.w35Op=0;render();return}if(k==='w36Take'){const [w,t]=v.split('|');const g=(S.w35G||{})[w];if(t==='partner'||t==='card'){if(g&&!g.open){g.open=1;g.got=t}}else{S.w36Bo=Object.assign({},S.w36Bo);S.w36Bo[w]=t;if(t==='wal'){const _a=MKSIEGA.wyplac('tydzien:'+w,'tydzien',15);S.w35Wal=(+S.w35Wal||0)+_a}}S.w35Op=0;render();return}if(k==='w35Take'){const g=S.w35G[v];if(g&&!g.open){const _a=MKSIEGA.wyplac('tydzien:'+v,'tydzien',g.amt);S.w35Wal=(+S.w35Wal||0)+_a;g.open=1;g.got=_a?_a+' ◆':'◆ za ten tydzień już odebrane'}S.w35Op=0;render();return}if(k==='w35Pick'){const [w,c]=v.split('|');const g=S.w35G[w];if(g&&!g.open){S.w35Ring=c;g.open=1;g.got='pierścień '+c}S.w35Op=0;render();return}if(k==='w35T'){S.w35G=S.w35G||{};Object.keys(S.w35G).forEach(w=>{if(+w>=90)delete S.w35G[w]});S.w35Op=0;if(v!=='0')S.w35G[90]={place:(P=>P.length?P[Math.floor(Math.random()*P.length)]:null)(w35PlW()),kind:v,amt:50,open:0};render();return}if(k==='w35V'){if(w35Left()>0){S.w35V=Object.assign({},S.w35V);S.w35V[v]=(S.w35V[v]||0)+1}render();return}if(k==='w35Vt'){if(v==='0'){S.w35R={};S.w35V={}}else{S.w35R=Object.assign({},S.w35R);let w=100;while(S.w35R[w]!=null)w++;S.w35R[w]=+v}render();return}if(k==='w34N'){S.w34N=+v;render();return}if(k==='w34In'){S.w34In=0;render();return}if(k==='w34R'){S.w34Hid=[];S.w34Blk=[];render();return}if(k==='w33F'){const [f,wk]=v.split('|');if(f==='0'){if(S.w33F)S.w33Hs=(S.w33Hs||[]).concat([{w:+wk||1,f:null}]);S.w33F=null;S.w33Bo='';render();return}if(S.w33F!==f){S.w33Hs=(S.w33Hs||[]).concat([{w:+wk||1,f}]);S.w33F=f;S.w33Bo=''}S.w33D=0;render();return}if(k==='w33D'){S.w33D=1;render();return}if(k==='w33Rt'){S.w33Rt=+v||0;render();return}if(k==='w33V'){S.w33V=v;render();return}if(k==='w33Ft'){S.w33Hs=[];S.w33Bo='';if(v==='bas'||v==='mav'){S.w33F=v;S.w33D=0;S.w33Hs=[{w:1,f:v}]}else{S.w33F=null;S.w33D=v==='d'?1:0}render();return}if(k==='w26'){S.w26D=1;S.pet=v==='cat'?'cat':v==='panda'?(w27Own('panda')?'panda':S.pet):v==='take'?'dog':null;render();return}if(k==='w25P'){S.w25L=(S.w25L||[]).concat([{id:v,w:w25W(),e:w25E(),d:dzis()}]);render();return}if(k==='w25T'){const H=w25Hand();const j=H.indexOf(v);if(j>=0)H.splice(j,1);else if(H.length<3)H.push(v);else{S.w25Max=1;render();return}S.w25H=H;S.w25Max=0;render();return}if(k==='w25Ok'){S.w25H=w25Hand();S.w25Ok=1;render();return}if(k==='w25E'){S.w25E=+v;S.w25H=null;S.w25Ok=0;S.w25Max=0;render();return}if(k==='w25C'){const [w,c]=v.split('|');if((S.w25C||{})[w])return;S.w25Sel=Object.assign({},S.w25Sel);S.w25Sel[w]=S.w25Sel[w]===c?undefined:c;render();return}if(k==='g1P'){const [a,b]=v.split('|');S.g1P=Object.assign({},S.g1P);S.g1P[a]=S.g1P[a]===b?undefined:b;render();return}if(k==='w4Dalej'){window.__w4k=Math.max(window.__w4k||0,+v||1);render();return}if(k==='g1Open'){S[g1K()+'o']=1;try{if(!S[g1K()+'d'])S[g1K()+'d']=MSTAN.dzis()}catch(e){}window.__w4k=0;render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='g1Ask'){S.g1Ask=1;render();return}if(k==='g1Go'){S.g1T=+v===2;S.rets=S.rets||[];S.rets.push(screens[i].id);i=screens.findIndex(x=>x.id==='F-16br');render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='pmc'){S.pmc=S.pmc||{};S.pmc[v]=!S.pmc[v];render();return}if(k==='pmT'){S.pmT=!!+v;render();return}if(k==='pmGo'){S.pmT=+v===2;S.menu=0;S.rets=S.rets||[];S.rets.push(screens[i].id);i=screens.findIndex(x=>x.id==='F-16o');render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='wynO'){S.wynO=+v?1:0;render();return}if(k==='wynT'){S.wynK=Object.assign({},S.wynK);S.wynK[v]=!S.wynK[v];render();return}if(k==='hl'){const key='lm'+LIMS[+v];const had=!!S[key];S[key]=had?null:1;if(had){S.lim=lims().length?'yes':'no'}else{S.lim='yes';delete S.cons}const w=document.getElementById('wrap');const y=w?w.scrollTop:0;render();if(w)w.scrollTop=y;return}if(k==='hlNo'){Object.keys(S).filter(x=>x.length>2&&x.startsWith('lm')).forEach(x=>S[x]=null);S.lim='no';delete S.cons;const w=document.getElementById('wrap');const y=w?w.scrollTop:0;render();if(w)w.scrollTop=y;return}if(k==='limNo'){Object.keys(S).filter(x=>x.length>2&&x.startsWith('lm')).forEach(x=>S[x]=null);S.lim=S.lim==='no'?null:'no';render();return}if(k==='m1ok'){S.m1Ack=1;render();return}if(k==='m1tr'){S.m1Ack=1;if(trReady())openTr();else gateTr();return}if(k==='wkA'){w25Commit(+v);S.wkSeen=+v;render();return}if(k==='wkE'){if(+v){S.wkEnd=1;S.simW=Math.max(2,simW())}else{w25Commit(Math.max(Math.min(simW(),12)-1,1));S.wkEnd=0}render();return}if(k==='mwm'){S.menu=0;S.rets=[];S.cd=null;S.pv=null;i=screens.findIndex(x=>x.id==='F-16p');S.pvt='w';render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='brf'){if(v==='t'&&!trReady()){gateTr();return}S.menu=0;S.brSeen=S.brSeen||{};if(S.brSeen[v]){S.rcard=v;render();return}S.brf=v;S.rets=['F-16'];i=screens.findIndex(x=>x.id==='F-18');render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='rcx'){S.rcard=null;render();return}if(k==='cpin'){S.pin=v;render();return}if(k==='cpx'){S.pin=null;render();return}if(k==='cpa'){const [id,a]=v.split('|');S.pinD=S.pinD||{};S.pinD[id+a]=1;render();return}if(k==='w30Ex'){if(v==='1'){const cw=Math.min(simW(),13),P=[[1,'ksi',0],[2,'odk',0],[3,'dar',0],[4,'odk',0],[5,'odk',1],[6,'dz',2],[7,'dz',1],[8,'ksi',2],[9,'odk',1],[10,'dz',2],[11,'dar',1],[12,'odk',2]];S.w25C={};S.w29L={};P.filter(x=>x[0]<cw).forEach(([w,c,l])=>{const o={c};if(c==='odk')o.p=w25Pick();if(c==='dz'&&!w29Dz())o.c='ksi';S.w25C[w]=o;if(l&&w29Sw()&&w>KIT().prog.mies)S.w29L[w]=l})}else{S.w25C={};S.w29L={}}render();return}if(k==='w29L'){const [w,l]=v.split('|');S.w29L=Object.assign({},S.w29L);if(!S.w29L[w])S.w29L[w]=+l;render();return}if(k==='w29H'){S.w29H=+v;render();return}if(k==='w28P'){S.w28P=+v;S.pin=null;render();return}if(k==='mf'){S.mf=S.mf||{};S.mf[v]=!S.mf[v];render();return}if(['inv','shl','sup'].includes(k)){S[k]=!S[k];render();return}if(k==='team'){S.team=1;render();return}if(k==='invf'){S.invf=1;render();return}if(k==='avx'){S.avx=!S.avx;render();return}if(k==='mtr'){S.mtr=+v;S.mtrA=null;S.mtrOk=null;render();return}if(k==='mtrA'){S.mtrA=v;S.mtrOk=null;render();return}if(k==='mtrOk'){S.mtrOk=v;render();return}if(k==='dayT'){S.dayT=v;S.rcard=null;render();return}if(k==='krx'){S.krx=1;render();return}if(k==='krp'){S.krx=1;S.rets=['F-16'];i=screens.findIndex(x=>x.id==='F-19');render();return}if(k==='rgo'){brGo(v);return}if(k==='rbr'){S.rcard=null;S.brf=v;S.rets=['F-16'];i=screens.findIndex(x=>x.id==='F-18');render();return}if(k==='l0v'){S.l0v=v;render();return}if(k==='mlAct'){S.w34Act=v;S.menu=0;S.rets=S.rets||[];S.rets.push(screens[i].id);S.cd=null;i=screens.findIndex(x=>x.id==='F-20');render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='gor'){S.menu=0;S.rets=S.rets||[];S.rets.push(screens[i].id);S.cd=null;i=screens.findIndex(x=>x.id===v);render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='cmx'){S.cmx=S.cmx===v?null:v;render();return}if(k==='cdx'){S.cdx=S.cdx===v?null:v;render();return}if(k==='ptab'){S.cd=null;i=screens.findIndex(x=>x.id===v);render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='go'){if(v==='F-17t'&&!trReady()){gateTr();return}S.trGo=0;S.rets=[];S.menu=0;S.cd=null;S.pv=null;S.pvt=null;i=screens.findIndex(x=>x.id===v);render();return}if(k==='cd'){S.cd=+v;const w=document.getElementById('wrap');const y=w.scrollTop;render();w.scrollTop=y;return}if(k==='rk'){S.rkg=Math.min(40,Math.max(1,(S.rkg||5)+(+v)));render();return}if(k.length>2&&k.startsWith('lm')&&S.lim==='no')S.lim=null;const tg=k==='ds'||k==='gx'||k==='plan'||k==='plan2'||k==='wf'||k.startsWith('eq')||k.startsWith('lm')||k in PL||/^ac[A-ZŁŚ]/.test(k);S[k]=(tg&&S[k])?null:(/^\d+$/.test(v)&&!tg?+v:v);if(k==='gx')S.gq=null;if(['exp','freq','freqB'].includes(k)){S.tw={};S.twD=null;S.twStep=0;S.twQ=null;S.twRet=0}if(k==='acKompleksowo'&&S[k])accs().filter(x=>x!==k).forEach(x=>S[x]=null);if(/^ac[A-ZŁŚ]/.test(k)&&k!=='acKompleksowo'&&S[k])S.acKompleksowo=null;render()});
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const v=b.dataset.v;if(bzClick(k,v))return;if(k==='zoom'){podZoom(v,b);return}if(k==='przO'){S.przO=+v?1:0;render();return}if(k==='futDemo'){S.futDemo=+v?1:0;render();return}if(k==='prg'){S.prog=v||undefined;if(v==='kb')S.med='rower';S.tr=null;render();return}if(k==='prD'){S.prD=+v;S.tr=null;render();return}if(k==='twD'){S.twD=+v;render();return}if(k==='sitMore'){S.sitMore=!S.sitMore;render();return}if(k==='sitOK'){S.sitOK=S.sitOK?0:dzis();render();return}if(k==='tstH'){const P=trPlan();S.kgH=S.kgH||{};P.forEach(b=>{if(!b.ex)return;b.ex.forEach((e,j)=>{const b0=parseFloat(kgBase(e))||10;S.kgH[exNm(e)]=[{d:dAgo(21),kg:b0},{d:dAgo(14),kg:b0+1},{d:dAgo(7),kg:b0+2.5}]})});render();return}if(k==='tstB'){const n=+v;if(S.px&&(S.sesLog||[]).length){const sh=d=>{const t=new Date(d+'T00:00');t.setDate(t.getDate()-n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};S.sesLog.forEach(x=>{if(x&&x.day)x.day=sh(x.day)});['prStart','genStart','genAt'].forEach(q=>{if(S[q])S[q]=sh(S[q])});S.lastTr=sh(S.lastTr||dzis());delete S.ret;render();return}if(!S.prStart)S.prStart=dAgo(n+30);else if(dayN(S.prStart,dzis())<n+7)S.prStart=dAgo(n+30);S.lastTr=dAgo(n);delete S.ret;delete S.simW;render();return}if(k==='retGo'){const gp=brkGap();if(gp>=7){if(window.MGPLAN&&MGPLAN.powrot){MGPLAN.powrot.zastosuj(S,{gap:gp,ill:v==='c',dzis:dzis()})}else{S.pauseD=(+S.pauseD||0)+gp-1;S.ret={d:dzis(),from:S.lastTr,gap:gp,adapt:gp>=42,test:gp>=90,ill:v==='c'};if(gp>=90){const snap={};Object.keys(S).filter(x=>/^(tsk|tsr|tvk|tvo|tzd)\d/.test(x)||x==='coopD').forEach(x=>snap[x]=S[x]);S.testHist=(S.testHist||[]).concat([{d:dzis(),v:snap}])}}}render();return}if(k==='prStartToday'){S.prStart=dzis();delete S.simW;render();return}if(k==='prStartX'){delete S.prStart;render();return}if(k==='wipe'){if(confirm('Usunąć wszystkie Twoje dane z tego telefonu? Tego nie da się cofnąć.')){try{localStorage.removeItem(MIRROR_KEY)}catch(e){}try{window.MGB&&MGB.store&&MGB.store.clear()}catch(e){}for(const x in S)delete S[x];i=0;awarded={};render()}return}if(k==='hrInfo'){S.hrInfo=1;render();return}if(k==='tvM'){S.tvM=v||undefined;render();return}if(k==='tvo'){S['tvo'+v]=!S['tvo'+v];render();return}if(k==='ch'){chatPick(v);render();return}if(['dm','sd','sc','sm','sa'].includes(k)){sheetAct(k,v);render();return}if(k==='wd'){toggleDay(+v);render();return}if(k==='tw'){if(b.classList.contains('twok')){if(b.dataset.busy)return;const ins=/[|]ok[|]e[.]/.test(v)&&b.closest('.twq')?[...b.closest('.twq').querySelectorAll('input')]:[];if(ins.some(x=>!(+x.value>0))){twAct(v);render();return}b.dataset.busy=1;b.classList.add('ok');b.textContent='✓ '+b.dataset.done;setTimeout(()=>{twAct(v);render()},450);return}twAct(v);render();if(S._twTop){S._twTop=0;twTop()}return}if(k==='nav'){i=screens.findIndex(x=>x.id==='F-14');render();return}if(k==='gnw'){S.gnw=!S.gnw;render();return}if(k==='odnOpen'||/^odn\d$/.test(k)){S[k]=!S[k];render();return}if(k==='whyf'){S.whyf=!S.whyf;render();return}if(k==='g85More'){S.g85More=Object.assign({},S.g85More);S.g85More[v]=!S.g85More[v];render();return}if(k==='dmx'){S.dmx=!S.dmx;render();return}if(k==='xmv'){S.xmv=!S.xmv;render();return}if(k==='zajO'){S.zajO=1;const h=zajHint();if(h){S.zajT=h.t;if(!getWk().includes(h.d))S.zaj={t:h.t,d:h.d}}render();return}if(k==='zajT'){S.zajT=v;if(S.zaj)S.zaj={t:v,d:S.zaj.d};render();return}if(k==='zajD'){const d=+v;S.zajMsg='';if(getWk().includes(d))return;if(getWk().length>=6){S.zajMsg='Zostaw jeden dzień bez ruchu. Odznacz jeden dzień treningu.';render();return}S.zaj={t:S.zajT,d};render();return}if(k==='zajX'){S.zaj=null;S.zajT=null;S.zajO=0;S.zajDone=null;S.zajMsg='';render();return}if(k==='zajE'){S.zajE=+v;render();return}if(k==='zsO'){S.zsO=+v;render();return}if(k==='zsT'){S.zsT=v;render();return}if(k==='zs'){S.zsNx=nextTr();S.zajSw=S.zsT;S.zsOk=v;S.dayT='rest';S.zsO=0;render();return}if(k==='zsX'){S.zsOk=null;S.zajSw=null;S.dayT=null;S.zajDone=null;render();return}if(k==='zjM'){S.zjM=+v;render();return}if(k==='zjI'){S.zjI=v;render();return}if(k==='coopWh'){S.coopWh=v;render();return}if(k==='coopSk'){S.coopAt=+v;render();return}if(k==='xmvd'){const [d,x]=v.split(':');S.xmvd=Object.assign({},S.xmvd);S.xmvd[d]=S.xmvd[d]===x?null:x;render();return}if(k==='xmvp'){S.xmvp=v;render();return}if(k==='dmall'){S.mins=+v;getWk().forEach(d=>{dsetGet(d).m=+v});render();return}if(k.startsWith('eq')){const on=!S[k];if(k==='eqNic'&&on)Object.keys(S).filter(x=>x.startsWith('eq')).forEach(x=>S[x]=null);else if(on)S.eqNic=null;S[k]=on?v:null;render();return}if(k==='wgt'){S.wNow=Math.round((wNow()+0.1*(+v))*10)/10;S.wsv=0;render();return}if(k==='dwol'){S.dWol=v==='1'?1:0;S.dWolN=0;render();return}if(k==='dwn'){S.dWolN=1;render();return}if(k==='dwm'){S.uA=v;S.uM='30';S.rets=[];i=screens.findIndex(x=>x.id==='F-17u');render();document.getElementById('wrap').scrollTop=0;return}if(k==='zy'){zyAct(v);render();return}if(k==='zwy'||k==='znp'||k==='zcof'||k==='zrok'){ZYWU.klik(k,v);render();return}if(k==='zys'){S.dsave=1;award('diet',30);render();return}if(k==='tr'){if(v==='resc'){S.rescue=1;i=screens.findIndex(x=>x.id==='F-14');render();document.getElementById('wrap').scrollTop=0;return}if(v==='close'){S.rescue=0;i=screens.findIndex(x=>x.id==='F-14b');render();document.getElementById('wrap').scrollTop=0;return}trAct(v);render();return}if(k==='menu'){S.menu=v==='1'?1:0;S.mhint=1;render();return}if(k==='mlm'){S.lm=v==='1';render();return}if(k==='mws'){S.world=v;render();return}if(k==='fdset'){S.fown=v==='own'?1:0;S.fnone=v==='none'?1:0;if(v==='def'){S.fdate=null}if(v==='own'&&!S.fdate){const d=FDEF();S.fdate=d.toISOString().slice(0,10)}render();return}if(k==='tzo'){S.tzo=v;render();return}if(k==='tzBrk'){S.tzBrk=+v;render();return}if(k==='brk'){S.brk=+v;render();return}if(k==='coopM'){S.coopM=v;render();return}if(k==='coopW'){S.coopW=v;render();return}if(k==='brc'){S.brc=S.brc||{};S.brc[v]=!S.brc[v];if(+v===2&&S.brc[v])S.brBol=0;render();return}if(k==='brBol'){S.brBol=!S.brBol;if(S.brBol){S.brc=S.brc||{};S.brc[2]=false}render();return}if(k==='w27Buy'){S.w27Own=Object.assign({},S.w27Own);S.w27Own[v]=1;S.w26D=1;S.pet=v;render();return}if(k==='w36Bt'){S.w36Bt=v;S.w36Bo={};S.w35Op=0;render();return}if(k==='w36Pet'){const [w,q]=v.split('|');const g=S.w35G[w];if(g&&!g.open){g.open=1;S.w36PetG=(S.w36PetG||[]).concat([W36PET[q][0]]);g.got=W36PET[q][0]}S.w35Op=0;render();return}if(k==='w36Take'){const [w,t]=v.split('|');const g=(S.w35G||{})[w];if(t==='partner'||t==='card'){if(g&&!g.open){g.open=1;g.got=t}}else{S.w36Bo=Object.assign({},S.w36Bo);S.w36Bo[w]=t;if(t==='wal'){const _a=MKSIEGA.wyplac('tydzien:'+w,'tydzien',15);S.w35Wal=(+S.w35Wal||0)+_a}}S.w35Op=0;render();return}if(k==='w35Take'){const g=S.w35G[v];if(g&&!g.open){const _a=MKSIEGA.wyplac('tydzien:'+v,'tydzien',g.amt);S.w35Wal=(+S.w35Wal||0)+_a;g.open=1;g.got=_a?_a+' ◆':'◆ za ten tydzień już odebrane'}S.w35Op=0;render();return}if(k==='w35Pick'){const [w,c]=v.split('|');const g=S.w35G[w];if(g&&!g.open){S.w35Ring=c;g.open=1;g.got='pierścień '+c}S.w35Op=0;render();return}if(k==='w35T'){S.w35G=S.w35G||{};Object.keys(S.w35G).forEach(w=>{if(+w>=90)delete S.w35G[w]});S.w35Op=0;if(v!=='0')S.w35G[90]={place:(P=>P.length?P[Math.floor(Math.random()*P.length)]:null)(w35PlW()),kind:v,amt:MIRROR_EKON.stawkaTydzien,open:0};render();return}if(k==='w35V'){if(w35Left()>0){S.w35V=Object.assign({},S.w35V);S.w35V[v]=(S.w35V[v]||0)+1}render();return}if(k==='w35Vt'){if(v==='0'){S.w35R={};S.w35V={}}else{S.w35R=Object.assign({},S.w35R);let w=100;while(S.w35R[w]!=null)w++;S.w35R[w]=+v}render();return}if(k==='w34N'){S.w34N=+v;render();return}if(k==='w34In'){S.w34In=0;render();return}if(k==='w34R'){S.w34Hid=[];S.w34Blk=[];render();return}if(k==='w33F'){const [f,wk]=v.split('|');if(f==='0'){if(S.w33F)S.w33Hs=(S.w33Hs||[]).concat([{w:+wk||1,f:null}]);S.w33F=null;S.w33Bo='';render();return}if(S.w33F!==f){S.w33Hs=(S.w33Hs||[]).concat([{w:+wk||1,f}]);S.w33F=f;S.w33Bo=''}S.w33D=0;render();return}if(k==='w33D'){S.w33D=1;render();return}if(k==='w33Rt'){S.w33Rt=+v||0;render();return}if(k==='w33V'){S.w33V=v;render();return}if(k==='w33Ft'){S.w33Hs=[];S.w33Bo='';if(v==='bas'||v==='mav'){S.w33F=v;S.w33D=0;S.w33Hs=[{w:1,f:v}]}else{S.w33F=null;S.w33D=v==='d'?1:0}render();return}if(k==='w26'){S.w26D=1;S.pet=v==='cat'?'cat':v==='panda'?(w27Own('panda')?'panda':S.pet):v==='take'?'dog':null;render();return}if(k==='w25P'){S.w25L=(S.w25L||[]).concat([{id:v,w:w25W(),e:w25E(),d:dzis()}]);render();return}if(k==='w25T'){const H=w25Hand();const j=H.indexOf(v);if(j>=0)H.splice(j,1);else if(H.length<3)H.push(v);else{S.w25Max=1;render();return}S.w25H=H;S.w25Max=0;render();return}if(k==='w25Ok'){S.w25H=w25Hand();S.w25Ok=1;render();return}if(k==='w25E'){S.w25E=+v;S.w25H=null;S.w25Ok=0;S.w25Max=0;render();return}if(k==='w25C'){const [w,c]=v.split('|');if((S.w25C||{})[w])return;S.w25Sel=Object.assign({},S.w25Sel);S.w25Sel[w]=S.w25Sel[w]===c?undefined:c;render();return}if(k==='g1P'){const [a,b]=v.split('|');S.g1P=Object.assign({},S.g1P);S.g1P[a]=S.g1P[a]===b?undefined:b;render();return}if(k==='w4Dalej'){window.__w4k=Math.max(window.__w4k||0,+v||1);render();return}if(k==='g1Open'){S[g1K()+'o']=1;try{if(!S[g1K()+'d'])S[g1K()+'d']=MSTAN.dzis()}catch(e){}window.__w4k=0;render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='g1Ask'){S.g1Ask=1;render();return}if(k==='g1Go'){S.g1T=+v===2;S.rets=S.rets||[];S.rets.push(screens[i].id);i=screens.findIndex(x=>x.id==='F-16br');render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='pmc'){S.pmc=S.pmc||{};S.pmc[v]=!S.pmc[v];render();return}if(k==='pmT'){S.pmT=!!+v;render();return}if(k==='pmGo'){S.pmT=+v===2;S.menu=0;S.rets=S.rets||[];S.rets.push(screens[i].id);i=screens.findIndex(x=>x.id==='F-16o');render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='wynO'){S.wynO=+v?1:0;render();return}if(k==='wynT'){S.wynK=Object.assign({},S.wynK);S.wynK[v]=!S.wynK[v];render();return}if(k==='hl'){const key='lm'+LIMS[+v];const had=!!S[key];S[key]=had?null:1;if(had){S.lim=lims().length?'yes':'no'}else{S.lim='yes';delete S.cons}const w=document.getElementById('wrap');const y=w?w.scrollTop:0;render();if(w)w.scrollTop=y;return}if(k==='hlNo'){Object.keys(S).filter(x=>x.length>2&&x.startsWith('lm')).forEach(x=>S[x]=null);S.lim='no';delete S.cons;const w=document.getElementById('wrap');const y=w?w.scrollTop:0;render();if(w)w.scrollTop=y;return}if(k==='limNo'){Object.keys(S).filter(x=>x.length>2&&x.startsWith('lm')).forEach(x=>S[x]=null);S.lim=S.lim==='no'?null:'no';render();return}if(k==='m1ok'){S.m1Ack=1;render();return}if(k==='m1tr'){S.m1Ack=1;if(trReady())openTr();else gateTr();return}if(k==='wkA'){w25Commit(+v);S.wkSeen=+v;render();return}if(k==='wkE'){if(+v){S.wkEnd=1;S.simW=Math.max(2,simW())}else{w25Commit(Math.max(Math.min(simW(),12)-1,1));S.wkEnd=0}render();return}if(k==='mwm'){S.menu=0;S.rets=[];S.cd=null;S.pv=null;i=screens.findIndex(x=>x.id==='F-16p');S.pvt='w';render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='brf'){if(v==='t'&&!trReady()){gateTr();return}S.menu=0;S.brSeen=S.brSeen||{};if(S.brSeen[v]){S.rcard=v;render();return}S.brf=v;S.rets=['F-16'];i=screens.findIndex(x=>x.id==='F-18');render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='rcx'){S.rcard=null;render();return}if(k==='cpin'){S.pin=v;render();return}if(k==='cpx'){S.pin=null;render();return}if(k==='cpa'){const [id,a]=v.split('|');S.pinD=S.pinD||{};S.pinD[id+a]=1;render();return}if(k==='w30Ex'){if(v==='1'){const cw=Math.min(simW(),13),P=[[1,'ksi',0],[2,'odk',0],[3,'dar',0],[4,'odk',0],[5,'odk',1],[6,'dz',2],[7,'dz',1],[8,'ksi',2],[9,'odk',1],[10,'dz',2],[11,'dar',1],[12,'odk',2]];S.w25C={};S.w29L={};P.filter(x=>x[0]<cw).forEach(([w,c,l])=>{const o={c};if(c==='odk')o.p=w25Pick();if(c==='dz'&&!w29Dz())o.c='ksi';S.w25C[w]=o;if(l&&w29Sw()&&w>KIT().prog.mies)S.w29L[w]=l})}else{S.w25C={};S.w29L={}}render();return}if(k==='w29L'){const [w,l]=v.split('|');S.w29L=Object.assign({},S.w29L);if(!S.w29L[w])S.w29L[w]=+l;render();return}if(k==='w29H'){S.w29H=+v;render();return}if(k==='w28P'){S.w28P=+v;S.pin=null;render();return}if(k==='mf'){S.mf=S.mf||{};S.mf[v]=!S.mf[v];render();return}if(['inv','shl','sup'].includes(k)){S[k]=!S[k];render();return}if(k==='team'){S.team=1;render();return}if(k==='invf'){S.invf=1;render();return}if(k==='avx'){S.avx=!S.avx;render();return}if(k==='mtr'){S.mtr=+v;S.mtrA=null;S.mtrOk=null;render();return}if(k==='mtrA'){S.mtrA=v;S.mtrOk=null;render();return}if(k==='mtrOk'){S.mtrOk=v;render();return}if(k==='dayT'){S.dayT=v;S.rcard=null;render();return}if(k==='krx'){S.krx=1;render();return}if(k==='krp'){S.krx=1;S.rets=['F-16'];i=screens.findIndex(x=>x.id==='F-19');render();return}if(k==='rgo'){brGo(v);return}if(k==='rbr'){S.rcard=null;S.brf=v;S.rets=['F-16'];i=screens.findIndex(x=>x.id==='F-18');render();return}if(k==='l0v'){S.l0v=v;render();return}if(k==='mlAct'){S.w34Act=v;S.menu=0;S.rets=S.rets||[];S.rets.push(screens[i].id);S.cd=null;i=screens.findIndex(x=>x.id==='F-20');render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='gor'){S.menu=0;S.rets=S.rets||[];S.rets.push(screens[i].id);S.cd=null;i=screens.findIndex(x=>x.id===v);render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='cmx'){S.cmx=S.cmx===v?null:v;render();return}if(k==='cdx'){S.cdx=S.cdx===v?null:v;render();return}if(k==='ptab'){S.cd=null;i=screens.findIndex(x=>x.id===v);render();const w=document.getElementById('wrap');if(w)w.scrollTop=0;return}if(k==='go'){if(v==='F-17t'&&!trReady()){gateTr();return}S.trGo=0;S.rets=[];S.menu=0;S.cd=null;S.pv=null;S.pvt=null;i=screens.findIndex(x=>x.id===v);render();return}if(k==='cd'){S.cd=+v;const w=document.getElementById('wrap');const y=w.scrollTop;render();w.scrollTop=y;return}if(k==='rk'){S.rkg=Math.min(40,Math.max(1,(S.rkg||5)+(+v)));render();return}if(k.length>2&&k.startsWith('lm')&&S.lim==='no')S.lim=null;const tg=k==='ds'||k==='gx'||k==='plan'||k==='plan2'||k==='wf'||k.startsWith('eq')||k.startsWith('lm')||k in PL||/^ac[A-ZŁŚ]/.test(k);S[k]=(tg&&S[k])?null:(/^\d+$/.test(v)&&!tg?+v:v);if(k==='gx')S.gq=null;if(['exp','freq','freqB'].includes(k)){S.tw={};S.twD=null;S.twStep=0;S.twQ=null;S.twRet=0}if(k==='acKompleksowo'&&S[k])accs().filter(x=>x!==k).forEach(x=>S[x]=null);if(/^ac[A-ZŁŚ]/.test(k)&&k!=='acKompleksowo'&&S[k])S.acKompleksowo=null;render()});
  document.querySelectorAll('[data-tn]').forEach(n=>n.oninput=()=>{twInp(n.dataset.tn,n.value);const go=document.getElementById('go');if(screens[i].ok&&go)go.disabled=!screens[i].ok()});
  document.querySelectorAll('[data-tn]').forEach(n=>n.onchange=()=>{if(/\|e\|/.test(n.dataset.tn))render()});
  document.querySelectorAll('[data-n="w"]').forEach(n=>{if(screens[i].id==='F-4')n.onchange=()=>render()});document.querySelectorAll('[data-n]').forEach(n=>{if(screens[i].id==='F-12w'||screens[i].id==='F-16w'||screens[i].id==='F-16o'||screens[i].id==='F-16h'||screens[i].id==='F-16l'||n.dataset.n==='w2'||n.dataset.n==='hrm'||n.dataset.n==='zjH'||n.dataset.n==='waist2'||(screens[i].id==='F-4'&&n.dataset.n==='w'))n.onchange=()=>render()});
@@ -15222,7 +15235,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.67.2-w7a';
+  var WARIANT = 'tworca', BUILD = 'v2.67.4-w7';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -15747,18 +15760,19 @@ const SP=()=>S.mgSp||[];
 const spend=(id,amt,o)=>{if(w35Wal()<amt)return false;S.w35Wal=(+S.w35Wal||0)-amt;S.mgSp=SP().concat([Object.assign({id,amt,w:Math.min(simW(),13)},o||{})]);return true};
 const cnt=id=>SP().filter(x=>x.id===id).length;
 /* W7 (gamer-216), roboczo:true: cennik w tygodniach treningu (P-E3-12; DD-1142 metoda, kwoty DD-203/MG-D-11 otwarte). */
-const W7ST=25;/* roboczo: ok. 25 ◆ za tydzień od połowy planu (prezent 50 ◆ mniej więcej co drugi tydzień + niespodzianki 15 ◆) */
+const W7ST=window.MIRROR_EKON.stawkaTydzien;/* roboczo: ok. 25 ◆ za tydzień od połowy planu (prezent 50 ◆ mniej więcej co drugi tydzień + niespodzianki 15 ◆) */
 const W7KAT={dar:'dar',kol:'drobne'};/* P-E3-12: drobne ok. 2 tyg., dar 1–2, zwykłe 4–5, rzadkie 1 etap, sezonowe 1 sezon */
 const w7Tyg=c=>{const t=Math.max(1,Math.round(c/W7ST));return 'ok. '+t+' '+(t===1?'tydzień':t<5?'tygodnie':'tygodni')+' treningu'};
 /* PN-02: dar tylko z ◆ zarobionych (bez pakietu startowego): zarobione = saldo − pakiet + wszystko wydane − wydane na dar */
 const w7Zar=()=>{const B=w35Wal(),wyd=SP().reduce((a,x)=>a+(+x.amt||0),0),dar=SP().filter(x=>x.id==='dar').reduce((a,x)=>a+(+x.amt||0),0);return Math.max(0,Math.min(B,B-W35START+wyd-dar))};
+const w7Nd=()=>{try{return window.MWALUTA&&MWALUTA.naDar?MWALUTA.naDar():w7Zar()}catch(x){return w7Zar()}};/* W7d: przycisk daru liczy tak samo jak bramka kliknięcia (MWALUTA.naDar) */
 /* PN-B9 roboczo: kolory z portfela są inne niż kolory z prezentu tygodnia, więc jedna rzecz nie ma dwóch dróg */
 const W7SK=[['Turkusowy pierścień','#2ad4d4'],['Srebrny pierścień','#c9d1d9'],['Różowy pierścień','#ff6fa8']];
 window.MW7E={STAWKA:W7ST,KAT:W7KAT,tyg:w7Tyg,zarobione:w7Zar,KOLORY:W7SK,roboczo:true};
 const SINK={
- dar:{n:'Powitanie dla przybysza',c:25,d:'Twoje ◆ trafiają do Pakietu przybysza ⟦W⟧. Ktoś, kto dopiero zaczyna, dostaje je na start, a na mapie przy Rynku zapala się Twoje światło powitania.'},
- kol:{n:'Kolor Twojego światła na mapie',c:40,d:'Pierścień Twojej postaci na mapie dostaje nowy kolor. Tylko wygląd, bez przewagi. Te trzy kolory są tylko tutaj; kolory z prezentów tygodnia dostajesz za darmo.'},
- ram:{n:'Wyróżnienie tygodnia w kronice',c:15,d:'Wybrany tydzień dostaje w kronice złotą ramkę. Tydzień, do którego chcesz wracać.'}};
+ dar:{n:'Powitanie dla przybysza',c:window.MIRROR_EKON.cena('dar'),d:'Twoje ◆ trafiają do Pakietu przybysza ⟦W⟧. Ktoś, kto dopiero zaczyna, dostaje je na start, a na mapie przy Rynku zapala się Twoje światło powitania.'},
+ kol:{n:'Kolor Twojego światła na mapie',c:window.MIRROR_EKON.cena('kol'),d:'Pierścień Twojej postaci na mapie dostaje nowy kolor. Tylko wygląd, bez przewagi. Te trzy kolory są tylko tutaj; kolory z prezentów tygodnia dostajesz za darmo.'},
+ ram:{n:'Wyróżnienie tygodnia w kronice',c:window.MIRROR_EKON.cena('ram'),d:'Wybrany tydzień dostaje w kronice złotą ramkę. Tydzień, do którego chcesz wracać.'}};
 const hist=()=>{const L=[['Pakiet startowy',W35START,0]];
  Object.keys(S.w35G||{}).filter(w=>+w<90).sort((a,b)=>a-b).forEach(w=>{const g=S.w35G[w];if(g.open&&/◆/.test(g.got||''))L.push(['Prezent za tydzień '+w,g.amt,+w])});
  Object.keys(S.w36Bo||{}).forEach(w=>{if(S.w36Bo[w]==='wal')L.push(['Niespodzianka tygodnia '+w,15,+w])});
@@ -15776,9 +15790,9 @@ screens.push(scr({id:'F-MGp',stage:'Ty',title:'Twój portfel',
   const W=wks().filter(w=>!(S.mgFr||{})[w]);
   const ramB=W.length?`<div class="dayt">${W.map(w=>`<button data-mg="ram|${w}" ${B>=SINK.ram.c?'':'disabled'}>tydz. ${w}</button>`).join('')}</div>`:`<p class="sub n">Najpierw domknij tydzień z wyborem tygodnia.</p>`;
   return `<p class="eyebrow">Ty</p><h1>Twój portfel</h1><p class="sub">◆ dostajesz za tygodnie od połowy planu: prezent czeka na mapie po domknięciu tygodnia. Wydajesz je tylko na rzeczy, które nie zmieniają treningu ani wyniku. Ceny podajemy w tygodniach treningu.</p>
-  <div class="blk mgBal"><div><small>Masz</small><b>${B} ◆</b></div><div><small>${g('Dostałaś','Dostałeś')}</small><b>+${inn}</b></div><div><small>${g('Wymieniłaś','Wymieniłeś')}</small><b>−${out}</b></div></div>
+  <div class="blk mgBal"><div><small>Masz</small><b>${B} ◆</b></div><div><small>${g('Dostałaś','Dostałeś')}</small><b>+${inn}</b></div><div><small>${g('Wymieniłaś','Wymieniłeś')}</small><b>${out?'−'+out:'0'}</b></div></div>
   <p class="sub n">Kwoty robocze, do ustalenia przed startem: 1 tydzień treningu to ok. ${W7ST} ◆. Tygodnie w prototypie są symulowane.</p>
-  ${card('dar',`<p class="sub n" data-w7="dar-z">Tylko z waluty zarobionej treningiem, nie z pakietu startowego. Zarobione: <b>${w7Zar()} ◆</b>.</p><p class="sub n">Twoje powitania: <b>${cnt('dar')}</b>${cnt('dar')?' · widać je przy Rynku na mapie':''}</p><button class="mini2" data-mg="buy|dar" ${w7Zar()>=25?'':'disabled'}>${w7Zar()>=25?'Wymieniam 25 ◆':'Z waluty zarobionej: brakuje '+(25-w7Zar())+' ◆'}</button>`)}
+  ${card('dar',`<p class="sub n" data-w7="dar-z">Twoje powitania: <b>${cnt('dar')}</b>${cnt('dar')?' · widać je przy Rynku na mapie':''}</p><button class="mini2" data-mg="buy|dar" ${w7Nd()>=SINK.dar.c?'':'disabled'}>${w7Nd()>=SINK.dar.c?'Wymieniam '+SINK.dar.c+' ◆':'Brakuje '+(SINK.dar.c-w7Nd())+' ◆'}</button>`)}
   ${card('kol',colB)}
   <div class="blk mgS"><b>Czego nie kupisz</b><p class="sub n">Głosów na sezon, punktów Siły i Kondycji, rangi, Śladu, miejsca ani wyróżnienia w kronice, tygodni planu ani zmian w treningu. To zdobywasz tylko treningiem według planu.</p></div>
   <details class="mor"><summary>Historia portfela</summary>${H.map(([t,a])=>`<p class="sub n mgH"><span>${t}</span><b class="${a<0?'neg':''}">${a>0?'+':''}${a} ◆</b></p>`).join('')}</details>
@@ -15860,7 +15874,7 @@ window.mgEvSub=()=>{const k=cur();if(!k)return 'Trudne momenty drogi';const e=ev
 const head=(ey,h,p)=>`<p class="eyebrow">${ey}</p><h2>${h}</h2><p class="sub">${p}</p>`;
 const note=t=>S.ppPilot?`<div class="ppnote"><small>Dla Dawida · co tu projektujemy</small><p>${t}</p></div>`:'';
 const lines=e=>`<ul class="mgEvL">${e.items.map(x=>`<li><span>${e.k==='ret'?'Powrót':'Tydzień '+x.w}</span><b>${x.t}</b></li>`).join('')}${e.dar?`<li><span>Powitania przybyszów</span><b>✓ ${e.dar}</b></li>`:''}</ul>`;
-const dar=()=>{const B=w35Wal();const ok=B>=25;return `<button class="mini2 mgEvB sec" data-mg="buy|dar" ${ok?'':'disabled'}>${ok?'Witam przybysza · 25 ◆':'Powitanie przybysza: brakuje '+(25-B)+' ◆'}</button>`};
+const dar=()=>{const B=w35Wal(),C=window.MIRROR_EKON.cena('dar');const ok=B>=C;return `<button class="mini2 mgEvB sec" data-mg="buy|dar" ${ok?'':'disabled'}>${ok?'Witam przybysza · '+C+' ◆':'Powitanie przybysza: brakuje '+(C-B)+' ◆'}</button>`};
 
 /* podmiana zawartości istniejącego ekranu F-PPo (id, faza i przyciski zostają) */
 (function(){const mine=screens.find(x=>x.id==='F-PPo');if(!mine)return;mine.title='Wspólna sprawa: trudne momenty drogi';
@@ -20530,7 +20544,7 @@ function idEkr(){try{return screens[i]&&screens[i].id}catch(e){return ''}}
 /* ================= MWALUTA ================= */
 window.MWALUTA=(function(){
  /* Zastępniki (MG-D-11): kwoty do decyzji Dawida. */
- var ROBOCZE={TYDZIEN:50,START:100,NIESPODZIANKA:15,KURS_W:5,DAR:25,REGULA:'1 domknięty tydzień = 1 wypłata ◆ (stała kwota z tabeli księgi, sufit), niezależnie od kanału, którym była naliczona'};
+ var ROBOCZE={TYDZIEN:window.MIRROR_EKON.stawkaTydzien,START:100,NIESPODZIANKA:15,KURS_W:5,DAR:window.MIRROR_EKON.cena('dar'),REGULA:'1 domknięty tydzień = 1 wypłata ◆ (stała kwota z tabeli księgi, sufit), niezależnie od kanału, którym była naliczona'};
  function tyg(){try{return MKSIEGA.TABELA.tydzien.waluta}catch(e){return ROBOCZE.TYDZIEN}}
  function start(){try{return W35START}catch(e){return ROBOCZE.START}}
  function kop(x){return JSON.parse(JSON.stringify(x==null?{}:x))}
@@ -21848,7 +21862,7 @@ function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W3b.'+m+':'+String(
 function G(f,m){try{return g(f,m)}catch(x){return m}}
 var MIES1=4;
 /* kwota robocza (DD-1206 odłożone): stała, raz za tydzień, z sufitem księgi */
-function KW(){try{var t=window.MWALUTA&&MWALUTA.ROBOCZE&&+MWALUTA.ROBOCZE.TYDZIEN;return t>0?t:50}catch(x){return 50}}
+function KW(){try{var t=window.MWALUTA&&MWALUTA.ROBOCZE&&+MWALUTA.ROBOCZE.TYDZIEN;return t>0?t:window.MIRROR_EKON.stawkaTydzien}catch(x){return window.MIRROR_EKON.stawkaTydzien}}
 function nPlan(){try{var n=+mains(target());return n>0?n:0}catch(x){return 0}}
 /* te same zapisy, które liczy karta tygodnia (wkAuto): siła z serią albo kondycja z odcinkiem */
 function sesW(w){return (S.sesLog||[]).filter(function(x){return x&&x.week===w&&((x.sila&&x.sila.done>0)||(x.kond&&x.kond.rowsDone>0))})}
@@ -23436,7 +23450,7 @@ try{render()}catch(x){blad('render0',x)}
 'use strict';
 var V='v2.67.0-w7a';
 window.MW7A={wersja:V,roboczo:true,robocze:[
- 'cennik: 1 tydzień treningu ≈ 25 ◆; dar 25 ◆ ≈ 1 tydzień (dar), kolor 40 ◆ ≈ 2 tygodnie (drobne) — DD-1142, DD-203, MG-D-11',
+ 'cennik (roboczo, MIRROR_EKON): 1 tydzień treningu = 25 ◆; dar 25 ◆ = 1 tydzień, kolor 50 ◆ = 2 tygodnie, wyróżnienie 15 ◆ ≈ 0,6 tygodnia — DD-1142, DD-203, MG-D-11, gamer-220',
  'dar dla przybysza tylko z ◆ zarobionych (pakiet startowy nie płaci) — PN-02',
  'kolory pierścienia w portfelu (turkus, srebro, róż) inne niż kolory z prezentu — PN-B9, DD-1142',
  'wyróżnienie tygodnia w kronice: zdjęte z portfela, wcześniej kupione zostają — PN-B3 (S-15 §5.3 pkt 7)',
@@ -23482,6 +23496,7 @@ function tyHTML(){
   '<div class="w7b-hd" data-w7b="postac"><span class="ah '+e(fc())+'" aria-hidden="true"></span><div><b>'+G('Gotowa','Gotowy')+' na działanie?</b><small>'+e(etap())+'</small></div></div>'+
   wiersz('F-16ks','Twoja kronika','Kto co powiedział w tym tygodniu i po co · Twoja droga',' data-w7b="ty-kronika"')+
   wiersz('F-GB','Szafa i Gablota','Rzeczy z datą i zdarzeniem',' data-w7b="ty-gablota"')+
+  wiersz('F-MGp','Twój portfel','◆ za tygodnie treningu · powitanie dla przybysza · historia',' data-w7b="ty-portfel"')+
   wiersz('F-AV','Wygląd postaci i towarzysza','Twoja postać na mapie i w aplikacji',' data-w7b="ty-wyglad"')+
   ((window.MW7C&&MW7C.funkcje)?MW7C.funkcje():'')}
 screens.push({id:'F-TY',stage:'Ty',phase:-2,title:'Ty',skip:function(){return true},note:'gamer-217 · W7 poprawka: ekran „Ty” (ring z twarzą): postać, Twoja kronika, Szafa i Gablota. Jedno główne miejsce tych funkcji; ☰ ma tylko ustawienia i pomoc.',skills:[],
@@ -23639,6 +23654,226 @@ render=function(){var r=R0.apply(this,arguments);
 window.MW7C={wersja:V,ring:ring,figura:figura,wybierz:wybierz,funkcje:funkcje,drogaKronika:['ring (F-TY)','Twoja kronika (F-16ks)'],drogaFunkcji:['ring (F-TY)','funkcja z listy „Ustawienia i pomoc”']};
 try{var ty=screens.find(function(x){return x.id==='F-TY'});if(ty)ty.note='gamer-218 · v2.67.2-w7a: ekran „Ty” (ring z twarzą): postać, Twoja kronika, Szafa i Gablota, a niżej, oddzielone, „Ustawienia i pomoc” (te same pozycje co panel). Bez ☰.'}catch(x){blad('note',x)}
 try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (poprawka po gamer-217): okrąg Mirror na Home w tej samej geometrii co na Lustrze (głowa nad okręgiem, okrąg do ud, stopy poniżej); ring z twarzą zawsze z twarzą bieżącej albo domyślnej postaci; bez ☰: ring otwiera „Ty”, a tam są ustawienia i pomoc.'}catch(x){blad('note',x)}
+try{render()}catch(x){blad('render0',x)}
+})();
+</script>
+<style id="mirror-w7d-css">/* gamer-219 · v2.67.3-w7: zakładka Razem. Czarne płaskie tło, kolor tylko w danych (światła, szlak). */
+.phone .w7d{margin:4px 0 18px}
+.phone .w7d h2{margin:8px 0 4px}
+.phone .w7d-dt{margin:10px 0 12px;padding:12px;border:1px solid var(--line,rgba(148,163,184,.3));border-radius:14px}
+.phone .w7d-dt h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.phone .w7d-ile{display:flex;align-items:baseline;gap:8px;margin:2px 0 6px}
+.phone .w7d-ile b{font-size:30px;line-height:1;font-weight:700}
+.phone .w7d-ile span{font-size:14px}
+.phone .w7d-f{margin:0;padding:0;list-style:none}
+.phone .w7d-f li{font-size:14px;line-height:1.4;margin:6px 0;padding-left:14px;position:relative}
+.phone .w7d-f li:before{content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:#f5b544}
+.phone .w7d-map{display:block;width:100%;height:auto;margin:8px 0 4px;border:1px solid var(--line,rgba(148,163,184,.3));border-radius:12px}
+.phone .w7d-m{font-size:13px;margin:2px 0 0}
+.phone .w7d-r{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;margin:0;padding:10px 4px;border:0;border-top:1px solid var(--line,rgba(148,163,184,.25));background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.phone .w7d-r span{display:flex;flex-direction:column;gap:2px}
+.phone .w7d-r b{font-size:15px;font-weight:600}
+.phone .w7d-r small{font-size:13px;line-height:1.35;opacity:.85}
+.phone .w7d-r i{font-style:normal;font-size:20px;opacity:.7}
+.phone div.w7d-r{cursor:default}
+.phone .w7d-lk{margin-top:6px}
+.th-c .w7d-r small,.th-c .w7d-m{color:#334155;opacity:1}
+.phone .w7d-ov{position:absolute;inset:0;pointer-events:none}
+.phone .w7d-ov svg{position:absolute;inset:0;width:100%;height:100%}
+.phone .w7d-ov i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#f5b544;box-shadow:0 0 10px #f5b544}
+.phone .w7d-ov.l i{background:#5eead4;box-shadow:none;width:8px;height:8px;margin:-4px 0 0 -4px}
+.phone .w7d-ov.n i{background:#e2e8f0;box-shadow:none}
+.th-c .w7d-ov.n i{background:#475569}
+.phone .w7d-f20{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:13px}
+.phone .w7d-f20 .w7d-k{display:inline-flex;align-items:center;flex:none}
+.phone .w7d-f20 i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e2e8f0;margin:0 3px}
+.phone .w7d-f20.p i{background:#f5b544;box-shadow:0 0 8px #f5b544}
+.phone .w7d-f20.l i{background:#5eead4;margin:0}
+.phone .w7d-f20.l s{display:inline-block;width:14px;height:2px;background:#5eead4}
+.th-c .w7d-f20.n i{background:#475569}
+</style>
+<style id="mirror-w7e-css">/* gamer-220 · v2.67.4-w7: Wsparcie z sekcjami. Czarne płaskie tło, kolor tylko w danych. */
+.phone .w7e{margin:4px 0 2px}
+.phone .w7e h2{margin:8px 0 4px}
+.phone .w7e-h{margin:14px 0 4px;font-size:17px;font-weight:600}
+.phone .w7e-sp{margin:18px 0 8px}
+.phone div.w7e-z small{opacity:.75}
+</style>
+<script id="mirror-w7d">
+/* gamer-219 · v2.67.3-w7. Nie zmienia planu, dawki, ROT, kontraktu planu, strażnika zdrowia, sesji treningowej, wypłat ani MIRROR_KEY.
+   Dane miasta lokalne (World zawieszony): liczy tylko to, co jest w tym telefonie. Światła innych osób są tylko w podglądzie (przykład). */
+(function(){
+'use strict';
+var V='v2.67.4-w7';
+function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W7d.'+m+':'+String(x&&x.message||x))}
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lp(n,a,b,c){n=Math.abs(n|0);if(n===1)return a;var d=n%10,s=n%100;return d>=2&&d<=4&&(s<12||s>14)?b:c}
+/* ---------- 2. tempo Dzieła (roboczo) ----------
+   Cel rośnie z liczbą aktywnych osób: cel = aktywni × udział × tygodnie. Przy tym samym udziale Dzieło kończy się po tylu
+   samych tygodniach przy 5 i przy 500 osobach (pętla równoważąca: więcej osób, większy cel). Najwyżej 1 Dzieło na tydzień,
+   nadwyżka świateł przechodzi do następnego. */
+var TEMPO=window.MIRROR_EKON.dzielo;TEMPO.roboczo=true; /* gamer-220: ten sam obiekt co MIRROR_EKON.dzielo */
+function podglad(){try{return typeof w28P==='function'?!!w28P():!!S.w28P}catch(x){return false}}
+function aktywni(){try{return podglad()&&typeof w28N3==='function'?w28N3():1}catch(x){return 1}}
+function cel(n){n=Math.max(1,+n||1);return Math.max(TEMPO.min,Math.ceil(n*TEMPO.udzial*TEMPO.tyg))}
+function krok(st,przyrost,n){var c=cel(n),v=(st&&st.v||0)+Math.max(0,+przyrost||0),u=0;if(v>=c){u=1;v-=c}
+ return {v:v,ukonczone:(st&&st.ukonczone||0)+u,kolejka:v>=c,cel:c}}
+function symuluj(n,udzial){var u=udzial==null?TEMPO.udzial:udzial,st={v:0,ukonczone:0},t=0;
+ while(!st.ukonczone&&t<520){st=krok(st,n*u,n);t++}return t}
+try{Object.defineProperty(W29D,'cel',{get:function(){return cel(aktywni())},configurable:true,enumerable:true});
+ /* podgląd (8 / 21 osób, przykład): jak dotąd brakuje 3 świateł; tryb własny: liczą się tylko Twoje światła */
+ Object.defineProperty(W29D,'baza',{get:function(){return podglad()?Math.max(0,cel(aktywni())-3):0},configurable:true,enumerable:true})}catch(x){blad('W29D',x)}
+/* ---------- 3. prawdziwe światła: domknięte tygodnie (sesje z planu), nie waluta ---------- */
+function tydz(){try{return typeof simW==='function'?simW():1}catch(x){return 1}}
+function swiatla(){var B=window.MIRROR_W3B,T=tydz(),L=(S&&S.w29L)||{},o=[];
+ for(var w=1;w<=T;w++){var d=null;
+  if(w===T&&!S.wkEnd&&!L[w])continue; /* bieżący tydzień liczy się dopiero po domknięciu */
+  try{d=B&&B.domkniecie?B.domkniecie(w):null}catch(x){blad('domkniecie',x)}
+  var lv=Math.max(d?(+d.swiatlo||0):0,+L[w]||0);if(lv<1)continue;
+  o.push({w:w,lv:lv>=2?2:1,fakt:d&&d.fakt?d.fakt:null})}
+ return o}
+function frakcja(){var f=S&&S.w33F;return f==='bas'||f==='mav'?f:''}
+function sek(){try{return KIT().sek||[]}catch(x){return []}}
+function pkt(k){var s=sek();if(!s.length)return [50,50];var q=s[(k*3)%s.length],j=Math.floor(k/s.length)+1; /* co trzecia dzielnica: światła nie zlewają się w jedno */
+ return [Math.max(4,Math.min(96,q[1]+(k?((k*37)%9-4)*0.8*j:0))),Math.max(4,Math.min(96,q[2]+(k?((k*53)%9-4)*0.8*j:0)))]}
+function mapa(L){var f=frakcja(),s=sek(),y=function(v){return (v*0.48).toFixed(1)},x='';
+ s.forEach(function(q){x+='<circle cx="'+q[1]+'" cy="'+y(q[2])+'" r="1.1" fill="currentColor" opacity=".35"/>'});
+ if(podglad()){var n=Math.round(aktywni()*0.7);for(var k=0;k<n;k++){var q=s[(k+1)%Math.max(1,s.length)]||[50,50];
+  x+='<circle cx="'+(q[1]+((k*41)%11-5))+'" cy="'+y(q[2]+((k*29)%11-5))+'" r="1.3" fill="#94a3b8" opacity=".55"/>'}}
+ var P=L.map(function(l,k){return pkt(k)});
+ if(f==='mav'&&P.length>1)x+='<polyline points="'+P.map(function(p){return p[0]+','+y(p[1])}).join(' ')+'" fill="none" stroke="#5eead4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>';
+ P.forEach(function(p,k){var full=L[k].lv>=2;
+  if(f==='bas')x+='<circle cx="'+p[0]+'" cy="'+y(p[1])+'" r="'+(full?4.2:3.2)+'" fill="#f5b544" opacity=".22"/><circle cx="'+p[0]+'" cy="'+y(p[1])+'" r="'+(full?1.9:1.5)+'" fill="#f5b544"/>';
+  else if(f==='mav')x+='<circle cx="'+p[0]+'" cy="'+y(p[1])+'" r="'+(full?1.8:1.4)+'" fill="#5eead4"/>';
+  else x+='<circle cx="'+p[0]+'" cy="'+y(p[1])+'" r="'+(full?1.8:1.4)+'" fill="#f5b544"/>'});
+ return '<svg class="w7d-map" viewBox="0 0 100 48" role="img" aria-label="Mapa: '+L.length+' '+lp(L.length,'światło','światła','świateł')+' z Twoich tygodni" data-w7d="mapa">'+x+'</svg>'}
+function opisFrakcji(L){var f=frakcja(),n=L.length;
+ var g=podglad()?' Szare punkty to dzielnice ⟦G⟧ i światła przykładowych osób.':' Szare punkty to dzielnice ⟦G⟧.';
+ if(f==='bas')return 'Bastion: każdy domknięty tydzień to latarnia na Twojej mapie. Latarni: '+n+'.'+g;
+ if(f==='mav')return 'Maverick: każdy domknięty tydzień przedłuża Twój szlak. Odcinków szlaku: '+Math.max(0,n-1)+'.'+g;
+ return 'Każdy domknięty tydzień to punkt światła na Twojej mapie.'+g}
+/* ---------- 7. odpowiedź „Co zmieniło się w mieście dzięki Tobie?” ---------- */
+function dzieki(L){
+ if(!L.length)return '<section class="w7d-dt" data-w7d="dzieki-tobie"><h3>Co zmieniło się ⟦W⟧ dzięki Tobie</h3><p class="sub n" style="margin:0">Jeszcze nic. Pierwszy tydzień domknięty od połowy planu zapali Twoje pierwsze światło ⟦W⟧.</p></section>';
+ var F=L.filter(function(l){return l.fakt}).slice(-3).reverse();
+ var li=F.map(function(l){return '<li>Tydzień '+l.w+': '+e(l.fakt)+'</li>'}).join('');
+ if(!li){var o=L[L.length-1];li='<li>Tydzień '+o.w+': światło zapalone ('+(o.lv>=2?'cały plan tygodnia zrobiony':'zrobione co najmniej pół planu')+').</li>'}
+ var pel=L.filter(function(l){return l.lv>=2}).length;
+ return '<section class="w7d-dt" data-w7d="dzieki-tobie"><h3>Co zmieniło się ⟦W⟧ dzięki Tobie</h3>'+
+  '<div class="w7d-ile"><b data-w7d="ile">'+L.length+'</b><span>'+lp(L.length,'światło','światła','świateł')+' z Twoich domkniętych tygodni'+(pel?' · z całym planem: '+pel:'')+'</span></div>'+
+  '<ul class="w7d-f">'+li+'</ul>'+mapa(L)+'<p class="sub n w7d-m">'+opisFrakcji(L)+'</p></section>'}
+function wiersz(t,s,v,extra){return v?'<button class="w7d-r" data-k="gor" data-v="'+v+'"'+(extra||'')+'><span><b>'+t+'</b><small>'+s+'</small></span><i aria-hidden="true">›</i></button>':
+ '<div class="w7d-r"'+(extra||'')+'><span><b>'+t+'</b><small>'+s+'</small></span></div>'}
+function jest(id){try{return screens.some(function(x){return x.id===id})}catch(x){return false}}
+function dzielo(){var dz=false,pr={v:0},c=W29D.cel;try{dz=w29Dz();pr=w29Pr()}catch(x){}
+ var t='Cel rośnie z liczbą aktywnych osób: przy 5 i przy 500 osobach Dzieło kończy się po ok. '+TEMPO.tyg+' tygodniach (roboczo).';
+ return dz?pr.v+' z '+c+' świateł. '+t:'Rusza, gdy ⟦W⟧ będzie więcej aktywnych osób. '+t}
+function wieczor(){var L=(S&&S.w29L)||{},T=tydz(),w=false;try{w=w29Win()}catch(x){}
+ return 'Niedziela 19:00–21:00. '+(w?'Trwa teraz.':'Najbliższy w niedzielę.')+(L[T]?' Twoje światło z tego tygodnia już płonie.':' Światło tego tygodnia zapalasz, gdy go domkniesz.')+' Bez punktów i bez waluty.'}
+function miejsca(){var n=0,o=0;try{n=KIT().pl.length;o=w29Ok().length}catch(x){}
+ return n+' '+lp(n,'miejsce','miejsca','miejsc')+' do trenowania na mapie'+(o?' · sprawdzone przez Dzieło: '+o:'')+'.'}
+function polecenia(){var n=Math.max(0,Math.min(3,(S&&+S.w7dPol)||0));
+ return '<div class="w7d-r" data-w7d="polecenia"><span><b>Polecenia: '+n+' z 3</b><small>Miesiąc bez opłaty dostajesz, gdy 3 osoby z Twojego polecenia zaczną płacić abonament. Zaproszenie do Ekipy nie jest poleceniem. W prototypie licznik stoi na 0 (roboczo).</small></span></div>'}
+function razemHTML(){var L=[];try{L=swiatla()}catch(x){blad('swiatla',x)}
+ var f=frakcja(),fr=f==='bas'?'Bastion':f==='mav'?'Maverick':'';
+ return '<div class="w7d" data-w7d="razem"><h3 class="w7e-h" data-w7e="razem">Razem</h3><p class="sub n">Co Twoje treningi zmieniają w mieście. Liczy się tylko tydzień domknięty od połowy planu.</p>'+
+  dzieki(L)+
+  '<div class="w7d-lk">'+
+  wiersz('Mapa i miejsca',miejsca(),'F-20',' data-w7d="mapa-miasta"')+
+  wiersz('Dzieło miasta',dzielo(),'F-20',' data-w7d="dzielo"')+
+  wiersz('Wieczór Świateł',wieczor(),'',' data-w7d="wieczor"')+
+  wiersz('Frakcja',fr?fr+'. Twoje światło na mapie ma kształt frakcji.':'Bez frakcji. Wybierasz ją, kiedy chcesz.','F-16fr',' data-w7d="frakcja"')+
+  '<button class="w7d-r" data-w7e="portfel" data-w7d="dar"><span><b>Powitanie dla przybysza</b><small>Pocztówka dla osoby, która dopiero zaczyna. Otwiera Twój portfel w „Ty”.</small></span><i aria-hidden="true">›</i></button>'+
+  wiersz('Głosowanie o sezon','Głos daje tydzień od połowy planu. Głosów nie da się kupić.','F-20s',' data-w7d="glosowanie"')+
+  (jest('F-PPo')?wiersz('Wspólna sprawa','Do wspólnej sprawy trafia tylko „tydzień domknięty”, nigdy Twoje wyniki.','F-PPo',' data-w7d="sprawa"'):'')+
+  polecenia()+
+  '</div><p class="sub n" style="margin-top:8px">Dane miasta są w tym telefonie (prototyp). Waluta nie kupuje miejsca w kronice ani rangi.</p></div>'}
+/* ---------- gamer-220: Wsparcie = Razem + Ekipa + Specjaliści i partnerzy (struktura, bez wymyślonych osób i firm) ---------- */
+var SEKCJE=[{id:'trenerzy',n:'Trenerzy',pozycje:[]},{id:'dietetycy',n:'Dietetycy',pozycje:[]},{id:'fizjoterapeuci',n:'Fizjoterapeuci',pozycje:[]},
+ {id:'odnowa',n:'Odnowa biologiczna',pozycje:[]},{id:'partnerzy',n:'Partnerzy',pozycje:[]}];
+function specjalisci(){
+ return '<section class="w7e-sp" data-w7e="specjalisci"><h3 class="w7e-h">Specjaliści i partnerzy</h3><p class="sub n">Tu pojawią się osoby i miejsca ⟦W⟧, które pomagają w treningu. Na razie ta lista jest pusta.</p><div class="w7d-lk">'+
+  SEKCJE.map(function(k){return '<div class="w7d-r w7e-z" data-w7e-sekcja="'+k.id+'"><span><b>'+k.n+'</b><small>'+(k.pozycje.length?k.pozycje.length+' '+lp(k.pozycje.length,'pozycja','pozycje','pozycji'):'Wkrótce · jeszcze nikogo nie dodano')+'</small></span></div>'}).join('')+
+  '</div></section>'}
+function wsparcieHTML(w){
+ return '<div class="w7e" data-w7e="wsparcie"><h2>Wsparcie</h2><p class="sub">Ludzie i miasto, które pomagają Ci trenować.</p></div>'+razemHTML()+
+  String(w).replace('<h2 style="margin-top:8px">Wsparcie</h2>','<h3 class="w7e-h" style="margin-top:18px" data-w7d="ekipa">Ekipa</h3>')+specjalisci()}
+/* wejście kontekstowe do portfela: ten sam ekran F-MGp, ta sama droga co data-k="gor" (powrót do miejsca wejścia) */
+document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-w7e="portfel"]'):null;if(!t)return;
+ ev.preventDefault();ev.stopPropagation();
+ try{if(typeof bzClick==='function'&&bzClick('gor','F-MGp'))return; /* te same kroki co data-k="gor" (onclick przypinany przy render) */
+  var n=screens.findIndex(function(x){return x.id==='F-MGp'});if(n<0)return;
+  S.menu=0;S.rets=S.rets||[];S.rets.push(screens[i].id);S.cd=null;i=n;render();var w=document.getElementById('wrap');if(w)w.scrollTop=0}catch(x){blad('portfel',x)}},true);
+/* ---------- 1. zakładka Wsparcie (F-17w), na górze sekcja Razem ---------- */
+try{BTABS[4][1]='Wsparcie'}catch(x){blad('BTABS',x)} /* G2606-01: Lustro | Trening | Home | Żywienie | Wsparcie */
+try{RETL['F-17w']='Wróć do wsparcia'}catch(x){blad('RETL',x)}
+try{var s=screens.find(function(x){return x.id==='F-17w'});
+ if(s){var r0=s.r;s.stage='Wsparcie';s.title='Wsparcie';
+  s.r=function(){var w='';try{w=r0.apply(this,arguments)}catch(x){blad('wsView',x)}
+   return wsparcieHTML(w)};
+  s.note='gamer-220 · '+V+': zakładka Wsparcie. Na górze sekcja Razem z odpowiedzią „Co zmieniło się w mieście dzięki Tobie” (1 dotknięcie z paska), niżej Ekipa, na dole Specjaliści i partnerzy (struktura z zastępnikami). Portfel tylko jako wejście do „Ty”.'}}catch(x){blad('F-17w',x)}
+/* ---------- gamer-220: latarnie / szlak bezpośrednio na mapie F-20 ----------
+   Miejsce: miejsce treningu gracza (trPlace) z bazy mapy World/OSM (PLACES modułu w34mod, dane world/mirror-city-data),
+   tylko gdy jest sprawdzone (bez „zgłoszone, czeka na sprawdzenie”) i w mieście gracza. Inaczej ramka „punkt świata gry”
+   w rogu mapy, nigdy na adresie realnego miejsca. Funkcja lat() działa w ramce mapy (srcdoc, to samo źródło). */
+var MAPA=null;
+function mapaLicz(){var L=[];try{L=swiatla()}catch(x){blad('swiatla',x)}var m='';try{m=typeof trPlace==='function'?(trPlace()||''):''}catch(x){}
+ return {n:L.length,L:L.map(function(l){return {w:l.w,lv:l.lv}}),fac:frakcja(),miejsce:m}}
+function mapaDane(){return MAPA||(MAPA=mapaLicz())}
+function lat(c){var D=null;try{D=parent.MW7D&&parent.MW7D.mapaDane?parent.MW7D.mapaDane():null}catch(e){D=null}
+ if(!D||!D.n)return;
+ var self=this,W=this.Wc,f=D.fac,n=D.n,P=null,pts=[],k,bx=12,by=52,bw=0,FN='system-ui,-apple-system,Roboto,sans-serif'; /* by=52: pod paskiem „przybliżenie” */
+ try{if(D.miejsce&&D.miejsce!=='dom')P=PLACES.find(function(p){return p.name===D.miejsce&&p.city===HOMEID&&!p.st&&stOK(p)})||null}catch(e){P=null}
+ var col=f==='mav'?'#5eead4':(f==='bas'?'#f5b544':'#e2e8f0');
+ var lab=f==='bas'?'Twoje latarnie: '+n:(f==='mav'?'Twój szlak: '+n+(n===1?' punkt':(n<5?' punkty':' punktów')):'Twoje światła: '+n);
+ var sub=P?'przy: '+P.name:'punkt świata gry';
+ c.save();
+ if(P){var x0=self.sx(P.x),y0=self.sy(P.y)-44;
+  for(k=0;k<n;k++){var a=-Math.PI/2+k*2.39996,r=k?12+5*Math.sqrt(k):0;pts.push([x0+Math.cos(a)*r,y0+Math.sin(a)*r*0.75])}}
+ else{c.font='600 12px '+FN;bw=Math.min(W-24,Math.max(170,c.measureText(lab).width+28,20*n+28));
+  c.fillStyle='rgba(0,0,0,.84)';c.strokeStyle='rgba(148,163,184,.5)';c.lineWidth=1;c.beginPath();c.roundRect(bx,by,bw,64,10);c.fill();c.stroke();
+  var st=n>1?Math.min(20,(bw-28)/(n-1)):0;for(k=0;k<n;k++)pts.push([bx+14+k*st,by+17])}
+ if(f==='mav'&&pts.length>1){c.strokeStyle=col;c.lineWidth=2.5;c.lineCap='round';c.lineJoin='round';c.beginPath();
+  pts.forEach(function(p,j){if(j)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1])});c.stroke()}
+ pts.forEach(function(p,j){var full=D.L[j]&&D.L[j].lv>=2;
+  if(f==='bas'){c.fillStyle='rgba(245,181,68,.28)';c.beginPath();c.arc(p[0],p[1],full?10:8,0,6.283);c.fill();
+   c.fillStyle=col;c.beginPath();c.arc(p[0],p[1],full?4.5:3.5,0,6.283);c.fill()}
+  else{c.fillStyle=col;c.beginPath();c.arc(p[0],p[1],full?4:3,0,6.283);c.fill()}});
+ c.textAlign=P?'center':'left';
+ if(P){var tx=Math.max(80,Math.min(W-80,self.sx(P.x))),ty=self.sy(P.y)-44-(n>1?18+5*Math.sqrt(n):12)-8;
+  try{if(MC.gift)ty-=46}catch(e){} /* nad podpisem „Niespodzianka”, gdy prezent czeka przy tym samym miejscu */
+  c.font='600 12px '+FN;var tw=Math.max(c.measureText(lab).width,c.measureText(sub).width)+16;
+  c.fillStyle='rgba(0,0,0,.82)';c.fillRect(tx-tw/2,ty-30,tw,34);
+  c.fillStyle='#f1f5f9';c.fillText(lab,tx,ty-15);c.font='12px '+FN;c.fillStyle='#cbd5e1';c.fillText(sub,tx,ty)}
+ else{c.font='600 12px '+FN;c.fillStyle='#f1f5f9';c.fillText(lab,bx+10,by+42);c.font='12px '+FN;c.fillStyle='#cbd5e1';c.fillText(sub,bx+10,by+57)}
+ c.restore()}
+function wstrzyknij(){try{var h0=w34Html();if(h0.indexOf('W7ELAT')>=0)return;
+  var A='if(MC.gift&&!MC.start)drawGift.call(this,c);';if(h0.indexOf(A)<0){blad('w34',new Error('brak punktu rysowania'));return}
+  W34H=h0.replace(A,A+'if(!MC.start&&!MC.mini&&window.W7ELAT){try{W7ELAT.call(this,c)}catch(e){}}').replace('<head>','<head><script>window.W7ELAT='+lat.toString()+'<\/script>');
+  W34S={k:'',v:''}}catch(x){blad('w34',x)}}
+wstrzyknij();
+/* ---------- 3b. mapa miasta (F-20): latarnie / szlak z tych samych prawdziwych świateł ---------- */
+function nakladka(){
+ /* gamer-220: światła są też na płótnie mapy (lat()), przy sprawdzonym miejscu albo jako „punkt świata gry”.
+    Pod mapą jeden wiersz z tych samych prawdziwych świateł co w zakładce Razem. */
+ var fr=document.querySelector('#screen iframe.w34f');if(!fr||!fr.parentNode)return;
+ var o=document.querySelector('#screen [data-w7d="f20"]');if(o)o.remove();
+ var L=swiatla();if(!L.length)return;var f=frakcja(),n=L.length;
+ var d=document.createElement('div');d.className='w7d-f20 '+(f==='mav'?'l':f==='bas'?'p':'n');d.setAttribute('data-w7d','f20');
+ var kr=L.map(function(){return '<i aria-hidden="true"></i>'}).join(f==='mav'?'<s aria-hidden="true"></s>':'');
+ var t=f==='bas'?'Twoje latarnie ⟦W⟧: '+n+(n===1?' (1 domknięty tydzień)':' (z '+n+' domkniętych tygodni)'):f==='mav'?'Twój szlak ⟦W⟧: '+n+' '+(n===1?'punkt':'punkty')+(n>1?', odcinków '+(n-1):''):'Twoje światła ⟦W⟧: '+n;
+ d.innerHTML='<span class="w7d-k">'+kr+'</span><span>'+(typeof cityFill==='function'?cityFill(t):t.replace(/⟦W⟧/g,''))+'</span>';
+ fr.parentNode.insertBefore(d,fr.nextSibling)}
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);
+ try{MAPA=mapaLicz()}catch(x){blad('mapa',x)}try{var s=screens[i];if(s&&s.id==='F-20')nakladka()}catch(x){blad('nakladka',x)}
+ return r};
+window.MW7D={wersja:V,TEMPO:TEMPO,aktywni:aktywni,cel:cel,krok:krok,symuluj:symuluj,swiatla:swiatla,razemHTML:razemHTML,
+ droga:['zakładka Wsparcie w pasku na dole','sekcja Razem na górze Wsparcia'],roboczo:true,
+ stawki:{roboczo:true,stawkaTydzien:window.MIRROR_EKON.stawkaTydzien,opis:'gamer-220: jedna stawka MIRROR_EKON.stawkaTydzien (roboczo 25 ◆) dla MKSIEGA, MWALUTA, prezentu tygodnia i portfela; salda bez migracji'},
+ mapaDane:mapaDane,mapaLicz:mapaLicz,sekcje:SEKCJE,wsparcieHTML:wsparcieHTML};
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (W7 krok 2/2): zakładka Razem zamiast Wsparcia (ta sama pozycja); „Co zmieniło się w mieście dzięki Tobie” z prawdziwych świateł; tempo Dzieła od liczby aktywnych (roboczo); latarnie Bastionu i szlak Mavericka z domkniętych tygodni; polecenia: 3 płacące = miesiąc bez opłaty; portfel: jeden podpis daru, 0 zamiast −0.'}catch(x){blad('note',x)}
+try{var f16b=screens.find(function(x){return x.id==='F-16'});if(f16b)f16b.note=(f16b.note?f16b.note+' ':'')+'Notatka wersji '+V+' (W7 poprawka, Dawid 23.12): 5. zakładka znów „Wsparcie” z sekcją Razem, Ekipą i strukturą Specjaliści i partnerzy; portfel ma jedno miejsce w „Ty”; latarnie i szlak na mapie miasta; MIRROR_EKON: jedna stawka 25 ◆ za tydzień i Dzieło 4 tyg. / 0,5 / min 3 (roboczo), salda bez migracji.'}catch(x){blad('note220',x)}
 try{render()}catch(x){blad('render0',x)}
 })();
 </script>
