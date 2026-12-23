@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.69.0-w8a · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.69.0-w8a">
-<script>window.APP_VERSION='v2.69.0-w8a';</script><script id="mirror-w4a-tol">
+<title>Mirror · v2.69.1-w8 · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.69.1-w8">
+<script>window.APP_VERSION='v2.69.1-w8';</script><script id="mirror-w4a-tol">
 /* gamer-210 · v2.64.0-w4a: tolerancja zmian (DEC-160 pkt 4, progi ROBOCZE) i data pomiaru dla Odbicia. Bez zapisu i bez sieci. */
 window.MW4=(function(){
 var TOL={'':2,'powt.':2,'cm':1,'kg':1,'kgmax':2.5},PROC={'m':0.03,'km':0.03};
@@ -4143,7 +4143,7 @@ ${[['inv','Przyjmuję zaproszenia na wspólny trening'],['sup','Chcę dostawać 
 
 <div class="wsg"><div class="line" style="border:0;padding:0"><b>${cyw('Twój Oddział','Twoja grupa')}</b><span class="wsp">Przykład · po 4 tygodniach</span></div><p class="sub" style="margin:0">Osoby z tą samą drogą i tym samym etapem. Widzisz tylko, kto dziś zamknął trening.</p><div class="wsd">${[1,1,0,1,0,0,1].map(x=>`<i class="${x?'on':''}"></i>`).join('')}</div><p class="wst">4 z 7 osób zamknęło dziś trening. Jesteście razem w rytmie.</p></div>
 <p class="lab">Jak to się otwiera</p><p class="sub" style="margin-top:-4px">Każdy krok włączasz sam. Możesz go wyłączyć w każdej chwili.</p>${L.map(([t,d,u],n)=>`<div class="wsl"><i>${n+1}</i><div><b>${t}</b><small>${d}</small></div><em>🔒 ${u}</em></div>`).join('')}
-<p class="lab">${cyw('Żetony wsparcia','Sposoby wsparcia')}</p>${T.map(([t,d])=>`<div class="wsl tk"><i>✦</i><div><b>${t}</b><small>${d}</small></div></div>`).join('')}<p class="sub">Żetony zdobywasz aktywnością i wsparciem innych. Nie da się ich kupić.</p>
+<p class="lab">${cyw('Rodzaje żetonów','Sposoby wsparcia')}</p>${T.map(([t,d])=>`<div class="wsl tk"><i>✦</i><div><b>${t}</b><small>${d}</small></div></div>`).join('')}<p class="sub">Żetony zdobywasz aktywnością i wsparciem innych. Nie da się ich kupić.</p>
 <div class="blk"><b>Twoja prywatność</b><p class="sub" style="margin:0">Nikt nie widzi Twojej wagi, obwodów, zdjęć ani miejsca, w którym trenujesz.</p></div>`}
 const wNow=()=>+S.wNow||+S.w||72;
 const TABS=[['F-16','Lustro'],['F-17t','Trening'],['','Żywienie'],['','Wsparcie']];
@@ -15246,7 +15246,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.69.0-w8a';
+  var WARIANT = 'tworca', BUILD = 'v2.69.1-w8';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -21093,7 +21093,7 @@ function ekranSzlak(){
 function kartaOb(k,A,blk){
  var s=stanO(k),a=(A.filter(function(x){return x.k===OB[k]})[0])||{},ic='';try{ic=a.ic?svg(a.ic):''}catch(x){}
  var os=ostatni(k),val=wartosc(k),nx=nastepny(k),h='';
- h+='<div class="w2b-ob w2b-'+s+'" data-ob="'+k+'" data-stan="'+s+'"><div class="w2b-oh"><i>'+ic+'</i><b>'+OB[k]+'</b><span class="w2b-sl">'+STN[s]+'</span></div>';
+ h+='<div class="w2b-ob w2b-'+s+'" data-ob="'+k+'" data-stan="'+s+'"><div class="w2b-oh"><i>'+ic+'</i><b>'+OB[k]+'</b><span class="w2b-sl">'+STN[s]+(s==='mgla'?' · jeszcze nie mierzone':'')+'</span></div>';
  h+='<p><small>Co go rozwija</small>'+ROZW[k]+'</p>';
  h+='<p><small>Ostatni pomiar</small>'+(os?st('potw',{data:os})+(val?' '+e2(val):''):(nx&&nx.data&&!blk?'Jeszcze nie wiemy. Sprawdzimy '+nx.data+'.':'Jeszcze nie było pomiaru.'))+'</p>';
  h+='<p><small>Kiedy następny</small>'+(nx&&nx.trener?st('brak',{tekst:'Termin ustali trener.'}):nx?(blk?st('wstrz',{tekst:'po zgodzie lekarza'}):st('brak',{data:nx.data})+' '+e2(nx.miejsce)):'W tym planie nie ma już kolejnego pomiaru.')+'</p>';
@@ -21538,13 +21538,13 @@ var SC={
   teraz:function(){return 'Teraz: trening z nowego okresu, według planu.'}},
  domkniecie:{nazwa:'Domknięcie tygodnia',kron:function(k){return 'Tydzień '+k.w+' domknięty'+(k.dolina?' · koniec etapu 1 (Dolina)':'')},
   kroki:function(k){var w=k.w,z=zdTyg(w),a=[(z.length?'Tydzień '+w+': '+z.join(', ')+'.':'Tydzień '+w+' za Tobą. Podsumowanie z Twoich zdarzeń tego tygodnia.')+(z.indexOf('przerwa świadoma')>=0?' Przerwa była w planie gry. Bez winy.':''),
-   'Światło tygodnia na szlaku (zastępnik, bez animacji).','Jedna decyzja tygodnia: wybór na Home. Nagrodę wypłaca tylko księga, raz (kwoty ◆ to zastępniki).'];
+   'Światło tygodnia płynie po szlaku do Rynku.','Jedna decyzja tygodnia: wybór na Home. Nagrodę wypłaca tylko księga, raz (kwoty ◆ to zastępniki).'];
    if(k.dolina)a=a.concat(['Dolina: kronika etapu 1 z Twoich wpisów.','Nowy Punkt Startu. Nie musi być wyższy.','Pytanie na Etap 2: co chcesz w nim sprawdzić?']);
    else a.push('Następny: tydzień '+(w+1)+' z '+dl()+'.');return a},
   teraz:function(k){return k.dolina?'Teraz: Etap 2 · tydzień 1. Plan etapu 2 od trenera.':'Teraz: tydzień '+(k.w+1)+'.'},pozniej:'Domknę później'},
  pomiar:{nazwa:'Pomiar',blok:true,kron:function(){return 'Pomiar: tydzień '+tw()},
   kroki:function(){return ['Rozgrzewka: co mierzymy i po co. Sprawdzasz, co zmieniła Twoja praca.','Przygotowanie: te same warunki co na starcie (pora, miejsce, sprzęt).','Pomiar: zapis w Pomiarach ciała (obsługa testu, bez gry).',
-   'Cisza. Chwila oczekiwania.','Odsłona: obszar Mapy ciała wychodzi z mgły, obok Odbicie z datą pomiaru (zastępnik, bez animacji).','Trener: co to znaczy. Potem nowe pytanie na kolejne tygodnie.']},
+   'Cisza. Chwila oczekiwania.','Odsłona: obszar Mapy ciała wychodzi z mgły, obok Odbicie z datą pomiaru.','Trener: co to znaczy. Potem nowe pytanie na kolejne tygodnie.']},
   teraz:function(){return 'Teraz: Pomiary ciała w Lustrze. Wynik trafi do Dziennika odkryć.'}},
  powrot:{nazwa:'Powrót',kron:function(){return 'Powrót: '+data()},
   kroki:function(){return [gg('Wróciłaś','Wróciłeś')+'. Światło czekało.','Szlak jest tam, gdzie się zatrzymał. Ranga i ślad zostały.','Jeden krok: plan powrotu od trenera.']},
@@ -21570,7 +21570,7 @@ function pokaz(id,k){var D=SC[id];if(!D)return;var old=document.querySelector('.
  var bar=document.getElementById('msymBar');try{var r=ph.getBoundingClientRect();if(ph!==document.body){ov.style.left=r.left+'px';ov.style.width=r.width+'px';ov.style.right='auto'}
   if(bar){var rb=bar.getBoundingClientRect();if(rb.bottom>0)ov.style.top=Math.ceil(rb.bottom)+'px'}}catch(x){}
  function rys(){var last=j===K.length-1;
-  ov.innerHTML='<p class="w2d-zast">Zastępnik (twórca) · scena '+(KOL.indexOf(id)>=0?['przekazanie','pierwszy','faza','domkniecie','pomiar','powrot'].indexOf(id)+1:'?')+' z 6 · bez dźwięku i bez grafik</p>'+
+  ov.innerHTML='<p class="w2d-zast">Scena '+(KOL.indexOf(id)>=0?['przekazanie','pierwszy','faza','domkniecie','pomiar','powrot'].indexOf(id)+1:'?')+' z 6 · szkic oprawy (twórca)</p>'+
    '<p class="eyebrow">'+(bl?'Karta blokady':'Scena · '+krokiN(K.length))+'</p><h2 id="w2d-sc-h" tabindex="-1">'+e2(bl?'Plan wstrzymany':D.nazwa)+'</h2>'+
    '<ol class="w2d-kr" aria-hidden="true">'+K.map(function(_,n){return '<li class="'+(n<=j?'on':'')+'"></li>'}).join('')+'</ol><p class="w2d-krn">Krok '+(j+1)+' z '+K.length+'</p>'+
    '<p class="w2d-tx" data-krok="'+(j+1)+'">'+e2(K[j])+'</p>'+(last?'<p class="w2d-teraz">'+e2(bl?'Teraz: zgoda '+(function(){try{return bzSp()}catch(x){return ''}})()+'. Bez wysiłku.':D.teraz(k))+'</p>':'')+
@@ -23721,7 +23721,7 @@ try{render()}catch(x){blad('render0',x)}
    Dane miasta lokalne (World zawieszony): liczy tylko to, co jest w tym telefonie. Światła innych osób są tylko w podglądzie (przykład). */
 (function(){
 'use strict';
-var V='v2.68.0-s';
+var V=window.APP_VERSION;
 function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W7d.'+m+':'+String(x&&x.message||x))}
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lp(n,a,b,c){n=Math.abs(n|0);if(n===1)return a;var d=n%10,s=n%100;return d>=2&&d<=4&&(s<12||s>14)?b:c}
@@ -23810,7 +23810,7 @@ var SEKCJE=[{id:'trenerzy',n:'Trenerzy',pozycje:[]},{id:'dietetycy',n:'Dietetycy
  {id:'odnowa',n:'Odnowa biologiczna',pozycje:[]},{id:'partnerzy',n:'Partnerzy',pozycje:[]}];
 function specjalisci(){
  return '<section class="w7e-sp" data-w7e="specjalisci"><h3 class="w7e-h">Specjaliści i partnerzy</h3><p class="sub n">Tu pojawią się osoby i miejsca ⟦W⟧, które pomagają w treningu. Na razie ta lista jest pusta.</p><div class="w7d-lk">'+
-  SEKCJE.map(function(k){return '<div class="w7d-r w7e-z" data-w7e-sekcja="'+k.id+'"><span><b>'+k.n+'</b><small>'+(k.pozycje.length?k.pozycje.length+' '+lp(k.pozycje.length,'pozycja','pozycje','pozycji'):'Wkrótce · jeszcze nikogo nie dodano')+'</small></span></div>'}).join('')+
+  SEKCJE.map(function(k){return '<div class="w7d-r w7e-z" data-w7e-sekcja="'+k.id+'"><span><b>'+k.n+'</b><small>'+(k.pozycje.length?k.pozycje.length+' '+lp(k.pozycje.length,'pozycja','pozycje','pozycji'):'')+'</small></span></div>'}).join('')+
   '</div></section>'}
 function wsparcieHTML(w){
  return '<div class="w7e" data-w7e="wsparcie"><h2>Wsparcie</h2><p class="sub">Ludzie i miasto, które pomagają Ci trenować.</p></div>'+razemHTML()+
@@ -23945,7 +23945,7 @@ try{render()}catch(x){blad('render0',x)}
    „Co jeszcze poznasz” (Lustro → Moje ciało) z terminami z planu (MPLAN.pomiary().testy), nie stałymi.
    Nie zmienia: hold()/F-BZ, F-7, F-7a, F-0b, planu, dawki, sesji treningowej, BTABS, menu, portfela. */
 (function(){'use strict';
-var V='v2.68.0-s';
+var V=window.APP_VERSION;
 function blad(m,x){try{console.warn('mirror-start '+m,x)}catch(e){}}
 function idx(id){return screens.findIndex(function(x){return x.id===id})}
 var KROK={'F-9':'Tworzenie postaci','F-AVC':'Tworzenie postaci','F-10':'Tworzenie postaci','F-11':'Tworzenie postaci','F-12w':'Tworzenie postaci','F-9f':'Tworzenie postaci · Twój cel'};
@@ -24031,7 +24031,7 @@ html.w8 .phone .w8-ik svg{width:100%;height:100%;display:block}
 /* gamer-222 · v2.69.0-w8a · oprawa. Tylko wygląd po render(): akcje (data-k), teksty danych, przebieg startu bez zmian.
    Nie zmienia planu, dawki, ROT, kontraktu planu, strażnika zdrowia, sesji treningowej, wypłat, portfela ani MIRROR_KEY. */
 (function(){'use strict';
-var V='v2.69.0-w8a';
+var V=window.APP_VERSION;
 function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W8a.'+m+':'+String(x&&x.message||x))}
 var R=document.documentElement;R.classList.add('w8');
 var EKR={'F-16':'home','F-LU':'lustro','F-17t':'trening','F-17w':'wsparcie','F-TY':'ty','F-A1':'a1','F-A2':'a2'};
@@ -24119,6 +24119,202 @@ render=function(){var r=R0.apply(this,arguments);
  return r};
 window.MW8A={wersja:V,licz:licz,ramki:ramki,emoji:emoji,EMO:EMO,GRAF:GRAF,sceny:EKR};
 try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (gamer-222, W8a): kod wizualny świata: mniej ramek, parametry jednym zdaniem przy postaci, większa sylwetka bez krawędzi grafiki, ring Mirror w błękicie z oddechem światła, ikony zamiast emoji.'}catch(x){blad('note',x)}
+try{render()}catch(x){blad('render0',x)}
+})();
+</script>
+<style id="mirror-w8-css">/* gamer-223 · W8 krok 2/2 · domknięcie W8a i oprawa scen (KARTA_PROJEKTOWA_W8.md §W8b).
+   Czarne płaskie tło, kolor tylko w danych: złoto = światło (przebyte), szarość przerywana = mgła, błękit = pomiar/kontur, #60a5fa = czas/faza. */
+/* (a) Lustro: przyciski symulatora twórcy bez pełnej ramki i tła; układ Lustra bez zmian */
+html.w8b .phone .g6-sim button,html.w8b .phone .g9-sym button{border:0!important;border-bottom:1px dashed rgba(148,163,184,.55)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-height:44px}
+html.w8b .phone .g6-sim button[aria-pressed="true"],html.w8b .phone .g6-sim button.on,html.w8b .phone .g9-sym button[aria-pressed="true"],html.w8b .phone .g9-sym button.on{border-bottom:2px solid #00e5ff!important;color:#00e5ff!important}
+/* (b) Ty z przyszłości: tabela i nagłówek jednym kolorem (KARTA W8: tekst #f1f5f9, cichy #94a3b8); spór kolorystyczny: DD-241 */
+html.w8b .phone .k8a1 .eyebrow{color:#94a3b8!important}
+html.w8b .phone .k8cmp .k8h span,html.w8b .phone .k8cmp .k8h span:last-child{color:#94a3b8!important;opacity:1!important}
+html.w8b .phone .k8cmp .k8r .k8f,html.w8b .phone.phone:not(.th-c) .k8cmp .k8r .k8f{color:#f1f5f9!important}
+/* (c) linia stanu w nagłówku Home: jeden wiersz */
+html.w8b .phone .thd .tnm{min-width:0!important;overflow:hidden}
+html.w8b .phone .thd .tnm small{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* mgła ≠ blokada */
+html.w8b .phone .w2b-ob.w2b-mgla{border:1px dashed #64748b!important;background:transparent!important}
+html.w8b .phone .w2b-ob.w2b-mgla .w2b-sl{color:#94a3b8!important;font-style:italic}
+html.w8b .phone .w2b-ob.w2b-kontur{border-style:solid!important}
+html.w8b .phone .w8-blok{display:inline-flex!important;align-items:center;gap:6px;color:#94a3b8!important;font-style:normal!important;opacity:1!important}
+.w8-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.w8b .phone .w8-blok .w8-kl,html.w8b .phone .mi.lk .w8-kl{flex:none;width:14px;height:14px}
+html.w8b .phone .mi.lk > i:last-child{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:12px;color:#94a3b8}
+/* przełącznik dźwięku w „Ty” */
+html.w8b .phone .w8-dz{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:8px 0;margin:0;background:none!important;border:0!important;border-top:1px solid rgba(148,163,184,.18)!important;border-radius:0!important;color:inherit;font:inherit;text-align:left;cursor:pointer}
+html.w8b .phone .w8-dz > span{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.w8b .phone .w8-dz small{color:#94a3b8;font-size:13px}
+html.w8b .phone .w8-dz > i{font-style:normal;min-width:44px;text-align:center;padding:4px 6px;border-bottom:2px solid #64748b;color:#94a3b8;font-size:13px}
+html.w8b .phone .w8-dz[aria-pressed="true"] > i{border-bottom-color:#00e5ff;color:#00e5ff}
+/* sceny: etykieta twórcy bez ramki, ilustracja szlaku */
+html.w8b .w2d-sc .w2d-zast{border:0!important;padding:0!important;color:#94a3b8!important;background:none!important}
+.w8-sc-art{display:block;width:100%;max-width:440px;height:auto;margin:8px 0 4px;overflow:visible;cursor:default}
+.w8-sc-art text{font-family:inherit}
+.w8-sc-art.w8-cisza{opacity:.45}
+.w8-sc-art[data-w8-tryb="klucz"] .w8-mgr{opacity:0}
+.w8-an-rys,.w8-puls,.w8-fala{opacity:0}
+.w8-fala{transform-box:fill-box;transform-origin:center}
+.w8-ruch .w8-an-rys{animation:w8rys 1.4s ease-out both}
+.w8-ruch .w8-pojaw{animation:w8poj .4s ease-out 1.1s both}
+.w8-ruch .w8-g1{animation:w8poj .45s ease-out both}
+.w8-ruch .w8-g2{animation:w8kres .5s ease-out .5s both}
+.w8-ruch .w8-ja-ruch{animation:w8krok .5s ease-out .5s both}
+.w8-ruch .w8-g3{animation:w8kres .5s ease-out 1s both}
+.w8-ruch .w8-faza{animation:w8faza 1s ease-out both}
+.w8-ruch .w8-puls{animation:w8puls 1.2s ease-in-out both}
+.w8-ruch .w8-miasto-sw{animation:w8poj .35s ease-out 1.1s both}
+.w8-ruch.w8-pom{animation:w8roz 1.2s linear both}
+.w8-ruch.w8-pom .w8-mgr{animation:w8zn 1.4s ease-out 1s both}
+.w8-ruch.w8-pom .w8-kon{animation:w8poj 1.4s ease-out 1.6s both}
+.w8-ruch.w8-pom .w8-odb{animation:w8poj .6s ease-out 2.8s both}
+.w8-ruch .w8-fala{animation:w8fala 1.2s ease-out both}
+.w8-ruch .w8-ja{animation:w8jas .8s ease-out both}
+.w8-koniec,.w8-koniec *{animation:none!important}
+@keyframes w8rys{0%{stroke-dashoffset:1;opacity:1}80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes w8poj{from{opacity:0}to{opacity:1}}
+@keyframes w8zn{from{opacity:1}to{opacity:0}}
+@keyframes w8kres{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes w8krok{from{transform:translate(var(--dx),var(--dy))}to{transform:none}}
+@keyframes w8faza{from{color:#64748b;transform:translateY(6px)}to{color:#60a5fa;transform:none}}
+@keyframes w8puls{0%{stroke-dashoffset:-.86;opacity:1}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes w8roz{0%,80%{opacity:.45}100%{opacity:1}}
+@keyframes w8fala{from{transform:scale(1);opacity:.9}to{transform:scale(2.4);opacity:0}}
+@keyframes w8jas{from{opacity:.5}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.w8-sc-art,.w8-sc-art *{animation:none!important;transition:none!important}}
+</style>
+<script id="mirror-w8">
+/* gamer-223 · W8 krok 2/2. Wygląd po render() i oprawa scen MSCENY (MutationObserver). Dźwięk tylko syntetyzowany (WebAudio, bez plików).
+   Nie zmienia planu, dawki, ROT, kontraktu planu, strażnika zdrowia, sesji treningowej (DEC-153), wypłat, portfela ani MIRROR_KEY. */
+(function(){'use strict';
+var V=window.APP_VERSION;
+function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W8.'+m+':'+String(x&&x.message||x))}
+var R=document.documentElement;R.classList.add('w8b');
+function wl(){return R.classList.contains('w8b')}
+function ekran(){try{return screens[i]&&screens[i].id}catch(x){return ''}}
+function RM(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(x){return false}}
+function lsG(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(x){return d}}
+function lsS(k,v){try{localStorage.setItem(k,v)}catch(x){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+/* klucze tylko tej warstwy (nie MIRROR_KEY): ustawienie dźwięku i sceny już widziane z ruchem */
+var KD='mirror-w8-dzwiek',KW='mirror-w8-widziane';
+/* ---------- dźwięk: krótkie motywy, interwał G→C jako motyw przewodni (M-69) ---------- */
+var MOTYWY={
+ otwarcie:[[523.25,0,.5],[659.25,.25,.5],[783.99,.5,.9]],
+ swiatlo:[[783.99,0,.35],[1046.5,.18,.6]],
+ domkniecie:[[783.99,0,.4],[1046.5,.22,.5],[1318.5,.45,.9]],
+ faza:[[659.25,0,.4],[880,.3,.7]],
+ kulminacja:[[523.25,0,3.2],[659.25,.5,2.8],[783.99,1,2.4],[1046.5,1.6,1.9]],
+ powrot:[[392,0,.6],[523.25,.4,.8]]};
+var GLOS={powrot:.035,kulminacja:.05},AC=null,ostatni='',tGest=0;
+['pointerdown','keydown','touchstart'].forEach(function(e){document.addEventListener(e,function(){tGest=Date.now()},true)});
+function dzwiek(){return lsG(KD,'1')==='1'}
+function gest(){try{var u=navigator.userActivation;if(u)return !!u.isActive}catch(x){}return Date.now()-tGest<4000}
+function dlugosc(n){var M=MOTYWY[n];return M?Math.max.apply(null,M.map(function(x){return x[1]+x[2]})):0}
+function ctx(){if(AC)return AC;var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+ /* iOS/Safari: sesja „ambient” = dźwięk cichnie z przełącznikiem wyciszenia i miesza się z muzyką */
+ try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(x){}
+ try{AC=new C()}catch(x){AC=null}return AC}
+function graj(n,o){o=o||{};var M=MOTYWY[n];if(!M)return false;
+ if(!dzwiek()||document.hidden||!gest())return false;
+ var c=ctx();if(!c)return false;try{if(c.state==='suspended')c.resume()}catch(x){}
+ var t0=c.currentTime+.03+(o.opozn||0),g=o.glos||GLOS[n]||.06,k=o.nisko?.5:1;
+ try{M.forEach(function(m){var os=c.createOscillator(),a=c.createGain();os.type='sine';os.frequency.value=m[0]*k;
+  a.gain.setValueAtTime(0,t0+m[1]);a.gain.linearRampToValueAtTime(g,t0+m[1]+.03);a.gain.exponentialRampToValueAtTime(.0001,t0+m[1]+m[2]);
+  os.connect(a);a.connect(c.destination);os.start(t0+m[1]);os.stop(t0+m[1]+m[2]+.05)})}catch(x){blad('graj',x);return false}
+ ostatni=n;return true}
+document.addEventListener('visibilitychange',function(){try{if(AC){if(document.hidden)AC.suspend();else AC.resume()}}catch(x){}});
+/* ---------- sceny: szlak 9 miejsc (Rynek → Dolina) i zarys „Ty z przyszłości” ---------- */
+var NR=['przekazanie','pierwszy','faza','domkniecie','pomiar','powrot'];
+var KLUCZ={przekazanie:1,pierwszy:1,faza:1,domkniecie:1,pomiar:4,powrot:0};
+var MOT={przekazanie:'otwarcie',pierwszy:'swiatlo',faza:'faza',domkniecie:'domkniecie',pomiar:'kulminacja',powrot:'powrot'};
+var X=[22,52,82,112,142,172,202,232,262],Y=[92,84,88,76,80,68,72,62,66];
+function dane(){var w=1,L=0,T=[];try{w=+MSTAN.tydzien()||0}catch(x){}if(!(w>0))try{w=+simW()||1}catch(x){w=1}
+ try{L=+MPLAN.tygodnie()||0}catch(x){}if(!(L>0))try{L=+MSZLAK.dlug()||0}catch(x){}if(!(L>0))L=12;
+ try{T=(MSZLAK.testy()||[]).map(Number)}catch(x){}return {w:w,L:L,T:T}}
+function pos(w,L){return Math.max(0,Math.min(8,Math.round((Math.min(w,L)-1)/Math.max(L-1,1)*8)))}
+function d(a,b){var s='';for(var n=a;n<=b;n++)s+=(n===a?'M':'L')+X[n]+' '+Y[n];return s}
+function widz(k){try{return !!JSON.parse(lsG(KW,'{}'))[k]}catch(x){return false}}
+function oznacz(k){try{var o=JSON.parse(lsG(KW,'{}'));o[k]=1;lsS(KW,JSON.stringify(o))}catch(x){}}
+function rysuj(id,tr,p,D,w){var bl=tr==='blok',o=[],SW=bl?'#64748b':'#fbbf24',gx=X[p],gy=Y[p];
+ o.push('<svg class="w8-sc-art w8-'+id+(id==='pomiar'?' w8-pom':'')+(tr==='cisza'?' w8-cisza':'')+'" data-w8-tryb="'+tr+'" viewBox="0 0 320 124" aria-hidden="true" focusable="false">');
+ o.push('<path class="w8-mg" d="'+d(0,8)+'" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>');
+ if(id==='przekazanie'&&tr==='klucz')o.push('<path class="w8-an-rys" d="'+d(0,8)+'" pathLength="1" stroke-dasharray="1" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>');
+ if(p>0)o.push('<path class="w8-sw'+(id==='pierwszy'?' w8-g2':'')+'" d="'+d(0,p)+'" fill="none" stroke="'+SW+'" stroke-width="3" stroke-linecap="round"'+(id==='pierwszy'?' pathLength="1" stroke-dasharray="1"':'')+'/>');
+ if(id==='domkniecie'&&tr==='klucz')o.push('<path class="w8-puls" d="'+d(0,p)+'" pathLength="1" stroke-dasharray=".14 2" fill="none" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/>');
+ (D.T||[]).forEach(function(t){var n=pos(t,D.L);o.push('<circle cx="'+X[n]+'" cy="'+Y[n]+'" r="7" fill="none" stroke="#94a3b8" stroke-width="1.5"/>')});
+ for(var n=0;n<9;n++)o.push('<circle cx="'+X[n]+'" cy="'+Y[n]+'" r="3" fill="'+(n<=p&&!bl?'#fbbf24':'#334155')+'"/>');
+ o.push('<text x="'+X[0]+'" y="114" fill="#94a3b8" font-size="12" text-anchor="middle">Rynek</text><text x="'+X[8]+'" y="114" fill="#94a3b8" font-size="12" text-anchor="middle">Dolina</text>');
+ if(id!=='pomiar')o.push('<g class="w8-przysz'+(id==='przekazanie'&&tr==='klucz'?' w8-pojaw':'')+'"><g fill="none" stroke="#e2e8f0" stroke-width="1.5" opacity=".85"><circle cx="298" cy="20" r="7"/><path d="M286 56c0-12 5-24 12-24s12 12 12 24"/><path d="M289 56h18"/></g><text x="318" y="84" fill="#94a3b8" font-size="12" text-anchor="end">kierunek</text></g>');
+ if(id==='pierwszy'&&!bl&&tr!=='przed'){
+  o.push('<text class="w8-g1" x="10" y="26" fill="#e2e8f0" font-size="13">tydzień · +1 punkt pracy</text>');
+  o.push('<circle cx="206" cy="22" r="11" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="2 4"/><path class="w8-g3" d="M206 11A11 11 0 0 1 217 22" pathLength="1" stroke-dasharray="1" fill="none" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/><text x="224" y="26" fill="#94a3b8" font-size="12">Tarcza</text>')}
+ if(id==='faza'){var fx=gx,fy=gy,pr=tr==='przed'||bl,an=fx>160;
+  o.push('<g class="w8-faza" style="color:'+(pr?'#64748b':'#60a5fa')+'"><path d="M'+fx+' '+(fy-8)+'V'+(fy-32)+'" stroke="currentColor" stroke-width="2"/><path d="M'+fx+' '+(fy-32)+'l14 5-14 5z" fill="currentColor"/></g>');
+  o.push('<text x="'+(an?fx-6:fx+18)+'" y="'+(fy-40)+'" fill="#94a3b8" font-size="12"'+(an?' text-anchor="end"':'')+'>faza · tydz. '+w+'</text>')}
+ if(id==='domkniecie'){var lit=!bl&&tr!=='przed';
+  o.push('<path d="M12 80V70l10-9 10 9v10z" fill="none" stroke="#94a3b8" stroke-width="1.5"/>');
+  if(lit)o.push('<path class="w8-miasto-sw" d="M12 80V70l10-9 10 9v10z" fill="rgba(251,191,36,.28)" stroke="#fbbf24" stroke-width="1.5"/>')}
+ if(id==='pomiar'){var mg=tr==='przed'||tr==='cisza'||tr==='klucz'||bl,kn=!bl&&(tr==='klucz'||tr==='po'),dt='';try{dt=new Date().toLocaleDateString('pl-PL',{day:'numeric',month:'long'})}catch(x){}
+  if(mg)o.push('<g class="w8-mgr"><rect x="22" y="6" width="230" height="34" rx="8" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/><text x="36" y="28" fill="#94a3b8" font-size="13">Mapa ciała · mgła</text></g>');
+  if(kn)o.push('<g class="w8-kon"><rect x="22" y="6" width="230" height="34" rx="8" fill="none" stroke="#00e5ff" stroke-width="1.5"/><text x="36" y="28" fill="#f1f5f9" font-size="13">Mapa ciała · kontur</text></g><text class="w8-odb" x="22" y="58" fill="#7dd3fc" font-size="12">Odbicie · '+esc(dt)+'</text>')}
+ if(id==='powrot'&&tr==='klucz')o.push('<circle class="w8-fala" cx="'+gx+'" cy="'+gy+'" r="7" fill="none" stroke="#f1f5f9" stroke-width="1.5"/>');
+ var mv=id==='pierwszy'&&p===1;
+ o.push('<g class="w8-ja'+(mv?' w8-ja-ruch':'')+'" style="--dx:'+(mv?X[0]-X[1]:0)+'px;--dy:'+(mv?Y[0]-Y[1]:0)+'px"><circle cx="'+gx+'" cy="'+gy+'" r="6.5" fill="'+(bl?'#94a3b8':'#f1f5f9')+'" stroke="#000" stroke-width="2"/></g>');
+ if(bl||id==='przekazanie'||id==='pierwszy'||id==='powrot')o.push('<text x="'+Math.max(4,gx-10)+'" y="'+(gy-22)+'" fill="#e2e8f0" font-size="12">'+(bl?'szlak czeka':'tu jesteś')+'</text>');
+ o.push('</svg>');return o.join('')}
+function dekoruj(ov){var tx=ov.querySelector('.w2d-tx');if(!tx||ov.querySelector('.w8-sc-art'))return null;var id=ov.getAttribute('data-scena')||'';if(NR.indexOf(id)<0)return null;
+ var j=(+tx.getAttribute('data-krok')||1)-1,bl=ov.hasAttribute('data-blokada'),D=dane(),kl=KLUCZ[id];
+ var w=id==='domkniecie'?Math.max(1,D.w-1):D.w,p=pos(w,D.L);
+ var tr=bl?'blok':j===kl?'klucz':(id==='pomiar'&&j===3)?'cisza':j>kl?'po':'przed';
+ if(id==='przekazanie')p=0;
+ if(id==='pierwszy')p=(tr==='przed'||tr==='blok')?0:1;
+ if(id==='domkniecie')p=Math.max(1,p);
+ var klucz=id+'@'+w,byl=widz(klucz),ruch=tr==='klucz'&&!RM()&&!byl;
+ var box=document.createElement('div');box.innerHTML=rysuj(id,tr,p,D,w);var sv=box.firstChild;if(ruch)sv.classList.add('w8-ruch');
+ var kr=ov.querySelector('.w2d-krn');if(kr)kr.insertAdjacentElement('afterend',sv);else tx.insertAdjacentElement('beforebegin',sv);
+ ov.setAttribute('data-w8-tryb',tr);ov.setAttribute('data-w8-ruch',ruch?'1':'0');
+ /* dotknięcie grafiki kończy gest (M-377: wygoda sterowania > animacje) */
+ sv.addEventListener('click',function(){sv.classList.remove('w8-ruch');sv.classList.add('w8-koniec')});
+ if(tr==='klucz'){var gr=false;if(!byl)gr=graj(MOT[id],{opozn:id==='pomiar'?1:0,nisko:id==='faza'&&/intensyf/i.test(ov.textContent||'')});
+  ov.setAttribute('data-w8-dzwiek',gr?MOT[id]:'cisza');oznacz(klucz)}
+ return {id:id,tryb:tr,ruch:ruch,p:p}}
+function sceny(){document.querySelectorAll('.w2d-sc').forEach(function(ov){try{dekoruj(ov)}catch(x){blad('scena',x)}})}
+try{new MutationObserver(function(){if(wl()&&document.querySelector('.w2d-sc:not(:has(.w8-sc-art))'))sceny()}).observe(document.body,{childList:true,subtree:true})}catch(x){
+ try{new MutationObserver(function(){if(wl())sceny()}).observe(document.body,{childList:true,subtree:true})}catch(y){blad('obs',y)}}
+/* ---------- ekrany ---------- */
+var KL='<svg class="w8-kl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function blokady(sc){
+ sc.querySelectorAll('.wsl:not(.tk) > em').forEach(function(e){if(e.classList.contains('w8-blok'))return;var t=(e.textContent||'').replace(/🔒/g,'').trim();if(!t)return;
+  e.classList.add('w8-blok');e.innerHTML=KL.replace('aria-hidden="true"','role="img" aria-label="zablokowane"')+'<span>'+esc(t)+'</span>'});
+ sc.querySelectorAll('button.mi.lk > i:last-child').forEach(function(e){if(e.querySelector('.w8-kl'))return;e.innerHTML=KL+'<span>zablokowane</span>'})}
+function linia(sc){sc.querySelectorAll('.thd .tnm small').forEach(function(e){if(e.children.length)return;var pel=e.textContent;
+ e.title=pel.replace(/\s›\s*$/,'');e.setAttribute('aria-label',e.title);
+ /* kolejno: „Tydz.”, bez strzałki (cały nagłówek i tak jest przyciskiem), 12 px; ellipsis tylko jako ostateczność */
+ if(e.scrollWidth>e.clientWidth+1){e.textContent=pel.replace(/Tydzień/g,'Tydz.');e.setAttribute('data-w8-skrot','1')}
+ if(e.scrollWidth>e.clientWidth+1){e.textContent=e.textContent.replace(/\s›\s*$/,'');e.setAttribute('data-w8-skrot','2')}
+ if(e.scrollWidth>e.clientWidth+1){e.style.fontSize='12px';e.setAttribute('data-w8-skrot','3')}})}
+function home(sc){var h=sc.querySelector('h1.wz2-sr'),b=sc.querySelector('.thd .tnm b');if(h&&b&&h.textContent.trim()===b.textContent.trim())h.textContent='Home · '+b.textContent.trim()}
+function opisDz(on){return '<span><b>Dźwięk scen</b><small>'+(on?'Włączony · krótkie motywy tylko w scenach drogi, nigdy w treningu':'Wyłączony · sceny bez dźwięku')+'</small></span><i aria-hidden="true">'+(on?'wł.':'wył.')+'</i>'}
+function ty(sc){var s=sc.querySelector('section[data-w7c="ty-funkcje"]');if(!s||s.querySelector('[data-w8="dzwiek"]'))return;
+ var b=document.createElement('button');b.type='button';b.className='w8-dz';b.setAttribute('data-w8','dzwiek');var on=dzwiek();b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=opisDz(on);
+ var h3=s.querySelector('h3');if(h3)h3.insertAdjacentElement('afterend',b);else s.insertBefore(b,s.firstChild)}
+document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('[data-w8="dzwiek"]');if(!b)return;ev.preventDefault();ev.stopPropagation();
+ var on=!dzwiek();lsS(KD,on?'1':'0');b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=opisDz(on);if(on)graj('swiatlo')},true);
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);
+ if(!wl())return r;
+ var sc=document.getElementById('screen'),id=ekran();if(!sc)return r;
+ try{linia(sc)}catch(x){blad('linia',x)}
+ if(id==='F-16')try{home(sc)}catch(x){blad('home',x)}
+ try{blokady(sc)}catch(x){blad('blokady',x)}
+ try{ty(sc)}catch(x){blad('ty',x)}
+ try{sceny()}catch(x){blad('sceny',x)}
+ return r};
+window.MW8={wersja:V,MOTYWY:MOTYWY,KLUCZ:KLUCZ,MOT:MOT,graj:graj,dlugosc:dlugosc,dzwiek:dzwiek,dekoruj:dekoruj,rysuj:rysuj,pos:pos,
+ ostatni:function(){return ostatni},klucze:{dzwiek:KD,widziane:KW}};
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (gamer-223, W8 krok 2/2): sceny drogi z ilustracją szlaku (światło, mgła, kierunek), krótki ruch i dźwięk w kluczowym kroku, przełącznik dźwięku w „Ty”, mgła ≠ blokada, mniej ramek i powtórzeń.'}catch(x){blad('note',x)}
 try{render()}catch(x){blad('render0',x)}
 })();
 </script>
