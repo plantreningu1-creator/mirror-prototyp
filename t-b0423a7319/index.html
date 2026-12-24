@@ -26330,11 +26330,19 @@ try{render()}catch(e){}
 <script id="mirror-w14b">window.MW14B={wersja:'v2.75.6-w14b'};</script>
 <script id="mirror-w14b-notatka">try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji v2.75.6-w14b (gamer-238, Dawid 24.12): Home, Twój tydzień: pod kółkiem dnia tylko kcal; wokół kółka dnia treningowego cienki pierścień postępu (zdobyte punkty Siły i Kondycji / plan dnia). Po „szczegóły” dwa paski Siła i Kondycja, jeden segment na trening w planie tygodnia. „Następne odkrycie” we wszystkich stanach.'}catch(e){}</script><style id="tester2607">details.g26bnt,.g26nt,.g6-sim,[data-tworca="1"],.simw,#mg260-ud,#mggen,#mggenst,#mggen-stan,#mggen-ok,.mg14p,[data-k="tr"][data-v^="ga"]{display:none!important}</style>
 <script id="tester2607js">
-(function(){var R0=render,i8=-1,ost=-2;render=function(){try{
+(function(){var R0=render,i8=-1,ost=-2;
+function mozna(pl){if(!pl||!pl.status||!pl.status.poziom||pl.status.poziom==='ODMOWA')return false;
+ return !(pl.status.blokady||[]).some(function(b){return b.id==='B-Q03'||b.id==='B-Q06'||b.id==='B-Q07'||(b.id==='B-Q01'&&/^Przerwa z powodu/.test(b.tekst||''))})}
+function info(){try{var s=screens[i]&&screens[i].id;if(s!=='F-8'&&s!=='F-17t')return;
+ var p=S.gen2OK&&S.gen2Via==='tester-auto'&&S.gen2Plan,sc=document.getElementById('screen');
+ if(!p||!p.status||p.status.poziom!=='SZKIC_TRENERA'||!sc||sc.querySelector('[data-plan-szkic]'))return;
+ var st=(p.status.blokady||[]).some(function(b){return b.id==='B-Q08'});
+ sc.insertAdjacentHTML('afterbegin','<div class="blk" data-plan-szkic style="margin:0 0 10px"><b class="lab">Trener jeszcze nie sprawdził tego planu</b><p class="sub n" style="margin:4px 0">Plan ułożył Mirror na podstawie Twoich odpowiedzi. Zanim zaczniesz, pokaż go trenerowi Dawidowi.'+(st?' Masz 55 lat lub więcej, dlatego plan jest ostrożniejszy: bez prób maksymalnych i bez najwyższych stref tętna.':'')+'</p></div>')}catch(e){}}
+render=function(){try{
  if(i8<0)i8=screens.findIndex(function(x){return x.id==='F-8'});
  if(!S.gen2OK&&i!==ost&&i8>=0&&i>=i8&&window.MGPLAN&&window.MG260&&S.goal){ost=i;
-  var pl=MGPLAN.zbuduj(S,{});if(MG260.statusUdostepnienia(pl).poziom==='ZWERYFIKOWANY')MGPLAN.zatwierdzWS(S,'tester-auto')}
- }catch(e){}return R0.apply(this,arguments)}})();
+  var pl=MGPLAN.zbuduj(S,{});if(mozna(pl))MGPLAN.zatwierdzWS(S,'tester-auto')}
+ }catch(e){}var w=R0.apply(this,arguments);info();return w}})();
 </script>
 <style id="tester-czysto">details.g26nt,details.g26bnt{display:none!important}</style>
 <script id="tester-czysto-js">(function(){
