@@ -12,9 +12,16 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.72.0-w9k · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.72.0-w9k">
-<script>window.APP_VERSION='v2.72.0-w9k';</script><script id="mirror-w4a-tol">
+<title>Mirror · v2.74.1-w11c · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.74.1-w11c">
+<script>window.APP_VERSION='v2.74.1-w11c';</script><script id="mirror-w11c-tryb">
+/* gamer-230 · v2.74.1-w11c: tryb Twórcy włącza się jawnie: ?tworca=1 (wyłącza ?tworca=0) albo window.MIRROR_TWORCA=true.
+   Osobny klucz w pamięci, klucz zapisów gry bez zmian. Bez niego kotwice „kandydat”, populacja testowa miasta i przełączniki (test) są ukryte. */
+window.mgTrybTworcy=function(){try{if(window.MIRROR_TWORCA===true)return true;if(window.MIRROR_TWORCA===false)return false;
+ var q=String(location.search||'');if(/[?&]tworca=1\b/.test(q))localStorage.setItem('mirror-tryb-tworcy','1');
+ if(/[?&]tworca=0\b/.test(q))localStorage.removeItem('mirror-tryb-tworcy');
+ return localStorage.getItem('mirror-tryb-tworcy')==='1'}catch(e){return false}};
+</script><script id="mirror-w4a-tol">
 /* gamer-210 · v2.64.0-w4a: tolerancja zmian (DEC-160 pkt 4, progi ROBOCZE) i data pomiaru dla Odbicia. Bez zapisu i bez sieci. */
 window.MW4=(function(){
 var TOL={'':2,'powt.':2,'cm':1,'kg':1,'kgmax':2.5},PROC={'m':0.03,'km':0.03};
@@ -3050,7 +3057,7 @@ const MSTART={koscian:30};const MSTL=()=>MSTART[S.city||'koscian']||0;
 const cityFill=t=>{const c=KIT();return t.replace(/⟦N⟧/g,c.n).replace(/⟦W⟧/g,c.w).replace(/⟦Z⟧/g,c.z).replace(/⟦G⟧/g,c.g||'Kościana').replace(/⟦L⟧/g,c.w.replace(/^(w|we) /,''))};
 {const D=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,get(){return D.get.call(this)},set(v){D.set.call(this,typeof v==='string'&&v.indexOf('⟦')>=0?cityFill(v):v)}});}
 {const T=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');Object.defineProperty(Node.prototype,'textContent',{configurable:true,get(){return T.get.call(this)},set(v){T.set.call(this,typeof v==='string'&&v.indexOf('⟦')>=0?cityFill(v):v)}});}
-const w28P=()=>!!S.w28P||(w34Nn())>0;
+const w28P=()=>!!(window.mgTrybTworcy&&mgTrybTworcy())&&(!!S.w28P||(w34Nn())>0);
 const w28V=p=>w28P()||p.t==='gym'||p.t==='out';
 const w28Pc=id=>{const e=Object.entries(S.w25C||{}).find(([w,o])=>o&&o.c==='odk'&&o.p===id);return e?+e[0]:0};
 const w28M=p=>(w29Ok().includes(p.id)?'Siłownia plenerowa · sprawdzona dzięki Dziełu miasta':p.m)+(w28P()&&p.e?' · '+p.e:'');
@@ -3063,7 +3070,7 @@ const w36GymSum=()=>{const G=KIT().pl.filter(p=>p.t==='gym'),c={};G.forEach(p=>{
 const w36Head=()=>{const P=KIT().pl,g=P.filter(p=>p.t==='gym').length,o=P.filter(p=>p.t==='out').length;return [g?g+' '+plN(g,'siłownia','siłownie','siłowni'):'',o?o+' '+plN(o,'siłownia plenerowa','siłownie plenerowe','siłowni plenerowych'):''].filter(Boolean).join(' i ')||'Na razie brak siłowni na mapie'};
 const w28Feed=()=>{if(w28P())return FEED();const P=KIT().pl,g=P.filter(p=>p.t==='gym').length,o=P.filter(p=>p.t==='out').length,k=P.filter(p=>w28Pc(p.id)).length;const sg=w36GymSum(),so=o?(P.filter(p=>p.t==='out').every(p=>p.ok)?'plenerowe sprawdzone':'plenerowe czekają na sprawdzenie'):'';return [['gym',`${w36Head()} ${KIT().w}`,[sg?(g>1?'Siłownie: ':'Siłownia: ')+sg:'',so].filter(Boolean).join(' · ')||'Miejsca czekają na zgłoszenie'],['out',`Twoje pocztówki: ${k} z ${P.length}`,k?'Miejsca z pocztówką są zaznaczone na mapie':'Pierwszą możesz wybrać po pierwszym tygodniu']]};
 const w28Sek=()=>w28P()?KIT().sek.map(([n,x,y])=>`<span class="w28s" style="left:${x}%;top:${y}%">${n}</span>`).join(''):'';
-const w34Nn=()=>S.w34N==null?8:+S.w34N;const W34N=[0,8,21,150,1000,2000];let W34H=null;
+const w34Nn=()=>(window.mgTrybTworcy&&mgTrybTworcy())?(S.w34N==null?8:+S.w34N):0;const W34N=[0,8,21,150,1000,2000];let W34H=null;
 const w34Html=()=>{if(!W34H){const b=atob(document.getElementById('w34mod').textContent.trim());W34H=new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)));W34H=W34H.replace('controls();buildWorld();layout();','controls();buildWorld();layout();if(MC.act&&PHONES[0]){const _p=PHONES[0];const _pid=(PLACES.find(x=>x.name===MC.preN&&x.city===HOMEID)||PLACES.find(x=>x.name===MC.preN)||{}).id||null;setTimeout(()=>{if(MC.act==="pln"){if(!S.me.plan)_p.sheetPlan(_pid,MC.preN==="dom")}else{if(!S.me.check)_p.sheetCheck(_pid,MC.preN==="dom")}},250)}');}return W34H};
 let W34S={k:'',v:''};const w34Src=()=>{const N=w34Nn();const _pl=typeof trPlace==='function'?trPlace():'';const cfg={act:hold()?null:(S.w34Act||null),bz:hold()?1:0,preN:_pl||null,home:S.city||'koscian',N,fr:N?3:0,fac:S.w33F||null,intro:!S.w34In,H:560,me:S.w34Me||null,nChk:S.w34Nc||0,lastCircle:S.w34Lc||null,hidden:S.w34Hid||[],blocked:S.w34Blk||[],gift:(w35Pend()?{place:w35Pend().place}:(w36Bon()?{place:w36Bon().place,lab:'Niespodzianka'}:null)),ring:S.w35Ring||null};const k=JSON.stringify(cfg);if(W34S.k!==k)W34S={k,v:w34Html().replace('<head>','<head><script>window.MCFG='+k+'<\/script>'+(cfg.bz?'<style>.bot .row2,[data-here],[data-plan]{display:none!important}</style>':'')).replace(/&/g,'&amp;').replace(/"/g,'&quot;')};return W34S.v};
 let W34ST={};const w34Start=()=>{const h=S.city||'koscian';return W34ST[h]||(W34ST[h]=w34Html().replace('<head>','<head><script>window.MCFG={"home":"'+h+'","N":0,"fr":0,"start":1,"intro":0,"H":400}<\/script>').replace(/&/g,'&amp;').replace(/"/g,'&quot;'))};
@@ -3102,7 +3109,7 @@ const w35Vote=()=>{const L=w35Left(),T=w35Votes(),N=w34Nn(),k=N/150;const tot=W3
  <p class="sub n">${N?'Liczby miasta są przykładowe (przełącznik testowy na mapie miasta).':'W prototypie widzisz tylko swoje głosy; gdy ⟦W⟧ będą inni gracze, pojawią się sumy miasta.'} Oddanego głosu nie cofasz. Głosowanie trwa 4 tygodnie; wynik ogłaszamy w ostatnią niedzielę w Wieczór Świateł, a zwycięska nakładka zostaje na mapie przez kolejny miesiąc.</p>
  <p class="sub n">Głosów nie kupuje się walutą. ◆ masz w portfelu w „Ty”. <button class="link" data-w7e="portfel">Twój portfel ›</button></p>
  <div class="dayt"><small>Głosy (test):</small><button data-k="w35Vt" data-v="2">+ tydzień pełny</button><button data-k="w35Vt" data-v="1">+ tydzień od połowy planu</button><button data-k="w35Vt" data-v="0">wyczyść</button></div>`};
-const w34Tg=()=>`<div class="dayt"><small>Twoje miasto (test):</small>${MIASTA.miasta.map(c=>`<button class="${(S.city||'koscian')===c.id?'on':''}" data-k="city" data-v="${c.id}">${c.n}</button>`).join('')}</div><div class="dayt"><small>Gracze w mieście (test):</small>${W34N.map(n=>`<button class="${(w34Nn())===n?'on':''}" data-k="w34N" data-v="${n}">${n?n.toLocaleString('pl-PL'):'pusto'}</button>`).join('')}<button data-k="w34In" data-v="0">Wejście jeszcze raz</button></div>`;
+const w34Tg=()=>!(window.mgTrybTworcy&&mgTrybTworcy())?'':`<div class="dayt"><small>Twoje miasto (test):</small>${MIASTA.miasta.map(c=>`<button class="${(S.city||'koscian')===c.id?'on':''}" data-k="city" data-v="${c.id}">${c.n}</button>`).join('')}</div><div class="dayt"><small>Gracze w mieście (test):</small>${W34N.map(n=>`<button class="${(w34Nn())===n?'on':''}" data-k="w34N" data-v="${n}">${n?n.toLocaleString('pl-PL'):'pusto'}</button>`).join('')}<button data-k="w34In" data-v="0">Wejście jeszcze raz</button></div>`;
 const W34PLK={dom:'Trening w domu',AF:'Art Fitness',XT:'Xtreme Fitness',PL:'Pływalnia MOSiR',SP1:'siłownia plenerowa (Łazienki)',SP2:'siłownia plenerowa',SP3:'siłownia plenerowa',PA:'Park Miejski'};
 const trPlace=()=>S.plDom&&!S.plSiłownia?'dom':(S.gym&&GYM[S.gym]&&!/^(inna|later)$/.test(S.gym)?GYM[S.gym]:'');
 const mlkCard=all=>{const me=S.w34Me&&S.w34Me.check;const pl=trPlace();if(me)return `<div class="mlk on"><b>📍 ${g('Jesteś zameldowana','Jesteś zameldowany')}</b><span>${W34PL[me.place]||'miejsce treningu'} · widzi: ${me.circle}</span></div>`;if(!all)return `<p class="mlk0">📍 Po zaznaczeniu listy możesz dać znać swoim ludziom, że trenujesz. Dobrowolnie.</p>`;return `<div class="mlk on"><b>📍 Dać znać, że trenujesz?</b><span>${pl&&pl!=='dom'?'Dziś: '+pl+'. ':''}${pl==='dom'?'Trenujesz w domu: dasz znać, że trenujesz, bez adresu i bez miejsca na mapie. ':''}Twoi ludzie zobaczą to na mapie ⟦G⟧.${pl==='dom'?'':` Jeśli nikogo tam teraz nie ma, ${g('będziesz pierwsza','będziesz pierwszy')}.`}</span>${pl==='dom'?'':`<button class="w37w mlkm" data-k="gor" data-v="F-20" aria-label="Otwórz mapę"><iframe class="w37f" srcdoc="${w37Src()}" title="Mapa ⟦G⟧" tabindex="-1"></iframe></button>`}<button class="btn ghost mlkb" data-k="mlAct" data-v="chk">Jestem na treningu</button><small>Bez punktów. Ty wybierasz, kto to zobaczy. Trening zaczniesz i bez tego.</small></div>`};
@@ -3110,7 +3117,7 @@ const w34Card=()=>{const N=w34Nn();const me=S.w34Me&&S.w34Me.check;const ln=me?g
 let W37S={k:'',v:''};const w37Src=()=>{const N=w34Nn();const cfg={home:S.city||'koscian',N,fr:N?3:0,fac:S.w33F||null,mini:1,intro:0,H:260,me:S.w34Me||null,gift:(w35Pend()?{place:w35Pend().place}:(w36Bon()?{place:w36Bon().place,lab:'Niespodzianka'}:null)),ring:S.w35Ring||null};const k=JSON.stringify(cfg);if(W37S.k!==k)W37S={k,v:w34Html().replace('<head>','<head><script>window.MCFG='+k+'<\/script>').replace(/&/g,'&amp;').replace(/"/g,'&quot;')};return W37S.v};let W86S={};const w86Src=H=>{const cfg={home:S.city||'koscian',N:0,fr:0,mini:1,intro:0,H};const k=JSON.stringify(cfg);if(!W86S[k])W86S[k]=w34Html().replace('<head>','<head><script>window.MCFG='+k+'<\/script>').replace(/&/g,'&amp;').replace(/"/g,'&quot;');return W86S[k]}; const w86Map=(H,cls,sc)=>{sc=sc||1;return `<div class="w86m ${cls||''}" aria-hidden="true" style="height:${Math.round(H*sc)}px"><iframe class="w37f" srcdoc="${w86Src(H)}" title="" tabindex="-1" style="height:${H}px${sc<1?`;width:${(100/sc).toFixed(2)}%;transform:scale(${sc.toFixed(4)});transform-origin:0 0`:''}"></iframe></div>`};
 const w34Priv=()=>{const H=S.w34Hid||[],B=S.w34Blk||[];return `<div class="blk" style="margin-top:12px"><b class="lab">Ukryci i zablokowani na mapie</b>${H.length||B.length?`<p class="sub n" style="margin:6px 0">${H.length?'Ukryci: '+H.map(x=>x.n).join(', ')+'. ':''}${B.length?'Zablokowani: '+B.map(x=>x.n).join(', ')+'.':''}</p><button class="link" style="padding-left:0" data-k="w34R" data-v="1">Przywróć wszystkich ›</button>`:'<p class="sub n" style="margin:6px 0 0">Nikogo nie ukryłeś ani nie zablokowałeś. Zrobisz to na karcie osoby na mapie. Ta osoba nie dostaje o tym informacji.</p>'}</div>`};
 window.addEventListener('message',e=>{const d=e.data;if(!d||!d.w34)return;S.w34Me=d.me;S.w34Nc=d.nChk;S.w34Lc=d.lastCircle;S.w34Hid=d.hidden;S.w34Blk=d.blocked;if(d.introSeen)S.w34In=1;try{zapisz()}catch(x){}if(d.gift&&(w35Pend()||w36Bon())){S.w35Op=1;render();setTimeout(()=>{const e=document.querySelector('.w35g');if(e)e.scrollIntoView({block:'center'})},60)}});
-const w28Tg=()=>`<div class="dayt"><small>Podgląd miasta (test):</small><button class="${w28P()?'':'on'}" data-k="w28P" data-v="0">Jesteś pierwszy w mieście</button><button class="${S.w28P==1?'on':''}" data-k="w28P" data-v="1">8 osób (przykład)</button><button class="${S.w28P==2?'on':''}" data-k="w28P" data-v="2">21 osób (przykład)</button></div>`;
+const w28Tg=()=>!(window.mgTrybTworcy&&mgTrybTworcy())?'':`<div class="dayt"><small>Podgląd miasta (test):</small><button class="${w28P()?'':'on'}" data-k="w28P" data-v="0">Jesteś pierwszy w mieście</button><button class="${S.w28P==1?'on':''}" data-k="w28P" data-v="1">8 osób (przykład)</button><button class="${S.w28P==2?'on':''}" data-k="w28P" data-v="2">21 osób (przykład)</button></div>`;
 const W29D={n:'Sprawdzone miejsca ⟦G⟧',cel:40,baza:37};
 const w29Win=()=>{const d=MSTAN.teraz();return d.getDay()===0&&d.getHours()>=19&&d.getHours()<21};
 const w29Sw=()=>KIT().prog.sw!=null&&w28N3()>=KIT().prog.sw&&simW()>KIT().prog.mies;
@@ -4147,7 +4154,7 @@ ${[['inv','Przyjmuję zaproszenia na wspólny trening'],['sup','Chcę dostawać 
 <div class="blk"><b>Twoja prywatność</b><p class="sub" style="margin:0">Nikt nie widzi Twojej wagi, obwodów, zdjęć ani miejsca, w którym trenujesz.</p></div>`}
 const wNow=()=>+S.wNow||+S.w||72;
 const TABS=[['F-16','Lustro'],['F-17t','Trening'],['','Żywienie'],['','Wsparcie']];
-function tabHead(){const cur=screens[i].id;return `<div class="thd"><button class="thav hamb w7b-ty" data-k="gor" data-v="F-TY" aria-label="Ty: postać, Twoja kronika, Szafa i Gablota"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tnm"><b>${g('Gotowa','Gotowy')} na działanie?</b><small data-k="gor" data-v="F-16e" role="button" style="cursor:pointer">${(window.MW6&&MW6.etapTxt)?MW6.etapTxt():'Tydzień '+Math.min(simW(),12)+' · Etap 1'} ›</small></div><div class="thi"><button data-k="gor" data-v="F-16c" aria-label="Kalendarz etapu"><svg class="ico w9m-kal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M8 17h2"/></svg></button><button data-k="go" data-v="F-17w" aria-label="Powiadomienia z grupy wsparcia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="ndot"></i></button></div></div>${S.mhint?'':`<div class="mtip"><span>Menu: odnowa, ustawienia, pomoc</span><button data-k="mhint" data-v="1" aria-label="Zamknij podpowiedź">✕</button></div>`}`}
+function tabHead(){const cur=screens[i].id;return `<div class="thd"><button class="thav hamb w7b-ty" data-k="gor" data-v="F-TY" aria-label="Ty: postać, Twoja kronika, Szafa i Gablota"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tnm"><b>${g('Gotowa','Gotowy')} na działanie?</b><small data-k="gor" data-v="F-16e" role="button" style="cursor:pointer">${(window.MW6&&MW6.etapTxt)?MW6.etapTxt():'Tydzień '+Math.min(simW(),12)+' · Etap 1'} ›</small></div><div class="thi"><button data-k="gor" data-v="F-16c" aria-label="Kalendarz"><span class="emo" aria-hidden="true">📅</span></button><button data-k="go" data-v="F-17w" aria-label="Powiadomienia z grupy wsparcia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="ndot"></i></button></div></div>${S.mhint?'':`<div class="mtip"><span>Menu: odnowa, ustawienia, pomoc</span><button data-k="mhint" data-v="1" aria-label="Zamknij podpowiedź">✕</button></div>`}`}
 const ptabs=c=>`<div class="seg2 ptb" style="display:flex;margin:0 0 12px">${[['F-12s','Sytuacja'],['F-16g','Cel'],['F-16q','Cechy i pomiary'],['F-7p','Zdrowie']].map(([v,l])=>`<button class="${v===c?'on':''}" style="flex:1" data-k="ptab" data-v="${v}">${l}</button>`).join('')}</div>`;
 function menuHTML(){const it=(t,sub,at,lk)=>`<button class="mi ${lk?'lk':''}" ${lk?'disabled':at}>${k8mb(t)?`<i class="mib">${k8mb(t)}</i>`:''}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><i>${lk?'🔒':'›'}</i></button>`;
  const lab=(location.protocol==='file:'||/\/tworca-[^/]*\//.test(location.pathname));
@@ -15246,7 +15253,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.72.0-w9k';
+  var WARIANT = 'tworca', BUILD = 'v2.74.1-w11c';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -23759,7 +23766,7 @@ function mapa(L){var f=frakcja(),s=sek(),y=function(v){return (v*0.48).toFixed(1
  s.forEach(function(q){x+='<circle cx="'+q[1]+'" cy="'+y(q[2])+'" r="1.1" fill="currentColor" opacity=".35"/>'});
  if(podglad()){var n=Math.round(aktywni()*0.7);for(var k=0;k<n;k++){var q=s[(k+1)%Math.max(1,s.length)]||[50,50];
   x+='<circle cx="'+(q[1]+((k*41)%11-5))+'" cy="'+y(q[2]+((k*29)%11-5))+'" r="1.3" fill="#94a3b8" opacity=".55"/>'}}
- var P=L.map(function(l,k){return pkt(k)});
+ var P=L.map(function(l,k){var p=pkt(k);if(f==='mav'&&L.length>1)p=[8+84*k/(L.length-1),p[1]];return p}); /* gamer-230: x rośnie z tygodniem = linia bez przecięć */
  if(f==='mav'&&P.length>1)x+='<polyline points="'+P.map(function(p){return p[0]+','+y(p[1])}).join(' ')+'" fill="none" stroke="#5eead4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>';
  P.forEach(function(p,k){var full=L[k].lv>=2;
   if(f==='bas')x+='<circle cx="'+p[0]+'" cy="'+y(p[1])+'" r="'+(full?4.2:3.2)+'" fill="#f5b544" opacity=".22"/><circle cx="'+p[0]+'" cy="'+y(p[1])+'" r="'+(full?1.9:1.5)+'" fill="#f5b544"/>';
@@ -23785,14 +23792,14 @@ function wiersz(t,s,v,extra){return v?'<button class="w7d-r" data-k="gor" data-v
  '<div class="w7d-r"'+(extra||'')+'><span><b>'+t+'</b><small>'+s+'</small></span></div>'}
 function jest(id){try{return screens.some(function(x){return x.id===id})}catch(x){return false}}
 function dzielo(){var dz=false,pr={v:0},c=W29D.cel;try{dz=w29Dz();pr=w29Pr()}catch(x){}
- var t='Cel rośnie z liczbą aktywnych osób: przy 5 i przy 500 osobach Dzieło kończy się po ok. '+TEMPO.tyg+' tygodniach (roboczo).';
+ var t=(window.mgTrybTworcy&&mgTrybTworcy())?'Twórca: cel rośnie z liczbą aktywnych osób: przy 5 i przy 500 osobach Dzieło kończy się po ok. '+TEMPO.tyg+' tygodniach (roboczo).':''; /* gamer-230: reguła robocza tylko w trybie Twórcy */
  return dz?pr.v+' z '+c+' świateł. '+t:'Rusza, gdy ⟦W⟧ będzie więcej aktywnych osób. '+t}
 function wieczor(){var L=(S&&S.w29L)||{},T=tydz(),w=false;try{w=w29Win()}catch(x){}
  return 'Niedziela 19:00–21:00. '+(w?'Trwa teraz.':'Najbliższy w niedzielę.')+(L[T]?' Twoje światło z tego tygodnia już płonie.':' Światło tego tygodnia zapalasz, gdy go domkniesz.')+' Bez punktów i bez waluty.'}
 function miejsca(){var n=0,o=0;try{n=KIT().pl.length;o=w29Ok().length}catch(x){}
  return n+' '+lp(n,'miejsce','miejsca','miejsc')+' do trenowania na mapie'+(o?' · sprawdzone przez Dzieło: '+o:'')+'.'}
 function polecenia(){var n=Math.max(0,Math.min(3,(S&&+S.w7dPol)||0));
- return '<div class="w7d-r" data-w7d="polecenia"><span><b>Polecenia: '+n+' z 3</b><small>Miesiąc bez opłaty dostajesz, gdy 3 osoby z Twojego polecenia zaczną płacić abonament. Zaproszenie do Ekipy nie jest poleceniem. W prototypie licznik stoi na 0 (roboczo).</small></span></div>'}
+ return '<div class="w7d-r" data-w7d="polecenia"><span><b>Polecenia: '+n+' z 3</b><small>Miesiąc bez opłaty dostajesz, gdy 3 osoby z Twojego polecenia zaczną płacić abonament. Zaproszenie do Ekipy nie jest poleceniem.'+((window.mgTrybTworcy&&mgTrybTworcy())?' Twórca: w prototypie licznik stoi na 0 (roboczo).':'')+'</small></span></div>'}
 function razemHTML(){var L=[];try{L=swiatla()}catch(x){blad('swiatla',x)}
  var f=frakcja(),fr=f==='bas'?'Bastion':f==='mav'?'Maverick':'';
  return '<div class="w7d" data-w7d="razem"><h3 class="w7e-h" data-w7e="razem">Razem</h3><p class="sub n">Co Twoje treningi zmieniają w mieście. Liczy się tylko tydzień domknięty od połowy planu.</p>'+
@@ -23866,7 +23873,7 @@ function lat(c){var D=null;try{D=parent.MW7D&&parent.MW7D.mapaDane?parent.MW7D.m
   for(gy2=110;gy2<=H-60;gy2+=12)for(gx2=48;gx2<=W-48;gx2+=12){var r=[gx2-R-14,gy2-R-14,gx2+R+14,gy2+R+14],sc=ov(r)*10+Math.abs(gx2-W/2)/W+Math.abs(gy2-H*0.55)/H;
    if(!best||sc<best[0])best=[sc,gx2,gy2]}
   x0=best?best[1]:W/2;y0=best?best[2]:H/2}
- for(k=0;k<n;k++){var a=-Math.PI/2+k*2.39996,rr=k?12+5*Math.sqrt(k):0;pts.push([x0+Math.cos(a)*rr,y0+Math.sin(a)*rr*0.75])}
+ for(k=0;k<n;k++){if(f==='mav'&&n>1){pts.push([x0-R+2*R*k/(n-1),y0+(k%2?6:-6)])}else{var a=-Math.PI/2+k*2.39996,rr=k?12+5*Math.sqrt(k):0;pts.push([x0+Math.cos(a)*rr,y0+Math.sin(a)*rr*0.75])}}
  var col=f==='mav'?'#5eead4':(f==='bas'?'#f5b544':'#e2e8f0');
  var lab=f==='bas'?'Twoje latarnie: '+n:(f==='mav'?'Twój szlak: '+n+(n===1?' punkt':(n<5?' punkty':' punktów')):'Twoje światła: '+n);
  var sub=P?'przy: '+P.name:'punkt świata gry';
@@ -24062,7 +24069,7 @@ var ZOST=/[⚠✓✔◆★]/; /* ostrzeżenie zawsze z ⚠, potwierdzenie ✓, w
 var RE=/(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍|\p{Emoji_Modifier}|(?:\p{Extended_Pictographic}))*/gu;
 function svg(n){return '<span class="w8-ik" aria-hidden="true" data-w8-ik="'+n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg></span>'}
 function emoji(sc){var w=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT,null),t,L=[];
- while((t=w.nextNode())){var p=t.parentNode;if(!p||p.closest('script,style,svg,input,textarea,.btab,.tbar,[id^="dm-"]'))continue;RE.lastIndex=0;if(RE.test(t.nodeValue))L.push(t)}
+ while((t=w.nextNode())){var p=t.parentNode;if(!p||p.closest('script,style,svg,input,textarea,.btab,.tbar,[id^="dm-"],.thi [aria-label="Kalendarz"]'))continue;RE.lastIndex=0;if(RE.test(t.nodeValue))L.push(t)}
  var n=0;L.forEach(function(t){var s=t.nodeValue,html='',last=0,m;RE.lastIndex=0;var zm=0;
   var esc=function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
   while((m=RE.exec(s))){if(ZOST.test(m[0]))continue;var k=m[0].replace(/[️‍]/g,'');var nm=EMO[k]||EMO[Array.from(k)[0]];
@@ -24643,7 +24650,7 @@ html.w8b .phone .g6-sim button[aria-pressed="true"],html.w8b .phone .g9-sym butt
 .w9k-zas{padding:2px 12px 10px;font-size:12px;line-height:1.35;color:#94a3b8}
 </style>
 <script id="mirror-w9k">
-/* W9k (gamer-227, v2.72.0-w9k): jedna podróż z jednym przejściem. Role miejsc wyłącznie z MSZLAK.miejsca(),
+/* W9k (gamer-227, v2.74.1-w11c): jedna podróż z jednym przejściem. Role miejsc wyłącznie z MSZLAK.miejsca(),
    stała tabela 9 miejsc -> 7 scen, kotwice miasta z kotwice.json (polecenie kotwice). Bez punktów, waluty, kar,
    poza ekranem treningu, bez wymogu wizyty i bez lokalizacji graczki. Klucz zapisów i SW bez zmian. */
 (function(){
@@ -24688,9 +24695,8 @@ var RDZEN=(function(){
 var GPT=window.MIRROR_GRAFIKI_GPT||{};
 var ZAST={'m2-portal':'im-portal','m2-park':'im-portal','m2-brama':'im-portal','m2-przelecz':'im-portal','m2-szczyt':'im-portal','m2-arena':'im-portal','m2-dolina':'im-portal'};
 var slot=RDZEN.slotFn(GPT,ZAST);
-function tworca(){try{if(window.MIRROR_TWORCA===false)return false;if(window.MIRROR_TWORCA||window.MIRROR_DEMO)return true;
- if(/wersja twórcy/.test(document.title))return true;if(location.protocol==='file:'||/\/(lab|tworca-[^/]*)\//.test(location.pathname))return true;
- return !!(window.MIRROR_PWA&&window.MIRROR_PWA.wariant==='tworca')}catch(x){return false}}
+/* gamer-230: kotwica „kandydat” tylko w jawnym trybie Twórcy (mgTrybTworcy), nie w każdej wersji twórcy */
+function tworca(){try{return !!(window.mgTrybTworcy&&window.mgTrybTworcy())}catch(x){return false}}
 function miasto(){try{return (S&&S.miasto)||'koscian'}catch(x){return 'koscian'}}
 function tydz(){try{return typeof simW==='function'?simW():(+S.w||0)}catch(x){return 0}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -24698,24 +24704,19 @@ function gdzie(m,w){try{return MSZLAK.gdzie(m,w)}catch(x){return 'przed'}}
 function powrot(){try{return !!(S.w6E2&&S.w6E2.d)}catch(x){return false}}
 function szlak(){var L=[];try{L=MSZLAK.miejsca()||[]}catch(x){L=[]}var M=miasto(),tw=tworca(),w=tydz();
  return RDZEN.sceny(L).map(function(m){m.kotwica=m.kotwicaRola?RDZEN.kotwica(M,m.kotwicaRola,tw):null;m.gdzie=gdzie(m,w);return m})}
-/* położenie na planszy: kotwice z xy mapy miasta; miejsca bez kotwicy między sąsiadami */
-function uloz(L){var K=RDZEN.dane(miasto()),P=[];
- if(K&&K.role)Object.keys(K.role).forEach(function(r){(K.role[r].kandydaci||[]).concat([K.role[r].kotwica]).forEach(function(k){if(k&&k.x!=null)P.push([k.x,k.y])})});
- if(!P.length)P=[[0,0],[100,72]];
- var x0=Math.min.apply(0,P.map(function(p){return p[0]})),x1=Math.max.apply(0,P.map(function(p){return p[0]})),y0=Math.min.apply(0,P.map(function(p){return p[1]})),y1=Math.max.apply(0,P.map(function(p){return p[1]}));
- var sw=Math.max(1,x1-x0),sh=Math.max(1,y1-y0),H=Math.max(60,Math.min(118,100*sh/sw)),sk=Math.min(84/sw,(H-14)/sh);
- var ox=(100-sw*sk)/2,oy=(H-sh*sk)/2;
- var pos=L.map(function(m){var k=m.kotwica;return k&&k.x!=null?[ox+(k.x-x0)*sk,oy+(k.y-y0)*sk]:null});
- if(!pos[0])pos[0]=[50,H/2];
- for(var i=0;i<pos.length;i++)if(!pos[i]){var a=i-1,b=i+1;while(b<pos.length&&!pos[b])b++;var A=pos[a],B=pos[b]||[Math.min(94,A[0]+12),Math.min(H-6,A[1]+8)],t=1/(b-a);
-  for(var j=i;j<b;j++){var u=(j-a)*t;pos[j]=[A[0]+(B[0]-A[0])*u+(j%2?3:-3),A[1]+(B[1]-A[1])*u+(j%2?-2:2)]}i=b-1}
- for(var q=1;q<pos.length;q++)for(var r=0;r<q;r++)if(Math.abs(pos[q][0]-pos[r][0])<2&&Math.abs(pos[q][1]-pos[r][1])<2)pos[q]=[pos[q][0],pos[q][1]-6];
- return {pos:pos,H:H}}
+/* gamer-230: położenie na planszy = schemat (wężyk w 2 kolumnach), kolejne miejsca po kolei, linie się nie przecinają.
+   Geografia kotwic nie wchodzi na ekran graczki (kotwice to dane robocze do akceptacji). Podejścia leżą na odcinku między miejscami. */
+function uloz(L){var n=L.length,IX=[],pos=[],col=[],ROW=17,Y0=9;
+ L.forEach(function(m,i){if(m.scenaRola!=='podejscie')IX.push(i)});
+ if(!IX.length||IX[0]!==0)IX.unshift(0);if(IX[IX.length-1]!==n-1)IX.push(n-1);
+ IX.forEach(function(ix,k){var r=Math.floor(k/2),c=r%2?1-(k%2):k%2;pos[ix]=[c?88:12,Y0+r*ROW];col[ix]=c});
+ for(var k=1;k<IX.length;k++){var A=IX[k-1],B=IX[k];for(var j=A+1;j<B;j++){var u=(j-A)/(B-A);pos[j]=[pos[A][0]+(pos[B][0]-pos[A][0])*u,pos[A][1]+(pos[B][1]-pos[A][1])*u];col[j]=col[A]}}
+ var H=Y0*2+Math.floor((IX.length-1)/2)*ROW;return {pos:pos,col:col,H:Math.max(30,H)}}
 var WYB=null;
 function etyk(m){return RDZEN.NR[m.scenaRola]||m.scenaRola}
 function podpis(m){if(m.scenaRola==='podejscie'){var K=RDZEN.dane(miasto()),u=K&&K.podejscie_ulice&&K.podejscie_ulice[m.od];return 'Podejście'+(u?' · ul. '+u:'')}
- return etyk(m)+(m.kotwica?' · '+m.kotwica.nazwa:'')}
-function mapa(L,U){var H=U.H,P=U.pos,s='<svg viewBox="0 0 100 '+H.toFixed(1)+'" role="img" aria-label="Mapa miasta: szlak Twojej drogi">';
+ return etyk(m)+(m.kotwica&&(!m.kotwica.kandydat||tworca())?' · '+m.kotwica.nazwa:'')}
+function mapa(L,U){var H=U.H,P=U.pos,tw=tworca(),s='<svg viewBox="0 0 100 '+H.toFixed(1)+'" role="img" aria-label="Szlak Twojej drogi: miejsca po kolei">';
  s+='<defs><radialGradient id="w9m-mgla"><stop offset="0" stop-color="#94a3b8" stop-opacity=".28"/><stop offset="1" stop-color="#94a3b8" stop-opacity="0"/></radialGradient></defs>';
  for(var g=10;g<100;g+=10)s+='<path d="M'+g+' 0V'+H.toFixed(1)+'" stroke="#0f1b24" stroke-width=".3"/>';
  for(var g2=10;g2<H;g2+=10)s+='<path d="M0 '+g2+'H100" stroke="#0f1b24" stroke-width=".3"/>';
@@ -24724,38 +24725,32 @@ function mapa(L,U){var H=U.H,P=U.pos,s='<svg viewBox="0 0 100 '+H.toFixed(1)+'" 
  var lit=[],dl=0;for(var i=0;i<L.length;i++){if(L[i].gdzie==='przed')break;lit.push(P[i])}
  for(var j=1;j<lit.length;j++)dl+=Math.hypot(lit[j][0]-lit[j-1][0],lit[j][1]-lit[j-1][1]);
  if(lit.length>1)s+='<polyline class="w9m-lin w9m-sw" style="--dl:'+Math.ceil(dl)+'" points="'+lit.map(pk).join(' ')+'"/>';
- var BOX=[];
- function wolne(x0,y0,x1,y1){return x0>=1&&x1<=99&&y0>=1&&y1<=H-1&&!BOX.some(function(q){return x0<q[2]&&x1>q[0]&&y0<q[3]&&y1>q[1]})}
- function miejsce(p,w){var DY=[0,7,-7,13,-13,19,-19];for(var d=0;d<DY.length;d++)for(var sd=0;sd<2;sd++){var lw=(p[0]>60)!==(sd===1)?-1:1,x=p[0]+3.2*lw,y=p[1]+DY[d];
-   var x0=lw<0?x-w:x,r=[x0,y-3.6,x0+w,y+5];if(wolne(r[0],r[1],r[2],r[3])){BOX.push(r);return {x:x,y:y,lw:lw}}}
-  var lw2=p[0]>60?-1:1;return {x:p[0]+3.2*lw2,y:p[1],lw:lw2}}
  var uzyte={};
- L.forEach(function(m,i){var p=P[i];if(m.scenaRola!=='podejscie'&&!m.znacznik)BOX.push([p[0]-2,p[1]-2,p[0]+2,p[1]+2])});
  L.forEach(function(m,i){var p=P[i],on=m.gdzie!=='przed';
   if(m.scenaRola==='podejscie'){s+='<circle class="w9k-pod" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="1.2"/>';return}
-  if(m.znacznik){s+='<rect class="w9k-zn" x="'+(p[0]-1.2).toFixed(1)+'" y="'+(p[1]-1.2).toFixed(1)+'" width="2.4" height="2.4" transform="rotate(45 '+p[0].toFixed(1)+' '+p[1].toFixed(1)+')"'+(on?' style="stroke:#00e5ff"':'')+'/>';return}
-  if(!on)s+='<circle class="w9m-mg" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="8"/>';
-  s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(on?2:1.5)+'" fill="'+(on?'#00e5ff':'#334155')+'" stroke="'+(on?'#e0fbff':'#64748b')+'" stroke-width=".4"'+(on?' style="filter:drop-shadow(0 0 1.5px #00e5ff)"':'')+'/>';
-  /* ta sama kotwica co wcześniejsze miejsce (np. Szczyt z zapasu Bramy): krótka etykieta „= Brama” */
-  var kn=m.kotwica?m.kotwica.nazwa:'',kd=kn&&uzyte[kn];if(kn&&!kd)uzyte[kn]=etyk(m);
-  var sub=kd?'= '+kd:(kn.length>24?kn.slice(0,23).replace(/\s+\S*$/,'')+'…':kn);
-  var w=Math.max(etyk(m).length*2.3,sub.length*1.75)+1,M=miejsce(p,w),tx=M.x.toFixed(1),an=M.lw<0?'end':'start';
-  s+='<text x="'+tx+'" y="'+(M.y+.2).toFixed(1)+'" text-anchor="'+an+'"'+(on?'':' class="w9m-r"')+'>'+esc(etyk(m))+'</text>';
-  if(sub)s+='<text class="w9k-k" x="'+tx+'" y="'+(M.y+4).toFixed(1)+'" text-anchor="'+an+'">'+esc(sub)+'</text>'});
+  if(m.znacznik){s+='<rect class="w9k-zn" x="'+(p[0]-1.2).toFixed(1)+'" y="'+(p[1]-1.2).toFixed(1)+'" width="2.4" height="2.4" transform="rotate(45 '+p[0].toFixed(1)+' '+p[1].toFixed(1)+')"'+(on?' style="stroke:#00e5ff"':'')+'/>'}
+  else{if(!on)s+='<circle class="w9m-mg" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="8"/>';
+   s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(on?2:1.5)+'" fill="'+(on?'#00e5ff':'#334155')+'" stroke="'+(on?'#e0fbff':'#64748b')+'" stroke-width=".4"'+(on?' style="filter:drop-shadow(0 0 1.5px #00e5ff)"':'')+'/>'}
+  /* nazwa nad linią, po stronie środka planszy; kotwica (tylko tryb Twórcy) pod linią */
+  var lw=U.col[i]?-1:1,tx=(p[0]+3.2*lw).toFixed(1),an=lw<0?'end':'start';
+  var kn=tw&&m.kotwica?m.kotwica.nazwa:'',kd=kn&&uzyte[kn];if(kn&&!kd)uzyte[kn]=etyk(m);
+  var sub=kn?'Twórca: '+(kd?'= '+kd:(kn.length>14?kn.slice(0,13).replace(/\s+\S*$/,'')+'…':kn)):'';
+  s+='<text x="'+tx+'" y="'+(p[1]-2.2).toFixed(1)+'" text-anchor="'+an+'"'+(on?'':' class="w9m-r"')+'>'+esc(etyk(m))+'</text>';
+  if(sub)s+='<text class="w9k-k" x="'+tx+'" y="'+(p[1]+4.8).toFixed(1)+'" text-anchor="'+an+'">'+esc(sub)+'</text>'});
  return s+'</svg>'}
 function mini(m,U,i){var p=U.pos[i],H=U.H,x=Math.max(16,Math.min(84,p[0])),y=Math.max(12,Math.min(H-12,p[1]));
  var vb=(x-16).toFixed(1)+' '+(y-11).toFixed(1)+' 32 22',s='<svg class="w9k-mm" viewBox="'+vb+'" aria-hidden="true">';
  U.pos.forEach(function(q,j){if(j!==i)s+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r=".7" fill="#334155"/>'});
  s+='<polyline points="'+U.pos.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')+'" fill="none" stroke="#1e3a46" stroke-width=".5"/>';
  s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="1.6" fill="#00e5ff" style="filter:drop-shadow(0 0 1px #00e5ff)"/>';
- s+='<text x="'+(x-15).toFixed(1)+'" y="'+(y+10).toFixed(1)+'" style="font-size:2.6px">© OpenStreetMap</text>';
+
  return s+'</svg>'}
 function avKl(){try{if(typeof window.mbKlasa==='function'){var k=window.mbKlasa();if(k)return String(k)}}catch(x){}try{return S.gender==='m'?'im-kbm01':'im-kbk01'}catch(x){return 'im-kbk01'}}
 function karta(L,U,i){var m=L[i];if(!m)return '';var sr=m.scenaRola,pow=sr==='portal'&&powrot();
  var sl=slot(m.scena||'m2-portal'),sc=pow?'powrot':sr;
  var scH='<div class="w9k-sc'+(sl&&sl.kl?' '+esc(sl.kl):'')+(sl&&sl.url?' w9k-url':'')+'" data-sc="'+sc+'"'+(sl&&sl.url?' style="background-image:url('+esc(sl.url)+')"':'')+' aria-hidden="true"><div class="w9k-av '+esc(avKl())+'"></div></div>';
  var tytul=pow?'Powrót · Portal Lustra':m.miejsce;
- var mia=m.kotwica?'<p>W Twoim mieście: <b>'+esc(m.kotwica.nazwa)+'</b>'+(m.kotwica.kandydat?'<span class="w9k-kand" title="Kotwica czeka na akceptację (widoczne tylko w trybie Twórcy)">kandydat</span>':'')+'</p>':
+ var mia=m.kotwica&&(!m.kotwica.kandydat||tworca())?'<p>W Twoim mieście: <b>'+esc(m.kotwica.nazwa)+'</b>'+(m.kotwica.kandydat?'<span class="w9k-kand" title="Kotwica czeka na akceptację (widoczne tylko w trybie Twórcy)">Twórca: kandydat</span>':'')+'</p>':
   '<p>'+(m.znacznik?'Znacznik na ścieżce, bez miejsca w mieście.':sr==='podejscie'?'Odcinek ścieżki między miejscami.':'Miejsce w świecie Twojej drogi.')+'</p>';
  return '<div class="w9k-karta" data-w9k="karta" data-rola="'+esc(sr)+'">'+scH+'<div class="w9k-tr"><h3>'+esc(tytul)+'</h3><div class="w9k-tyg">'+esc(etyk(m))+' · '+esc(m.tyg||'')+'</div><p>'+esc(m.opis||'')+'</p></div>'+
   '<div class="w9k-mia">'+mia+mini(m,U,i)+'</div></div>'}
@@ -24764,14 +24759,14 @@ function szlakHTML(){var L=szlak();if(!L.length)return '';var U=uloz(L),sel=WYB!
  var lst='<ol class="w9k-lst">'+L.map(function(m,i){return '<li><button type="button" class="'+m.gdzie+'" data-w9k-m="'+i+'" aria-pressed="'+(i===sel)+'"><span><b>'+esc(podpis(m))+'</b><span>'+esc(m.miejsce)+'</span></span><i>'+esc(m.tyg||'')+'</i></button></li>'}).join('')+'</ol>';
  var K=RDZEN.dane(miasto());
  return '<figure class="w9m-sz" data-w9m="szlak" data-w9k="szlak" data-miasto="'+esc(miasto())+'">'+mapa(L,U)+'<div data-w9k="kslot">'+karta(L,U,sel)+'</div>'+lst+
-  '<div class="w9k-zas">'+esc(RDZEN.ZASADA)+'</div><figcaption><span>Szlak idzie razem z planem.</span><span>Mapa: © OpenStreetMap</span></figcaption></figure>'}
+  '<div class="w9k-zas">'+esc(RDZEN.ZASADA)+'</div><figcaption><span>Szlak idzie razem z planem. Kolejne miejsca po kolei.</span></figcaption></figure>'}
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-w9k-m]');if(!b)return;
  try{WYB=+b.getAttribute('data-w9k-m');var f=b.closest('[data-w9k="szlak"]');if(!f)return;var L=szlak(),U=uloz(L),ks=f.querySelector('[data-w9k="kslot"]');
   if(ks)ks.innerHTML=karta(L,U,WYB);f.querySelectorAll('[data-w9k-m]').forEach(function(x){x.setAttribute('aria-pressed',String(+x.getAttribute('data-w9k-m')===WYB))});
   if(ks&&ks.scrollIntoView)try{ks.scrollIntoView({block:'nearest'})}catch(x){}}catch(x){blad('karta',x)}});
-window.MW9K={wersja:'v2.72.0-w9k',rdzen:RDZEN,szlak:szlak,szlakHTML:szlakHTML,slot:slot,tworca:tworca,
+window.MW9K={wersja:'v2.74.1-w11c',rdzen:RDZEN,szlak:szlak,szlakHTML:szlakHTML,slot:slot,tworca:tworca,
  gotoweDoStartu:function(m){return RDZEN.gotoweDoStartu(m||miasto())},kotwica:function(r){return RDZEN.kotwica(miasto(),r,tworca())},zasada:RDZEN.ZASADA};
-try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji v2.72.0-w9k (gamer-227, kotwice miejsc wg Dawida 23.12): role miejsc wyłącznie z MSZLAK.miejsca() (bez listy 5 ról i heurystyki tygodni; plan bez intensyfikacji nie ma Przełęczy ani Szczytu), stała tabela 9 miejsc na 7 scen (sloty m2-*), Przełęcz z własną kotwicą (nie Park), kotwice Kościana z kotwice.json jako „kandydat” widoczne tylko w trybie Twórcy, karta miejsca ze sceną, postacią i linią „W Twoim mieście”, Powrót jako Portal w innym świetle.'}catch(x){blad('note',x)}
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji v2.74.1-w11c (gamer-227, kotwice miejsc wg Dawida 23.12): role miejsc wyłącznie z MSZLAK.miejsca() (bez listy 5 ról i heurystyki tygodni; plan bez intensyfikacji nie ma Przełęczy ani Szczytu), stała tabela 9 miejsc na 7 scen (sloty m2-*), Przełęcz z własną kotwicą (nie Park), kotwice Kościana z kotwice.json jako „kandydat” widoczne tylko w trybie Twórcy, karta miejsca ze sceną, postacią i linią „W Twoim mieście”, Powrót jako Portal w innym świetle.'}catch(x){blad('note',x)}
 })();
 </script>
 <script id="mirror-w9m">
@@ -24840,5 +24835,514 @@ try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16
 try{render()}catch(x){blad('render0',x)}
 })();
 </script>
-</body>
+<style id="mirror-w10h-css">
+#screen.w10h-on .w10h-ukr{display:none!important}
+#w10h{--cy:#00e5ff;--pk:#f472b6;--gr:#22c55e;--au:#f5c15a;--mu:#a7b6c8;--off:#7d8da0;--cd:#0b1018;color:#e8eef6;margin:0 0 8px}
+#w10h section{margin:0 0 14px}
+.thd .thi button[aria-label="Kalendarz"] .emo{font-size:24px;line-height:1;filter:none!important;color:inherit}
+.thd .thi button[aria-label="Kalendarz"] .w9m-kal{display:none!important}
+.thd.w10h-hd{min-height:0!important;height:auto!important;padding-bottom:2px!important;margin-bottom:0!important}
+.thd.w10h-hd .tnm small{min-height:44px}
+#screen.w10h-on .w10h-wkr{margin-top:-10px!important;margin-bottom:0!important}
+#screen.w10h-on #w10h{margin-top:-6px}
+.thd .thi button[aria-label="Kalendarz"]{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.thd.w10h-hd .tnm{min-width:0;flex:1 1 auto;overflow:visible!important}
+.thd.w10h-hd .tnm b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;font-size:15px!important;font-weight:800;letter-spacing:.04em;line-height:1.25}
+.thd.w10h-hd .tnm small{display:flex!important;align-items:center;min-height:44px;font-size:14px!important;color:#00e5ff!important;cursor:pointer;line-height:1.2;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+#w10h .w10h-slot .w3ck{padding:10px 12px;margin:0}
+#w10h .w10h-slot .w3ck p{display:none}
+#w10h .w10h-slot .w3ck h2{font-size:16px;margin:2px 0 6px}
+#w10h .w10h-slot .w3cbt{display:flex;gap:8px}
+#w10h .w10h-slot .w3cbt button{flex:1;min-height:44px;padding:0 8px;font-size:14px;margin:0}
+.w10h-wkr{display:flex;align-items:center;gap:6px;min-height:44px;margin:0 0 6px 52px;background:none;border:0;color:#a7b6c8;font:inherit;font-size:13px;padding:0;cursor:pointer;width:calc(100% - 52px)}
+.w10h-wkr i,.w10h-cl i{display:inline-block;border-radius:50%;box-sizing:border-box}
+.w10h-wkr i{width:10px;height:10px;border:2px solid #7d8da0}
+.w10h-wkr i.x{background:#00e5ff;border-color:#00e5ff}.w10h-wkr i.p{border:2px dashed #00e5ff}
+.w10h-wkr i.r{border:0;height:2px;border-radius:1px;background:#7d8da0}.w10h-wkr i.t{border-color:#f5c15a}
+.w10h-wkr i.dz{outline:2px solid #e8eef6;outline-offset:2px}
+.w10h-wkr span{margin-left:auto}
+.w10h-slot{margin:0 0 10px}
+.w10h-op{display:grid;grid-template-columns:1fr clamp(120px,38%,158px);gap:10px;align-items:center}
+.w10h-op .lw{border-left:2px solid #00e5ff;padding-left:12px}
+.w10h-eb{font-size:12px;font-weight:800;letter-spacing:.1em;color:#a7b6c8;margin:0 0 4px}
+.w10h-op h2{font-size:21px;line-height:1.2;margin:0 0 6px;color:#fff}
+.w10h-meta{font-size:13.5px;color:#c9d4e0;margin:0 0 8px;line-height:1.35}
+.w10h-zd{font-size:13px;color:#a7b6c8;margin:0}.w10h-zd b{display:block;font-size:14px;color:#e8eef6;margin:2px 0}
+.w10h-note{font-size:13px;color:#a7b6c8;margin:6px 0 0}
+.w10h-fig{position:relative;min-height:150px;display:flex;align-items:center;justify-content:center}
+.w10h-fig .hh.hhc{margin:0!important;width:100%!important;min-height:150px!important;max-height:190px;transform:none!important}
+.w10h-cta{display:block;width:100%;min-height:52px;margin:12px 0 0;border:0;border-radius:14px;background:#00e5ff;color:#001318;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.w10h-sec2{display:inline-flex;align-items:center;min-height:44px;margin:8px 8px 0 0;padding:0 14px;border:1px solid #2a3646;border-radius:12px;background:#0b1018;color:#e8eef6;font:inherit;font-size:14px;cursor:pointer}
+.w10h-tgs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.w10h-tg{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #2a3646;background:#0b1018;color:#e8eef6;font:inherit;font-size:14px;cursor:pointer}
+.w10h-tg[aria-pressed="true"]{border-color:#22c55e;color:#22c55e}
+.w10h-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.w10h-cv{display:block;text-align:left;min-height:64px;padding:8px 22px 8px 10px;position:relative;border:1px solid #1c2633;border-radius:12px;background:#0b1018;color:#e8eef6;font:inherit;cursor:pointer}
+.w10h-cv b{display:block;font-size:17px}.w10h-cv small{display:block;font-size:12px;color:#a7b6c8;margin-top:2px;line-height:1.25}
+.w10h-cv:after,.w10h-tl:after{content:'›';position:absolute;right:8px;top:6px;color:#7d8da0;font-size:16px}
+.w10h-wg{display:flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 8px;border:1px solid #1c2633;border-radius:12px;background:#0b1018;font-size:14px;flex-wrap:nowrap}
+.w10h-wg span{flex:1 1 auto;min-width:0}
+.w10h-wg button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #2a3646;background:#030509;color:#e8eef6;font:inherit;font-size:16px;cursor:pointer}
+.w10h-wg .zp{margin-left:auto;padding:0 14px;color:#00e5ff;border-color:#00e5ff}
+.w10h-wg output{font-size:16px;font-weight:700;min-width:56px;text-align:center;white-space:nowrap}
+.w10h-wg .zp{margin-left:0}
+.w10h-enh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#a7b6c8;margin:0 0 6px}
+.w10h-enh b{font-size:17px;color:#e8eef6}
+.w10h-bar{height:6px;border-radius:3px;background:#1c2633;overflow:hidden;margin:0 0 10px}.w10h-bar i{display:block;height:100%;background:#22c55e}
+.w10h-tl{position:relative;display:block;text-align:left;min-height:104px;padding:10px 18px 10px 10px;border-radius:12px;background:#0b1018;border:1px solid #22c55e;color:#e8eef6;font:inherit;cursor:pointer}
+.w10h-tl.c{border-color:#00e5ff}.w10h-tl.v{border-color:#a78bfa}
+.w10h-tl .ic{font-size:22px;line-height:1}.w10h-tl small{display:block;font-size:13px;color:#c9d4e0;margin:6px 0 4px;line-height:1.25}.w10h-tl b{font-size:18px}
+.w10h-tl.rec{box-shadow:0 0 0 2px rgba(0,229,255,.35)}
+.w10h-tl.dn b{color:#22c55e}
+.w10h-tl.off{border-color:#2a3646;cursor:default}.w10h-tl.off:after{content:''}
+.w10h-ev{border:1px solid #f5c15a;border-radius:12px;padding:10px 12px;background:#0b1018;color:#f5c15a;font-size:14px}
+.w10h-wkh{display:flex;justify-content:space-between;align-items:center;min-height:44px;width:100%;background:none;border:0;color:#e8eef6;font:inherit;font-size:17px;font-weight:800;padding:0;cursor:pointer}
+.w10h-wkh span{font-size:14px;font-weight:400;color:#00e5ff}
+.w10h-cells{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:4px 0 8px}
+.w10h-cells small{display:block;font-size:12px;color:#a7b6c8;margin-bottom:4px}
+.w10h-cl i{width:36px;height:36px;max-width:100%;border:2px solid #2a3646;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:#001318}
+.w10h-cl i.x{background:#00e5ff;border-color:#00e5ff}.w10h-cl i.p{border:2px dashed #00e5ff}
+.w10h-cl i.r{border:2px solid #7d8da0;color:#7d8da0}.w10h-cl i.t{border-color:#f5c15a;color:#f5c15a}
+.w10h-cl i.o{background:#22c55e;border-color:#22c55e}
+.w10h-cl.dz i{outline:2px solid #e8eef6;outline-offset:2px}
+.w10h-wr{margin:6px 0}.w10h-wr div{display:flex;justify-content:space-between;font-size:13px;color:#c9d4e0;margin-bottom:3px}
+.w10h-wr .w10h-bar{margin:0}.w10h-wr.s .w10h-bar i{background:#00e5ff}.w10h-wr.k .w10h-bar i{background:#f472b6}
+.w10h-zd2{font-size:13px;color:#a7b6c8;margin:6px 0 0}
+.w10h-mh{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:17px;font-weight:800}
+.w10h-mh button{background:none;border:0;color:#00e5ff;font:inherit;font-size:14px;min-height:44px;cursor:pointer}
+.w10h-lnk{display:flex;align-items:center;min-height:44px;width:100%;text-align:left;background:none;border:0;color:#c9d4e0;font:inherit;font-size:14px;padding:0;cursor:pointer}
+.w10h-lnk em{margin-left:auto;font-style:normal;color:#00e5ff}
+.w10h-box{border:1px solid #1c2633;border-radius:14px;background:#0b1018;padding:12px;margin:12px 0;color:#e8eef6}
+.w10h-box h3{margin:0 0 6px;font-size:16px}.w10h-box p{font-size:13.5px;color:#c9d4e0;margin:4px 0}
+.w10h-wyl{display:inline-block;min-height:44px}
+</style>
+<script id="mirror-w10h">
+/* gamer-228 · v2.74.1-w11c · nowy Home w 7 sekcjach (koncepcja Wesołowskiego v2, decyzje Dawida D-0…D-10). */
+(function(){
+if(typeof render!=='function')return;
+var G=function(k,m){return S.gender==='m'?m:k};
+var dz=function(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
+var T=function(f,d){try{var v=f();return v===undefined?d:v}catch(e){return d}};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var zapisz=function(){try{save()}catch(e){}};
+function wiaz(root){var q=document.querySelectorAll;try{document.querySelectorAll=function(s){return root.querySelectorAll(s)};bind()}catch(e){}finally{document.querySelectorAll=q}}
+function odnDzis(){var o=S.w10hOdn||{};return (o[dz()]||[]).length>0}
+function wariant(){
+  if(window.__w10hW)return window.__w10hW;
+  var t=T(function(){return MDZIEN.tryb()},'');
+  if(t==='blokada')return 'blokada';
+  if(t==='przerwa'||(S.przerwaDo&&S.przerwaDo>=dz()))return 'przerwa';
+  if(t==='regeneracja')return 'regeneracja';
+  if(t==='zrobiony'||(S.mdone&&!S.rescue))return 'zakonczony';
+  if(t==='test')return 'test';
+  if(T(function(){return pmDays().n===0},false))return 'pomiar';
+  if(!S.ft1&&!(S.sesLog&&S.sesLog.length))return 'start';
+  return 'trening';
+}
+/* tydzień z istniejącego widoku (.wd: g = trening w planie, dn = zrobiony, test) */
+function tydzien(sc){
+  var dni=['Pn','Wt','Śr','Cz','Pt','So','Nd'],dow=T(function(){return calData().dow},(new Date().getDay()+6)%7);
+  var wd=sc.querySelectorAll('.wkc .wk.hw .wd'),out=[],nP=0,nD=0;
+  for(var d=0;d<7;d++){var e=wd[d],c='r',tx=e?(e.textContent||''):'';
+    if(e&&e.classList.contains('dn')){c='x';nD++;nP++}
+    else if(e&&(e.classList.contains('g')||e.classList.contains('u'))){c='p';if(e.classList.contains('g'))nP++}
+    else if(/test/.test(tx))c='t';
+    out.push({n:(e&&e.querySelector('small')?e.querySelector('small').textContent:dni[d]),c:c,dz:d===dow});}
+  return {dni:out,nP:nP,nD:nD,dow:dow};
+}
+function rozwTxt(sc){
+  var r=sc.querySelector('.w2rozw');var t=r?r.textContent.replace(/\s+/g,' '):'';
+  var m=/Siła:\s*([^·›]+)·\s*Kondycja:\s*([^·›]+)/.exec(t);
+  var s=m?'siłę ('+m[1].trim().toLowerCase()+') i kondycję ('+m[2].trim().toLowerCase()+')':'siłę i kondycję';
+  window.__w10hRozw=s;return s;
+}
+function liczby(){
+  var pl=T(function(){return MPUNKTY.plan()},{})||{},ty=T(function(){return MPUNKTY.tydzien()},{})||{};
+  return {pl:pl,ty:ty};
+}
+function bar(a,b){var p=b>0?Math.max(0,Math.min(100,Math.round(100*a/b))):0;return '<div class="w10h-bar"><i style="width:'+p+'%"></i></div>'}
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
+
+function home(sc){
+  var old=document.getElementById('w10h');if(old)old.remove();
+  var thd=sc.querySelector('.thd');if(!thd)return;
+  var W=wariant(),reg=W==='regeneracja',regZ=reg&&odnDzis();
+  var ty=tydzien(sc),L=liczby(),aer=S.road==='aerob'||S.goal==='kon';
+  var rozw=rozwTxt(sc),min=S.mins||45;
+  if(regZ){ty.dni[ty.dow].c='x'}
+  var frac=ty.nP?ty.nD/ty.nP:0;
+  /* --- 1. nagłówek --- */
+  var sm=thd.querySelector('.tnm small'),bb=thd.querySelector('.tnm b');
+  var nT=(/Tydzień\s*(\d+)/.exec(sm?sm.textContent:'')||[])[1]||S.simW||1;
+  var faza=T(function(){return MDZIEN.faza(+nT)},'')||'';
+  if(/Etap\s*\d/.test(faza))faza='';
+  var stan={start:G('GOTOWA NA START','GOTOWY NA START'),trening:G('GOTOWA DO DZIAŁANIA','GOTOWY DO DZIAŁANIA'),zakonczony:'KROK DNIA ZROBIONY ✓',
+    regeneracja:regZ?'KROK DNIA ZROBIONY ✓':'DZIEŃ REGENERACJI',test:G('GOTOWA NA BRAMĘ','GOTOWY NA BRAMĘ'),pomiar:'DZIEŃ POMIARU',
+    blokada:'DZIŚ BEZ WYSIŁKU',przerwa:'PRZERWA DO '+(S.przerwaDo?S.przerwaDo.slice(8,10)+'.'+S.przerwaDo.slice(5,7):'')}[W];
+  if(bb){bb.textContent=stan;bb.setAttribute('data-w10h','stan')}
+  if(sm){var ns=document.createElement('small');ns.setAttribute('data-k','gor');ns.setAttribute('data-v','F-12c');ns.setAttribute('role','link');
+    ns.textContent='Tydzień '+nT+(faza?' · '+faza:'')+' ›';sm.replaceWith(ns)}
+  thd.classList.add('w10h-hd');
+  var wkr=document.createElement('button');wkr.className='w10h-wkr';wkr.setAttribute('data-k','go');wkr.setAttribute('data-v','F-17t');
+  wkr.setAttribute('aria-label','Ten tydzień: '+ty.nD+' z '+ty.nP+' treningów');
+  wkr.innerHTML=ty.dni.map(function(d){return '<i class="'+d.c+(d.dz?' dz':'')+'"></i>'}).join('')+'<span>'+ty.nD+' z '+ty.nP+' treningów ›</span>';
+  /* --- kontener --- */
+  var R=document.createElement('div');R.id='w10h';R.setAttribute('data-wariant',W);
+  var h='';
+  /* --- 2. operacja --- */
+  var V={
+    start:{h:'Pierwszy trening',m:min+' min · poznasz plan i ustawisz pierwsze ciężary',cta:['Zacznij pierwszy trening','brf','t'],z:1},
+    trening:{h:aer?'Trening kondycyjny':'Trening siłowy',m:min+' min · rozwija '+rozw,cta:['Zacznij trening','brf','t'],z:1},
+    zakonczony:{h:'Zdobyte dziś',m:'Jutro '+(ty.dni[(ty.dow+1)%7].c==='p'?'kolejny trening.':'odpoczynek.'),z:2,sec:[['Twój szlak ›','gor','F-16e']]},
+    regeneracja:{h:'Odpoczynek to też praca',m:'Mięśnie rosną między treningami. Zaznacz, co dziś robisz dla odnowy.',tg:1},
+    test:{h:aer?'Brama: test Coopera':'Brama: test siły',m:'Sprawdzisz, ile urosło od startu. Rozgrzewka jak zwykle.',cta:['Zacznij test','brf','t'],z:1},
+    pomiar:{h:'Pomiar ciała',m:'5 min · rano, przed jedzeniem, po toalecie. Talia, biodra i waga.',cta:['Zacznij pomiar','pmGo','1']},
+    blokada:{h:'Trening czeka na zgodę',m:'Treningi zaczniesz po zgodzie. Tydzień liczymy od pierwszego treningu.',sec:[['Zdrowie i ograniczenia ›','ptab','F-7p']]},
+    przerwa:{h:'Twój rytm poczeka',m:'Przerwa: punkty i ślad zostają.',sec:[['Wracam wcześniej','w10h','wroc'],['Zmień datę','go','F-17t']]}
+  }[W];
+  /* karta stanu: najwyżej jedna (bezpieczeństwo ma pierwszeństwo) */
+  var karta=sc.querySelector(':scope > .bzc, :scope > [class*="bz1"]')||((W==='trening'||W==='start')?sc.querySelector(':scope > .w3ck, :scope > .rcard'):null);
+  h+='<section data-sekcja="operacja" class="w10h-opw"><div class="w10h-slot" data-w10h="karta"></div><div class="w10h-op"><div class="lw"><p class="w10h-eb">OPERACJA DNIA</p><h2>'+esc(V.h)+'</h2><p class="w10h-meta">'+esc(V.m)+'</p>';
+  if(V.z&&!(W==='blokada'||W==='przerwa')){
+    var s=+L.pl.sila||0,k=+L.pl.kond||0;
+    if(s||k)h+='<p class="w10h-zd">'+(V.z===2?'':'Do zdobycia')+'<b>'+(s?'🏋️ +'+s+' pkt Siły':'')+(s&&k?' · ':'')+(k?'❤️ +'+k+' pkt Kondycji':'')+'</b></p>';
+    h+='<p class="w10h-note">Punkty za pracę z planu, nie wynik.</p>';
+  }
+  if(V.tg){var o=(S.w10hOdn||{})[dz()]||[];
+    h+='<div class="w10h-tgs">'+[['spacer','Spacer 30 min'],['rozc','Rozciąganie'],['sen','Sen 7–8 h']].map(function(x){return '<button class="w10h-tg" data-w10h-odn="'+x[0]+'" aria-pressed="'+(o.indexOf(x[0])>=0)+'">'+x[1]+'</button>'}).join('')+'</div><p class="w10h-note">Jedna zaznaczona rzecz domyka dzień.</p>';}
+  /* blokada: zgodę potwierdza się tylko w karcie bezpieczeństwa (jedno miejsce, bez powtórzenia przycisku) */
+  if(W==='blokada'&&karta&&karta.querySelector('[data-k="cons"]'))V.sec=[];
+  (V.sec||[]).forEach(function(b){h+=b[1]==='w10h'?'<button class="w10h-sec2" data-w10h-akc="'+b[2]+'">'+b[0]+'</button>':'<button class="w10h-sec2" data-k="'+b[1]+'" data-v="'+b[2]+'">'+b[0]+'</button>'});
+  h+='</div><div class="w10h-fig" data-w10h="postac"></div></div>';
+  if(V.cta)h+='<button class="w10h-cta" data-k="'+V.cta[1]+'" data-v="'+V.cta[2]+'">'+V.cta[0]+'</button>';
+  h+='</section>';
+  /* --- 3. cel --- */
+  var pm=T(function(){return pmDays()},{n:'?'}),c3=[];
+  if(S.goal==='red'){
+    var wN=T(function(){return wNow()},S.w),zw=S.wsv&&S.w&&wN?Math.max(0,(+S.rkg||0)-(S.w-wN)):(+S.rkg||0);
+    c3.push(['gor','F-16m',String(Math.round(zw*10)/10).replace('.',',')+' kg','do celu'+(S.wsv?' (z ważeń)':'')]);
+    c3.push(['gor','F-16m',(S.waist||'–')+' cm','talia na starcie']);
+  }else if(S.goal==='kon'){
+    c3.push(['gor','F-16m',(S.coopD?fmt(S.coopD)+' m':'–'),'Cooper na starcie']);
+    c3.push(['gor','F-12c',(L.ty.kondCel?Math.round(100*(L.ty.kond||0)/L.ty.kondCel):0)+'%','Tarcza Serca · plan tygodnia']);
+  }else{
+    var sc2=(L.pl.sila||0)*ty.nP;
+    c3.push(['gor','F-12c',(sc2?Math.round(100*(L.ty.sila||0)/sc2):0)+'%','Siła · plan tygodnia']);
+    c3.push(['gor','F-16m',(S.waist||'–')+' cm','talia na starcie']);
+  }
+  c3.push(['pmGo','1',(pm.n===0?'dziś':pm.n+' dni'),pm.n===0?'pomiar ciała':'do pomiaru']);
+  h+='<section data-sekcja="cel"><div class="w10h-row3">'+c3.map(function(c){return '<button class="w10h-cv" data-k="'+c[0]+'" data-v="'+c[1]+'"><b>'+c[2]+'</b><small>'+c[3]+'</small></button>'}).join('')+'</div>';
+  var wagaRano=S.goal==='red'&&!S.w10hWagaOff&&S.w10hWDz!==dz()&&W!=='pomiar';
+  if(wagaRano)h+='<div class="w10h-wg" data-w10h="waga"><span>Waga rano</span><button data-k="wgt" data-v="-1" aria-label="Mniej o 0,1 kg">−</button><output>'+String(T(function(){return wNow()},S.w)).replace('.',',')+' kg</output><button data-k="wgt" data-v="1" aria-label="Więcej o 0,1 kg">+</button><button class="zp" data-k="wsv" data-v="1" data-w10h-wsv="1">Zapisz</button></div>';
+  h+='</section>';
+  /* --- 4. energia / plan dnia --- */
+  var off=W==='blokada'||W==='przerwa',rr=T(function(){return rReady()},false);
+  h+='<section data-sekcja="energia">';
+  var kd=0,kD=0;
+  if(rr&&!off){kd=T(function(){return kDone()},0);kD=T(function(){return kDay()},0);
+    h+='<div class="w10h-enh"><span>Cel dnia z zapasu</span><b>'+(kd>0?fmt(kd)+' / ':'')+fmt(kD)+' kcal'+(kd>=kD&&kD>0?' ✓':'')+'</b></div>'+bar(kd,kD);}
+  else h+='<div class="w10h-enh"><span>Plan dnia</span>'+(off?'<b>wstrzymany</b>':'')+'</div>';
+  var tdn=W==='zakonczony',rst=reg;
+  var tl=[
+    rr?['d','','🥗','Odejmij z diety',fmt(T(function(){return kDietT()},0))+' kcal']:['d','','🥗','Żywienie','plan posiłków'],
+    rst?['r','c','🧘','Regeneracja',regZ?'✓ zrobiona':'odnowa']:['t','c'+(W==='trening'||W==='start'||W==='test'?' rec':'')+(tdn?' dn':''),'🏋️',aer?'Trening kondycyjny':'Trening główny',tdn?'✓ zrobiony':(rr?fmt(T(function(){return kTrain()},0))+' kcal':min+' min')],
+    ['u','v','🚶','Dołóż ruch',rr?fmt(T(function(){return kSupp()},0))+' kcal':'30 min']
+  ];
+  h+='<div class="w10h-row3">'+tl.map(function(t){return off?'<div class="w10h-tl off '+t[1]+'"><span class="ic" aria-hidden="true">'+t[2]+'</span><small>'+t[3]+'</small><b>pauza</b></div>':'<button class="w10h-tl '+t[1]+'" data-k="brf" data-v="'+t[0]+'"><span class="ic" aria-hidden="true">'+t[2]+'</span><small>'+t[3]+'</small><b>'+t[4]+'</b></button>'}).join('')+'</div></section>';
+  /* --- 5. wydarzenie (0 albo 1) --- */
+  h+='<section data-sekcja="wydarzenie" data-w10h="ev" hidden></section>';
+  /* --- 6. tydzień --- */
+  h+='<section data-sekcja="tydzien"><button type="button" class="w10h-wkh" data-w10h-wkd="1" aria-controls="w10h-wkd" aria-expanded="'+(window.__w10hWkd?'true':'false')+'">Twój tydzień <span>'+(window.__w10hWkd?'zwiń':'szczegóły')+' ›</span></button><div class="w10h-cells">'+ty.dni.map(function(d){return '<div class="w10h-cl'+(d.dz?' dz':'')+'"><small>'+esc(d.n)+'</small><i class="'+d.c+'">'+(d.c==='x'?'✓':d.c==='t'?'T':'')+'</i></div>'}).join('')+'</div>'+
+    '<ul class="w10h-wkd" id="w10h-wkd" data-w10h="wkd"'+(window.__w10hWkd?'':' hidden')+'>'+ty.dni.map(function(d){return '<li'+(d.dz?' class="dz"':'')+'><b>'+esc(d.n)+'</b>'+({x:'trening zrobiony',p:'trening w planie',t:'test',r:'wolne'}[d.c]||'wolne')+(d.dz?' · dziś':'')+'</li>'}).join('')+'</ul>';
+  if(off){h+='<p class="w10h-zd2">'+(W==='blokada'?'Treningi zaczniesz po zgodzie. Tydzień liczymy od pierwszego treningu.':'Przerwa: punkty i ślad zostają. Tydzień wraca, gdy wrócisz.')+'</p>'}
+  else{
+    if(rr){var kw=T(function(){return kWeek()},0),zt=ty.nD*T(function(){return kTrain()},0)+(regZ?0:kd&&!tdn?kd:0);
+      h+='<div class="w10h-wr"><div><span>Z zapasu (szacunek)</span><span>'+fmt(zt)+' / '+fmt(kw)+' kcal</span></div>'+bar(zt,kw)+'</div>';}
+    var sC=(L.pl.sila||0)*ty.nP||L.ty.silaCel||0,kC=L.ty.kondCel||(L.pl.kond||0)*ty.nP||0;
+    if(sC)h+='<div class="w10h-wr s"><div><span>🏋️ Siła</span><span>'+(L.ty.sila||0)+' / '+sC+' pkt</span></div>'+bar(L.ty.sila||0,sC)+'</div>';
+    if(kC)h+='<div class="w10h-wr k"><div><span>❤️ Kondycja</span><span>'+(L.ty.kond||0)+' / '+kC+' pkt</span></div>'+bar(L.ty.kond||0,kC)+'</div>';
+    h+='<p class="w10h-zd2">Punkty to praca z planu, nie wynik. Zmianę w ciele pokazuje pomiar.</p>';
+    if((ty.nP&&ty.nD>=ty.nP)||ty.dow===6)h+='<button class="w10h-sec2" data-k="wkE" data-v="1">Domknij tydzień</button>';
+  }
+  h+='</section>';
+  /* --- 7. miasto --- */
+  var pusto=T(function(){return w34Nn()===0},true);
+  h+='<section data-sekcja="miasto"><div class="w10h-mh">⟦N⟧ teraz<button data-k="go" data-v="F-17w">cała mapa ›</button></div><div data-w10h="mapa"></div>'+
+     '<button class="w10h-lnk" data-k="go" data-v="F-17w">Ekipa: jeszcze jej nie masz. Znajdź ją we Wsparciu<em>›</em></button>'+
+     '<p class="w10h-zd2" data-w10h="miasto-stan">'+(pusto?'Na mapie nie ma jeszcze innych osób z Mirror ⟦W⟧. Gdy ktoś sam się zamelduje, zobaczysz to tutaj.':'Na mapie są tylko prawdziwe zdarzenia i osoby, które same się zameldowały.')+'</p></section>';
+  R.innerHTML=h;
+  /* przenosiny (bez usuwania) */
+  var fig=sc.querySelector('.wz2-hero > .hh.hhc')||sc.querySelector('.hh.hhc');
+  if(fig){R.querySelector('[data-w10h="postac"]').appendChild(fig);var pt=fig.querySelector('.wz2-portal');if(pt)pt.style.opacity=String(.55+.4*frac)}
+  if(karta)R.querySelector('[data-w10h="karta"]').appendChild(karta);
+  var mapa=sc.querySelector('.w37c');
+  if(mapa){R.querySelector('[data-w10h="mapa"]').appendChild(mapa);
+    if(!off)[].forEach.call(mapa.querySelectorAll('*'),function(e){if(!e.children.length&&/przykład/i.test(e.textContent||''))e.style.display='none'})}
+  /* ukryj stare bloki (zostają w DOM; nie ruszamy elementów przypiętych) */
+  [].forEach.call(sc.children,function(c){if(c===thd)return;if(getComputedStyle(c).position==='fixed')return;c.classList.add('w10h-ukr')});
+  thd.after(wkr);wkr.after(R);
+  sc.classList.add('w10h-on');
+  wiaz(thd);wiaz(R.parentNode===sc?{querySelectorAll:function(s){var a=[].slice.call(R.querySelectorAll(s));if(wkr.matches(s))a.push(wkr);return a}}:R);
+  /* akcje własne */
+  [].forEach.call(R.querySelectorAll('[data-w10h-odn]'),function(b){b.addEventListener('click',function(){var o=S.w10hOdn=S.w10hOdn||{},d=dz(),l=o[d]=o[d]||[],x=b.getAttribute('data-w10h-odn'),j=l.indexOf(x);if(j>=0)l.splice(j,1);else l.push(x);zapisz();render()})});
+  [].forEach.call(R.querySelectorAll('[data-w10h-akc="wroc"]'),function(b){b.addEventListener('click',function(){S.przerwaDo=null;window.__w10hW=null;window.__w2aTryb=null;zapisz();render()})});
+  [].forEach.call(R.querySelectorAll('[data-w10h-wsv]'),function(b){b.addEventListener('click',function(){S.w10hWDz=dz();var l=S.w10hWLog=S.w10hWLog||{};l[dz()]=T(function(){return wNow()},S.w)},true)});
+}
+/* miejsca docelowe (minimalne) */
+function box(sc,id,html){if(sc.querySelector('#'+id))return;var d=document.createElement('section');d.id=id;d.className='w10h-box';d.setAttribute('data-sekcja',id);d.innerHTML=html;sc.appendChild(d);wiaz(d);return d}
+function zywienie(sc){
+  var l=S.w10hWLog||{},k=Object.keys(l).sort().slice(-7);
+  var d=box(sc,'w10h-waga','<h3>Waga i trend</h3><p>Waż się rano, po toalecie, przed jedzeniem. Liczy się trend z kilku dni, nie jeden pomiar.</p>'+
+    '<div class="w10h-wg"><button data-k="wgt" data-v="-1" aria-label="Mniej o 0,1 kg">−</button><output>'+String(T(function(){return wNow()},S.w)).replace('.',',')+' kg</output><button data-k="wgt" data-v="1" aria-label="Więcej o 0,1 kg">+</button><button class="zp" data-k="wsv" data-v="1" data-w10h-wsv="1">Zapisz</button></div>'+
+    (k.length?'<p>'+k.map(function(x){return x.slice(8,10)+'.'+x.slice(5,7)+': '+String(l[x]).replace('.',',')+' kg'}).join(' · ')+'</p>':'<p>Pierwszy zapis pokaże tu trend.</p>'));
+  if(d)[].forEach.call(d.querySelectorAll('[data-w10h-wsv]'),function(b){b.addEventListener('click',function(){S.w10hWDz=dz();var l2=S.w10hWLog=S.w10hWLog||{};l2[dz()]=T(function(){return wNow()},S.w)},true)});
+}
+function trening(sc){
+  var d=box(sc,'w10h-trudne','<h3>Na trudne dni</h3><p>Choroba, wyjazd, gorszy tydzień? Przerwa zachowuje punkty i ślad.</p>'+
+    (S.przerwaDo&&S.przerwaDo>=dz()?'<p>Przerwa do '+S.przerwaDo.slice(8,10)+'.'+S.przerwaDo.slice(5,7)+'.</p><button class="w10h-sec2" data-w10h-p="0">Wracam wcześniej</button>':'<button class="w10h-sec2" data-w10h-p="7">Przerwa na 7 dni</button><button class="w10h-sec2" data-w10h-p="14">Przerwa na 14 dni</button><p class="w10h-note">Po przerwie dłuższej niż 7 dni powrót ustawi trener.</p>')+
+    '<button class="w10h-sec2" data-k="wkE" data-v="1">Zakończ tydzień wcześniej</button>'+
+    '<h3 style="margin-top:12px">Meldunek</h3><p>„Jestem na treningu” widzi tylko Twoja Ekipa. Domyślnie wyłączony.</p><button class="w10h-tg" data-w10h-meld="1" aria-pressed="'+(!!S.w10hMeld)+'">'+(S.w10hMeld?'Meldunek włączony':'Meldunek wyłączony')+'</button>');
+  if(!d)return;
+  [].forEach.call(d.querySelectorAll('[data-w10h-p]'),function(b){b.addEventListener('click',function(){var n=+b.getAttribute('data-w10h-p');if(!n)S.przerwaDo=null;else{var t=new Date();t.setDate(t.getDate()+n);S.przerwaDo=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}zapisz();render()})});
+  [].forEach.call(d.querySelectorAll('[data-w10h-meld]'),function(b){b.addEventListener('click',function(){S.w10hMeld=S.w10hMeld?0:1;zapisz();render()})});
+}
+function ty(sc){
+  var d=box(sc,'w10h-przyp','<h3>Przypomnienia na Home</h3><p>Wiersz „Waga rano” pojawia się na Home tylko wtedy, gdy nie ma dzisiejszej wagi.</p><button class="w10h-tg" data-w10h-wo="1" aria-pressed="'+(!S.w10hWagaOff)+'">'+(S.w10hWagaOff?'Waga rano: wyłączona':'Waga rano: włączona')+'</button>');
+  if(d)[].forEach.call(d.querySelectorAll('[data-w10h-wo]'),function(b){b.addEventListener('click',function(){S.w10hWagaOff=S.w10hWagaOff?0:1;zapisz();render()})});
+}
+function odprawa(sc){
+  var r=window.__w10hRozw||'siłę i kondycję';
+  [].forEach.call(sc.querySelectorAll('*'),function(e){if(e.children.length)return;var t=e.textContent||'';
+    if(/^\s*Co to da/.test(t))e.textContent='Ten trening rozwija '+r+'.';
+    else if(/\+\s?\d+\s*pkt/.test(t))e.style.display='none'});
+}
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);try{
+  var sc=document.getElementById('screen'),id=screens[i]&&screens[i].id;
+  if(sc){sc.classList.remove('w10h-on');
+    var sm2=sc.querySelector('.thd .tnm small');
+    if(sm2&&id!=='F-16'&&/Etap\s*\d/.test(sm2.textContent)){var n2=(/Tydzień\s*(\d+)/.exec(sm2.textContent)||[])[1]||S.simW||1,f2=T(function(){return MDZIEN.faza(+n2)},'')||'';
+      if(/Etap/.test(f2))f2='';sm2.textContent=sm2.textContent.replace(/Etap\s*\d+/,f2).replace(/\s*·\s*(›|$)/,' $1').trim()}
+    if(id==='F-16'&&sc.querySelector('.thd'))home(sc);
+    else if(id==='F-17z')zywienie(sc);
+    else if(id==='F-17t')trening(sc);
+    else if(id==='F-TY')ty(sc);
+    else if(id==='F-18')odprawa(sc);}
+}catch(e){(window.__mgErr=window.__mgErr||[]).push('w10h '+e.message)}return r};
+try{render()}catch(e){}
+})();
+</script>
+<style id="mirror-w11s-css">
+/* gamer-229 · W11s: sceny w zwykłej ścieżce. Kolor tylko w danych: mgła #64748b (przerywana), kontur #00e5ff, światło #fbbf24. */
+.w2d-sc[data-w11] .w2d-zast{display:none}
+.w2d-sc[data-w11] .w8-pierwszy .w8-sw{stroke:#00e5ff}
+.w2d-sc[data-w11="pomiar"][data-w8-tryb="cisza"] .w8-sc-art,.w2d-sc[data-w11="pomiar"][data-w8-tryb="klucz"] .w8-sc-art,.w2d-sc[data-w11="pomiar"][data-w8-tryb="po"] .w8-sc-art{display:none}
+.w2d-sc[data-w11] .w2d-bt button[disabled]{opacity:.45}
+.w11-sil{position:relative;width:46%;max-width:170px;margin:6px auto 2px;aspect-ratio:2/3}
+.w11-sil .bsil{position:absolute;inset:0;width:100%;margin:0}
+.w11-sil svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.w11-z{fill:none;stroke-width:2.5;stroke-linecap:round}
+.w11-mgla{stroke:#64748b;stroke-dasharray:4 5;opacity:.75}
+.w11-kontur{stroke:#00e5ff;stroke-dasharray:4 0}
+.w11-ostrosc{stroke:#00e5ff;stroke-dasharray:4 0;stroke-width:3.5;fill:rgba(0,229,255,.16);filter:drop-shadow(0 0 4px rgba(0,229,255,.7))}
+.w11-anim .w11-z[data-zm]{animation:w11odk 2.2s ease-out .4s both}
+.w11-cisza{margin:2px 0 0;text-align:center;font-size:14px;color:#94a3b8;letter-spacing:.3em}
+.w11-anim-c .w11-cisza{animation:w11odd 2.2s ease-in-out infinite}
+.w11-cap{list-style:none;margin:6px 0 0;padding:0;font-size:14px;line-height:1.45;color:#e2e8f0}
+.w11-cap li{display:flex;gap:8px;align-items:center}
+.w11-cap i{flex:0 0 18px;height:10px;border-radius:5px;border:2px dashed #64748b}
+.w11-cap i.k{border:2px solid #00e5ff}
+.w11-cap i.o{border:2px solid #00e5ff;background:rgba(0,229,255,.3)}
+.w11-cap .w11-odb{color:#7dd3fc}
+.w11-anim .w11-cap{animation:w11poj .5s ease-out 2.4s both}
+.w11-szl{display:block;width:100%;height:auto;margin:4px 0 6px}
+.w11-szl-ruch .w11-s1{animation:w11kres 1.2s ease-out .2s both}
+.w11-szl-ruch .w11-ja{animation:w11krok 1.2s ease-out .2s both}
+.w11-szl-t{margin:0 0 4px;font-size:13px;color:#cbd5e1}
+.w2b-ob[data-w11="ps"] .w11-ps{color:#e2e8f0}
+.w11-psanim{animation:w11ps 1.4s ease-out .2s both}
+@keyframes w11odk{from{stroke:#64748b;stroke-dasharray:4 5;fill:rgba(0,229,255,0);opacity:.75}to{}}
+@keyframes w11odd{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes w11poj{from{opacity:0}to{opacity:1}}
+@keyframes w11kres{from{stroke-dashoffset:1;stroke:#64748b}to{stroke-dashoffset:0}}
+@keyframes w11krok{from{transform:translate(var(--dx),var(--dy))}to{transform:none}}
+@keyframes w11ps{from{border-color:#64748b;box-shadow:none}to{}}
+@media (prefers-reduced-motion:reduce){.w11-anim *,.w11-anim-c *,.w11-szl *,.w11-psanim{animation:none!important}}
+</style>
+<script id="mirror-w11s">
+/* gamer-229 · v2.74.1-w11c · sceny 1, 2 i 5 w zwykłej ścieżce (Dawid 23.12, pakiet nocny; 04_SCENY_I_MATERIALY §1, OCENA_WESOLOWSKIEGO_v2.72 dz. 1–3).
+   Sceny pokazuje MSCENY (W2d) z oprawą W8; ten moduł dodaje tylko wyzwalacze poza symulacją, zapis „widziane” w S (bez powtórek),
+   trwały skutek (kronika) i odsłonę na sylwetce. Punkt Startu liczy się jako pierwszy pomiar Składu ciała (kontur), ostrość tylko z pomiarów.
+   Nie zmienia ROT, planu, dawki, ćwiczeń, ekranu sesji (DEC-153), strażnika zdrowia, punktów, portfela, menu, klucza zapisów ani SW. */
+(function(){'use strict';
+if(typeof render!=='function')return;
+var V=window.APP_VERSION;
+function blad(m,x){(window.__mgErr=window.__mgErr||[]).push('W11s.'+m+':'+String(x&&x.message||x))}
+function e2(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sym(){try{return !!(window.MSYM&&MSYM.aktywna())}catch(x){return false}}
+function hl(){try{return !!hold()}catch(x){return false}}
+function dzA(){try{return dzis()}catch(x){return ''}}
+function dzB(){try{return MSTAN.dzis()}catch(x){return ''}}
+function dzisiaj(d){return !!d&&(d===dzA()||d===dzB())}
+function zap(){try{if(typeof zapisz==='function')zapisz()}catch(x){}}
+function gg(f,m){return S.gender==='m'?m:f}
+function RM(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(x){return false}}
+function W(){if(!S.w11Sc||typeof S.w11Sc!=='object')S.w11Sc={};return S.w11Sc}
+function byla(k){return !!(S.w11Sc&&S.w11Sc[k])}
+function data(){try{return new Date(MSTAN.ms()).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})}catch(x){return ''}}
+function tw(){var w=0;try{w=+MSTAN.tydzien()||0}catch(x){}if(!(w>0))try{w=+simW()||1}catch(x){w=1}return w}
+function ses(){return (Array.isArray(S.sesLog)?S.sesLog:[]).length}
+function fm(v){v=+v;return isFinite(v)?String(Math.round(v*10)/10).replace('.',','):''}
+/* F-14b bez żadnej potwierdzonej serii pokazuje „Nie potwierdziłaś jeszcze żadnej serii”: wtedy sceny i szlaku nie ma */
+function seriaOK(){try{var f=sesDone();return f.d>0||pxRows()>0}catch(x){return true}}
+function nazw(k){return {sila:'Siła',sklad:'Skład ciała',kondycja:'Serce i kondycja'}[k]||k}
+
+/* ---------- Punkt Startu = pierwszy pomiar Składu ciała (kontur); ostrość wyłącznie z pomiarów z planu ---------- */
+function PS(){try{return !!(awarded&&awarded.cal)&&+S.waist>0}catch(x){return false}}
+function obsz(){try{return MMAPA.obszary()||[]}catch(x){return []}}
+function realN(k,bez){var p=S.pm1o&&bez!=='pm1'?1:0,t=S.pmTo&&bez!=='pmT'?1:0;return k==='kondycja'?t:p+t}
+function stanX(k,bez){var n=realN(k,bez);if(n===0&&k==='sklad'&&PS())return 'kontur';return n===0?'mgla':n===1?'kontur':'ostrosc'}
+
+/* ---------- wyzwalacze trzech scen poza symulacją (symulacja ma swoje: W2d nalezne()) ---------- */
+function nalezna(sid){
+ if(sym()||!window.MSCENY)return null;
+ try{if(document.querySelector('.w2d-sc'))return null}catch(x){}
+ /* 1. Przekazanie mapy: pierwszy Home po F-A2 (onb=2), przed pierwszym treningiem */
+ if(sid==='F-16'&&S.g260&&S.g260.onb===2&&!ses()&&!S.mdone&&!byla('przekazanie'))return {id:'przekazanie',key:'przekazanie'};
+ /* 2. Pierwszy trening: F-14b po pierwszej sesji (ten sam warunek co nagłówek „Pierwszy trening za Tobą”); przy blokadzie nie startuje (04 §7) */
+ if(sid==='F-14b'&&!hl()&&S.mdone&&seriaOK()&&!S.rescue&&dzisiaj(S.ft1)&&ses()<=1&&!byla('pierwszy'))return {id:'pierwszy',key:'pierwszy'};
+ /* 5. Pomiar: F-16br zaraz po „Mam wynik · odsłoń” (pm1o/pmTo z dzisiejszą datą); przy blokadzie nie startuje */
+ if(sid==='F-16br'&&!hl()){var t=S.pmTo&&dzisiaj(S.pmTd)?'pmT':S.pm1o&&dzisiaj(S.pm1d)?'pm1':'';
+  if(t&&!byla('pomiar@'+t))return {id:'pomiar',key:'pomiar@'+t,t:t}}
+ return null}
+
+/* ---------- treść kroków w zwykłej ścieżce (k.w11); symulacja bez zmian ---------- */
+function krokiPom(k){var t=k&&k.t==='pmT';
+ return ['Wynik zapisany w Pomiarach ciała. Za chwilę zobaczysz, co pokazał.',
+  'Ta sama pora, miejsce i sprzęt co na starcie: dzięki temu porównanie jest uczciwe.',
+  'Mapa ciała pokaże tylko to, co '+gg('zmierzyłaś','zmierzyłeś')+'. Trening rozwija, pomiar odsłania.',
+  'Cisza. Chwila oczekiwania.',
+  'Odsłona: obszary z pomiaru na sylwetce przechodzą '+(t?'z konturu w ostrość':'z mgły w kontur')+'. Obok Odbicie z datą.',
+  'Trener: co to znaczy, przeczytasz w wyniku pod spodem. Wynik bez zmiany to też odkrycie.']}
+function krokiPierw(){return ['Koniec pierwszej sesji. Trening zapisany: to „zrobione”.',
+  'Krok na szlaku: Twój punkt przesuwa się z Rynku o jeden odcinek, a odcinek wychodzi z mgły w kontur.',
+  'Punkty za tę pracę wpadły do tygodnia: widzisz je na zakończeniu i w śladzie tygodnia na Home.',
+  'Uff. Pierwszy raz jest za Tobą. „Potwierdzone” pokaże dopiero pomiar; trening tego nie zmienia.']}
+try{var SC=MSCENY.SC;
+ var kP=SC.pomiar.kroki,tP=SC.pomiar.teraz,kPi=SC.pierwszy.kroki,tPi=SC.pierwszy.teraz,kPr=SC.przekazanie.kroki,tPr=SC.przekazanie.teraz,krP=SC.pomiar.kron;
+ SC.pomiar.kroki=function(k){return k&&k.w11?krokiPom(k):kP.apply(this,arguments)};
+ SC.pomiar.teraz=function(k){return k&&k.w11?'Teraz: Twój wynik i słowo trenera. Mapa ciała w Lustrze pokazuje nowy stan.':tP.apply(this,arguments)};
+ SC.pomiar.kron=function(k){return k&&k.w11?'Pomiar: '+(k.t==='pmT'?'końcowy':'pierwszy')+' · tydzień '+tw():krP.apply(this,arguments)};
+ SC.pierwszy.kroki=function(k){return k&&k.w11?krokiPierw():kPi.apply(this,arguments)};
+ SC.pierwszy.teraz=function(k){return k&&k.w11?'Teraz: odpoczynek. Następny trening czeka w planie, na Home.':tPi.apply(this,arguments)};
+ SC.przekazanie.kroki=function(k){var a=kPr.apply(this,arguments);if(k&&k.w11&&hl())a[a.length-1]='Pierwszy krok: zgoda lekarza. Szlak poczeka bez wysiłku.';return a};
+ SC.przekazanie.teraz=function(k){return k&&k.w11&&hl()?'Teraz: mapa zostaje w Lustrze (Szlak). Trening po zgodzie.':tPr.apply(this,arguments)};
+}catch(x){blad('SC',x)}
+
+/* ---------- odsłona na sylwetce (scena 5, kroki 4–6) ---------- */
+/* współrzędne dopasowane do grafiki .bsil (viewBox 200×300 = pudełko 2:3): barki i ramiona, klatka, talia z biodrami */
+var STREF={sila:'<rect x="56" y="60" width="20" height="66" rx="9"/><rect x="124" y="60" width="20" height="66" rx="9"/>',kondycja:'<ellipse cx="100" cy="86" rx="21" ry="15"/>',sklad:'<rect x="76" y="112" width="48" height="38" rx="15"/>'};
+var SL={mgla:'mgła',kontur:'kontur',ostrosc:'ostrość'};
+function sylwetka(ov,n,j){
+ var O=obsz().filter(function(k){return STREF[k]});var tr=j===3?'cisza':j===4?'klucz':'po';
+ var po=tr!=='cisza',an=tr==='klucz'&&!RM()&&!window.__w11anim;if(tr==='klucz')window.__w11anim=1;
+ var zm=O.filter(function(k){return (po?stanX(k):stanX(k,n.t))!=='mgla'}).length;
+ var z=O.map(function(k){var a=stanX(k,n.t),b=stanX(k),s=po?b:a;
+  return '<g class="w11-z w11-'+s+'" data-ob="'+k+'"'+(po&&a!==b?' data-zm="1"':'')+'>'+STREF[k]+'</g>'}).join('');
+ var cap='';if(po){var dt=data();
+  cap='<ul class="w11-cap">'+O.map(function(k){var a=stanX(k,n.t),b=stanX(k);
+   return '<li><i class="'+(b==='ostrosc'?'o':b==='kontur'?'k':'')+'" aria-hidden="true"></i><span><b>'+nazw(k)+'</b> · '+(a===b?SL[b]+(k==='kondycja'&&n.t==='pm1'?' (zmierzy pomiar końcowy)':k==='sklad'&&b==='kontur'&&PS()?' (już od Punktu Startu)':' (bez zmiany stanu)'):'z '+(a==='mgla'?'mgły':'konturu')+' w '+SL[b])+'</span></li>'}).join('')+
+   '<li><span class="w11-odb">Odbicie · '+e2(dt)+'</span></li></ul>'}
+ var x=document.createElement('div');x.className='w11-sil-box'+(an?' w11-anim':'')+(tr==='cisza'&&!RM()?' w11-anim-c':'');x.setAttribute('data-w11-tryb',tr);
+ x.innerHTML='<div class="w11-sil" role="img" aria-label="Mapa ciała na sylwetce: '+e2(O.map(function(k){return nazw(k)+' '+SL[po?stanX(k):stanX(k,n.t)]}).join(', '))+'">'+
+  '<div class="bsil '+(S.gender==='m'?'im-silm':'im-silk')+'" style="--rv:'+(O.length?(zm/O.length).toFixed(2):'0')+'"></div>'+
+  '<svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">'+z+'</svg></div>'+(tr==='cisza'?'<p class="w11-cisza" aria-hidden="true">· · ·</p>':'')+cap;
+ if(an)x.addEventListener('click',function(){x.classList.remove('w11-anim')});
+ return x}
+
+/* ---------- pokaz sceny, „widziane” w S, skutek w kronice ---------- */
+function koniec(n,wyn){var w=W();w[n.key]={k:wyn,d:dzB()||dzA(),w:tw()};
+ var t='';try{t=MSCENY.SC[n.id].kron({w:tw(),w11:1,t:n.t})}catch(x){}
+ /* skutek zostaje także po „Pomiń” (04 §0 pkt 3: przewinięcie bez utraty skutku) */
+ S.w2dKr=(Array.isArray(S.w2dKr)?S.w2dKr:[]).concat([{sc:n.id,w:tw(),t:t,d:data(),w11:1}]);zap()}
+function dopasuj(ov,n){
+ var b=ov.querySelector('[data-w2d-sc="pozniej"]');if(b&&b.textContent!=='Pomiń scenę'){b.textContent='Pomiń scenę';b.setAttribute('aria-label','Pomiń scenę, skutek zostaje')}
+ var tx=ov.querySelector('.w2d-tx');if(!tx)return;var j=(+tx.getAttribute('data-krok')||1)-1;
+ if(n.id==='pomiar'&&j>=3&&!ov.querySelector('.w11-sil-box')){var s=sylwetka(ov,n,j);tx.insertAdjacentElement('beforebegin',s)}
+ if(n.id==='pomiar'&&j===3&&!ov.__w11c){ov.__w11c=1;var d=ov.querySelector('[data-w2d-sc="dalej"]');if(d){d.disabled=true;setTimeout(function(){try{d.disabled=false;d.focus({preventScroll:true})}catch(x){}},1200)}}}
+function start(n){
+ MSCENY.pokaz(n.id,{key:'w11:'+n.key,w:tw(),w11:1,t:n.t});
+ var ov=document.querySelector('.w2d-sc');if(!ov)return;ov.setAttribute('data-w11',n.id);
+ ov.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('[data-w2d-sc]');if(!b)return;
+  if(b.disabled){ev.preventDefault();ev.stopPropagation();return}
+  var a=b.getAttribute('data-w2d-sc');if(a==='pozniej'||(b.textContent||'').trim()==='Gotowe'){ov.__w11c=0;koniec(n,a==='pozniej'?'pominieta':'ok')}
+  else if(a==='dalej')ov.__w11c=0},true);
+ dopasuj(ov,n);
+ try{new MutationObserver(function(){dopasuj(ov,n)}).observe(ov,{childList:true})}catch(x){blad('obs',x)}}
+
+/* ---------- trwały skutek sceny 2: na F-14b ruch na szlaku zamiast pasków (pierwszy trening) ---------- */
+var X=[14,64,114,164,214,264],Y=[44,34,40,28,32,22];
+function szlakSVG(ruch){var o='<svg class="w11-szl'+(ruch?' w11-szl-ruch':'')+'" viewBox="0 0 280 62" role="img" aria-label="Szlak: punkt przesunął się z Rynku o jeden odcinek, pierwszy odcinek w konturze">';
+ var d='';for(var n=0;n<X.length;n++)d+=(n?'L':'M')+X[n]+' '+Y[n];
+ o+='<path d="'+d+'" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>';
+ o+='<path class="w11-s1" d="M'+X[0]+' '+Y[0]+'L'+X[1]+' '+Y[1]+'" pathLength="1" stroke-dasharray="1" fill="none" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>';
+ for(n=0;n<X.length;n++)o+='<circle cx="'+X[n]+'" cy="'+Y[n]+'" r="3" fill="'+(n<=1?'#fbbf24':'#334155')+'"/>';
+ o+='<g class="w11-ja" style="--dx:'+(X[0]-X[1])+'px;--dy:'+(Y[0]-Y[1])+'px"><circle cx="'+X[1]+'" cy="'+Y[1]+'" r="6.5" fill="#f1f5f9" stroke="#000" stroke-width="2"/></g>';
+ o+='<text x="'+X[0]+'" y="58" fill="#94a3b8" font-size="12" text-anchor="start">Rynek</text><text x="'+X[1]+'" y="16" fill="#e2e8f0" font-size="12" text-anchor="middle">tu jesteś</text>';
+ return o+'</svg>'}
+function pierwszyDzis(){return S.mdone&&seriaOK()&&!S.rescue&&dzisiaj(S.ft1)&&ses()<=1}
+function szlak14(sc){if(!pierwszyDzis()||sym())return;
+ sc.querySelectorAll('.k8slad').forEach(function(bx){if(bx.querySelector('.w11-szl'))return;
+  /* ruch raz i tylko gdy ślad widać (gest „Krok na szlaku” W3a, a nie zwinięte „Wszystko o tym treningu”) */
+  var ruch=byla('pierwszy')&&!window.__w11szl&&!RM()&&!document.querySelector('.w2d-sc')&&!bx.closest('details:not([open])');if(ruch)window.__w11szl=1;
+  bx.querySelectorAll('.k8sp').forEach(function(p){p.hidden=true;p.setAttribute('data-w11','ukryte-paski')});
+  var hd=bx.querySelector('.k8sh'),h='<p class="w11-szl-t">Pierwszy odcinek szlaku: z mgły w kontur.</p>'+szlakSVG(ruch);
+  if(hd)hd.insertAdjacentHTML('afterend',h);else bx.insertAdjacentHTML('afterbegin',h)})}
+
+/* ---------- Mapa ciała (F-16m): Punkt Startu jako pierwszy pomiar Składu ciała ---------- */
+function mapa(sc){if(!PS())return;var O=obsz();if(O.indexOf('sklad')<0)return;
+ var c=sc.querySelector('.w2b-ob[data-ob="sklad"]');
+ if(c&&realN('sklad')===0&&c.getAttribute('data-w11')!=='ps'){c.setAttribute('data-w11','ps');c.classList.remove('w2b-mgla');c.classList.add('w2b-kontur');c.setAttribute('data-stan','kontur');
+  var sl=c.querySelector('.w2b-sl');if(sl)sl.textContent='kontur · Punkt Startu';
+  [].forEach.call(c.querySelectorAll('p'),function(p){var s=p.querySelector('small');if(s&&s.textContent==='Ostatni pomiar')
+   p.innerHTML='<small>Pierwszy pomiar</small><span class="w11-ps">Punkt Startu: talia '+fm(S.waist)+' cm'+(+S.hips>0?', biodra '+fm(S.hips)+' cm':'')+'.</span> Ostrość da dopiero pomiar z planu.'});
+  if(!W().psMapa){W().psMapa=dzB()||dzA()||1;zap();if(!RM())c.classList.add('w11-psanim')}}
+ var zm=O.filter(function(k){return stanX(k)!=='mgla'}).length,p=sc.querySelector('[data-w2b="zmierzone"]');
+ if(p)p.textContent='Zmierzone: '+zm+' z '+O.length+' obszarów Twojego planu'+(realN('sklad')===0?' · Skład ciała z Punktu Startu':'');
+ var b=sc.querySelector('.bsil');if(b&&O.length)b.style.setProperty('--rv',(zm/O.length).toFixed(2));
+ [].forEach.call(sc.querySelectorAll('.w2leg span'),function(s){if(s.textContent==='kontur: pierwszy pomiar')s.textContent='kontur: pierwszy pomiar albo Punkt Startu'})}
+
+/* ---------- Kronika: sceny drogi w zwykłej ścieżce to już nie zastępnik ---------- */
+function kron(sc){var e=sc.querySelector('.w2d-kron .eyebrow');if(e&&e.textContent==='Sceny drogi (zastępnik)')e.textContent='Sceny Twojej drogi'}
+
+var R0=render;
+render=function(){var r=R0.apply(this,arguments);
+ try{var sc=document.getElementById('screen'),sid=screens[i]&&screens[i].id;
+  if(sc&&!sym()){if(sid==='F-16m')mapa(sc);else if(sid==='F-14b')szlak14(sc);else if(sid==='F-16ks')kron(sc)}
+  var n=nalezna(sid);if(n)start(n)}catch(x){blad('render',x)}
+ return r};
+window.MW11S={wersja:V,nalezna:nalezna,stan:stanX,ile:realN,ps:PS,koniec:koniec,sylwetka:sylwetka,szlakSVG:szlakSVG};
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji '+V+' (gamer-229, sceny w zwykłej ścieżce wg Dawida 23.12): Przekazanie mapy po F-A2, Pierwszy trening po F-14b i Pomiar po zapisie testu uruchamiają się poza symulacją, raz, z pominięciem bez utraty skutku; po pierwszym treningu ruch na szlaku zamiast pasków; odsłona pomiaru na sylwetce z ciszą; Punkt Startu liczy się jako pierwszy pomiar Składu ciała (kontur), ostrość tylko z pomiarów.'}catch(x){blad('note',x)}
+try{render()}catch(x){blad('render0',x)}
+})();
+</script>
+<style id="mirror-w11c-css">
+/* gamer-230 · W11c: szczegóły tygodnia na miejscu (Home). Kolor tylko w danych. */
+.w10h-wkd{list-style:none;margin:8px 0 2px;padding:8px 10px;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:13px;line-height:1.35;color:#a7b6c8;border:1px solid rgba(0,229,255,.18);border-radius:12px;background:#05080c}
+.w10h-wkd[hidden]{display:none}
+.w10h-wkd b{display:inline-block;min-width:2.4em;color:#e8eef6;font-weight:600}
+.w10h-wkd li.dz{color:#00e5ff}
+</style><script id="mirror-w11c">
+/* gamer-230 · v2.74.1-w11c: G7-D-01 (jedno wejście do Kalendarza planu na Home = 📅), szczegóły tygodnia rozwijane na miejscu.
+   Nie zmienia ROT, planu, dawki, ekranu sesji F-17t, menu dolnego, klucza zapisów ani SW. Bez punktów, waluty i kar. */
+(function(){
+'use strict';
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-w10h-wkd]');if(!b)return;
+ e.preventDefault();window.__w10hWkd=!window.__w10hWkd;var on=!!window.__w10hWkd,l=document.getElementById('w10h-wkd');
+ b.setAttribute('aria-expanded',String(on));var sp=b.querySelector('span');if(sp)sp.textContent=(on?'zwiń':'szczegóły')+' ›';
+ if(l){if(on)l.removeAttribute('hidden');else l.setAttribute('hidden','')}});
+window.MW11C={wersja:window.APP_VERSION,tryb:function(){return !!(window.mgTrybTworcy&&window.mgTrybTworcy())}};
+try{var f16=screens.find(function(x){return x.id==='F-16'});if(f16)f16.note=(f16.note?f16.note+' ':'')+'Notatka wersji v2.74.1-w11c (gamer-230, Dawid 23.12, pakiet nocny): na Home jedno wejście do Kalendarza planu (📅), nagłówek „Twój tydzień” rozwija szczegóły dni na miejscu (G7-D-01); kotwice „kandydat”, populacja testowa miasta i przełączniki (test) tylko w jawnym trybie Twórcy (?tworca=1); szlak jako schemat po kolei bez przecinających się linii (także szlak Mavericka we Wsparciu i na mapie miasta); bez przykładowych osób na mapie, „Kościan teraz” ze stanem pustym.'}catch(x){}
+})();
+</script></body>
 </html>
