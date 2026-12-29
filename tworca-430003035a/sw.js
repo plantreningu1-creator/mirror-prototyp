@@ -10,7 +10,7 @@
  *  - kasuje wyłącznie własne, starsze pamięci podręczne (nazwa zaczyna się od PREFIKS). */
 const WARIANT = 'tworca';
 const PREFIKS = 'mirror-pwa-' + WARIANT + '-';
-const APP_VERSION = 'v2.75.6-w14b';   // standard wersji twórcy: ten sam numer co w index.html
+const APP_VERSION = 'v2.76.3-w15r';   // standard wersji twórcy: ten sam numer co w index.html
 const WERSJA = APP_VERSION;
 const CACHE = PREFIKS + WERSJA;
 const WYKLUCZ = 'lab/'; // v2.59.3: Laboratorium poza SW (wcześniej każda ramka lab/ dostawała główną stronę twórcy)
@@ -28,7 +28,9 @@ const POWLOKA = ['./index.html', './manifest.webmanifest', './ikony/icon-192.png
   './kolekcja-b/kbm03.webp',
   './kolekcja-b/kbm04.webp',
   './kolekcja-b/kbm05.webp',
-  './kolekcja-b/kbm06.webp'
+  './kolekcja-b/kbm06.webp',
+  './szlak/brama-zamknieta.webp',
+  './szlak/brama-otwarta.webp'
 ];
 const KLUCZ_HTML = new URL('./index.html', self.registration.scope).href;
 const CZEKAJ_NA_SIEC_MS = 5000;
