@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.76.3-w15r · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.76.3-w15r">
-<script>window.APP_VERSION='v2.76.3-w15r';</script><style id="mirror-w15p-zaslona">html.w15p-ld #screen{visibility:hidden}</style><script>try{(function(){var D=document.documentElement,u=function(){D.classList.remove('w15p-ld')};D.classList.add('w15p-ld');document.addEventListener('DOMContentLoaded',function(){setTimeout(u,0)});setTimeout(u,4000)})()}catch(e){}</script><script id="mirror-w11c-tryb">
+<title>Mirror · v2.76.4-w16c · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.76.4-w16c">
+<script>window.APP_VERSION='v2.76.4-w16c';</script><style id="mirror-w15p-zaslona">html.w15p-ld #screen{visibility:hidden}</style><script>try{(function(){var D=document.documentElement,u=function(){D.classList.remove('w15p-ld')};D.classList.add('w15p-ld');document.addEventListener('DOMContentLoaded',function(){setTimeout(u,0)});setTimeout(u,4000)})()}catch(e){}</script><script id="mirror-w11c-tryb">
 /* gamer-230 · v2.76.2-w15f: tryb Twórcy włącza się jawnie: ?tworca=1 (wyłącza ?tworca=0) albo window.MIRROR_TWORCA=true.
    Osobny klucz w pamięci, klucz zapisów gry bez zmian. Bez niego kotwice „kandydat”, populacja testowa miasta i przełączniki (test) są ukryte. */
 window.mgTrybTworcy=function(){try{if(window.MIRROR_TWORCA===true)return true;if(window.MIRROR_TWORCA===false)return false;
@@ -3557,7 +3557,7 @@ const retInfo=()=>{const r=S.ret;if(!r||!progStart())return null;const rw=Math.m
 const gen2Inf=P=>{const I=S.gen2Info;if(!I||I.d!==dzis()||S.gen2Stop||!P.length||!P[0].rows||!P[0].rows.length)return P;P[0].rows[0]=Object.assign({},P[0].rows[0],{d:I.t+' '+(P[0].rows[0].d||'')});return P};const gen2Ret=P=>{const R=retInfo();if(!R)return P;const f=R.f<1?R.f:1;if(f>=1&&!R.sm)return P;return P.map(b=>{const o=Object.assign({},b);if(b.ex){o.ex=b.ex.map(e=>{let s=e.s;if(R.sm&&s>1)s--;if(f<1)s=Math.min(s,Math.max(1,Math.round(e.s*f)));return s!==e.s?Object.assign({},e,{s}):e});if(f<1)o.min=Math.max(1,Math.round(b.min*f))}else if(b.rows&&f<1){o.rows=b.rows.map(r=>r.m>5?Object.assign({},r,{m:Math.max(5,Math.round(r.m*f))}):r);o.min=Math.round(o.rows.reduce((a,r)=>a+r.m,0))}return o})};const retSer=P=>{const R=retInfo();if(!R||!R.sm)return P;return P.map(b=>b.ex?Object.assign({},b,{ex:b.ex.map(e=>e.s>1?Object.assign({},e,{s:e.s-1}):e)}):b)};
 const brkGap=()=>progStart()&&S.lastTr&&!(S.ret&&S.ret.from===S.lastTr)?dayN(S.lastTr,dzis()):0;
 const prgRet=()=>{const gp=brkGap();if(gp<7)return '';const k=S.gender!=='m';const G=kgGains();const w=Math.floor((dayN(progStart(),S.lastTr)-(+S.pauseD||0))/7)+1;const adapt=gp>=42,test=gp>=90;
- return `<div class="blk" style="margin:0 0 10px;border-color:#38bdf8"><b class="lab" style="color:#38bdf8">Wracasz po ${gp} dniach przerwy</b><p style="margin:6px 0">Ciało nie zapomniało. Plan czeka tam, gdzie ${k?'skończyłaś':'skończyłeś'}: tydzień ${Math.max(1,w)}. Ostatni trening: ${dmy(S.lastTr)}.${G.length?` Twoje ciężary od pierwszego treningu: <b class="up">+${String(Math.round(G.reduce((a,x)=>a+x.g,0)*10)/10).replace('.',',')} kg</b>, to zostaje.`:' Twoje wyniki zostały.'}</p>
+ return `<div class="blk" style="margin:0 0 10px;border-color:#38bdf8"><b class="lab" style="color:#38bdf8">Wracasz po ${gp} dniach przerwy</b><p style="margin:6px 0">Ciało nie zapomniało. Plan czeka tam, gdzie ${k?'skończyłaś':'skończyłeś'}: tydzień ${(window.MW16A2?MW16A2.tydz():Math.max(1,w))}. Ostatni trening: ${dmy(S.lastTr)}.${G.length?` Twoje ciężary od pierwszego treningu: <b class="up">+${String(Math.round(G.reduce((a,x)=>a+x.g,0)*10)/10).replace('.',',')} kg</b>, to zostaje.`:' Twoje wyniki zostały.'}</p>
  ${retHow(gp,k)}<p class="sub n" style="margin:4px 0">Ciężar ustawi ostatnia seria: tyle powtórzeń, ile dasz radę z dobrą techniką.</p><details class="mor"><summary>Dlaczego nic nie przepadło?</summary><p class="sub">Efekt jednego treningu mija po kilku dniach. Efekt wielu tygodni treningu słabnie powoli, przez tygodnie i miesiące. Mięśnie nie znikają po jednej przerwie. Dlatego wracasz lżej, ale nie od zera.</p></details>
  ${adapt?`<p class="sub n" style="margin:4px 0">Przerwa dłuższa niż 6 tygodni: pierwsze 2 tygodnie to Adaptacja, czyli lżej i spokojniej.</p>`:''}${test?`<p class="sub n" style="margin:4px 0">Przerwa 3 miesiące lub dłuższa: w 2. tygodniu powrotu zrobisz testy siły i kondycji. To będzie Twój nowy punkt startu, a poprzednie wyniki zostają w historii.</p>`:''}
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="fxc on" data-k="retGo" data-v="n">Wracam do planu</button><button class="fxc" data-k="retGo" data-v="c">${k?'Byłam chora':'Byłem chory'}</button></div></div>`};
@@ -4714,7 +4714,7 @@ const silPath=b=>{const s=1.05,cx=100,h=v=>v/Math.PI/2*s*3.2;const P=[[h(b.ch)*1
  const r=P.map(([x,y])=>`${(cx+x).toFixed(1)},${y}`),l=P.slice().reverse().map(([x,y])=>`${(cx-x).toFixed(1)},${y}`);return `M${cx},40 L${r.join(' L')} L${cx+6},262 L${cx},214 L${cx-6},262 L${l.join(' L')} Z`};
 const silSvg=()=>{if(obwBad().length)return `<div class="obwfix">${obwMsg()}<button class="btn ghost" data-k="go" data-v="F-11">Popraw pomiar</button></div>`;const b=bodyM(),n=bodyNow(b);return `<svg viewBox="0 0 200 280" class="sil" role="img" aria-label="Kontur sylwetki: start i Pomiar 1"><circle cx="100" cy="22" r="15" fill="none" stroke="#475569" stroke-width="1.5"/><path d="${silPath(b)}" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 4"/><path d="${silPath(n)}" fill="rgba(0,229,255,.06)" stroke="var(--cyan)" stroke-width="2"/></svg>`};
 const fdl=x=>(x>0?'+':'')+String(Math.round(x*10)/10).replace('.',',')+' cm';
-const futBod=()=>{const n=mains(target()),c=trC(),zb=zbr(),L=fLeft();const done=Math.max(simW()-1,0)*n+(S.mdone&&!S.rescue?1:0);const wks=Math.max(simW()-1,0)+(L!=null?Math.ceil(L/7):12);const se=c.baza+c.wytr+c.moc;const XK=S.px?pxK(null):null;return {se:XK?XK.tot:se*done,seP:XK?XK.plan*wks:se*n*wks,zb:S.m1a?silSum():zb*done,zbP:zb*n*wks,L}};
+const futBod=()=>{const n=mains(target()),c=trC(),zb=zbr(),L=fLeft();const done=Math.max(simW()-1,0)*n+(S.mdone&&!S.rescue?1:0);const wks=Math.max(simW()-1,0)+(L!=null?Math.ceil(L/7):12);const se=c.baza+c.wytr+c.moc;const XK=S.px?pxK(null):null;return {se:(window.MW16A2&&MW16A2.praca()?MW16A2.praca().k:(XK?XK.tot:se*done)),seP:XK?XK.plan*wks:se*n*wks,zb:(window.MW16A2&&MW16A2.praca()?MW16A2.praca().s:(S.m1a?silSum():zb*done)),zbP:zb*n*wks,L}};
 const CWH={bz:'bieżnia',st:'stadion',gps:'trasa z GPS'};
 const psItems=()=>[['Waga i obwody',true,'',''],['Zdjęcia sylwetki',!!S.photos,'gor','F-11f'],['Pozostałe obwody',!!S.calX,'go','F-11d'],[psStr()[0],!!(S.mdone&&!S.rescue&&(S.exp==='reg'||simW()>=(stTesty()[0]||2))),'',psStr()[1]],['Test Coopera, 12 minut',!!S.coopOK,'gor','F-16k']];
 const DACC=['poniedziałek','wtorek','środę','czwartek','piątek','sobotę','niedzielę'];
@@ -15938,7 +15938,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.76.3-w15r';
+  var WARIANT = 'tworca', BUILD = 'v2.76.4-w16c';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -16162,7 +16162,7 @@ const cityIn=()=>'W ⟦L⟧';
 /* ---------- Nić powodu (NR-01): powód z rozmowy w dniu 0 wraca w momentach łuku ---------- */
 const PAIN={
  a:{l:()=>W('nie widziałaś efektów i odpuszczałaś','nie widziałeś efektów i odpuszczałeś'),
-  open:()=>[`Mówiłeś, że odpuszczałeś, kiedy nie było widać efektu.`,`Ciało dopiero uczy się ruchu, więc w lustrze jeszcze nie zobaczysz zmiany. Zobaczysz za to swoją pracę: każdy domknięty trening.`],
+  open:()=>[`Mówiłeś, że odpuszczałeś, kiedy nie było widać efektu.`,(window.MW16A2&&!MW16A2.adapt()?`Tym razem nie zostajesz z domysłem: masz zapisaną pracę i trenera, który na jej podstawie decyduje, co dalej.`:`Ciało dopiero uczy się ruchu, więc w lustrze jeszcze nie zobaczysz zmiany. Zobaczysz za to swoją pracę: każdy domknięty trening.`)],
   prog:()=>[`To ten moment, o którym mówiłeś w pierwszej rozmowie.`,`Zmiany jeszcze nie widać, ale praca już się zbiera. Ciało porównasz ze startem przy pomiarze z planu. Do tego czasu liczy się jedno: domknąć tydzień.`],
   pre:()=>[`Na to czekałeś od pierwszej rozmowy.`,`Za kilka dni pierwszy raz porównamy ciało ze startem, w tych samych warunkach.`],
   pop:()=>[`Mówiłeś, że odpuszczałeś, bo nie widziałeś efektów.`,`To pierwszy efekt, który nie jest wrażeniem: jest zmierzony w tych samych warunkach co na starcie.`],
@@ -19633,7 +19633,7 @@ var MG260 = (function () {
     var o = [];
     function m(klucz, nazwa, jedn, os, low, pkt) { pkt = pkt.filter(function (p) { return p.v !== null && p.v !== undefined; }); if (pkt.length) o.push({ klucz: klucz, nazwa: nazwa, jedn: jedn, os: os, low: low, pkt: pkt }); }
     var s1 = cNum(Sx.pm1s), sT = cNum(Sx.pmTs);
-    m('brama_przysiad', 'Siła: powtórzenia z ciężarem ze startu', 'powt.', 'sila', 0, [{ e: 'Start', v: (s1 || sT) ? 12 : null }, { e: 'Pomiar 1', v: s1 }, { e: 'Test końcowy', v: sT }]);
+    m('brama_przysiad', 'Siła: powtórzenia z ciężarem ze startu', 'powt.', 'sila', 0, [{ e: 'Start', v: null }, { e: 'Pomiar 1', v: s1 }, { e: 'Test końcowy', v: sT }]);
     listaTestow().forEach(function (t) {
       if (t.j >= 10) return;
       m('max_' + t.j, t.nazwa + ': test max', 'kg', 'sila', 0, [{ e: 'Etap 1', v: cNum(najlepszyMax(Sx, t.j)) }, { e: 'Etap 2', v: cNum(najlepszyMax(Sx, t.j + 10)) }]);
@@ -20623,7 +20623,7 @@ body.g26-map #screen [class*="glow"],body.g26-map #screen [class*="puls"]{animat
  function sek(t){ return '<h2 class="st">'+t+'</h2>'; }
  function maKierunek(){ return !!(S.av&&(S.wmd||((S.g260&&S.g260.onb)||0)>=1)); }
  function tw(){ try{ var p=plan(); var t=p&&MGPLAN.testWs(p); if(t&&t.length) return t; }catch(e){} return []; }
- function tydzIx(p){ var s=(S.g260&&+S.g260.tydz)||0; return Math.max(0,Math.min(p.tygodnie.length-1,s)); }
+ function tydzIx(p){ var s=(window.MW16A2?MW16A2.tydz()-1:(S.g260&&+S.g260.tydz)||0); return Math.max(0,Math.min(p.tygodnie.length-1,s)); }
  function praca(t){ if(!t) return null; if(t.typ!=='build') return {test:1,serie:0,min:0};
   var ser=0,min=0; (t.dni||[]).forEach(function(d){ if(d.rodzaj==='wolny') return; ser+=(d.serie||0)*((d.cwiczenia||[]).length);
    if(d.aerob&&d.aerob.minuty) Object.keys(d.aerob.minuty).forEach(function(z){ min+=+d.aerob.minuty[z]||0; }); });
@@ -21234,7 +21234,7 @@ if(a1){
   var oldT=old.replace(/g26-scena/g,'g26-scena-tw').replace(/ data-g26k?="[^"]*"/g,'');
   var P=planGen(),m=S.gender==='m',kier='';try{kier=wmName()}catch(e){}
   var tg=null;try{tg=wmTgt()}catch(e){}
-  var silaT=0,kondT=0;try{silaT=Math.round(silSum())||0}catch(e){}try{kondT=(pxK(null)||{}).tot||0}catch(e){}
+  var silaT=0,kondT=0;try{silaT=Math.round(silSum())||0}catch(e){}try{kondT=(pxK(null)||{}).tot||0}catch(e){}try{var P263=window.MW16A2&&MW16A2.praca();if(P263){silaT=P263.s;kondT=P263.k}}catch(e){}
   function row(ic,nm,a,b,bs){return '<div class="k8r"><span>'+ic+nm+'</span><b>'+a+'</b><span class="k8f">'+b+(bs?'<small>'+bs+'</small>':'')+'</span></div>'}
   var rows='<div class="k8r k8h"><span>Parametr</span><span>Ty teraz</span><span>Ty z przyszłości</span></div>';
   if(S.w)rows+=row('','Waga',fm(S.w)+' kg',(S.goal==='red'&&S.rkg)?'ok. '+fm(S.w-S.rkg)+' kg':'—',(S.goal==='red'&&S.rkg)?'cel redukcji':'bez celu wagi');
@@ -22491,7 +22491,7 @@ function nalezne(){if(!sym())return null;var w=tw(),L=dl(),dz=dzien(),D=S.w2dSc|
  if(ok('przekazanie'))c.przekazanie={key:'przekazanie',w:w};
  if((S.mdone&&!S.rescue)||hl()){if(ok('pierwszy'))c.pierwszy={key:'pierwszy',w:w}}
  var od=(S.sym&&S.sym.odegrane)||{};Object.keys(od).forEach(function(k){var m=/^(przerwa-swiadoma|wygasanie)@(\d+)$/.exec(k);if(m&&w>+m[2]&&ok('powrot@'+m[2])&&!c.powrot)c.powrot={key:'powrot@'+m[2],w:w}});
- if(testy().indexOf(w)>=0&&ok('pomiar@'+w))c.pomiar={key:'pomiar@'+w,w:w};
+ if(false&&testy().indexOf(w)>=0&&ok('pomiar@'+w))c.pomiar={key:'pomiar@'+w,w:w};
  if(w>=2&&w-1<=L&&ok('domkniecie@'+(w-1)))c.domkniecie={key:'domkniecie@'+(w-1),w:w-1,dolina:(w-1)===L};
  if(w<=L){var o=odc().find(function(o){return o.od===w&&o.typ==='trening'&&o.j>0&&(o.s||o.k)});if(o&&ok('faza@'+w))c.faza={key:'faza@'+w,w:w}}
  for(var j=0;j<KOL.length;j++)if(c[KOL[j]])return {id:KOL[j],k:c[KOL[j]]};return null}
@@ -26164,7 +26164,7 @@ function nalezna(sid){
  /* 2. Pierwszy trening: F-14b po pierwszej sesji (ten sam warunek co nagłówek „Pierwszy trening za Tobą”); przy blokadzie nie startuje (04 §7) */
  if(false&&sid==='F-14b'&&!hl()&&S.mdone&&seriaOK()&&!S.rescue&&dzisiaj(S.ft1)&&ses()<=1&&!byla('pierwszy'))return {id:'pierwszy',key:'pierwszy'};
  /* 5. Pomiar: F-16br zaraz po „Mam wynik · odsłoń” (pm1o/pmTo z dzisiejszą datą); przy blokadzie nie startuje */
- if(sid==='F-16br'&&!hl()){var t=S.pmTo&&dzisiaj(S.pmTd)?'pmT':S.pm1o&&dzisiaj(S.pm1d)?'pm1':'';
+ if(false&&sid==='F-16br'&&!hl()){var t=S.pmTo&&dzisiaj(S.pmTd)?'pmT':S.pm1o&&dzisiaj(S.pm1d)?'pm1':'';
   if(t&&!byla('pomiar@'+t))return {id:'pomiar',key:'pomiar@'+t,t:t}}
  return null}
 
@@ -27197,7 +27197,7 @@ function cel(){var kond=S.road==='aerob'||S.goal==='kon';if(kond)return 'Kondycj
 
 function l1Z(o,c,n){n=n||1;if(o.brak)return 'Level '+n+' · plan w przygotowaniu';
  if(o.okres==='po')return 'Level '+n+' za Tobą · tydzień po planie';
- return 'Level '+n+' · '+(c?c+' · ':'')+OKN[o.okres]+', tydzień '+o.poz.x+' z '+o.poz.y}
+ return 'Level '+n+' · '+(c?c+' · ':'')+OKN[o.okres]+', tydzień '+o.w+' z '+o.L}
 function l2Z(o){if(o.brak)return 'Gdy trener zatwierdzi plan, zobaczysz tu swoje tygodnie.';
  var p=[],z=o.nast,w=o.w;
  if(o.okres==='po')return z?'Pomiar '+z.n+' do uzupełnienia · potem Level 2':'Dalej: Level 2, ustalasz go z trenerem';
@@ -27236,7 +27236,7 @@ function krotko(el){try{var l=el.querySelector('.w15c-pasek .w15c-l2');if(!l||l.
 var KAM_TXT='Adaptacja za Tobą. Od tygodnia 3 plan krok po kroku dokłada Ci pracy.',KAM_ROBOCZE=true;
 function home(sc){var wkc=sc.querySelector('.wkc');if(!wkc||wkc.querySelector('[data-w15c="pasek"]'))return;var o=stan();
  wkc.insertAdjacentHTML('afterbegin',pasekH(o,true)+(o.brak?'':'<div class="w15c-klin" aria-hidden="true"></div>'));
- if(!o.brak&&o.w>=3&&o.w<=o.L&&!S.w15cKam){var p=wkc.querySelector('[data-w15c="pasek"]');
+ if(!o.brak&&o.w===o.zakres.adaptacja[1]+1&&o.w<=o.L&&!S.w15cKam){var p=wkc.querySelector('[data-w15c="pasek"]');
   p.insertAdjacentHTML('afterend','<div class="w15c-kam w15c-raz" role="status" data-w15c="kam" data-robocze="trener"><b>Kamień milowy: koniec adaptacji</b>'+esc(KAM_TXT)+'<br><button type="button" data-w15c="kam-ok">Dalej</button></div>')}
  krotko(wkc);klin(wkc);setTimeout(function(){klin(wkc)},120);
  /* jeden wskaźnik pomiaru: ten sam Pomiar i ten sam tydzień co pasek */
@@ -27767,7 +27767,7 @@ function each(sc,s,f){Array.prototype.forEach.call(sc.querySelectorAll(s),f)}
 /* pkt 6: nazwa okresu z planu (jak na pasku Levelu) zamiast nazwy fazy szablonu: „Adaptacja, tydzień 1 z 2” */
 var OKD={adaptacja:'Adaptacja',progresja:'Progresja według planu',proby:'Próby i zejście'};
 var FZ=/^(\s*)(Wprowadzenie|Zasadnicza|Najmocniejsze tygodnie)(\s*·\s*tydzień \d+ z \d+)?(?=\s*·|\s*$)/;
-function okres(){var o=T(function(){return MW15C.stan()},null);if(!o||o.brak||!o.poz||!OKD[o.okres])return '';return OKD[o.okres]+', tydzień '+o.poz.x+' z '+o.poz.y}
+function okres(){var o=T(function(){return MW15C.stan()},null);if(!o||o.brak||!o.poz||!OKD[o.okres])return '';return OKD[o.okres]+', tydzień '+o.w+' z '+o.L}
 function fazaTeraz(){return T(function(){return MDZIEN.faza(+T(function(){return simW()},1))},'')||''}
 function zmien(v,ok,fz){var m=v.match(FZ);if(!m||m[2]!==fz)return v;var reszta=v.slice(m[0].length);if(/^\s*·\s*tydz/i.test(reszta))return v;return m[1]+ok+reszta}
 function okresy(root){if(!root)return;var ok=okres(),fz=fazaTeraz();if(!ok||!fz)return;
@@ -28236,7 +28236,7 @@ function opisProby(bl,o){o=o||{};if(!bl||!bl.length)return null;
  return null}
 /* Uwaga (gamer-255): przy planie z generatora bloki dnia mają próby w tygodniach 5 i 14, a MPLAN.testWs() może zwracać tygodnie wzorca [3,13];
    dlatego próbę rozpoznajemy po blokach dnia, a dla wzorca (bez bloków próby) po trybie dnia MDZIEN 'test'. */
-function proba(){var bl=T(function(){return trPlan()},null),o={rodz:rodzSily(),bez:bezpieczna()},p=opisProby(bl,o);if(p)return p;
+function proba(){if(window.MW16A2&&MW16A2.powrot())return null;var bl=T(function(){return trPlan()},null),o={rodz:rodzSily(),bez:bezpieczna()},p=opisProby(bl,o);if(p)return p;
  /* wzorzec: tydzień testowy z planu; 'chwila' to pierwszy dzień tygodnia nowego typu (MDZIEN), dalej 'test' */
  var w=T(function(){return simW()},0),tr=T(function(){return MDZIEN.tryb()},'');if(!w||(tr!=='test'&&tr!=='chwila'))return null;
  if((T(function(){return MPLAN.testWs()},[])||[]).indexOf(w)<0||T(function(){return MPLAN.typTygodnia(w)},'')!=='test')return null;
@@ -28337,11 +28337,11 @@ window.MW15M={wersja:VER,opisProby:opisProby,proba:proba,poPlanie:poPlanie,nowyP
 try{var f=screens.find(function(x){return x.id==='F-16'});if(f)f.note=(f.note?f.note+' ':'')+'Notatka wersji v2.76.3-w15n (gamer-255, 29.12): w tygodniu prób Operacja dnia, kafel ★, odprawa i ekran treningu mówią, jaka próba jest dziś (z planu; 55+ i ograniczenia: wersja bezpieczna), bez punktów, których plan nie daje. Po ostatnim tygodniu planu: Level 1 ukończony, Operacja dnia prowadzi do wyniku w Lustrze, plan Levelu 2 przygotuje trener; trening z szablonu nazwany uczciwie; karta Level 2 dopiero po zatwierdzeniu nowego planu, zwinięta pod kaflami.'}catch(e){}
 })();
 </script>
-<style id="mirror-n4s">/* gamer-256 · v2.76.3-w15r · N-2 (próbka odbior-n): Ty z przyszłości w pełnym kolorze z niebieską aurą; owal nie ucina daty */
+<style id="mirror-n4s">/* gamer-256 · v2.76.4-w16a · N-2 (próbka odbior-n): Ty z przyszłości w pełnym kolorze z niebieską aurą; owal nie ucina daty */
 html.w8 .phone.phone.phone.phone.phone.phone.phone.phone .k8a1 .k8scena [data-g26k="przyszlosc"] .mf2{filter:drop-shadow(0 0 5px rgba(0,229,255,.95)) drop-shadow(0 0 16px rgba(0,229,255,.55))!important}
 #screen .fut.w15b-aura.w15b-aura:has(> .fcl){border-radius:18px!important;box-shadow:none!important}</style>
 <script id="mirror-n4">
-/* gamer-256 · v2.76.3-w15r · N-4 (próbka odbior-n + dokończenie): „Zacznij próbę siły ›” pod rozgrzewką prowadzi do zapisu wyniku (F-16o).
+/* gamer-256 · v2.76.4-w16a · N-4 (próbka odbior-n + dokończenie): „Zacznij próbę siły ›” pod rozgrzewką prowadzi do zapisu wyniku (F-16o).
    Rodzaj próby z MW15M.proba() (silnik planu; 55+ i ograniczenia: wersja bezpieczna, bez maksa). Po zapisie próby (S.pm1o / S.pmTo)
    kolejne dni prób w tym tygodniu pokazują plan dnia i „Próba siły zapisana ✓”, bez drugiego przycisku. */
 (function(){var R=render;
@@ -28372,7 +28372,7 @@ function wszystko(){dodaj();rodzaj();poZapisie()}
 render=function(){if(sid()!=='F-16o'&&sid()!=='F-17t')delete S.w15pPr;var r=R.apply(this,arguments);wszystko();setTimeout(wszystko,80);setTimeout(poZapisie,1600);return r}})();
 </script>
 <script id="mirror-w15p">
-/* gamer-256 · v2.76.3-w15r · N-5: „Zanim zaczniesz” z datą odhaczenia; z innego dnia pytamy na nowo. N-19: jeden „Domknij tydzień”. */
+/* gamer-256 · v2.76.4-w16a · N-5: „Zanim zaczniesz” z datą odhaczenia; z innego dnia pytamy na nowo. N-19: jeden „Domknij tydzień”. */
 (function(){
 function blad(m,e){(window.__mgErr=window.__mgErr||[]).push('w15p.'+m+' '+(e&&e.message||e))}
 function dz(){try{return dzis()}catch(e){return ''}}
@@ -28394,7 +28394,7 @@ var R=render;render=function(){var r=R.apply(this,arguments);zapiszKc();jedenDom
 })();
 </script>
 <script id="mirror-n1">
-/* gamer-256 · v2.76.3-w15r · N-1 (próbka odbior-n): ekran z zapisu przywracany dopiero tu, gdy wszystkie moduły dopisały ekrany i układ; potem jeden render() i zdjęcie zasłony. */
+/* gamer-256 · v2.76.4-w16a · N-1 (próbka odbior-n): ekran z zapisu przywracany dopiero tu, gdy wszystkie moduły dopisały ekrany i układ; potem jeden render() i zdjęcie zasłony. */
 (function(){try{var n=window.__svI2;if(typeof n==='number'&&i===0&&n>0&&n<screens.length&&window.top===window&&!/lab/.test(location.hash))i=n}catch(e){}
 try{window.MW15P_brc&&MW15P_brc()}catch(e){}
 try{render()}catch(e){(window.__mgErr=window.__mgErr||[]).push('w15p.n1 '+e.message)}
@@ -28411,5 +28411,498 @@ var R0=render;function uloz(){try{if(screens[i].id!=='F-LU')return;var sc=docume
  var pr=[],n=box.previousElementSibling;while(n){if(!/\bthd\b/.test(n.className||'')&&!n.querySelector('.thd')&&n.getBoundingClientRect().height>0)pr.push(n);n=n.previousElementSibling}
  pr.forEach(function(x){box.after(x)})}catch(e){(window.__mgErr=window.__mgErr||[]).push('w15r '+e.message)}}
 render=function(){var r=R0.apply(this,arguments);uloz();setTimeout(uloz,90);return r}})()</script>
+<style id="mirror-w16a">
+/* gamer-258 · v2.76.4-w16a · zatwierdzanie planu przez trenera. Neutralne: tusz na tle, kolor tylko ⚠ (#f59e0b). */
+.w16k h2,.w16w h2{margin:4px 0 6px}
+.w16k .w2main{width:100%;min-height:48px;margin-top:10px}
+.w16k .w2row,.w16w .w2row,.w16pt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;margin-top:8px;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.w16r span,.w16pt span{display:flex;flex-direction:column;gap:2px}
+.w16r small,.w16pt small{font-size:12.5px;opacity:.78;line-height:1.35}
+.w16r em,.w16k .w2row em,.w16pt em{font-style:normal;font-size:13px;white-space:nowrap;opacity:.9}
+.w16on{border-style:dashed}
+.w16q{margin:8px 0;padding:8px 12px;border-left:3px solid currentColor;font-size:14px;line-height:1.45}
+.w16tw{margin-top:14px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.22)}
+.w16tw .w2two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.w16tw .w2row{margin-top:6px;font-size:13.5px}
+.w16pt{margin:14px 0 4px}
+.th-c .w16k .w2row,.th-c .w16w .w2row,.th-c .w16pt{border-color:rgba(15,23,42,.28)}
+.th-c .w16tw{border-top-color:rgba(15,23,42,.28)}
+#w16s{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#w16s .k{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:#0f1117;color:#f1f5f9;border:1px solid rgba(255,255,255,.18);border-bottom:0;border-radius:18px 18px 0 0;padding:18px 16px 22px;font-size:14.5px;line-height:1.5}
+#w16s .t{display:block;font-size:18px;margin-bottom:6px}
+#w16s p{margin:6px 0}
+#w16s dl{margin:8px 0}#w16s dt{font-weight:700;margin-top:6px}#w16s dd{margin:2px 0 0}
+#w16s .w{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#w16s .g,#w16s .d{flex:1 1 140px;min-height:46px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;padding:10px 12px}
+#w16s .g{background:#f1f5f9;color:#0b0d12;border:1px solid #f1f5f9}
+#w16s .g[disabled]{opacity:.4;cursor:not-allowed}
+#w16s .d{background:transparent;color:#f1f5f9;border:1px solid rgba(255,255,255,.3)}
+#w16s .w16m{flex-basis:100%}
+#w16s .w16c{width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#000;color:#f1f5f9;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;user-select:text;-webkit-user-select:text}
+#w16s .s{min-height:1.2em;font-size:13.5px}
+#w16s .w16e::before,#w16s .w16i::before{content:''}
+#w16s .w16i{padding:8px 10px;border:1px solid #f59e0b;border-radius:10px}
+#w16s .w16h{display:block;font-weight:700;margin-top:12px}
+#w16s .w16b{font-size:13.5px}
+#w16s .w16tyg p{margin:2px 0;font-size:13px}
+#w16s details{margin-top:8px}#w16s summary{cursor:pointer;min-height:32px}
+#w16s.w16j .k{background:#fff;color:#0f172a;border-color:#0f172a}
+#w16s.w16j .g{background:#0f172a;color:#fff;border-color:#0f172a}
+#w16s.w16j .d{color:#0f172a;border-color:rgba(15,23,42,.4)}
+#w16s.w16j .w16c{background:#f8fafc;color:#0f172a;border-color:rgba(15,23,42,.35)}
+</style>
+<script id="mirror-w16a">
+/* gamer-258 · v2.76.4-w16a · Zatwierdzanie planu przez trenera (DD-1113 pkt 1, DD-1128; decyzja Dawida 29.12).
+   1. Po onboardingu, bez zatwierdzonego planu: Home i Trening pokazują ten sam stan („Wyślij plan trenerowi”,
+      potem „Trener sprawdza Twój plan”, do 48 godzin od wysłania). Termin liczy się od potwierdzenia wysłania.
+      Plan nigdy nie odblokowuje się sam. Ogólny szablon nie zastępuje planu (trPlan zwraca blok oczekiwania).
+   2. Lekkie wprowadzenie (spacer, mobilizacja, poznanie gry): bez punktów, bez sesLog, nie uruchamia tygodnia 1.
+      Ograniczenie zdrowotne bez zgody lekarza: tylko poznanie gry.
+   3. Kod planu: wersja + suma kontrolna (FNV-1a 32), tylko odpowiedzi potrzebne do odtworzenia planu.
+      Kody NIE są zabezpieczeniem kryptograficznym: suma wykrywa ucięcie i literówki, nie fałszerstwo.
+   4. Panel trenera (tylko wersja twórcy): odtwarza plan na osobnym obiekcie, nie zapisuje nic do S.
+   5. Kod trenera pasuje tylko do tych odpowiedzi, tego planu i tej prośby. Po dobrym kodzie: MGPLAN.zatwierdzWS(S,'kod-trenera').
+   6. Zapisy z zatwierdzonym planem (gen2OK bez gen2Stop albo program v1) bez zmian. Silnik planu bez zmian.
+   Zapis: S.w16a w istniejącym S (MIRROR_KEY bez zmian). */
+(function(){
+'use strict';
+var W=window;
+function blad(m,x){try{(W.__mgErr=W.__mgErr||[]).push('W16a.'+m+':'+String(x&&x.message||x))}catch(e){}}
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function Gx(a,b){try{return g(a,b)}catch(x){return a}}
+function teraz(){return (typeof W.__w16aNow==='number')?W.__w16aNow:Date.now()}
+function dzisD(){try{return dzis()}catch(e){var d=new Date(teraz());return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}}
+function godz(ms){var d=new Date(ms);return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+', '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function zap(){try{if(typeof zapisz==='function'){zapisz();return}}catch(e){}try{if(typeof save==='function')save()}catch(e){}}
+function tworca(){try{if(W.MIRROR_DEMO)return true;if(/\/lab\//.test(location.pathname))return true;return !!(W.MIRROR_PWA&&W.MIRROR_PWA.wariant==='tworca')}catch(e){return false}}
+function S_(){try{return S}catch(e){return null}}
+var H48=48*3600*1000;
+
+/* ---------- kodowanie: UTF-8 + base64url + FNV-1a (bez zależności od przeglądarki) ---------- */
+var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function utf8(s){var o=[];for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);
+  if(c>=0xD800&&c<0xDC00&&i+1<s.length){var d=s.charCodeAt(i+1);if(d>=0xDC00&&d<0xE000){c=0x10000+((c-0xD800)<<10)+(d-0xDC00);i++}}
+  if(c<0x80)o.push(c);else if(c<0x800)o.push(0xC0|c>>6,0x80|c&63);else if(c<0x10000)o.push(0xE0|c>>12,0x80|c>>6&63,0x80|c&63);else o.push(0xF0|c>>18,0x80|c>>12&63,0x80|c>>6&63,0x80|c&63)}return o}
+function zUtf8(b){var s='',i=0;while(i<b.length){var c=b[i++];
+  if(c<0x80)s+=String.fromCharCode(c);
+  else if(c<0xE0){s+=String.fromCharCode((c&31)<<6|b[i++]&63)}
+  else if(c<0xF0){var c2=b[i++],c3=b[i++];s+=String.fromCharCode((c&15)<<12|(c2&63)<<6|c3&63)}
+  else{var d2=b[i++],d3=b[i++],d4=b[i++],u=((c&7)<<18|(d2&63)<<12|(d3&63)<<6|d4&63)-0x10000;s+=String.fromCharCode(0xD800+(u>>10),0xDC00+(u&1023))}}return s}
+function b64(b){var s='';for(var i=0;i<b.length;i+=3){var n=b[i]<<16|(b[i+1]||0)<<8|(b[i+2]||0);
+  s+=B64.charAt(n>>18&63)+B64.charAt(n>>12&63)+(i+1<b.length?B64.charAt(n>>6&63):'')+(i+2<b.length?B64.charAt(n&63):'')}return s}
+function zB64(s){var o=[],n=0,k=0;for(var i=0;i<s.length;i++){var v=B64.indexOf(s.charAt(i));if(v<0)return null;n=(n<<6|v)&0xFFFFFF;k+=6;if(k>=8){k-=8;o.push(n>>k&255)}}return o}
+function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
+function kanon(x){if(x===null||typeof x!=='object')return JSON.stringify(x===undefined?null:x);
+  if(Array.isArray(x))return '['+x.map(kanon).join(',')+']';
+  return '{'+Object.keys(x).sort().filter(function(k){return x[k]!==undefined}).map(function(k){return JSON.stringify(k)+':'+kanon(x[k])}).join(',')+'}'}
+var RODZ={PLAN:'MIRROR-PLAN',TRENER:'MIRROR-TRENER'},WER=1;
+function koduj(rodz,obj){var p=b64(utf8(kanon(obj))),g=RODZ[rodz]+'-'+WER+'.'+p;return g+'.'+fnv(g)}
+/* czytaj(tekst) -> {ok, rodz, obj} albo {ok:false, blad:'pusty'|'format'|'suma'|'wersja'|'tresc'} */
+function czytaj(t){t=String(t==null?'':t).replace(/\s+/g,'');if(!t)return {ok:false,blad:'pusty'};
+  var m=/MIRROR-(PLAN|TRENER)-(\d+)\.([A-Za-z0-9_-]*)\.?([0-9a-f]{0,8})/.exec(t);if(!m)return {ok:false,blad:'format'};
+  var rodz=m[1],wer=+m[2];if(wer!==WER)return {ok:false,rodz:rodz,blad:'wersja'};
+  if(m[4].length!==8||fnv('MIRROR-'+rodz+'-'+m[2]+'.'+m[3])!==m[4])return {ok:false,rodz:rodz,blad:'suma'};
+  var b=zB64(m[3]),o=null;try{o=JSON.parse(zUtf8(b||[]))}catch(e){o=null}
+  if(!o||typeof o!=='object')return {ok:false,rodz:rodz,blad:'tresc'};return {ok:true,rodz:rodz,obj:o}}
+
+/* ---------- odpowiedzi potrzebne do odtworzenia planu (biała lista; bez imienia, zdjęć, adresu, historii) ---------- */
+var POLA=['gender','age','ageB','w','h','kgq','rkg','rt','exp','freq','freqB','wf','lvl','tw','twS','twLater','twQ','twRet','twStep','goal','dir','road','st1','gym','plg','bands','wk','days','mins','dmx','tPora','xmv','xmvd','xmvp','lim','cons','chol','months','mreg','gnw','fz16'];
+var PREF=/^(eq|pl|ac)[A-ZŁŚŻ]/;
+function lims(){try{return (typeof LIMS!=='undefined'&&LIMS&&LIMS.length)?LIMS:[]}catch(e){return []}}
+function odpowiedzi(Sx){var a={},L=lims();Sx=Sx||{};
+  POLA.forEach(function(k){var v=Sx[k];if(v!==undefined&&v!==null&&v!=='')a[k]=v});
+  Object.keys(Sx).sort().forEach(function(k){if(PREF.test(k)&&Sx[k])a[k]=Sx[k]});
+  var lm=[];Object.keys(Sx).sort().forEach(function(k){if(k.length>2&&k.indexOf('lm')===0&&Sx[k]){var j=L.indexOf(k.slice(2));lm.push([j>=0?j:k.slice(2),Sx[k]])}});
+  if(lm.length)a.$lm=lm;return a}
+function odtworz(a){var Sx={},L=lims();Object.keys(a||{}).forEach(function(k){if(k==='$lm')return;if(POLA.indexOf(k)>=0||PREF.test(k))Sx[k]=JSON.parse(JSON.stringify(a[k]))});
+  ((a&&a.$lm)||[]).forEach(function(x){var t=typeof x[0]==='number'?L[x[0]]:x[0];if(t)Sx['lm'+t]=x[1]});return Sx}
+/* skrót odpowiedzi: ten sam odcisk, którym silnik wykrywa potrzebę nowego planu (MGPLAN.odcisk + zdrowie jak odciskZdr) */
+function odciskZdr(Sx){return JSON.stringify([Sx.lim||null,Sx.cons||null,Object.keys(Sx).filter(function(k){return k.length>2&&k.indexOf('lm')===0&&Sx[k]}).sort()])}
+function odpHash(Sx){Sx=Sx||{};try{if(W.MGPLAN&&MGPLAN.odcisk)return fnv(MGPLAN.odcisk(Sx)+'|'+odciskZdr(Sx))}catch(e){blad('odcisk',e)}return fnv(kanon(odpowiedzi(Sx)))}
+function planHash(pl){if(!pl||!pl.status)return '00000000';
+  return fnv(kanon({poz:pl.status.poziom,bl:(pl.status.blokady||[]).map(function(b){return [b.id,b.rodzaj||'']}),tyg:pl.tygodnie||[],mez:pl.mezocykl||null}))}
+function zbuduj(Sx){try{return W.MGPLAN&&MGPLAN.zbuduj?MGPLAN.zbuduj(Sx,{}):null}catch(e){blad('zbuduj',e);return null}}
+function zdrowieBezZgody(Sx){Sx=Sx||{};return Sx.lim==='yes'&&Sx.cons!=='ok'}
+
+/* ---------- stan gracza ---------- */
+function zatw(){var s=S_();if(!s)return false;return !!(s.gen2OK&&s.gen2Plan&&!s.gen2Stop)||!!(s.m1a&&s.genOK)}
+function gotowy(){try{return typeof trReady==='function'?!!trReady():false}catch(e){return false}}
+function sym(){try{return !!(W.MSYM&&MSYM.aktywna&&MSYM.aktywna())}catch(e){return false}}
+function planTestowy(){var s=S_();return !!(s&&s.mplanTest)}
+function czeka(){return !!S_()&&gotowy()&&!zatw()&&!sym()&&!planTestowy()}
+function nonce(){return fnv(String(teraz())+':'+Math.random()).slice(0,6)}
+/* stan(): S.w16a = {o: skrót odpowiedzi, n: prośba, wys: ms potwierdzenia wysłania, wysN, uw:{t,ms}, ok:{ms,d,nowy}, hist:[stare o], wpr:{dzień:{s,m,g}}} */
+function stan(){var s=S_();if(!s)return {};var st=s.w16a;if(!st||typeof st!=='object')st=s.w16a={};
+  if(czeka()){var o=odpHash(s);if(st.o!==o){if(st.o){st.hist=(st.hist||[]).concat([st.o]).slice(-5)}st.o=o;st.n=nonce();st.wys=null;st.wysN=0;st.uw=null}}
+  return st}
+var CACHE={o:null,pl:null};
+function planGracza(){var s=S_(),o=kanon(odpowiedzi(s));if(CACHE.o!==o){CACHE.o=o;CACHE.pl=zbuduj(s)}return CACHE.pl}
+function etap(){var s=S_(),st=stan();if(zdrowieBezZgody(s))return 'zgoda';var pl=planGracza();
+  if(!st.wys)return st.uw?'uwaga':'wyslij';if(st.uw)return 'uwaga';return (teraz()-st.wys>=H48)?'po48':'czeka'}
+function kodGracza(){var s=S_(),st=stan(),pl=planGracza();
+  return koduj('PLAN',{a:odpowiedzi(s),o:st.o,p:planHash(pl),n:st.n,g:pl&&pl.wersjaGeneratora||null,z:pl&&pl.status?pl.status.poziom:null})}
+
+/* ---------- kod od trenera (gracz) ---------- */
+var KOM={pusty:'Wklej kod od trenera.',format:'To nie wygląda na kod od trenera. Skopiuj go jeszcze raz, w całości.',
+  suma:'Kod jest niepełny albo zmieniony. Skopiuj go jeszcze raz, w całości.',tresc:'Kod jest niepełny albo zmieniony. Skopiuj go jeszcze raz, w całości.',
+  wersja:'Ten kod jest z innej wersji aplikacji. Poproś trenera o nowy kod.',
+  plan:'To Twój kod do wysłania trenerowi. Tutaj wklejasz odpowiedź od trenera.',
+  inny:'Ten kod jest do innego planu. Sprawdź, czy to odpowiedź na Twój kod.',
+  stary:'To kod do Twojego wcześniejszego planu. Od tamtej pory zmieniły się odpowiedzi. Wyślij trenerowi nowy plan.',
+  prosba:'To odpowiedź na wcześniejsze wysłanie. Poproś trenera o kod do ostatniego wysłanego planu.',
+  zmiana:'Plan zmienił się od wysłania (na przykład po aktualizacji aplikacji). Wyślij plan trenerowi jeszcze raz.',
+  odmowa:'Tego planu nie da się zatwierdzić. Trener ułoży go z Tobą osobiście.',
+  juz:'Twój plan jest już zatwierdzony.',blad:'Zapis nie przeszedł. Spróbuj jeszcze raz.'};
+function kodOdTrenera(tekst){var s=S_();if(!s)return {ok:false,kom:KOM.blad};if(zatw())return {ok:false,kom:KOM.juz};
+  var r=czytaj(tekst);if(!r.ok)return {ok:false,blad:r.blad,kom:KOM[r.blad]||KOM.format};
+  if(r.rodz==='PLAN')return {ok:false,blad:'plan',kom:KOM.plan};
+  var k=r.obj,st=stan(),o=odpHash(s);
+  if(k.o!==o)return (st.hist||[]).indexOf(k.o)>=0?{ok:false,blad:'stary',kom:KOM.stary}:{ok:false,blad:'inny',kom:KOM.inny};
+  if(k.n!==st.n)return {ok:false,blad:'prosba',kom:KOM.prosba};
+  var pl=planGracza();if(!pl||planHash(pl)!==k.p)return {ok:false,blad:'zmiana',kom:KOM.zmiana};
+  if(k.d==='uw'){st.uw={t:String(k.u||'').slice(0,300),ms:teraz()};zap();return {ok:true,d:'uw'}}
+  if(k.d!=='ok')return {ok:false,blad:'format',kom:KOM.format};
+  if(pl.status.poziom==='ODMOWA')return {ok:false,blad:'odmowa',kom:KOM.odmowa};
+  var bylStop=!!s.gen2Stop,ok=false;try{ok=!!MGPLAN.zatwierdzWS(s,'kod-trenera')}catch(e){blad('zatwierdzWS',e)}
+  if(!ok)return {ok:false,blad:'odmowa',kom:KOM.odmowa};
+  st.ok={ms:teraz(),d:dzisD(),nowy:!bylStop};st.okWid=0;st.uw=null;zap();return {ok:true,d:'ok'}}
+
+/* ---------- panel trenera (bez zapisu do S) ---------- */
+function trenerSprawdz(tekst){var r=czytaj(tekst);if(!r.ok)return {ok:false,blad:r.blad,kom:({pusty:'Wklej kod gracza.',format:'To nie jest kod planu z Mirrora.',suma:'Kod jest niepełny albo zmieniony. Poproś gracza o skopiowanie go w całości.',tresc:'Kod jest niepełny albo zmieniony. Poproś gracza o skopiowanie go w całości.',wersja:'Kod z innej wersji aplikacji. Poproś gracza o aktualizację.'})[r.blad]};
+  if(r.rodz!=='PLAN')return {ok:false,blad:'trener',kom:'To kod trenera (odpowiedź). Tutaj wklejasz kod gracza.'};
+  var k=r.obj,Sx=odtworz(k.a||{}),pl=zbuduj(Sx),ph=planHash(pl);
+  return {ok:true,kod:k,S:Sx,plan:pl,zgodny:ph===k.p&&k.o===odpHash(Sx),o:k.o,p:ph,odmowa:!pl||pl.status.poziom==='ODMOWA'}}
+function trenerOdpowiedz(w,decyzja,uwaga){if(!w||!w.ok)return null;
+  if(decyzja==='ok'&&(w.odmowa||!w.zgodny))return null;
+  if(decyzja==='uw'&&!String(uwaga||'').trim())return null;
+  var o={d:decyzja,o:w.o,p:w.kod.p,n:w.kod.n,t:dzisD()};if(decyzja==='uw')o.u=String(uwaga).trim().slice(0,300);return koduj('TRENER',o)}
+
+/* ---------- treningi: blok oczekiwania zamiast ogólnego szablonu ---------- */
+function blokiCzeka(){var e='czeka';try{e=etap()}catch(x){}var s=S_()||{};
+  var t=e==='zgoda'?'Plan po zgodzie lekarza':e==='wyslij'||e==='uwaga'?'Plan czeka na wysłanie do trenera':'Trener sprawdza Twój plan';
+  var d=e==='zgoda'?'Trening ruszy, gdy lekarz zgodzi się na wysiłek i trener zatwierdzi plan.':e==='wyslij'||e==='uwaga'?'Wyślij plan trenerowi na ekranie Trening. Trener odpowiada do 48 godzin od wysłania.':'Odpowiedź do 48 godzin od wysłania. Tydzień 1 zaczyna się w dniu zatwierdzenia.';
+  if(s.gen2Stop&&s.gen2Info&&s.gen2Info.t)d=s.gen2Info.t+' '+d;
+  return [{k:'a',n:t,ic:'heart',min:0,stop:1,w16a:1,rows:[{m:0,za:0,zb:0,t:t,d:d}]}]}
+if(typeof trPlan==='function'){var trPlanW0=trPlan;trPlan=function(){try{if(czeka())return blokiCzeka()}catch(e){blad('trPlan',e)}return trPlanW0.apply(this,arguments)}}
+
+/* ---------- widok ---------- */
+function wprowadzenie(){var s=S_()||{},st=stan(),d=dzisD(),z=(st.wpr&&st.wpr[d])||{},tylkoGra=zdrowieBezZgody(s);
+  var row=function(k,b,sm,dk){var on=!!z[k];return '<button type="button" class="w2row w16r'+(on?' w16on':'')+'" data-w16="wpr|'+k+'"'+(dk?' data-k="gor" data-v="'+dk+'"':'')+' aria-pressed="'+on+'"><span><b>'+b+'</b><small>'+sm+'</small></span><em>'+(on?'Zrobione ✓':(dk?'Otwórz ›':'Zrobione?'))+'</em></button>'};
+  var h='<section class="w2k w2k2 w16w" data-w16k="wprowadzenie"><span class="lab">Lekkie wprowadzenie · bez punktów</span><h2>Zanim ruszy tydzień 1</h2>'+
+   '<p class="sub n">'+(tylkoGra?'Na razie bez wysiłku. Poznaj grę, w której będziesz ćwiczyć.':'Lekko, bez ciężarów. Nie liczy się do punktów ani do tygodnia 1.')+'</p>';
+  if(!tylkoGra){h+=row('s','Spokojny spacer','20–30 minut, w tempie, w którym swobodnie rozmawiasz · do sprawdzenia przez trenera');
+   h+=row('m','Mobilizacja','Krążenia ramion, bioder i kolan, po 10 w każdą stronę (1–1,5 min)')}
+  h+=row('g','Poznaj grę','Za co dostajesz punkty Siły i Kondycji','F-19');return h+'</section>'}
+function karta(){var s=S_()||{},st=stan(),e=etap(),tw=tworca(),h='';
+  var wys=st.wys?godz(st.wys):'';
+  if(e==='zgoda')h='<span class="lab">Twój plan</span><h2>Plan po zgodzie lekarza</h2><p class="sub n">Zaznaczono ograniczenie zdrowotne bez zgody lekarza. Gdy lekarz zgodzi się na trening, zaznacz to w odpowiedziach o zdrowiu. Wtedy wyślesz plan trenerowi.</p>';
+  else if(e==='wyslij')h='<span class="lab">Twój plan · przed startem</span><h2>Wyślij plan trenerowi</h2><p class="sub n">Trener sprawdza każdy plan, zanim zaczniesz tydzień 1. Odpowiada do 48 godzin od wysłania.</p>'+
+   (s.gen2Stop&&s.gen2Info&&s.gen2Info.t?'<p class="sub n">'+esc(s.gen2Info.t)+'</p>':'')+
+   '<button type="button" class="btn w2main" data-w16="wyslij">Wyślij plan trenerowi</button>';
+  else if(e==='uwaga')h='<span class="lab">Twój plan · odpowiedź trenera</span><h2>Trener odesłał plan z uwagą</h2><blockquote class="w16q">'+esc(st.uw&&st.uw.t)+'</blockquote><p class="sub n">Zmień odpowiedzi, o które prosi trener, i wyślij plan jeszcze raz. Plan czeka bezpiecznie.</p>'+
+   '<button type="button" class="btn w2main" data-w16="wyslij">Wyślij plan jeszcze raz</button>';
+  else if(e==='czeka')h='<span class="lab">Twój plan · wysłany '+esc(wys)+'</span><h2>Trener sprawdza Twój plan</h2><p class="sub n">Odpowiedź do 48 godzin od wysłania. Trener odeśle Ci kod. Wklej go tutaj, a plan się odblokuje.</p>'+
+   '<button type="button" class="btn w2main" data-w16="wklej">Wklej kod od trenera</button><button type="button" class="w2row w16l" data-w16="wyslij"><span><b>Pokaż kod jeszcze raz</b></span><em>›</em></button>';
+  else h='<span class="lab">Twój plan · wysłany '+esc(wys)+'</span><h2>Trener sprawdza Twój plan</h2><p class="sub n">Minęło 48 godzin od wysłania, a odpowiedzi jeszcze nie ma. Plan czeka bezpiecznie. Wyślij go jeszcze raz albo napisz do trenera.</p>'+
+   '<button type="button" class="btn w2main" data-w16="wyslij">Wyślij plan jeszcze raz</button><button type="button" class="w2row w16l" data-w16="wklej"><span><b>Wklej kod od trenera</b></span><em>›</em></button>';
+  if(tw)h+='<div class="w16tw"><span class="lab">Wersja twórcy</span><div class="w2two"><button type="button" class="w2row" data-w16="tworca-ok"><span><b>Zatwierdź plan (twórca)</b></span></button><button type="button" class="w2row" data-w16="trener"><span><b>Panel trenera</b></span></button></div></div>';
+  return '<section class="w2k w2hi w16k" data-w16k="'+e+'" data-w2k="w16a">'+h+'</section>'+wprowadzenie()}
+/* Home: krótka karta w miejscu karty dnia (siatka z ringiem), reszta pod trzema kaflami */
+function kartaKrotka(){var st=stan(),e=etap(),h;
+  if(e==='zgoda')h='<span class="lab">Twój plan</span><h2>Plan po zgodzie lekarza</h2><p class="sub n">Trening ruszy po zgodzie lekarza i trenera.</p>';
+  else if(e==='wyslij')h='<span class="lab">Przed startem</span><h2>Wyślij plan trenerowi</h2><p class="sub n">Odpowiedź do 48 godzin od wysłania.</p><button type="button" class="btn w2main" data-w16="wyslij">Wyślij plan</button>';
+  else if(e==='uwaga')h='<span class="lab">Odpowiedź trenera</span><h2>Plan wrócił z uwagą</h2><p class="sub n">Uwaga trenera jest niżej.</p><button type="button" class="btn w2main" data-w16="wyslij">Wyślij ponownie</button>';
+  else if(e==='czeka')h='<span class="lab">Wysłany '+esc(st.wys?godz(st.wys):'')+'</span><h2>Trener sprawdza Twój plan</h2><p class="sub n">Odpowiedź do 48 godzin od wysłania.</p><button type="button" class="btn w2main" data-w16="wklej">Wklej kod</button>';
+  else h='<span class="lab">Wysłany '+esc(st.wys?godz(st.wys):'')+'</span><h2>Trener sprawdza Twój plan</h2><p class="sub n">Minęło 48 godzin. Plan czeka bezpiecznie.</p><button type="button" class="btn w2main" data-w16="wyslij">Wyślij ponownie</button>';
+  return '<section class="w2k w2hi w16k w16kr" data-w16k="'+e+'" data-w2k="w16a">'+h+'</section>'}
+function dodatki(){var s=S_()||{},st=stan(),e=etap(),tw=tworca(),h='';
+  if(e==='uwaga')h+='<span class="lab">Uwaga trenera</span><blockquote class="w16q">'+esc(st.uw&&st.uw.t)+'</blockquote><p class="sub n">Zmień odpowiedzi, o które prosi trener, i wyślij plan jeszcze raz.</p>';
+  if(e==='po48')h+='<p class="sub n">Odpowiedzi jeszcze nie ma. Wyślij plan jeszcze raz albo napisz do trenera.</p>';
+  if(e==='wyslij'&&s.gen2Stop&&s.gen2Info&&s.gen2Info.t)h+='<p class="sub n">'+esc(s.gen2Info.t)+'</p>';
+  if(e==='zgoda')h+='<p class="sub n">Zaznaczono ograniczenie zdrowotne bez zgody lekarza. Gdy lekarz zgodzi się na trening, zaznacz to w odpowiedziach o zdrowiu. Wtedy wyślesz plan trenerowi.</p>';
+  if(e==='czeka')h+='<button type="button" class="w2row w16l" data-w16="wyslij"><span><b>Pokaż kod jeszcze raz</b></span><em>›</em></button>';
+  if(e==='po48'||e==='uwaga')h+='<button type="button" class="w2row w16l" data-w16="wklej"><span><b>Wklej kod od trenera</b></span><em>›</em></button>';
+  if(tw)h+='<div class="w16tw"><span class="lab">Wersja twórcy</span><div class="w2two"><button type="button" class="w2row" data-w16="tworca-ok"><span><b>Zatwierdź plan (twórca)</b></span></button><button type="button" class="w2row" data-w16="trener"><span><b>Panel trenera</b></span></button></div></div>';
+  return (h?'<section class="w2k w2k2 w16d" data-w16k="dodatki">'+h+'</section>':'')+wprowadzenie()}
+function kartaOk(){var st=stan(),nowy=st.ok&&st.ok.nowy;
+  return '<section class="w2k w2hi w16k" data-w16k="zatwierdzony"><span class="lab">Twój plan · '+esc(st.ok?godz(st.ok.ms):'')+'</span><h2>Trener zatwierdził Twój plan</h2><p class="sub n">'+(nowy?'Tydzień 1 zaczyna się dziś. Trening masz w zakładce Trening.':'Nowy plan od dziś. Historia zostaje.')+'</p><button type="button" class="btn w2main" data-w16="ok-rozumiem">Rozumiem</button></section>'}
+function wstaw(sc,html,przed){var box=document.createElement('div');box.innerHTML=html;var ref=sc.querySelector('.hh')||sc.querySelector('.thd');
+  var at=null;Array.prototype.slice.call(box.children).forEach(function(k){if(przed&&!at&&ref&&ref.nextSibling){ref.parentNode.insertBefore(k,ref.nextSibling)}else if(at){at.after(k)}else if(ref){ref.after(k)}else sc.prepend(k);at=k})}
+function naHome(sc){sc.querySelectorAll('[data-w2k="trening"],[data-w2k="test"],[data-w2k="chwila"],[data-w2k="zrobiony"]').forEach(function(k){k.remove()});
+  sc.querySelectorAll('.w2k').forEach(function(k){k.classList.remove('w2hi')});
+  var blok=sc.querySelector('[data-w2k="blokada"]');
+  var e=etap();var pb=sc.querySelector('.thd .tnm b');if(pb&&!blok)pb.textContent=e==='zgoda'?'Plan po zgodzie lekarza':(e==='wyslij'||e==='uwaga')?'Twój plan przed startem':'Plan u trenera';
+  var box=document.createElement('div'),kr;
+  box.innerHTML=kartaKrotka();kr=box.firstChild;
+  doHero(sc,kr);
+  box.innerHTML=dodatki();var at=sc.querySelector(':scope > .opb2')||sc.querySelector('.opb2')||sc.querySelector('[data-w16k="'+e+'"]');
+  Array.prototype.slice.call(box.children).forEach(function(k){if(at){at.after(k);at=k}else sc.appendChild(k)});
+  sc.querySelectorAll('.thd .tnm span,.thd .tnm small,.thd .tnm em,[data-w15c2="nagl"]').forEach(function(x){if(/Tydzie[ńn]\s*\d+/.test(x.textContent))x.textContent=x.textContent.replace(/Tydzie[ńn]\s*\d+/,'Przed tygodniem 1')});
+  var tl=sc.querySelector('[data-w15e="trener-1l"]');if(tl)tl.innerHTML='<p><span class="lab">Trener</span>'+(e==='zgoda'?'Plan ruszy po zgodzie lekarza.':(e==='wyslij'||e==='uwaga')?'Plan czeka na wysłanie.':'Plan czeka na sprawdzenie.')+'</p>';
+  var t=sc.querySelector('.opb2 [data-k="brf"][data-v="t"]')||sc.querySelector('.opb2 [data-k="brf"][data-v="r"]');
+  if(t){var sp=t.querySelector('span:not(.st3)'),sm=t.querySelector('small');if(sp)sp.textContent=e==='czeka'||e==='po48'?'Czeka':'Wyślij';
+   if(sm&&t.getAttribute('data-v')==='r'){sm.textContent='Trening główny';t.setAttribute('data-k','gor');t.setAttribute('data-v','F-17t')}t.classList.add('w16t');
+   /* bez „★ Polecam dziś” / „Zacznij tutaj” na kaflu, który mówi „Czeka”/„Wyślij”: trening nie jest jeszcze do polecenia */
+   t.classList.remove('rec','coach','w13p-start');var lv=t.closest&&t.closest('.lev');if(lv&&lv!==t)lv.classList.remove('rec','coach','w13p-start')}}
+/* karta w lewej kolumnie siatki z pierścieniem (.wz2-hero) zamiast karty dnia; karta blokady zostaje nietknięta */
+function doHero(sc,kr){var hero=sc.querySelector(':scope > .wz2-hero');
+  if(hero){var dz=null;Array.prototype.slice.call(hero.children).forEach(function(c){if(!dz&&!c.classList.contains('hh')&&!c.classList.contains('krx')&&c.getAttribute('data-w2k')!=='blokada')dz=c});
+   if(dz){dz.before(kr);dz.remove()}else hero.insertBefore(kr,hero.firstChild)}
+  else{var ref=sc.querySelector('.hh')||sc.querySelector('.thd');if(ref)ref.after(kr);else sc.prepend(kr)}
+  sc.querySelectorAll('[data-sekcja="operacja"]').forEach(function(k){if(k!==kr&&!k.contains(kr))k.remove()})}
+function naglowek(sc){sc.querySelectorAll('.thd .tnm span,.thd .tnm small,.thd .tnm em,[data-w15c2="nagl"]').forEach(function(x){if(/Tydzie[ńn]\s*\d+/.test(x.textContent))x.textContent=x.textContent.replace(/Tydzie[ńn]\s*\d+/,'Przed tygodniem 1')})}
+function naTrening(sc){wstaw(sc,karta());naglowek(sc);sc.querySelectorAll('.trb,#trbar,.trbar').forEach(function(b){b.hidden=true;b.style.display='none'});var tb=document.getElementById('trbar');if(tb)tb.style.display='none'}
+/* F-18 (Plan na dziś) bez bloków .trb: zostaje nagłówek, reszta schowana, karta oczekiwania zamiast misji */
+function naMisje(sc){var kids=Array.prototype.slice.call(sc.children),pierwszy=kids[0];
+  kids.forEach(function(k,j){if(j>0){k.hidden=true;k.style.display='none';k.setAttribute('data-w16ukr','1')}});
+  var box=document.createElement('div');box.innerHTML=karta();var at=pierwszy;Array.prototype.slice.call(box.children).forEach(function(k){if(at){at.after(k)}else sc.appendChild(k);at=k});
+  var tb=document.getElementById('trbar');if(tb)tb.style.display='none'}
+function wpisTrenera(sc){if(!tworca()||sc.querySelector('[data-w16="trener"]'))return;var r=document.createElement('button');r.type='button';r.className='w2row w16pt';r.setAttribute('data-w16','trener');
+  r.innerHTML='<span><b>Panel trenera (wersja twórcy)</b><small>Sprawdź kod gracza i odeślij odpowiedź</small></span><em>›</em>';sc.appendChild(r)}
+function po(){var s=S_();if(!s||typeof document==='undefined')return;var sc=document.getElementById('screen');if(!sc)return;
+  var id=(typeof screens!=='undefined'&&screens[i])?screens[i].id:'';if(sc.querySelector('.w16k'))return;
+  if(czeka()){if(id==='F-16')naHome(sc);else if(id==='F-17t')naTrening(sc);else if(id==='F-18'){if(sc.querySelector('.trb'))naTrening(sc);else naMisje(sc)}}
+  else if(id==='F-16'&&s.w16a&&s.w16a.ok&&!s.w16a.okWid&&zatw()){var bx=document.createElement('div');bx.innerHTML=kartaOk();doHero(sc,bx.firstChild);sc.querySelectorAll('.w2k').forEach(function(k,j){if(!k.classList.contains('w16k'))k.classList.remove('w2hi')})}
+  if(id==='F-17t')wpisTrenera(sc)}
+if(typeof render==='function'){var renderW0=render;render=function(){var x=renderW0.apply(this,arguments);try{po()}catch(e){blad('po',e)}return x}}
+
+/* ---------- arkusze ---------- */
+function arkusz(html,cls){zamknij();var o=document.createElement('div');o.id='w16s';o.className=(cls||'')+(((S_()||{}).lm)?' w16j':'');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML='<div class="k">'+html+'</div>';document.body.appendChild(o);return o}
+function zamknij(){var o=document.getElementById('w16s');if(o)o.remove()}
+function kopiuj(ta,st){try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length)}catch(e){}
+  var gotowe=function(){st.textContent='Skopiowane. Wklej kod w wiadomości.'},zapas=function(){var ok=false;try{ok=document.execCommand('copy')}catch(e){}st.textContent=ok?'Skopiowane. Wklej kod w wiadomości.':'Kod jest zaznaczony. Skopiuj go ręcznie.'};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(gotowe,zapas);return}}catch(e){}zapas()}
+function udostepnij(tekst,tytul,st){try{if(navigator.share){navigator.share({title:tytul,text:tekst}).then(function(){st.textContent='Udostępnione.'},function(){});return}}catch(e){}st.textContent='Udostępnianie niedostępne. Użyj „Kopiuj”.'}
+/* TW-r8-13: wyróżnione jedno polecenie. Najpierw „Kopiuj”; po skopiowaniu/udostępnieniu wyróżnienie przechodzi na „Wysłałam kod trenerowi”. */
+function przyciskiKodu(){return '<div class="w"><button type="button" class="g" data-w16="kopiuj">Kopiuj</button>'+((typeof navigator!=='undefined'&&navigator.share)?'<button type="button" class="d" data-w16="udostepnij">Udostępnij</button>':'')+'</div><p class="s" role="status" data-w16s></p>'}
+function krokDalej(o){if(!o)return;var w=o.querySelector('[data-w16="wyslane"]');if(!w)return;var k=o.querySelector('[data-w16="kopiuj"]');
+  if(k){k.classList.remove('g');k.classList.add('d')}w.classList.remove('d');w.classList.add('g')}
+function arkuszWyslij(krok){var s=S_()||{};
+  if(krok!==2){arkusz('<b class="t">Wyślij plan trenerowi</b><p>Aplikacja przygotuje kod. Wyślesz go '+Gx('sama','sam')+', na przykład w prywatnej wiadomości do trenera.</p>'+
+   '<dl><dt>W kodzie jest</dt><dd>Twoje odpowiedzi potrzebne do ułożenia planu: płeć i wiek, wzrost i waga, cel, miejsce i sprzęt, dni i czas, doświadczenie oraz odpowiedzi o zdrowiu.</dd><dt>Nie ma w nim</dt><dd>imienia, zdjęć, adresu ani historii treningów.</dd></dl>'+
+   '<p class="w16i">Odpowiedzi o zdrowiu to dane wrażliwe. Wyślij kod tylko swojemu trenerowi. Kod nie jest szyfrowany.</p>'+
+   '<div class="w"><button type="button" class="g" data-w16="pokaz">Pokaż kod</button><button type="button" class="d" data-w16="zamknij">Anuluj</button></div>');return}
+  var kod='';try{kod=kodGracza()}catch(e){blad('kodGracza',e)}
+  var o=arkusz('<b class="t">Twój kod planu</b><p>Skopiuj albo udostępnij kod i wyślij go trenerowi. Potem wróć tutaj i potwierdź wysłanie.</p>'+
+   '<textarea class="w16c" readonly rows="5" aria-label="Kod planu do wysłania trenerowi" data-w16c>'+esc(kod)+'</textarea>'+przyciskiKodu()+
+   '<div class="w"><button type="button" class="d w16m" data-w16="wyslane">'+Gx('Wysłałam','Wysłałem')+' kod trenerowi</button><button type="button" class="d" data-w16="zamknij">Zamknij</button></div>');
+  o.setAttribute('data-tytul','Mirror · plan do sprawdzenia')}
+function arkuszWklej(){arkusz('<b class="t">Kod od trenera</b><p>Wklej kod, który odesłał Ci trener.</p><textarea class="w16c" rows="4" aria-label="Kod od trenera" placeholder="MIRROR-TRENER-1…" data-w16c></textarea>'+
+  '<p class="s" role="alert" data-w16s></p><div class="w"><button type="button" class="g" data-w16="sprawdz">Sprawdź kod</button><button type="button" class="d" data-w16="zamknij">Zamknij</button></div>')}
+var OST=null; /* ostatni wynik trenera (tylko w pamięci, nie w S) */
+function etykieta(m,v){return m[v]||v||'–'}
+function trenerHTML(w){var pl=w.plan,Sx=w.S,p=pl&&pl.profil||{},h='';
+  var poz=pl?pl.status.poziom:'ODMOWA',L=Object.keys(Sx).filter(function(k){return k.indexOf('lm')===0&&k.length>2&&Sx[k]}).map(function(k){return k.slice(2)});
+  h+='<dl><dt>Osoba</dt><dd>'+esc(etykieta({k:'kobieta',m:'mężczyzna'},Sx.gender))+', '+esc(Sx.age||Sx.ageB||'wiek ?')+(p.bmi?', BMI '+esc(p.bmi):'')+'</dd>'+
+   '<dt>Cel</dt><dd>'+esc(p.cel||Sx.goal||'–')+(Sx.road?' · '+esc(Sx.road):'')+'</dd><dt>Doświadczenie</dt><dd>'+esc(Sx.exp||'–')+'</dd>'+
+   '<dt>Miejsce</dt><dd>'+esc([p.miejsce&&p.miejsce.silownia?'siłownia':'',p.miejsce&&p.miejsce.dom?'dom':'',p.miejsce&&p.miejsce.plener?'plener':''].filter(Boolean).join(', ')||'–')+(p.sprzet&&p.sprzet.length?' · '+esc(p.sprzet.join(', ')):'')+'</dd>'+
+   '<dt>Czas</dt><dd>'+esc((p.dni&&p.dni.deklarowane)||Sx.days||'?')+' dni · '+esc(p.minuty||Sx.mins||'?')+' min</dd>'+
+   '<dt>Zdrowie</dt><dd>'+(Sx.lim==='yes'?'ograniczenia: '+esc(L.join('; ')||'zaznaczone')+' · zgoda lekarza: '+(Sx.cons==='ok'?'tak':'nie'):'bez ograniczeń')+'</dd></dl>';
+  h+='<p class="w16p"><b>Status: '+esc(poz)+'</b></p>';
+  if(!w.zgodny)h+='<p class="w16i">⚠ Plan odtworzony tutaj różni się od planu w aplikacji gracza (inna wersja aplikacji albo generatora). Nie zatwierdzaj. Poproś gracza o aktualizację i nowy kod.</p>';
+  if(pl&&pl.status.blokady.length)h+='<p class="w16h">Powody szkicu i blokady</p>'+pl.status.blokady.map(function(b){return '<p class="w16b"><b>'+esc(b.id)+'</b> '+esc(b.tekst)+(b.rodzaj==='odmowa'?' (odmowa)':'')+'</p>'}).join('');
+  if(pl&&pl.status.ostrzezenia&&pl.status.ostrzezenia.length)h+='<details><summary>Ostrzeżenia ('+pl.status.ostrzezenia.length+')</summary>'+pl.status.ostrzezenia.map(function(b){return '<p class="w16b"><b>'+esc(b.id)+'</b> '+esc(b.tekst)+'</p>'}).join('')+'</details>';
+  if(pl&&pl.tygodnie&&pl.tygodnie.length){h+='<p class="w16h">Plan tydzień po tygodniu</p><div class="w16tyg">'+pl.tygodnie.map(function(t){
+    return '<p>'+(t.typ==='test'?'<b>Tydz. '+esc(t.w)+'</b> · testowy: '+esc((t.testy||[]).join(', ')):'<b>Tydz. '+esc(t.w)+'</b> · '+esc(t.faza)+' · '+esc(t.dawka&&t.dawka.serie)+' serii · '+(t.dawka&&t.dawka.pcm?Math.round(t.dawka.pcm*100)+'% CM':'bez %CM')+' · OT '+esc(t.rot&&t.rot.ot!=null?t.rot.ot:'–'))+'</p>'}).join('')+'</div>'}
+  var moze=!w.odmowa&&w.zgodny;
+  h+='<div class="w"><button type="button" class="g" data-w16="tr-ok"'+(moze?'':' disabled aria-disabled="true"')+'>Zatwierdź plan</button></div>'+(w.odmowa?'<p class="s">Plan ze statusem ODMOWA nie daje się zatwierdzić. Możesz odesłać uwagę.</p>':'')+
+   '<label class="w16h" for="w16u">Albo odeślij z krótką uwagą</label><textarea id="w16u" class="w16c" rows="3" maxlength="300" data-w16u></textarea><div class="w"><button type="button" class="d" data-w16="tr-uw">Odeślij z uwagą</button></div>';
+  return h}
+function arkuszTrener(){OST=null;arkusz('<b class="t">Panel trenera · wersja twórcy</b><p>Wklej kod gracza. Aplikacja odtworzy jego plan. Twój własny zapis zostaje bez zmian.</p>'+
+  '<textarea class="w16c" rows="4" aria-label="Kod gracza" placeholder="MIRROR-PLAN-1…" data-w16c></textarea><p class="s" role="alert" data-w16s></p>'+
+  '<div class="w"><button type="button" class="g" data-w16="tr-sprawdz">Sprawdź kod gracza</button><button type="button" class="d" data-w16="zamknij">Zamknij</button></div><div data-w16w></div>','w16tr')}
+function arkuszKodTrenera(kod,dec){var o=document.getElementById('w16s');if(!o)return;var w=o.querySelector('[data-w16w]');if(!w)return;
+  w.innerHTML='<p class="w16h">'+(dec==='ok'?'Kod zatwierdzenia':'Kod z uwagą')+' · wyślij go graczowi</p><textarea class="w16c" readonly rows="4" aria-label="Kod dla gracza" data-w16c2>'+esc(kod)+'</textarea>'+przyciskiKodu().replace(/data-w16="kopiuj"/,'data-w16="kopiuj2"').replace(/data-w16="udostepnij"/,'data-w16="udostepnij2"');
+  try{w.scrollIntoView({block:'start'})}catch(e){}}
+
+function klik(ev){var t=ev.target;if(!t||!t.closest)return;var b=t.closest('[data-w16]');if(!b)return;var a=b.getAttribute('data-w16').split('|'),s=S_(),o=document.getElementById('w16s');
+  if(a[0]==='wpr'){var st=stan(),d=dzisD();st.wpr=st.wpr||{};Object.keys(st.wpr).forEach(function(k){if(k<d&&Object.keys(st.wpr).length>14)delete st.wpr[k]});var z=st.wpr[d]=st.wpr[d]||{};
+   if(a[1]==='g'){z.g=1;zap();return}/* data-k="gor" otwiera F-19 */
+   if(z[a[1]])delete z[a[1]];else z[a[1]]=1;zap();ev.preventDefault();ev.stopPropagation();render();return}
+  ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
+  var stt=o&&o.querySelector('[data-w16s]');
+  switch(a[0]){
+   case 'wyslij':arkuszWyslij(1);return;
+   case 'pokaz':arkuszWyslij(2);return;
+   case 'kopiuj':kopiuj(o.querySelector('[data-w16c]'),stt);krokDalej(o);return;
+   case 'udostepnij':udostepnij(o.querySelector('[data-w16c]').value,'Mirror · plan do sprawdzenia',stt);krokDalej(o);return;
+   case 'kopiuj2':kopiuj(o.querySelector('[data-w16c2]'),o.querySelectorAll('[data-w16s]')[1]||stt);return;
+   case 'udostepnij2':udostepnij(o.querySelector('[data-w16c2]').value,'Mirror · odpowiedź trenera',o.querySelectorAll('[data-w16s]')[1]||stt);return;
+   case 'wyslane':{var st2=stan();st2.wys=teraz();st2.wysN=(st2.wysN||0)+1;st2.uw=null;zap();zamknij();render();return}
+   case 'wklej':arkuszWklej();return;
+   case 'sprawdz':{var r=kodOdTrenera(o.querySelector('[data-w16c]').value);if(!r.ok){stt.textContent=r.kom;stt.className='s w16e';return}zamknij();render();try{var w=document.getElementById('wrap');if(w)w.scrollTop=0}catch(e){}return}
+   case 'zamknij':zamknij();return;
+   case 'ok-rozumiem':{var st3=stan();st3.okWid=1;zap();render();return}
+   case 'tworca-ok':{try{if(tworca()&&MGPLAN.zatwierdzWS(s,'F-8')){var st4=stan();st4.ok={ms:teraz(),d:dzisD(),nowy:true,tworca:1};st4.okWid=0;zap()}}catch(e){blad('tworca-ok',e)}render();return}
+   case 'trener':if(tworca())arkuszTrener();return;
+   case 'tr-sprawdz':{var wy=trenerSprawdz(o.querySelector('[data-w16c]').value),box=o.querySelector('[data-w16w]');if(!wy.ok){OST=null;stt.textContent=wy.kom;stt.className='s w16e';box.innerHTML='';return}
+     OST=wy;stt.textContent='Kod poprawny. Sprawdź plan niżej.';stt.className='s';box.innerHTML=trenerHTML(wy);return}
+   case 'tr-ok':{var k=trenerOdpowiedz(OST,'ok');if(k)arkuszKodTrenera(k,'ok');return}
+   case 'tr-uw':{var u=o.querySelector('[data-w16u]'),k2=trenerOdpowiedz(OST,'uw',u&&u.value);if(k2)arkuszKodTrenera(k2,'uw');else if(stt){stt.textContent='Napisz krótką uwagę dla gracza.';stt.className='s w16e'}return}
+  }}
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',klik,true);
+
+W.MW16A={czytaj:czytaj,koduj:koduj,fnv:fnv,kanon:kanon,odpowiedzi:odpowiedzi,odtworz:odtworz,odpHash:odpHash,planHash:planHash,czeka:czeka,zatw:zatw,stan:stan,etap:etap,
+ kodGracza:kodGracza,kodOdTrenera:kodOdTrenera,trenerSprawdz:trenerSprawdz,trenerOdpowiedz:trenerOdpowiedz,blokiCzeka:blokiCzeka,karta:karta,kartaOk:kartaOk,
+ arkuszWyslij:arkuszWyslij,arkuszWklej:arkuszWklej,arkuszTrener:arkuszTrener,zamknij:zamknij,H48:H48,POLA:POLA,_cache:CACHE};
+})();
+</script>
+<style id="mirror-w16a2">
+/* gamer-260 · v2.76.4-w16c · pkt 6: ikona kalendarza z zestawu W8a w tym samym przycisku (rozmiar emoji, bez zmiany układu) */
+.thi [aria-label="Kalendarz"] .w8-ik[data-w16a2]{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;margin:0;flex:none}
+.thi [aria-label="Kalendarz"] .w8-ik[data-w16a2] svg{width:100%;height:100%;display:block}
+/* gamer-263 pkt 3: tło za postacią po Kamieniu Śladu (.mgSky, mg256) wygasa do krawędzi pola zamiast się na niej urywać.
+   Kolor, położenie świateł i progi kamieni bez zmian; maska tylko zabiera ostrą krawędź prostokąta. */
+.hh .mgSky{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+</style>
+<script id="mirror-w16a2">
+/* gamer-260 · v2.76.4-w16c · naprawy po ocenie w 22 punktach (bez nowych funkcji).
+   Pkt 1: po przerwie >= 7 dni (próg prgRet/pp250) Home, Trening i powrót mówią to samo; ★ na lekkim powrocie, bez „Próby siły”.
+   Pkt 3: „Ty z przyszłości” bez liczb, których nikt nie zmierzył.
+   Pkt 4: porównanie siły bez wymyślonego startu; przykład zawsze z dopiskiem „Przykład:”.
+   Pkt 6: 📅 na Home -> istniejąca ikona „kalendarz” z zestawu W8a.
+   gamer-263: MW16A2.praca() = jeden licznik Siły i Kondycji dla Lustra, F-PPd, F-A1 i F-21k. */
+(function(){
+if(window.MW16A2)return;
+function T(f,d){try{return f()}catch(e){return d}}
+var PROG=7; /* istniejący próg przerwy: prgRet (gp>=7) i pp250 mom() gap()>=7 */
+function gapPrzerwy(){
+  var g=T(function(){return brkGap()},0)||0;if(g>=PROG)return g;
+  var R=T(function(){return retInfo()},null);
+  if(R&&R.rw===0&&S.ret&&(+S.ret.gap||0)>=PROG)return +S.ret.gap;
+  return 0}
+function powrot(){return gapPrzerwy()>=PROG}
+function adapt(){return T(function(){return MW15C.stan().okres==='adaptacja'},T(function(){return simW()<=2},true))}
+function tydz(){return T(function(){return Math.max(1,simW())},1)}
+function sim(){return T(function(){return !!MW15K.sim()},false)}
+function realne(){
+  var n=T(function(){return MW15K.odczyty().length},0)||0;
+  var t=(S.pm1o&&+S.pm1t>0?1:0)+(S.pmTo&&+S.pmTt>0?1:0);
+  return {sila:n,talia:t}}
+/* gamer-263 pkt 1: jeden licznik Siły i Kondycji. Źródło: MPUNKTY.etap() (to samo co Lustro „Potwierdzony postęp” i domknięcie F-PPd).
+   Używają go też „Skąd startujesz” (F-A1) i „Ty z przyszłości · Punkty do spotkania” (F-21k). Brak MPUNKTY -> null, ekran liczy po staremu. */
+function praca(){return T(function(){if(!window.MPUNKTY||typeof MPUNKTY.etap!=='function')return null;var E=MPUNKTY.etap();if(!E)return null;
+  return {s:Math.round(+E.sila||0),k:Math.round(+E.kond||0)}},null)}
+window.MW16A2={powrot:powrot,gap:gapPrzerwy,adapt:adapt,tydz:tydz,realne:realne,prog:PROG,praca:praca};
+
+/* pkt 3: Ty z przyszłości. Bez dwóch prawdziwych odczytów tego samego testu nie ma porównań ani % drogi */
+if(typeof window.g9Bliskosc==='function'){var G0=window.g9Bliskosc;window.g9Bliskosc=function(){
+  var h=G0.apply(this,arguments);if(!h||sim())return h;var r=realne();
+  if(r.sila>=2||r.talia>=2)return h;
+  h=h.replace(/(<small>B · Potwierdzony postęp<\/small><p>)[\s\S]*?(<\/p>)/,'$1Potrzebne są dwa pomiary tego samego testu.$2');
+  h=h.replace(/(<small>C · Zbliżenie do celu[\s\S]*?<\/small><p>)[\s\S]*?(<\/p>)/,'$1Policzysz je po dwóch pomiarach tego samego testu.$2');
+  return h.replace('id="g9-bliskosc"','id="g9-bliskosc" data-w16a2="bez-przykladu"')}}
+
+/* pkt 4: wartości przykładowe nigdy nie udają wyniku graczki */
+if(window.MW15K){
+  if(typeof MW15K.prz==='function'){var P0=MW15K.prz;MW15K.prz=function(t){var x=P0.apply(this,arguments);if(sim()||typeof x!=='string')return x;return /^Przykład:/.test(x)?x:'Przykład: '+x}}
+  if(typeof MW15K.jrn==='function'){var J0=MW15K.jrn;MW15K.jrn=function(){if(sim()||realne().sila>0)return J0.apply(this,arguments);
+    return ['Test siły: jeszcze bez odczytu.','Pierwszy pomiar zapisze się jako pierwszy odczyt, bez porównania.']}}
+}
+
+var IK='<span class="w8-ik" aria-hidden="true" data-w8-ik="kalendarz" data-w16a2="ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>';
+var RE_TR=/^(Trening siłowy|Trening kondycyjny|Pierwszy trening|Próba siły|Dzień pomiaru: test)/;
+function po(){
+  /* pkt 6 */
+  /* cofnięte 29.12: Dawid 23.12 chciał 📅 z nr 17 (WZ-001, DD-01) */
+  /* pkt 1: Home w tygodniu powrotu */
+  if(!powrot())return;var g=gapPrzerwy(),w=tydz();
+  var op=document.querySelector('[data-sekcja="operacja"]');
+  if(op&&op.getAttribute('data-w16a2')!=='powrot'){var h2=op.querySelector('h2'),sub=op.querySelector('p.sub');
+    if(h2&&RE_TR.test(h2.textContent||'')){h2.textContent='Lekki powrót · po '+g+' dniach';if(sub)sub.textContent='Wracasz. To osobny level, nie kara. Plan czeka w tygodniu '+w+'.';op.setAttribute('data-w16a2','powrot')}}
+  var kt=document.querySelector('.opb2 .lev.lc1[data-k="brf"]');
+  if(kt&&/Trening|Zacznij|Próba siły/.test(kt.textContent||'')){kt.classList.add('rec');kt.setAttribute('data-w16a2','powrot');
+    var t=kt.querySelector('b,strong,h3,.t');if(t&&!/Lekki powrót/.test(t.textContent||''))t.textContent='Lekki powrót'}
+}
+if(typeof render==='function'){var R0=render;render=function(){var x=R0.apply(this,arguments);try{po()}catch(e){try{console.error('w16a2',e)}catch(_){}}return x}}
+})();
+</script>
+<style id="mirror-w16a2-267">
+/* gamer-267 · jedno źródło małego kółka z postacią (decyzja Dawida 29.12): obwódka JEST ringiem.
+   [data-m1r] = kółko ≤ 100 px z postacią (oznacza je skrypt mirror-w16a2-267).
+   1) w środku bez obrazu ringu (te same zmienne co w istniejących wyjątkach g26/k8a1: --rg, --rgN, --rgSq = none);
+   2) w środku bez poświaty i bez drugiej linii (cienie, obramowania wewnętrznych kółek);
+   3) jedna obwódka: linia 2 px w kolorze --cyan motywu i lekka poświata na zewnątrz. Obramowanie zostaje przezroczyste,
+      więc rozmiar i kadr postaci się nie zmieniają. Selektor z :not(#…) wygrywa z regułami ekranów, także z #screen. */
+.phone [data-m1r],.phone [data-m1r] *{--rg:none!important;--rgN:none!important;--rgSq:none!important}
+.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone [data-m1r]:not(#m1r0):not(#m1r1){
+ border-color:transparent!important;outline:none!important}
+.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone [data-m1r]:not(.w15b-aura):not(#m1r0):not(#m1r1){
+ box-shadow:0 0 0 2px var(--cyan,#00e5ff),0 0 10px rgba(0,229,255,.45)!important;
+ animation:none!important}
+.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone.th-c [data-m1r]:not(.w15b-aura):not(#m1r0):not(#m1r1){
+ box-shadow:0 0 0 2px var(--cyan,#0e7490),0 0 8px rgba(14,116,144,.3)!important}
+.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone [data-m1r] *:not(#m1r0):not(#m1r1){
+ box-shadow:none!important;outline:none!important}
+.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone [data-m1r] :is(.hhbg,.fut,.wz-glowa,.w15b-gl,.ah,.pva,.avb-th):not(#m1r0):not(#m1r1){
+ border-color:transparent!important;animation:none!important}
+.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone [data-m1r-f]:not(#m1r0):not(#m1r1){filter:none!important}
+.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone [data-m1r]::before,.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone [data-m1r]::after,
+.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone [data-m1r] *::before,.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone [data-m1r] *::after{box-shadow:none!important}
+/* stan z aurą (np. „Ty z przyszłości” na Szlaku): pulsuje ta sama jedna obwódka, nie druga linia */
+.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone [data-m1r].w15b-aura:not(#m1r0):not(#m1r1){animation:m1rA 3.2s ease-in-out infinite!important}
+@keyframes m1rA{0%,100%{box-shadow:0 0 0 2px var(--cyan,#00e5ff),0 0 8px rgba(0,229,255,.35)}50%{box-shadow:0 0 0 2px var(--cyan,#00e5ff),0 0 18px rgba(0,229,255,.7)}}
+@media (prefers-reduced-motion:reduce){.phone.phone.phone.phone.phone.phone.phone.phone.phone.phone [data-m1r].w15b-aura:not(#m1r0):not(#m1r1){animation:none!important;box-shadow:0 0 0 2px var(--cyan,#00e5ff),0 0 12px rgba(0,229,255,.5)!important}}
+</style>
+<script id="mirror-w16a2-267">
+/* gamer-267 · jedno źródło małego kółka z postacią (decyzja Dawida 29.12):
+   w kółku ≤ 100 px obwódka JEST ringiem, więc w środku postać bez obrazu ringu i bez poświaty.
+   Skrypt tylko oznacza kółka atrybutem data-m1r; wygląd daje jedna reguła CSS (styl mirror-w16a2-267).
+   Kadru postaci nie zmienia: rozmiar, pozycja i tło zostają, znika tylko warstwa ringu. */
+(function(){
+if(window.M1R)return;
+var MAKS=100;
+/* postać: klasy awatarów (kolekcja podstawowa i B, warianty z dodatkami), głowa z nagłówka, kadr karty */
+var POSTAC=/(^|\s)(im-(k|m|av)[a-z0-9-]*|wd-[a-z0-9-]+|wz-glowa|w15b-gl|w15b-pav|hhbg|fut|pva|avb-th|ah)(\s|$)/;
+/* nie postać graczki: zdjęcie trenera, zwierzęta, mapa, sylwetka przed wyborem postaci */
+var NIE=/(^|\s)(im-dawid|gav|d0fig|im-pup|im-kot|im-pan|im-tbz|im-map[a-z0-9-]*|l0s|l0av)(\s|$)/;
+var SEL='[class*="im-k"],[class*="im-m"],[class*="im-av"],[class*="wd-"],.wz-glowa,.w15b-gl,.w15b-pav,.hhbg,.fut,.pva,.avb-th,.ah,.thav';
+var SYG=null;
+function syg(v){v=String(v||'');var k=v.indexOf('base64,');return k<0?'':v.slice(k+7+200,k+7+260)}
+function sygnatury(){if(SYG)return SYG;SYG={};
+ try{var sh=document.styleSheets;for(var i=0;i<sh.length;i++){var rr;try{rr=sh[i].cssRules}catch(e){continue}
+  for(var j=0;rr&&j<rr.length;j++){var st=rr[j].style;if(!st)continue;
+   ['--rg','--rgN','--rgSq'].forEach(function(n){var x=syg(st.getPropertyValue(n));if(x)SYG[x]=1})}}}catch(e){}
+ return SYG}
+/* wymiar z układu strony (bez transform), żeby powiększenie albo animacja skali nie zdejmowały zasady */
+function wym(e){if(typeof e.offsetWidth==='number')return {width:e.offsetWidth,height:e.offsetHeight};return e.getBoundingClientRect()}
+function okragly(e,r){var br=getComputedStyle(e).borderTopLeftRadius;
+ return /%/.test(br)?parseFloat(br)>=40:parseFloat(br)>=Math.min(r.width,r.height)*0.4}
+function cls(e){return String(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className||'')}
+function nieGracz(k){if(NIE.test(cls(k)))return true;var d=k.querySelectorAll('*');
+ for(var i=0;i<d.length;i++)if(NIE.test(cls(d[i])))return true;return false}
+/* kółko dla elementu z postacią: najdalszy okrągły przodek ≤ 100 px (do 3 poziomów); postać większa od kółka liczy się, gdy kółko ją przycina */
+function kolko(e){var r=wym(e);if(r.width<14||r.height<14)return null;var k=null,x,d;
+ if(r.width>MAKS||r.height>MAKS){if(r.width>230||r.height>230)return null;
+  for(x=e.parentElement,d=0;x&&d<3;x=x.parentElement,d++){var q=wym(x);
+   if(q.width<=MAKS&&q.height<=MAKS&&q.width>=14&&okragly(x,q)&&getComputedStyle(x).overflow!=='visible'){k=x;break}}
+  return k}
+ if(okragly(e,r))k=e;
+ for(x=e.parentElement,d=0;x&&d<3;x=x.parentElement,d++){var p=wym(x);if(p.width>MAKS+10||p.height>MAKS+10)break;if(okragly(x,p))k=x}
+ return k}
+/* warstwa ringu wpisana w styl elementu (np. kadr głowy skopiowany do karty pod Bramą): zamiana na none, liczba warstw bez zmian */
+function bezRinguInline(e){var bi=e.style&&e.style.backgroundImage;if(!bi||bi.indexOf('url(')<0)return;var S=sygnatury(),zm=false;
+ var w=bi.replace(/url\((["']?)([^"')]*)\1\)/g,function(m,q,u){if(S[syg(u)]){zm=true;return 'none'}return m});
+ if(zm)e.style.backgroundImage=w}
+var plan=0;
+function skan(){plan=0;var nowe=[];var c=document.querySelectorAll(SEL);
+ for(var i=0;i<c.length;i++){var e=c[i];if(!POSTAC.test(cls(e))&&!e.classList.contains('thav'))continue;
+  if(e.offsetParent===null&&getComputedStyle(e).position!=='fixed')continue;
+  var k=kolko(e);if(!k||nowe.indexOf(k)>=0)continue;if(nieGracz(k))continue;nowe.push(k)}
+ var stare=document.querySelectorAll('[data-m1r]');
+ for(var j=0;j<stare.length;j++)if(nowe.indexOf(stare[j])<0)stare[j].removeAttribute('data-m1r');
+ nowe.forEach(function(k){if(!k.hasAttribute('data-m1r'))k.setAttribute('data-m1r','');
+  var g=[k].concat(Array.prototype.slice.call(k.querySelectorAll('*')));
+  g.forEach(function(x){bezRinguInline(x);
+   /* poświata kształtu (drop-shadow) w kółku i pod nim: znika, zostaje jedna obwódka */
+   if(!x.hasAttribute('data-m1r-f')&&/drop-shadow/.test(getComputedStyle(x).filter))x.setAttribute('data-m1r-f','')})})}
+function zaplanuj(){if(plan)return;plan=(window.requestAnimationFrame||setTimeout)(skan)}
+function start(){skan();try{new MutationObserver(zaplanuj).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})}catch(e){}
+ window.addEventListener('resize',zaplanuj)}
+window.M1R={skan:skan,maks:MAKS};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 </body>
 </html>
