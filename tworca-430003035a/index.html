@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.76.5-w16b · wersja twórcy</title>
-<meta name="mirror-wersja" content="v2.76.5-w16b">
-<script>window.APP_VERSION='v2.76.5-w16b';</script><style id="mirror-w15p-zaslona">html.w15p-ld #screen{visibility:hidden}</style><script>try{(function(){var D=document.documentElement,u=function(){D.classList.remove('w15p-ld')};D.classList.add('w15p-ld');document.addEventListener('DOMContentLoaded',function(){setTimeout(u,0)});setTimeout(u,4000)})()}catch(e){}</script><script id="mirror-w11c-tryb">
+<title>Mirror · v2.76.6-w16v · wersja twórcy</title>
+<meta name="mirror-wersja" content="v2.76.6-w16v">
+<script>window.APP_VERSION='v2.76.6-w16v';</script><style id="mirror-w15p-zaslona">html.w15p-ld #screen{visibility:hidden}</style><script>try{(function(){var D=document.documentElement,u=function(){D.classList.remove('w15p-ld')};D.classList.add('w15p-ld');document.addEventListener('DOMContentLoaded',function(){setTimeout(u,0)});setTimeout(u,4000)})()}catch(e){}</script><script id="mirror-w11c-tryb">
 /* gamer-230 · v2.76.2-w15f: tryb Twórcy włącza się jawnie: ?tworca=1 (wyłącza ?tworca=0) albo window.MIRROR_TWORCA=true.
    Osobny klucz w pamięci, klucz zapisów gry bez zmian. Bez niego kotwice „kandydat”, populacja testowa miasta i przełączniki (test) są ukryte. */
 window.mgTrybTworcy=function(){try{if(window.MIRROR_TWORCA===true)return true;if(window.MIRROR_TWORCA===false)return false;
@@ -15938,7 +15938,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tworca', BUILD = 'v2.76.5-w16b';
+  var WARIANT = 'tworca', BUILD = 'v2.76.6-w16v';
   var KLUCZ_POSTEPU = 'mirror-pierwsze-kroki-tworca', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -26450,7 +26450,7 @@ function home(sc){
   if(V.cta){var tx=V.cta[0];if((W==='trening'||W==='start')&&!T(function(){return trReady()},true))tx=T(function(){return trNeed()},tx)||tx;
     ch+='<button class="btn w2main" data-k="'+V.cta[1]+'" data-v="'+V.cta[2]+'">'+esc(tx)+'</button>'}
   if(V.tg){var o=(S.w10hOdn||{})[dz()]||[];
-    ch+='<div class="w13-tgs">'+[['spacer','Spacer 30 min'],['rozc','Rozciąganie'],['sen','Sen 7–8 h']].map(function(x){return '<button class="w10h-tg" data-w10h-odn="'+x[0]+'" aria-pressed="'+(o.indexOf(x[0])>=0)+'">'+x[1]+'</button>'}).join('')+'</div><p class="w10h-note">Jedna zaznaczona rzecz domyka dzień.</p>'}
+    ch+='<div class="w13-tgs">'+[['spacer','Spacer 30 min'],['rozc','Rozciąganie'],['sen','Sen 7–8 h']].filter(function(x){try{return !(x[0]==='spacer'&&window.MW16A&&MW16A.czeka())}catch(e){return true}}).map(function(x){return '<button class="w10h-tg" data-w10h-odn="'+x[0]+'" aria-pressed="'+(o.indexOf(x[0])>=0)+'">'+x[1]+'</button>'}).join('')+'</div><p class="w10h-note">Jedna zaznaczona rzecz domyka dzień.</p>'}
   (V.sec||[]).forEach(function(b){ch+=b[1]==='w10h'?'<button class="btn w2ghost w13-sec" data-w10h-akc="'+b[2]+'">'+b[0]+'</button>':'<button class="btn w2ghost w13-sec" data-k="'+b[1]+'" data-v="'+b[2]+'">'+b[0]+'</button>'});
   cta.innerHTML=ch;nowe(NOWE,cta);
   /* --- 3. cel: .wz2-wsk z button.wz2-w (oprawa w9k), cele kliknięcia z gamer-228 --- */
@@ -28989,7 +28989,7 @@ function czytaj(t){t=String(t==null?'':t).replace(/\s+/g,'');if(!t)return {ok:fa
   if(!o||typeof o!=='object')return {ok:false,rodz:rodz,blad:'tresc'};return {ok:true,rodz:rodz,obj:o}}
 
 /* ---------- odpowiedzi potrzebne do odtworzenia planu (biała lista; bez imienia, zdjęć, adresu, historii) ---------- */
-var POLA=['gender','age','ageB','w','h','kgq','rkg','rt','exp','freq','freqB','wf','lvl','tw','twS','twLater','twQ','twRet','twStep','goal','dir','road','st1','gym','plg','bands','wk','days','mins','dmx','tPora','xmv','xmvd','xmvp','lim','cons','chol','months','mreg','gnw','fz16'];
+var POLA=['gender','age','ageB','w','h','kgq','rkg','rt','exp','freq','freqB','wf','lvl','tw','twS','twLater','twQ','twRet','twStep','goal','dir','road','st1','gym','plg','bands','wk','days','mins','dmx','tPora','xmv','xmvd','xmvp','lim','cons','chol','months','mreg','gnw','fz16','city','gumy231'];
 var PREF=/^(eq|pl|ac)[A-ZŁŚŻ]/;
 function lims(){try{return (typeof LIMS!=='undefined'&&LIMS&&LIMS.length)?LIMS:[]}catch(e){return []}}
 function odpowiedzi(Sx){var a={},L=lims();Sx=Sx||{};
@@ -29005,6 +29005,8 @@ function odpHash(Sx){Sx=Sx||{};try{if(W.MGPLAN&&MGPLAN.odcisk)return fnv(MGPLAN.
 function planHash(pl){if(!pl||!pl.status)return '00000000';
   return fnv(kanon({poz:pl.status.poziom,bl:(pl.status.blokady||[]).map(function(b){return [b.id,b.rodzaj||'']}),tyg:pl.tygodnie||[],mez:pl.mezocykl||null}))}
 function zbuduj(Sx){try{return W.MGPLAN&&MGPLAN.zbuduj?MGPLAN.zbuduj(Sx,{}):null}catch(e){blad('zbuduj',e);return null}}
+/* gamer-269 Z4: plan gracza na telefonie trenera budowany na odpowiedziach gracza (dobór ćwiczeń czyta globalne S) */
+function zbudujJak(Sx){var s=S_(),k,kop={},pl=null;if(!s||typeof s!=='object')return zbuduj(Sx);for(k in s)if(Object.prototype.hasOwnProperty.call(s,k))kop[k]=s[k];try{for(k in kop)delete s[k];Object.assign(s,JSON.parse(JSON.stringify(Sx||{})));CACHE.o=null;pl=zbuduj(JSON.parse(JSON.stringify(Sx||{})))}catch(e){blad('zbudujJak',e)}finally{for(k in s)if(Object.prototype.hasOwnProperty.call(s,k))delete s[k];Object.assign(s,kop);CACHE.o=null}return pl}
 function zdrowieBezZgody(Sx){Sx=Sx||{};return Sx.lim==='yes'&&Sx.cons!=='ok'}
 
 /* ---------- stan gracza ---------- */
@@ -29053,7 +29055,7 @@ function kodOdTrenera(tekst){var s=S_();if(!s)return {ok:false,kom:KOM.blad};if(
 /* ---------- panel trenera (bez zapisu do S) ---------- */
 function trenerSprawdz(tekst){var r=czytaj(tekst);if(!r.ok)return {ok:false,blad:r.blad,kom:({pusty:'Wklej kod gracza.',format:'To nie jest kod planu z Mirrora.',suma:'Kod jest niepełny albo zmieniony. Poproś gracza o skopiowanie go w całości.',tresc:'Kod jest niepełny albo zmieniony. Poproś gracza o skopiowanie go w całości.',wersja:'Kod z innej wersji aplikacji. Poproś gracza o aktualizację.'})[r.blad]};
   if(r.rodz!=='PLAN')return {ok:false,blad:'trener',kom:'To kod trenera (odpowiedź). Tutaj wklejasz kod gracza.'};
-  var k=r.obj,Sx=odtworz(k.a||{}),pl=zbuduj(Sx),ph=planHash(pl);
+  var k=r.obj,Sx=odtworz(k.a||{}),pl=zbudujJak(Sx),ph=planHash(pl);if(ph!==k.p&&!Object.prototype.hasOwnProperty.call(k.a||{},'gumy231')&&(Sx.plPlener||Sx.plg)){var proby=[{gumy231:1}];if(!Sx.city&&/^czempin/.test(String(Sx.plg||'')))proby.push({gumy231:1,city:'czempin'});for(var q=0;q<proby.length&&ph!==k.p;q++){var Sg=Object.assign(JSON.parse(JSON.stringify(Sx)),proby[q]),plG=zbudujJak(Sg),phG=planHash(plG);if(phG===k.p&&k.o===odpHash(Sg)){Sx=Sg;pl=plG;ph=phG}}}
   return {ok:true,kod:k,S:Sx,plan:pl,zgodny:ph===k.p&&k.o===odpHash(Sx),o:k.o,p:ph,odmowa:!pl||pl.status.poziom==='ODMOWA'}}
 function trenerOdpowiedz(w,decyzja,uwaga){if(!w||!w.ok)return null;
   if(decyzja==='ok'&&(w.odmowa||!w.zgodny))return null;
@@ -29073,7 +29075,7 @@ function wprowadzenie(){var s=S_()||{},st=stan(),d=dzisD(),z=(st.wpr&&st.wpr[d])
   var row=function(k,b,sm,dk){var on=!!z[k];return '<button type="button" class="w2row w16r'+(on?' w16on':'')+'" data-w16="wpr|'+k+'"'+(dk?' data-k="gor" data-v="'+dk+'"':'')+' aria-pressed="'+on+'"><span><b>'+b+'</b><small>'+sm+'</small></span><em>'+(on?'Zrobione ✓':(dk?'Otwórz ›':'Zrobione?'))+'</em></button>'};
   var h='<section class="w2k w2k2 w16w" data-w16k="wprowadzenie"><span class="lab">Lekkie wprowadzenie · bez punktów</span><h2>Zanim ruszy tydzień 1</h2>'+
    '<p class="sub n">'+(tylkoGra?'Na razie bez wysiłku. Poznaj grę, w której będziesz ćwiczyć.':'Lekko, bez ciężarów. Nie liczy się do punktów ani do tygodnia 1.')+'</p>';
-  if(!tylkoGra){h+=row('s','Spokojny spacer','20–30 minut, w tempie, w którym swobodnie rozmawiasz · do sprawdzenia przez trenera');
+  if(!tylkoGra){h+=row('s','Spokojny spacer','20–30 minut, w tempie, w którym swobodnie rozmawiasz');
    h+=row('m','Mobilizacja','Krążenia ramion, bioder i kolan, po 10 w każdą stronę (1–1,5 min)')}
   h+=row('g','Poznaj grę','Za co dostajesz punkty Siły i Kondycji','F-19');return h+'</section>'}
 function karta(){var s=S_()||{},st=stan(),e=etap(),tw=tworca(),h='';
@@ -29388,7 +29390,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <style id="mirror-w16b">
-/* gamer-264 · v2.76.5-w16b: tylko odstępy; kolory, ramki i czcionki dziedziczą istniejące klasy (blk, sub n, lab, field, opt, sec2, cmp) w obu motywach */
+/* gamer-264 · v2.76.6-w16v: tylko odstępy; kolory, ramki i czcionki dziedziczą istniejące klasy (blk, sub n, lab, field, opt, sec2, cmp) w obu motywach */
 .w16b-czas{margin:6px 0 0}
 .w16b-zd{display:block;margin:8px 0 0;min-height:44px}
 .w16b-kom,.w16b-ps{margin-top:10px}
@@ -29402,7 +29404,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .phone .gbar .gav.im-dawid{background-size:132%;background-position:50% 42%}
 </style>
 <script id="mirror-w16b">
-/* gamer-264 · v2.76.5-w16b · Level 10 i 12 tygodni, „około N min”, komunikat o czasie, zasada wzrostu, punkt startu.
+/* gamer-264 · v2.76.6-w16v · Level 10 i 12 tygodni, „około N min”, komunikat o czasie, zasada wzrostu, punkt startu.
    Bez nowych komponentów: tylko istniejące klasy (blk, sub n, lab, field, opt, sec2). Dane wyłącznie z MGPLAN / MSZLAK.
    pkt 1: długość Levelu z planu (MSZLAK.dlug: 10, 12, stare plany 14); etapy ETP i teksty tygodnia przy dwóch testach obok siebie.
    pkt 2: czas „około N min” z MGPLAN.minutyDnia; nota o czekaniu na maszynę; sygnał „trwa za długo” do trenera (bez zmiany planu, DD-841).
@@ -29583,7 +29585,7 @@ function po(){
   try{punkt()}catch(x){blad('punkt',x)}
   try{wzrost()}catch(x){blad('wzrost',x)}
   try{brama()}catch(x){blad('brama',x)}}
-window.MW16B={wersja:'v2.76.5-w16b',L:L,para:para,gen2:gen2,wctx:wctx,tbz:tbz,tKon:tKon,tOdn:tOdn,etp:etp,p5akt:p5akt,minuty:minuty,komunikat:komunikat,zasada:zasada,metoda:metoda,bramaHTML:bramaHTML,punktHTML:punktHTML,po:po};
+window.MW16B={wersja:'v2.76.6-w16v',L:L,para:para,gen2:gen2,wctx:wctx,tbz:tbz,tKon:tKon,tOdn:tOdn,etp:etp,p5akt:p5akt,minuty:minuty,komunikat:komunikat,zasada:zasada,metoda:metoda,bramaHTML:bramaHTML,punktHTML:punktHTML,po:po};
 if(typeof render==='function'){var R0=render;render=function(){var r=R0.apply(this,arguments);po();return r}}
 try{if(window.MPLAN&&MPLAN.sync)MPLAN.sync()}catch(x){}
 })();
