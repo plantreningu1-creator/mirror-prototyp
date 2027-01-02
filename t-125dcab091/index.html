@@ -13,9 +13,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.80.3-g282u</title>
-<meta name="mirror-wersja" content="v2.80.3-g282u">
-<script>window.APP_VERSION='v2.80.3-g282u';window.MIRROR_TWORCA=false;</script><style id="mirror-w15p-zaslona">html.w15p-ld #screen{visibility:hidden}</style><script>try{(function(){var D=document.documentElement,u=function(){D.classList.remove('w15p-ld')};D.classList.add('w15p-ld');document.addEventListener('DOMContentLoaded',function(){setTimeout(u,0)});setTimeout(u,4000)})()}catch(e){}</script><script id="mirror-w11c-tryb">
+<title>Mirror · v2.80.5-p1u</title>
+<meta name="mirror-wersja" content="v2.80.5-p1u">
+<script>window.APP_VERSION='v2.80.5-p1u';window.MIRROR_TWORCA=false;</script><style id="mirror-w15p-zaslona">html.w15p-ld #screen{visibility:hidden}</style><script>try{(function(){var D=document.documentElement,u=function(){D.classList.remove('w15p-ld')};D.classList.add('w15p-ld');document.addEventListener('DOMContentLoaded',function(){setTimeout(u,0)});setTimeout(u,4000)})()}catch(e){}</script><script id="mirror-w11c-tryb">
 /* gamer-230 · v2.76.2-w15f: tryb Twórcy włącza się jawnie: ?tworca=1 (wyłącza ?tworca=0) albo window.MIRROR_TWORCA=true.
    Osobny klucz w pamięci, klucz zapisów gry bez zmian. Bez niego kotwice „kandydat”, populacja testowa miasta i przełączniki (test) są ukryte. */
 window.mgTrybTworcy=function(){try{if(window.MIRROR_TWORCA===true)return true;if(window.MIRROR_TWORCA===false)return false;
@@ -16154,7 +16154,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tester', BUILD = 'v2.80.3-g282u';
+  var WARIANT = 'tester', BUILD = 'v2.80.5-p1u';
   var KLUCZ_POSTEPU = 'mirror-gra-tester-125dcab091', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -32696,6 +32696,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
     U.info = null;
     var d = dzien(), r;
     if (k === 'dz') { U.dzien = v; zamknij(); return; }
+    if (k === 'mow') { if (!W.MZR278) return; zamknij(); U.otw = v; return W.MZR278.act('ai', null, vals, api278()); }
     if (k === 'otw') { if (U.otw === v && !U.edyt) { zamknij(); return; } zamknij(); U.otw = v; U.krok = 'wybor'; if (!twoje(v, 1).length && !podp().length) U.fokus = 'g275-q'; return; }
     if (k === 'zamknij') { zamknij(); return; }
     if (k === 'tw') { // jedno dotknięcie: ten sam posiłek co ostatnio
@@ -32818,7 +32819,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
     if (tw.length) h += '<p class="g275-lab">Twoje posiłki</p><div class="g275-tl">' + tw.map(function (o, j) {
       return '<button class="zyw-i g275-tw" data-zr="tw" data-zv="' + j + '"><span>' + esc(o.v.opis) + '<small>' + (o.n > 1 ? o.n + '× w rejestrze' : 'ostatnio ' + esc(o.ost.slice(8, 10) + '.' + o.ost.slice(5, 7))) + '</small></span><em>ok. ' + o.v.kcal + ' kcal</em></button>';
     }).join('') + '</div>';
-    if (AI.gotowe) h += '<button class="btn ghost" data-zr="ai">Powiedz albo napisz, co ' + gg('zjadłaś', 'zjadłeś') + '</button>';
+    if (AI.gotowe) h += '<button class="btn" data-zr="ai">Powiedz albo napisz, co ' + gg('zjadłaś', 'zjadłeś') + '</button>';
     h += '<label class="g275-lab" for="g275-q">' + (U.skl.length ? 'Kolejny produkt' : 'Szukaj produktu') + '</label><input id="g275-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="np. jajko, chleb, banan" value="' + esc(U.q) + '">';
     h += '<div id="g275-wyn" class="g275-tl" aria-live="polite">' + wynikiHTML(U.q) + '</div>';
     if (!U.skl.length) h += '<div class="g275-alt"><button class="g275-ch" data-zr="wlasny">Własny posiłek</button><button class="g275-ch" data-zr="etyk">Produkt z etykiety</button><button class="g275-ch" data-zr="np">Nie pamiętam</button><button class="g275-ch" data-zr="pom">' + gg('Nie jadłam', 'Nie jadłem') + '</button></div>';
@@ -32903,6 +32904,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
     var on = U.edyt === v.id;
     return '<button class="g275-w' + (on ? ' on' : '') + '" data-zr="edyt" data-zv="' + esc(v.id) + '" aria-label="' + esc(t + ', zmień albo usuń') + '"><span>' + esc(t) + '</span><em>' + k + '</em></button>';
   }
+  function slotMow(a, d) { // dziś: posiłek wg godziny; wcześniejszy dzień albo zajęta pora: pierwszy pusty
+    var zj = zajete(a, d), g = new Date().getHours(), s = g < 10 ? 'sn' : g < 12 ? 'ds' : g < 17 ? 'ob' : 'ko';
+    if (d === dzis() && !zj[s]) return s;
+    return R.SLOTY.filter(function (x) { return !zj[x]; })[0] || 'pr';
+  }
   function widok() {
     var a = wpisy(), d = dzien(), dz = dzis(), P = R.dzienPodsumowanie(a, d), zaj = zajete(a, d), n = Object.keys(zaj).length;
     var h = '<div class="g275" id="g275">';
@@ -32922,6 +32928,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
     if (!a.length) h += '<div class="brq"><div class="brtq" style="margin-top:0"><i class="ah im-dawid" aria-hidden="true"></i><span>„Dla mnie rejestr to Twoja obserwacja, nie egzamin. Każda odpowiedź, także »Nie pamiętam«, jest pełnym zapisem.”<small>Dawid · Twój trener</small></span></div></div>';
     var wcz = R.przesun(d, -1), wczZap = a.some(function (e) { return e && e.dzien === wcz && (e.odp || 'zapisany') === 'zapisany'; });
     if (wczZap && n < 5 && !U.otw) h += '<button class="trlk g275-jw" data-zr="jw">Jak wczoraj: wpisz te same posiłki ›</button>';
+    if (AI.gotowe && !U.otw) { var sm = slotMow(a, d); h += '<button class="mic" data-zr="mow" data-zv="' + sm + '">🎤 Powiedz, co ' + gg('zjadłaś', 'zjadłeś') + '</button><p class="sub n" style="margin:0 0 10px">Zapiszę jako: ' + SN[sm] + '. Inny posiłek? Dotknij przy nim „+ Dodaj”.</p>'; }
     R.SLOTY.forEach(function (s) {
       var lw = R.wpisyDnia(a, d).filter(function (v) { return v.slot === s; });
       var kc = lw.reduce(function (x, v) { return x + (v.odp === 'zapisany' && v.kcal !== null ? v.kcal : 0); }, 0);
@@ -32936,6 +32943,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
       }
       h += '</section>';
     });
+    h += W.ZYWU ? W.ZYWU.podsumowanie() : ''; // wykres podziału BTW (nutrition-038), zgubiony przy przebudowie gamer-275
     var z = zrodla();
     h += '<p class="sub n" style="margin:10px 0 0">' + (z.gotowa ? 'W Deficycie z diety jest już Twoja lista z tych wpisów.' : 'Po 3 pełnych dniach w Deficycie z diety pojawi się Twoja lista. Pełne dni: ' + Math.min(3, z.dniPelne) + ' z 3.') + '</p>';
     h += '<details class="zyw-d"' + (W.MZR278 && W.MZR278.jakOtw() ? ' open' : '') + '><summary>Jak działa rejestr</summary><div class="zyw-db">' +
@@ -33264,8 +33272,8 @@ Object.assign(EXIMG,{"k|Pompki|start":"data:image/webp;base64,UklGRvJLAABXRUJQVl
   var W = window, R = W.MirrorRejestr, B = W.MirrorBaza, Z = W.MZR275;
   if (!R || !B || !Z || !Z.AI) return;
 
-  var ADRES = ''; // adres usługi Mirrora (https://…), bez końcowego „/”; pusty = funkcja ukryta
-  var KOD = ''; // kod dostępu tego pakietu (link testera albo wersja twórcy: każdy osobny); pusty = funkcja ukryta
+  var ADRES = 'https://vps-696a53f6.tail00f1f2.ts.net:8443'; // adres usługi Mirrora (https://…), bez końcowego „/”; pusty = funkcja ukryta
+  var KOD = 'kVJjyP8RlwHykqnlf4hZwWPi'; // kod dostępu tego pakietu (link testera albo wersja twórcy: każdy osobny); pusty = funkcja ukryta
   var CZAS = 25000, MAXT = 300, MAXP = 200, MAXW = 12;
   var KP = 'mirror-gra-tester-125dcab091.opisy';
   var STARE = ['mirror.posilek.kod.v1', 'mirror.posilek.zgoda.v1']; // z wersji sprzed 30.12 (zgoda i wpisany kod): sprzątane przy starcie
@@ -34223,7 +34231,7 @@ window.MW18G={wersja:'w18g',decyzja:decyzja,zapowiedz:zapowiedz,ods:ods,sklep:sk
    S.gen2Stop={d:dz(),zdrowie:true,poziom:(S.gen2Plan.status&&S.gen2Plan.status.poziom)||'SZKIC_TRENERA',tester:'zdrowie-bez-kodu-trenera'};
    S.gen2Info={d:dz(),t:'Masz ograniczenie zdrowotne, więc plan z ciężarami najpierw sprawdza trener.'};return true}
  }catch(e){}return false}
- window.MT269={wersja:'v2.80.3-g282u',popraw:popraw};
+ window.MT269={wersja:'v2.80.5-p1u',popraw:popraw};
  if(popraw()){try{zapisz()}catch(e){}try{render()}catch(e){}}
  if(typeof render==='function'){var R1=render;render=function(){if(popraw()){try{zapisz()}catch(e){}}return R1.apply(this,arguments)}}
 })();</script>
