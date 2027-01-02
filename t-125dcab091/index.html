@@ -13,9 +13,9 @@
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikony/icon-192.png">
 <script>function mgPn(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c}function mgMin(m){return Math.round(+m||0)}</script>
-<title>Mirror · v2.80.2-w21u</title>
-<meta name="mirror-wersja" content="v2.80.2-w21u">
-<script>window.APP_VERSION='v2.80.2-w21u';window.MIRROR_TWORCA=false;</script><style id="mirror-w15p-zaslona">html.w15p-ld #screen{visibility:hidden}</style><script>try{(function(){var D=document.documentElement,u=function(){D.classList.remove('w15p-ld')};D.classList.add('w15p-ld');document.addEventListener('DOMContentLoaded',function(){setTimeout(u,0)});setTimeout(u,4000)})()}catch(e){}</script><script id="mirror-w11c-tryb">
+<title>Mirror · v2.80.3-g282u</title>
+<meta name="mirror-wersja" content="v2.80.3-g282u">
+<script>window.APP_VERSION='v2.80.3-g282u';window.MIRROR_TWORCA=false;</script><style id="mirror-w15p-zaslona">html.w15p-ld #screen{visibility:hidden}</style><script>try{(function(){var D=document.documentElement,u=function(){D.classList.remove('w15p-ld')};D.classList.add('w15p-ld');document.addEventListener('DOMContentLoaded',function(){setTimeout(u,0)});setTimeout(u,4000)})()}catch(e){}</script><script id="mirror-w11c-tryb">
 /* gamer-230 · v2.76.2-w15f: tryb Twórcy włącza się jawnie: ?tworca=1 (wyłącza ?tworca=0) albo window.MIRROR_TWORCA=true.
    Osobny klucz w pamięci, klucz zapisów gry bez zmian. Bez niego kotwice „kandydat”, populacja testowa miasta i przełączniki (test) są ukryte. */
 window.mgTrybTworcy=function(){try{if(window.MIRROR_TWORCA===true)return true;if(window.MIRROR_TWORCA===false)return false;
@@ -16154,7 +16154,7 @@ window.lab131={mg:MG,ctx:CTX,grupy:G.map(function(g){return g[0]}),moduly:functi
 
 (function () {
   'use strict';
-  var WARIANT = 'tester', BUILD = 'v2.80.2-w21u';
+  var WARIANT = 'tester', BUILD = 'v2.80.3-g282u';
   var KLUCZ_POSTEPU = 'mirror-gra-tester-125dcab091', KLUCZ_WSK = 'mirror-pwa-ios-v1';
   window.MIRROR_PWA = { wariant: WARIANT, build: BUILD };
   var kliknieto = false, ukryteDo = null;
@@ -31489,6 +31489,7 @@ try{po()}catch(e){blad('start',e)}
 .wsp.g275-prz.on{border-color:var(--cyan);color:var(--cyan)}
 </style>
 <script id="mirror-g275js">
+/* v2.80.3-g282u · gamer-282 · notatka wersji: baza żywienia 341 pozycji (nutrition-043, id starych pozycji bez zmian) i własny produkt z etykiety w Rejestrze (klucz mirror.rejestr.produkty.v1, tylko w tym telefonie, DD-533 A). Wpis pamięta wartości produktu z chwili zapisu. Robocze, nie publikować bez polecenia Dawida. */
 /* v2.77.4-w17b · gamer-275 · notatka wersji: prawdziwy Rejestr Żywienia (nutrition-039), bez udawanej rozmowy */
 /* MirrorBaza v2.77.3 (nutrition-040): baza zwykłych polskich produktów i dań, wartości na 100 g.
    Bez sieci, bez DOM (DD-533 A). Plik jest generowany skryptem narzedzia/buduj.py z pliku USDA, nie pisany ręcznie.
@@ -31506,7 +31507,7 @@ try{po()}catch(e){blad('start',e)}
    Porcje domowe (kromka, szklanka, łyżka, sztuka) to przybliżone masy: ROBOCZO, bez źródła. */
 var MirrorBaza = (function () {
   var META = {
-    wersja: '2.77.3', jednostka: '100 g', liczby: 'usda 239, policzone 60, szacunek 12',
+    wersja: '2.77.3', jednostka: '100 g', liczby: 'usda 255, policzone 74, szacunek 12',
     zrodlaKod: {
       usda: 'USDA FoodData Central (SR Legacy, CC0): wartość z pliku, pozycja o podanym fdc_id',
       policzone: 'policzone z przepisu ze składników USDA (proporcje robocze)',
@@ -31530,6 +31531,8 @@ var MirrorBaza = (function () {
     'droz-slodka|Drożdżówka z serem lub budyniem|drozdzowka slodka bulka|pieczywo|360|7.1|18.3|43.7|1.2||sztuka:90|usda|175033|gotowa||Sweet rolls, cheese',
     'rogal|Rogal maślany (croissant)|croissant rogalik|pieczywo|406|8.2|21|45.8|2.6||sztuka:60|usda|174987|gotowy||Croissants, butter',
     'pita|Pita (chleb arabski)|pita placek arabski|pieczywo|275|9.1|1.2|55.7|2.2||sztuka:60|usda|174915|||Bread, pita, white, enriched',
+    'pumpernikiel|Chleb pumpernikiel|pumpernikiel razowy ciemny|pieczywo|250|8.7|3.1|47.5|6.5||kromka:40|usda|174918|||Bread, pumpernickel',
+    'chleb-mieszany|Chleb pszenno-żytni (mieszany)|chleb mieszany pszenno zytni|pieczywo|262|8.7|3.3|48.9|4.2||kromka:35|policzone||||połowa chleba pszennego, połowa żytniego (USDA); proporcja robocza, polskie chleby mieszane mają różny skład',
     'platki-owsiane|Płatki owsiane (suche)|owsiane owsianka|zboza|379|13.2|6.5|67.7|10.1||łyżka:10;szklanka:80;miska:40|usda|173904|suche||Cereals, oats, regular and quick, not fortified, dry',
     'platki-kukurydziane|Płatki kukurydziane|corn flakes sniadaniowe|zboza|384|5.9|0.9|88|2.7||miska:30|usda|174648|suche||Cereals ready-to-eat, RALSTON Corn Flakes',
     'musli|Musli|musli|zboza|350|9|6|66|7||łyżka:12;miska:50|szacunek||suche||USDA SR Legacy nie ma pozycji muesli o znanym składzie',
@@ -31549,6 +31552,7 @@ var MirrorBaza = (function () {
     'makaron-pelnoziarnisty|Makaron pełnoziarnisty (gotowany)|makaron razowy|zboza|149|6|1.7|30.1|3.9||łyżka:25;porcja:200|usda|168910|gotowany||Pasta, whole-wheat, cooked (Includes foods for USDA\\\'s Food Distribution Program)',
     'popcorn|Popcorn (bez tłuszczu)|prazona kukurydza|zboza|387|12.9|4.5|77.8|14.5||garść:8|usda|167959|gotowy||Snacks, popcorn, air-popped',
     'bulgur|Bulgur (ugotowany)|bulgur kasza|zboza|83|3.1|0.2|18.6|4.5||łyżka:25;porcja:150|usda|170287|ugotowany||Bulgur, cooked',
+    'kasza-gryczana-sucha|Kasza gryczana (sucha)|kasza gryka sucha|zboza|346|11.7|2.7|75|10.3||łyżka:15;woreczek:100|usda|170685|sucha|kasza-gryczana|Buckwheat groats, roasted, dry',
     'ziemniaki-gotowane|Ziemniaki gotowane|ziemniak kartofel|ziemniaki|86|1.7|0.1|20|1.8||sztuka:80;porcja:200|usda|170440|gotowane||Potatoes, boiled, cooked without skin, flesh, without salt',
     'ziemniaki-pieczone|Ziemniaki pieczone|ziemniak kartofel pieczony|ziemniaki|93|2.5|0.1|21.1|2.2||sztuka:100|usda|170093|pieczone||Potatoes, baked, flesh and skin, without salt',
     'frytki|Frytki|frytki|ziemniaki|312|3.4|14.7|41.4|3.8||porcja:120;garść:40|usda|170698|smażone||Fast foods, potato, french fried in vegetable oil',
@@ -31573,7 +31577,7 @@ var MirrorBaza = (function () {
     'feta|Ser feta|feta|nabial|265|14.2|21.5|3.9|0||kostka:30;łyżka:20|usda|173420|||Cheese, feta',
     'parmezan|Parmezan|parmezan tarty|nabial|392|35.8|25|3.2|0||łyżka:10|usda|170848|||Cheese, parmesan, hard',
     'smietana-18|Śmietana 18%|smietana|nabial|187|2.5|18|4.6|0||łyżka:25|policzone||||mieszanka USDA sour cream (T 19,4%) i reduced fat (T 12%) w proporcji dającej 18% tłuszczu; wartość policzona, nie z etykiety',
-    'smietanka-30|Śmietanka 30%|smietanka kremowka|nabial|340|2.8|36.1|2.8|0||łyżka:15;do kawy:15|usda|170859|||Cream, fluid, heavy whipping',
+    'smietanka-30|Śmietanka 30%|smietanka kremowka|nabial|292|2.2|30.9|3|0||łyżka:15;do kawy:15|usda|170858|||Cream, fluid, light whipping',
     'maslo|Masło|maslo|nabial|717|0.8|81.1|0.1|0||łyżeczka:5;na kanapkę:8|usda|173410|||Butter, salted',
     'jajko|Jajko (całe, surowe lub ugotowane)|jajka jajecznica jajo|nabial|143|12.6|9.5|0.7|0||sztuka:55|usda|171287|surowe||Egg, whole, raw, fresh',
     'jajko-twarde|Jajko na twardo|jajko ugotowane|nabial|155|12.6|10.6|1.1|0||sztuka:50|usda|173424|ugotowane||Egg, whole, cooked, hard-boiled',
@@ -31588,6 +31592,7 @@ var MirrorBaza = (function () {
     'ser-camembert|Ser pleśniowy biały (camembert)|camembert brie plesniowy bialy|nabial|300|19.8|24.3|0.5|0||kawałek:30|usda|172178|||Cheese, camembert',
     'ricotta|Ricotta (półtłusta)|ricotta ser biały włoski|nabial|138|11.4|7.9|5.1|0||łyżka:25;porcja:100|usda|171248|||Cheese, ricotta, part skim milk',
     'mleko-skondensowane|Mleko skondensowane słodzone|skondensowane mleko slodzone|nabial|321|7.9|8.7|54.4|0||łyżka:20|usda|171275|||Milk, canned, condensed, sweetened',
+    'zoltko|Żółtko jajka (surowe)|zoltko zoltka jajko|nabial|322|15.9|26.5|3.6|0||sztuka:18|usda|172184|surowe||Egg, yolk, raw, fresh',
     'lody|Lody waniliowe|lody|slodycze|207|3.5|11|23.6|0.7||gałka:50;porcja:100|usda|167575|||Ice creams, vanilla',
     'budyn|Budyń waniliowy (na mleku)|budyn|slodycze|101|2.9|1.7|18.5|0||kubek:200|usda|168788|||Puddings, vanilla, dry mix, regular, prepared with 2% milk',
     'kisiel|Kisiel owocowy|kisiel|slodycze|56|0|0|14|0||kubek:200|szacunek||||skład zależy od marki|169596',
@@ -31600,11 +31605,13 @@ var MirrorBaza = (function () {
     'karkowka|Karkówka pieczona|karkowka wieprzowina|mieso|269|23.1|18.9|0|0||plaster:90;porcja:120|usda|168259|pieczona||Pork, fresh, shoulder, blade, boston (roasts), separable lean and fat, cooked, roasted',
     'wieprzowina-mielona|Wieprzowina mielona (surowa)|mielone mielona|mieso|218|18|16|0.4|0||porcja:150|usda|168372|surowa||Pork, ground, 84% lean / 16% fat, raw',
     'wolowina-mielona|Wołowina mielona (usmażona)|wolowina mielona|mieso|204|25.2|10.7|0|0||porcja:120|usda|171793|usmażona||Beef, ground, 90% lean meat / 10% fat, patty, cooked, pan-broiled',
-    'wolowina-poledwica|Polędwica wołowa|poledwica wolowina stek|mieso|267|26.5|17.1|0|0||porcja:150|usda|169543|grillowana||Beef, tenderloin, steak, separable lean and fat, trimmed to 1/8" fat, all grades, cooked, broiled',
+    'wolowina-poledwica|Polędwica wołowa|poledwica wolowina stek|mieso|200|29|8.4|0|0||porcja:150|usda|171811|grillowana||Beef, tenderloin, steak, separable lean only, trimmed to 1/8" fat, all grades, cooked, broiled',
     'watrobka|Wątróbka drobiowa (smażona)|watrobka|mieso|172|25.8|6.4|1.1|0||porcja:100|usda|174491|smażona||Chicken, liver, all classes, cooked, pan-fried',
     'kurczak-skrzydelka|Skrzydełka kurczaka (pieczone, ze skórą, bez kości)|skrzydelka kurczak|mieso|254|23.8|16.9|0|0||porcja:150|usda|173630|pieczone||Chicken, broilers or fryers, wing, meat and skin, cooked, roasted',
     'kaczka|Kaczka pieczona (pierś ze skórą)|kaczka piers pieczona|mieso|202|24.5|10.8|0|0||porcja:150|usda|171510|pieczona||Duck, young duckling, domesticated, White Pekin, breast, meat and skin, boneless, cooked, roasted',
     'zeberka|Żeberka wieprzowe (duszone, bez kości)|zeberka wieprzowe|mieso|397|29.1|30.3|0|0||porcja:200|usda|167854|duszone||Pork, fresh, spareribs, separable lean and fat, cooked, braised',
+    'schab-surowy|Schab surowy (bez kości, chudy)|schab surowy wieprzowina kotlet|mieso|143|21.4|5.7|0|0||kotlet:120;porcja:150|usda|168230|surowy||Pork, fresh, loin, whole, separable lean only, raw',
+    'kurczak-podudzie|Podudzie kurczaka ze skórą (pieczone)|podudzie paleczka kurczak udziec|mieso|191|23.4|10.2|0|0||sztuka:90|usda|173612|pieczone||Chicken, broilers or fryers, drumstick, meat and skin, cooked, roasted | masa samego mięsa ze skórą, bez kości',
     'szynka|Szynka gotowana (wędlina)|szynka wedlina plaster|wedliny|107|16.9|4|0.7|0||plaster:15;2 plastry:30|usda|173863|||Ham, sliced, pre-packaged, deli meat (96%fat free, water added)',
     'kielbasa|Kiełbasa wędzona (polska)|kielbasa wedlina slaska grill|wedliny|301|12.1|26.6|2|0||sztuka:100;plaster:10|usda|172954|||Sausage, Polish, pork and beef, smoked',
     'parowki|Parówki|parowka hot dog|wedliny|269|12.8|23.7|0.3|0.1||sztuka:50|usda|172964|||Frankfurter, pork',
@@ -31612,12 +31619,15 @@ var MirrorBaza = (function () {
     'kabanosy|Kabanosy|kabanos|wedliny|499|28|43|0|0||sztuka:25|szacunek||||brak w USDA',
     'pasztet|Pasztet pieczony|pasztet|wedliny|221|13|17|4|0||łyżka:20;plaster:30|szacunek||||USDA ma tylko pasztet z wątróbki drobiowej z puszki|172928',
     'polednica-drobiowa|Polędwica drobiowa (wędlina z piersi)|polednica indyk piers wedlina plaster|wedliny|109|21.8|0.8|3.5|0.5||plaster:15;2 plastry:30|usda|174572|||Turkey breast, low salt, prepackaged or deli, luncheon meat',
+    'poledwica-sopocka|Polędwica sopocka (wędlina)|sopocka poledwica peklowana wedlina plaster|wedliny|110|20.3|2.6|1.3|0||plaster:15;2 plastry:30|usda|167869|||Canadian bacon, unprepared | odpowiednik zbliżony: USDA „Canadian bacon” (peklowana wędzona polędwica); sopocka z brzegiem tłuszczu bywa tłustsza',
+    'salceson|Salceson (wędlina z galaretą)|salceson glowizna|wedliny|157|13.8|10.9|0|0||plaster:30|usda|171630|||Headcheese, pork | odpowiednik zbliżony: USDA „Headcheese, pork”; receptury polskie się różnią',
+    'szynka-zwykla|Szynka gotowana zwykła (ok. 7% tłuszczu)|szynka wieprzowa konserwowa tlusta zwykla|wedliny|144|18|7.5|0|0||plaster:15;2 plastry:30|usda|167885|||Pork, cured, ham, extra lean and regular, canned, unheated | odpowiednik zbliżony: USDA szynka „extra lean and regular, canned”; osobna od „szynka” (wersja 96% bez tłuszczu)',
     'losos|Łosoś (pieczony)|losos ryba|ryby|206|22.1|12.3|0|0||filet:120|usda|175168|pieczony||Fish, salmon, Atlantic, farmed, cooked, dry heat',
     'dorsz|Dorsz (gotowany)|dorsz ryba biala|ryby|105|22.8|0.9|0|0||filet:120|usda|171956|gotowany||Fish, cod, Atlantic, cooked, dry heat',
     'pstrag|Pstrąg (pieczony)|pstrag ryba|ryby|168|23.8|7.4|0|0||sztuka:150|usda|173718|pieczony||Fish, trout, rainbow, farmed, cooked, dry heat',
     'makrela|Makrela (pieczona)|makrela ryba|ryby|262|23.9|17.8|0|0||filet:120|usda|175120|pieczona||Fish, mackerel, Atlantic, cooked, dry heat',
     'makrela-wedzona|Makrela wędzona|makrela wedzona ryba|ryby|250|19|19|0|0||filet:100|szacunek||wędzona||brak wędzonej makreli w SR Legacy',
-    'tunczyk-woda|Tuńczyk w sosie własnym (puszka)|tunczyk puszka|ryby|116|25.5|0.8|0|0||puszka:80|usda|171986|konserwowy||Fish, tuna, light, canned in water, without salt, drained solids',
+    'tunczyk-woda|Tuńczyk w sosie własnym (puszka)|tunczyk puszka|ryby|86|19.4|1|0|0||puszka:80|usda|173709|konserwowy||Fish, tuna, light, canned in water, drained solids (Includes foods for USDA\'s Food Distribution Program)',
     'tunczyk-olej|Tuńczyk w oleju (puszka)|tunczyk olej puszka|ryby|198|29.1|8.2|0|0||puszka:80|usda|173708|konserwowy||Fish, tuna, light, canned in oil, drained solids',
     'sledz|Śledź marynowany|sledz matjas|ryby|262|14.2|18|9.6|0||sztuka:50;porcja:80|usda|175118|marynowany||Fish, herring, Atlantic, pickled',
     'krewetki|Krewetki (gotowane)|krewetka krewetki|ryby|99|24|0.3|0.2|0||porcja:100|usda|175180|gotowane||Crustaceans, shrimp, cooked',
@@ -31625,6 +31635,9 @@ var MirrorBaza = (function () {
     'karp|Karp (gotowany lub pieczony)|karp ryba|ryby|162|22.9|7.2|0|0||porcja:150|usda|174185|gotowany||Fish, carp, cooked, dry heat',
     'mintaj|Mintaj (pieczony lub gotowany)|mintaj ryba filet|ryby|111|23.5|1.2|0|0||filet:120|usda|173681|gotowany||Fish, pollock, Alaska, cooked, dry heat (may contain additives to retain moisture)',
     'sardynki|Sardynki w oleju (z puszki, odsączone)|sardynki puszka ryba|ryby|208|24.6|11.4|0|0||puszka:90|usda|175139|||Fish, sardine, Atlantic, canned in oil, drained solids with bone',
+    'losos-wedzony|Łosoś wędzony (plastry)|losos wedzony na zimno lox|ryby|117|18.3|4.3|0|0||plaster:25;porcja:50|usda|171985|||Fish, salmon, chinook, smoked, (lox), regular',
+    'sledz-w-oleju|Śledź w oleju|sledz olej|ryby|303|14.4|27.2|0|0||porcja:80;kawałek:40|policzone||||śledź atlantycki surowy (USDA 175116) 80 g i olej rzepakowy 20 g; proporcje robocze, bez soli i marynaty; wartość orientacyjna',
+    'sledz-w-smietanie|Śledź w śmietanie|sledz smietana|ryby|166|11.7|12.2|2.1|0.1||porcja:100|policzone||||śledź atlantycki surowy 60 g, śmietana (USDA sour cream) 35 g, cebula 5 g; proporcje robocze; wartość orientacyjna',
     'tofu|Tofu|tofu soja|straczkowe|76|8.1|4.8|1.9|0.3||kostka:100|usda|172476|surowe||Tofu, raw, regular, prepared with calcium sulfate',
     // ---- warzywa ----
     'marchew|Marchew|marchewka|warzywa|41|0.9|0.2|9.6|2.8||sztuka:70|usda|170393|surowa||Carrots, raw',
@@ -31668,6 +31681,9 @@ var MirrorBaza = (function () {
     'pomidory-puszka|Pomidory z puszki (w soku)|pomidory krojone konserwowe puszka|warzywa|16|0.8|0.2|3.5|1.9||łyżka:20;puszka:400|usda|170051|||Tomatoes, red, ripe, canned, packed in tomato juice',
     'buraczki-puszka|Buraczki z puszki (odsączone)|buraczki sloik puszka|warzywa|31|0.9|0.1|7.2|1.8||łyżka:20;porcja:100|usda|169966|||Beets, canned, drained solids',
     'ogorek-konserwowy|Ogórek konserwowy (słodko-kwaśny)|ogorek konserwowy slodko kwasny|warzywa|91|0.6|0.4|21.1|1||sztuka:60|usda|169378|||Pickles, cucumber, sweet (includes bread and butter pickles)',
+    'bob|Bób (gotowany)|bob|warzywa|62|4.8|0.5|10.1|3.6||porcja:100;łyżka:20|usda|170378|gotowany||Broadbeans, immature seeds, cooked, boiled, drained, without salt',
+    'kapusta-pekinska|Kapusta pekińska (surowa)|kapusta pekinska|warzywa|16|1.2|0.2|3.2|1.2||porcja:100|usda|169979|surowa||Cabbage, chinese (pe-tsai), raw',
+    'papryka-zielona|Papryka zielona|papryka zielona|warzywa|20|0.9|0.2|4.6|1.7||sztuka:150|usda|170427|surowa||Peppers, sweet, green, raw',
     // ---- owoce ----
     'jablko|Jabłko|jablka|owoce|52|0.3|0.2|13.8|2.4||sztuka:180|usda|171688|||Apples, raw, with skin (Includes foods for USDA\\\'s Food Distribution Program)',
     'banan|Banan|banany|owoce|89|1.1|0.3|22.8|2.6||sztuka:120|usda|173944|||Bananas, raw',
@@ -31699,6 +31715,8 @@ var MirrorBaza = (function () {
     'zurawina-suszona|Żurawina suszona|zurawina|owoce|308|0.2|1.1|82.8|5.3||garść:30|usda|171723|||Cranberries, dried, sweetened (Includes foods for USDA\\\'s Food Distribution Program)',
     'porzeczki|Porzeczki czerwone|porzeczka czerwona|owoce|56|1.4|0.2|13.8|4.3||garść:80|usda|173964|||Currants, red and white, raw',
     'mus-jablkowy|Mus jabłkowy (bez cukru)|mus jablkowy przecier jablkowy|owoce|42|0.2|0.1|11.3|1.1||łyżka:20;kubek:125|usda|171695|||Applesauce, canned, unsweetened, without added ascorbic acid (Includes foods for USDA\'s Food Distribution Program)',
+    'porzeczki-czarne|Porzeczki czarne|porzeczka czarna|owoce|63|1.4|0.4|15.4|0||garść:80|usda|173963|||Currants, european black, raw',
+    'agrest|Agrest|agrest|owoce|44|0.9|0.6|10.2|4.3||garść:80|usda|173030|||Gooseberries, raw',
     'sok-pomaranczowy|Sok pomarańczowy|sok|napoje|45|0.7|0.2|10.4|0.2||szklanka:250|usda|169098|||Orange juice, raw (Includes foods for USDA\\\'s Food Distribution Program)',
     'sok-jablkowy|Sok jabłkowy|sok|napoje|46|0.1|0.1|11.3|0.2||szklanka:250|usda|173933|||Apple juice, canned or bottled, unsweetened, without added ascorbic acid',
     'sok-pomidorowy|Sok pomidorowy|sok|napoje|17|0.8|0.3|3.5|0.4||szklanka:250|usda|170545|||Tomato juice, canned, without salt added',
@@ -31763,6 +31781,8 @@ var MirrorBaza = (function () {
     'chalwa|Chałwa|chalwa sezamowa|slodycze|469|12.5|21.5|60.5|4.5||kawałek:30|usda|167996|||Candies, halavah, plain',
     'cukierki-twarde|Cukierki twarde|cukierki landrynki|slodycze|394|0|0.2|98|0||sztuka:5|usda|167990|||Candies, hard',
     'muffin|Muffin (babeczka)|muffin babeczka|slodycze|375|4.5|16.1|53|1.1||sztuka:80|usda|172765|||Muffins, blueberry, commercially prepared (Includes mini-muffins)',
+    'biala-czekolada|Biała czekolada|biala czekolada|slodycze|539|5.9|32.1|59.2|0.2||kostka:5;tabliczka:100|usda|167571|||Candies, white chocolate',
+    'piernik|Piernik (ciasto, przepis USDA)|piernik ciasto korzenne|slodycze|356|3.9|16.4|49.2|0||kawałek:50|usda|172702|||Cake, gingerbread, prepared from recipe | odpowiednik zbliżony: USDA „Cake, gingerbread, prepared from recipe”',
     // ---- napoje ----
     'woda|Woda|woda|napoje|0|0|0|0|0||szklanka:250;butelka 0,5 l:500|usda|173647|||Beverages, water, tap, drinking',
     'kawa|Kawa czarna|kawa|napoje|1|0.1|0|0|0||filiżanka:150;kubek:250|usda|171890|||Beverages, coffee, brewed, prepared with tap water',
@@ -31820,16 +31840,27 @@ var MirrorBaza = (function () {
     'kasza-manna-mleko|Kasza manna na mleku|manna na mleku kleik|dania|85|4.1|1.9|13|0.3||miska:250|policzone||||mleko 2%, kasza manna sucha, łyżeczka cukru; proporcje robocze',
     'ryz-z-jablkami|Ryż z jabłkami|ryz jablka na slodko|dania|109|1.8|0.2|24.9|1.2||porcja:250|policzone||||ryż ugotowany, jabłko surowe, łyżeczka cukru; ubytek 10 g wody; proporcje robocze',
     'fasolka-bretonska|Fasolka po bretońsku|fasolka bretonska fasola kielbasa|dania|146|7.3|6|16.5|3.9||porcja:250|policzone||||fasola ugotowana, kiełbasa wędzona, przecier, cebula; ubytek 40 g wody; proporcje robocze',
-    'zurek|Żurek z kiełbasą i jajkiem|zurek zupa|zupy|77|2.6|4.6|6.1|0.5||talerz:350|policzone||||pół jajka na talerz; ubytek 58 g (parowanie)',
+    'ryz-na-mleku|Ryż na mleku|ryz mleko deser|dania|78|3.1|1.5|12.9|0.1||miska:250|policzone||||mleko 2%, ryż ugotowany, łyżeczka cukru; proporcje robocze',
+    'ryba-po-grecku|Ryba po grecku|ryba grecku warzywa|dania|107|10.7|4.8|5.4|1.3||porcja:200|policzone||||dorsz gotowany (USDA) bez panierki, warzywa duszone z koncentratem; ubytek 20 g wody; proporcje robocze',
+    'papryka-nadziewana|Papryka nadziewana|papryka faszerowana mielone ryz|dania|93|5.4|5|7.4|1.4||sztuka:250|policzone||||papryka zielona, mielone wieprzowe, ryż liczony na sucho, sos z przecieru; ubytek 40 g wody; proporcje robocze',
+    'klopsiki|Klopsiki (mielone, bez sosu)|klopsiki pulpety mielone|dania|249|16|17.1|7.7|0.5||sztuka:40;porcja:150|policzone||||mięso mielone wieprzowe, bułka, jajko, cebula, smażone na oleju; ubytek 22 g wody jak w kotlecie mielonym; proporcje robocze',
+    'gulasz-wolowy|Gulasz wołowy|gulasz wolowina|dania|119|14|4.6|4.9|0.8||porcja:250|policzone||||wołowina łopatkowa surowa chuda (USDA 174051) zamiast wieprzowej jak w „gulasz”; ubytek 150 g wody jak w „gulasz”; proporcje robocze',
+    'nalesniki-kapusta|Naleśniki z kapustą i pieczarkami|nalesniki kapusta pieczarki|dania|136|4.9|5.6|16.5|1.7||sztuka:100|policzone||||naleśnik (pozycja bazy) i farsz z kapusty kiszonej i pieczarek; ubytek 25 g wody z farszu; proporcje robocze',
+    'kapusta-zasmazana|Kapusta zasmażana|kapusta zasmazana kiszona|dania|82|1.3|5.8|7.2|3.1||porcja:150|policzone||||kapusta kiszona duszona z zasmażką; ubytek 70 g wody; proporcje robocze',
+    'marchewka-groszek|Marchewka z groszkiem|marchewka groszek dodatek|dania|82|2.8|3|11.8|3.8||porcja:120|policzone||||marchew surowa i groszek gotowany duszone z masłem; ubytek 40 g wody; proporcje robocze',
+    'zurek|Żurek z kiełbasą i jajkiem|zurek zupa|zupy|75|2.6|4.4|6.1|0.5||talerz:350|policzone||||pół jajka na talerz; ubytek 58 g (parowanie)',
     'rosol|Rosół z makaronem|rosol zupa|zupy|43|4|0.5|5.4|0.6||talerz:300|policzone||||bez tłuszczu z wywaru (wartość lekko zaniżona); ubytek 60 g',
-    'pomidorowa|Zupa pomidorowa z ryżem|pomidorowa zupa|zupy|46|1|2|6.6|0.9||talerz:350|policzone||||ryż gotowany; ubytek 50 g',
+    'pomidorowa|Zupa pomidorowa z ryżem|pomidorowa zupa|zupy|45|1|1.9|6.6|0.9||talerz:350|policzone||||ryż gotowany; ubytek 50 g',
     'ogorkowa|Zupa ogórkowa|ogorkowa zupa|zupy|41|0.6|2.1|5.2|0.7||talerz:350|policzone||||śmietana = USDA sour cream; ubytek 55 g',
-    'krem-warzywny|Zupa krem z warzyw|krem zupa dyniowa|zupy|60|1|3.5|7.1|0.8||talerz:350|policzone||||ubytek 70 g',
+    'krem-warzywny|Zupa krem z warzyw|krem zupa dyniowa|zupy|58|0.9|3.2|7.1|0.8||talerz:350|policzone||||ubytek 70 g',
     'barszcz|Barszcz czerwony (czysty)|barszcz zupa|zupy|13|0.5|0.1|3|0.6||kubek:250;talerz:300|policzone||||czysty barszcz (bez zabielania); ubytek 20 g',
     'flaki|Flaki wołowe|flaki zupa|zupy|47|3.8|2.2|2.8|0.4||talerz:350|policzone||||flaki wołowe surowe; ubytek 70 g',
     'grochowka|Grochówka|grochowka zupa|zupy|73|4.3|1.8|10.2|3.1||talerz:350|policzone||||groch gotowany; ubytek 30 g',
     'kapusniak|Kapuśniak|kapusniak zupa|zupy|49|1.2|2.8|5|1.2||talerz:350|policzone||||ubytek 30 g',
     'jarzynowa|Zupa jarzynowa|jarzynowa zupa|zupy|39|0.9|1.3|6.5|1.2||talerz:350|policzone||||ubytek 40 g',
+    'krupnik|Krupnik (zupa z kaszą jęczmienną)|krupnik zupa kasza|zupy|42|0.7|1.3|7.3|1||miska:300|policzone||||kasza gotowana, warzywa i masło, bez mięsa z wywaru (wartość może być zaniżona); ubytek 40 g wody; proporcje robocze',
+    'kalafiorowa|Zupa kalafiorowa|kalafiorowa zupa kalafior|zupy|36|0.9|1.9|4.5|0.9||miska:300|policzone||||kalafior, ziemniaki, marchew, masło, śmietana (USDA sour cream); ubytek 50 g wody; proporcje robocze',
+    'fasolowa|Zupa fasolowa|fasolowa zupa fasola|zupy|72|3.2|2.5|9.5|2||miska:300|policzone||||fasola ugotowana, warzywa, kiełbasa wędzona (USDA Polish sausage), koncentrat; ubytek 40 g wody; proporcje robocze',
     'salatka-grecka|Sałatka grecka|salatka|salatki|107|3.2|9|4.2|0.9||miska:250|policzone||||bez oliwek',
     'salatka-jarzynowa|Sałatka jarzynowa|jarzynowa salatka|salatki|157|3.5|11.9|9.3|1.7||łyżka:25;porcja:150|policzone||||marchew surowa (zamiast gotowanej)',
     'salatka-kurczak|Sałatka z kurczakiem|salatka z kurczakiem|salatki|86|8|4.3|4.1|0.9||miska:300|policzone||||sos z oliwy',
@@ -31872,11 +31903,11 @@ var MirrorBaza = (function () {
     'makaron-pomidorowy': { sk: [['makaron','169737',200],['przecier-pomidorowy','170460',100],['cebula','170000',15],['oliwa','171413',6]], ub: 15, m: 306, u: 'ubytek 15 g wody' },
     'lasagne': { sk: [['makaron-suchy','169736',40],['fdc171796','171796',70],['przecier-pomidorowy','170460',80],['mozzarella','170845',30],['mleko-2','172205',60],['maslo','173410',5],['maka-pszenna','168894',5],['cebula','170000',15],['woda','173647',140]], ub: 140, m: 305, u: 'płaty suche + woda wchłonięta (40 g makaronu chłonie ok. 80 g wody); ubytek 140 g (parowanie sosu i wchłonięta woda w bilansie)' },
     'sushi': { sk: [['fdc168932','168932',160],['fdc168458','168458',3],['fdc175167','175167',30],['ogorek','168409',30],['cukier','169655',4]], ub: 0, m: 227, u: 'ryż sushi gotowany, nori, łosoś surowy, ogórek; ocet pominięty (ok. 0 kcal)' },
-    'zurek': { sk: [['woda','173647',250],['fdc172954','172954',30],['jajko-twarde','173424',25],['ziemniaki-gotowane','170440',60],['smietanka-30','170859',15],['maka-pszenna','168894',8],['marchew','170393',20]], ub: 58, m: 350, u: 'pół jajka na talerz; ubytek 58 g (parowanie)' },
+    'zurek': { sk: [['woda','173647',250],['fdc172954','172954',30],['jajko-twarde','173424',25],['ziemniaki-gotowane','170440',60],['smietanka-30','170858',15],['maka-pszenna','168894',8],['marchew','170393',20]], ub: 58, m: 350, u: 'pół jajka na talerz; ubytek 58 g (parowanie)' },
     'rosol': { sk: [['woda','173647',250],['kurczak-piers','171477',30],['makaron','169737',40],['marchew','170393',25],['seler','170400',15],['natka','170416',2]], ub: 60, m: 302, u: 'bez tłuszczu z wywaru (wartość lekko zaniżona); ubytek 60 g' },
-    'pomidorowa': { sk: [['woda','173647',250],['przecier-pomidorowy','170460',100],['koncentrat-pomidorowy','170459',15],['ryz-bialy','168878',40],['marchew','170393',20],['seler','170400',10],['smietanka-30','170859',10],['maslo','173410',5]], ub: 50, m: 400, u: 'ryż gotowany; ubytek 50 g' },
+    'pomidorowa': { sk: [['woda','173647',250],['przecier-pomidorowy','170460',100],['koncentrat-pomidorowy','170459',15],['ryz-bialy','168878',40],['marchew','170393',20],['seler','170400',10],['smietanka-30','170858',10],['maslo','173410',5]], ub: 50, m: 400, u: 'ryż gotowany; ubytek 50 g' },
     'ogorkowa': { sk: [['woda','173647',250],['ogorek-kiszony','168558',80],['ziemniaki-gotowane','170440',80],['marchew','170393',20],['fdc171257','171257',20],['maslo','173410',5]], ub: 55, m: 400, u: 'śmietana = USDA sour cream; ubytek 55 g' },
-    'krem-warzywny': { sk: [['dynia','168448',150],['ziemniaki-gotowane','170440',50],['marchew','170393',30],['cebula','170000',20],['woda','173647',150],['smietanka-30','170859',20],['olej-rzepakowy','172336',5]], ub: 70, m: 355, u: 'ubytek 70 g' },
+    'krem-warzywny': { sk: [['dynia','168448',150],['ziemniaki-gotowane','170440',50],['marchew','170393',30],['cebula','170000',20],['woda','173647',150],['smietanka-30','170858',20],['olej-rzepakowy','172336',5]], ub: 70, m: 355, u: 'ubytek 70 g' },
     'barszcz': { sk: [['woda','173647',250],['burak','169146',80],['marchew','170393',10],['cebula','170000',10]], ub: 20, m: 330, u: 'czysty barszcz (bez zabielania); ubytek 20 g' },
     'flaki': { sk: [['fdc170599','170599',100],['marchew','170393',30],['seler','170400',20],['cebula','170000',15],['woda','173647',250],['maslo','173410',5],['maka-pszenna','168894',5]], ub: 70, m: 355, u: 'flaki wołowe surowe; ubytek 70 g' },
     'grochowka': { sk: [['groch','172429',130],['ziemniaki-gotowane','170440',50],['marchew','170393',25],['boczek','167914',15],['cebula','170000',15],['woda','173647',200]], ub: 30, m: 405, u: 'groch gotowany; ubytek 30 g' },
@@ -31899,7 +31930,21 @@ var MirrorBaza = (function () {
     'ryz-z-jablkami': { sk: [['ryz-bialy','168878',150],['jablko','171688',100],['cukier','169655',5]], ub: 10, m: 245, u: 'ryż ugotowany, jabłko surowe, łyżeczka cukru; ubytek 10 g wody; proporcje robocze' },
     'fasolka-bretonska': { sk: [['fasola-biala','175203',120],['kielbasa','172954',30],['przecier-pomidorowy','170460',50],['cebula','170000',20],['olej-rzepakowy','172336',5],['woda','173647',40]], ub: 40, m: 225, u: 'fasola ugotowana, kiełbasa wędzona, przecier, cebula; ubytek 40 g wody; proporcje robocze' },
     'kawa-mleko': { sk: [['kawa','171890',150],['mleko-2','172205',50]], ub: 0, m: 200, u: 'kawa czarna i mleko 2% w proporcji 3:1; proporcje robocze' },
-    'herbata-cukier': { sk: [['herbata','173227',245],['cukier','169655',5]], ub: 0, m: 250, u: 'herbata i jedna łyżeczka cukru' }
+    'herbata-cukier': { sk: [['herbata','173227',245],['cukier','169655',5]], ub: 0, m: 250, u: 'herbata i jedna łyżeczka cukru' },
+    'sledz-w-oleju': { sk: [['fdc175116','175116',80],['olej-rzepakowy','172336',20]], ub: 0, m: 100, u: 'śledź atlantycki surowy (USDA 175116) 80 g i olej rzepakowy 20 g; proporcje robocze, bez soli i marynaty; wartość orientacyjna' },
+    'sledz-w-smietanie': { sk: [['fdc175116','175116',60],['fdc171257','171257',35],['cebula','170000',5]], ub: 0, m: 100, u: 'śledź atlantycki surowy 60 g, śmietana (USDA sour cream) 35 g, cebula 5 g; proporcje robocze; wartość orientacyjna' },
+    'chleb-mieszany': { sk: [['chleb-pszenny','174924',50],['chleb-zytni','172684',50]], ub: 0, m: 100, u: 'połowa chleba pszennego, połowa żytniego (USDA); proporcja robocza, polskie chleby mieszane mają różny skład' },
+    'krupnik': { sk: [['woda','173647',250],['kasza-jeczmienna','170285',40],['ziemniaki-gotowane','170440',50],['marchew','170393',25],['seler','170400',15],['natka','170416',2],['maslo','173410',5]], ub: 40, m: 347, u: 'kasza gotowana, warzywa i masło, bez mięsa z wywaru (wartość może być zaniżona); ubytek 40 g wody; proporcje robocze' },
+    'kalafiorowa': { sk: [['woda','173647',250],['kalafior','169986',100],['ziemniaki-gotowane','170440',50],['marchew','170393',20],['maslo','173410',5],['fdc171257','171257',15]], ub: 50, m: 390, u: 'kalafior, ziemniaki, marchew, masło, śmietana (USDA sour cream); ubytek 50 g wody; proporcje robocze' },
+    'fasolowa': { sk: [['woda','173647',250],['fasola-biala','175203',100],['ziemniaki-gotowane','170440',50],['marchew','170393',20],['fdc172954','172954',20],['koncentrat-pomidorowy','170459',10],['cebula','170000',15],['olej-rzepakowy','172336',5]], ub: 40, m: 430, u: 'fasola ugotowana, warzywa, kiełbasa wędzona (USDA Polish sausage), koncentrat; ubytek 40 g wody; proporcje robocze' },
+    'ryz-na-mleku': { sk: [['mleko-2','172205',200],['ryz-bialy','168878',60],['cukier','169655',8]], ub: 0, m: 268, u: 'mleko 2%, ryż ugotowany, łyżeczka cukru; proporcje robocze' },
+    'ryba-po-grecku': { sk: [['dorsz','171956',100],['marchew','170393',60],['cebula','170000',30],['koncentrat-pomidorowy','170459',20],['olej-rzepakowy','172336',10],['woda','173647',30]], ub: 20, m: 230, u: 'dorsz gotowany (USDA) bez panierki, warzywa duszone z koncentratem; ubytek 20 g wody; proporcje robocze' },
+    'papryka-nadziewana': { sk: [['papryka-zielona','170427',150],['wieprzowina-mielona','168372',70],['ryz-suchy','168877',10],['cebula','170000',10],['przecier-pomidorowy','170460',60],['olej-rzepakowy','172336',3],['woda','173647',30]], ub: 40, m: 293, u: 'papryka zielona, mielone wieprzowe, ryż liczony na sucho, sos z przecieru; ubytek 40 g wody; proporcje robocze' },
+    'klopsiki': { sk: [['wieprzowina-mielona','168372',100],['bulka-pszenna','175031',15],['mleko-2','172205',10],['cebula','170000',15],['jajko','171287',10],['olej-rzepakowy','172336',5]], ub: 22, m: 133, u: 'mięso mielone wieprzowe, bułka, jajko, cebula, smażone na oleju; ubytek 22 g wody jak w kotlecie mielonym; proporcje robocze' },
+    'gulasz-wolowy': { sk: [['fdc174051','174051',150],['cebula','170000',50],['papryka','170108',30],['koncentrat-pomidorowy','170459',10],['olej-rzepakowy','172336',5],['maka-pszenna','168894',5],['woda','173647',150]], ub: 150, m: 250, u: 'wołowina łopatkowa surowa chuda (USDA 174051) zamiast wieprzowej jak w „gulasz”; ubytek 150 g wody jak w „gulasz”; proporcje robocze' },
+    'nalesniki-kapusta': { sk: [['nalesnik','',100],['kapusta-kiszona','169279',60],['pieczarki','169251',20],['olej-rzepakowy','172336',3]], ub: 25, m: 158, u: 'naleśnik (pozycja bazy) i farsz z kapusty kiszonej i pieczarek; ubytek 25 g wody z farszu; proporcje robocze' },
+    'kapusta-zasmazana': { sk: [['kapusta-kiszona','169279',150],['olej-rzepakowy','172336',8],['maka-pszenna','168894',5],['woda','173647',50]], ub: 70, m: 143, u: 'kapusta kiszona duszona z zasmażką; ubytek 70 g wody; proporcje robocze' },
+    'marchewka-groszek': { sk: [['marchew','170393',80],['groszek','170420',60],['maslo','173410',5],['woda','173647',40]], ub: 40, m: 145, u: 'marchew surowa i groszek gotowany duszone z masłem; ubytek 40 g wody; proporcje robocze' }
   };
 
   function norm(s) {
@@ -32025,7 +32070,7 @@ var MirrorRejestr = (function (Baza) {
   var INDEKS = null;
   function indeks() {
     if (INDEKS) return INDEKS;
-    INDEKS = Baza.PRODUKTY.map(function (p) {
+    INDEKS = Baza.PRODUKTY.concat(WL).map(function (p) { // gamer-282: + własne produkty
       return { p: p, tok: tokeny(p.n + ' ' + p.al).map(function (t) { return { t: t, s: rdzen(t) }; }), pierwsze: tokeny(p.n)[0] };
     });
     return INDEKS;
@@ -32064,6 +32109,7 @@ var MirrorRejestr = (function (Baza) {
       }
       if (!ok) return;
       var u = uz[it.p.id], bonus = u ? Math.min(30, 8 * Math.log(1 + u.n)) : 0;
+      if (it.p.wlasny) bonus += 15; // gamer-282 ROBOCZO: własny produkt wyżej na liście
       wyn.push({ p: it.p, wynik: suma / qt.length + bonus, uzyty: !!u });
     });
     wyn.sort(function (a, b) { return (b.wynik - a.wynik) || (a.p.n.length - b.p.n.length); });
@@ -32115,6 +32161,7 @@ var MirrorRejestr = (function (Baza) {
   // spec: {id, g} albo {id, por:'kromka', ile:2}
   function skladnik(spec) {
     var p = spec && Baza.znajdz(spec.id);
+    if (spec && spec.w100 && (!p || spec.staly)) p = produktZMigawki(spec); // gamer-282: wartości z chwili zapisu
     if (!p) return { blad: 'nie ma takiego produktu w bazie' };
     var g = spec.g, por, ile;
     if (spec.por !== undefined) {
@@ -32128,6 +32175,7 @@ var MirrorRejestr = (function (Baza) {
     var v = Baza.wartosci(p, g);
     var s = { id: p.id, n: p.n, g: Math.round(g * 10) / 10, kcal: v.kcal, b: v.b, t: v.t, w: v.w };
     if (por) { s.por = por.n; s.ile = ile; }
+    if (p.wlasny) { s.w100 = { kcal: p.kcal, b: p.b, t: p.t, w: p.w }; if (por) s.porG = por.g; } // gamer-282
     return { ok: true, s: s };
   }
   function sumaSkladnikow(specy) {
@@ -32196,7 +32244,7 @@ var MirrorRejestr = (function (Baza) {
     var odp = zm2.odp || st.odp;
     if (odp === 'nie_pamietam' || odp === 'pomijam') d.typ = odp;
     else if (zm2.skl) { d.typ = 'produkty'; d.skl = zm2.skl; if (zm2.opis === undefined) d.opis = ''; }
-    else if (Array.isArray(st.skl) && zm2.kcal === undefined && zm2.b === undefined && zm2.t === undefined && zm2.w === undefined) { d.typ = 'produkty'; d.skl = st.skl.map(function (s) { return s.por ? { id: s.id, por: s.por, ile: s.ile } : { id: s.id, g: s.g }; }); }
+    else if (Array.isArray(st.skl) && zm2.kcal === undefined && zm2.b === undefined && zm2.t === undefined && zm2.w === undefined) { d.typ = 'produkty'; d.skl = st.skl.map(function (s) { return specZSkl(s, true); }); }
     else {
       d.typ = 'wlasny';
       d.kcal = zm2.kcal !== undefined ? zm2.kcal : st.kcal;
@@ -32298,14 +32346,14 @@ var MirrorRejestr = (function (Baza) {
     var wzor = zbuduj({ dzien: '2000-01-01', slot: 'ob', typ: dane.skl ? 'produkty' : 'wlasny', skl: dane.skl, opis: nazwa, kcal: dane.kcal, b: dane.b, t: dane.t, w: dane.w });
     if (!wzor.ok) return wzor;
     var e = wzor.e, d = { id: nowyId(a, 'd'), nazwa: nazwa, kcal: e.kcal, b: e.b, t: e.t, w: e.w, makro: e.makro };
-    if (e.skl) d.skl = e.skl.map(function (s) { return s.por ? { id: s.id, por: s.por, ile: s.ile } : { id: s.id, g: s.g }; });
+    if (e.skl) d.skl = e.skl.map(function (s) { return specZSkl(s); });
     a.push(d);
     return zapiszKlucz(mag, KLUCZ_DANIA, a) ? { ok: true, danie: d } : { ok: false, blad: 'zapis w pamięci telefonu nie przeszedł' };
   }
   function zapiszDanieZWpisu(mag, wpisId, nazwa) {
     var e = wczytaj(mag).filter(function (x) { return x && x.id === wpisId; })[0];
     if (!e) return { ok: false, blad: 'nie ma takiego wpisu' };
-    if (Array.isArray(e.skl) && e.skl.length) return zapiszDanie(mag, { nazwa: nazwa, skl: e.skl.map(function (s) { return s.por ? { id: s.id, por: s.por, ile: s.ile } : { id: s.id, g: s.g }; }) });
+    if (Array.isArray(e.skl) && e.skl.length) return zapiszDanie(mag, { nazwa: nazwa, skl: e.skl.map(function (s) { return specZSkl(s); }) });
     var v = widok(e);
     return zapiszDanie(mag, { nazwa: nazwa, kcal: v.kcal, b: v.b, t: v.t, w: v.w });
   }
@@ -32432,6 +32480,121 @@ var MirrorRejestr = (function (Baza) {
     wynik.gotowa = true; return wynik;
   }
 
+  // ---------- gamer-282: własne produkty z etykiety (osobny klucz, tylko w tym telefonie, DD-533 A) ----------
+  // Produkt ma wartości na 100 g przepisane z opakowania. Wpis pamięta wartości z chwili zapisu (s.w100, s.porG),
+  // więc zmiana albo usunięcie produktu nie zmienia i nie psuje wcześniejszych wpisów. Bez punktów i bez oceny produktu.
+  var KLUCZ_PROD = 'mirror-gra-tester-125dcab091.produkty', LIMIT_PROD = 200;
+  var PROG_KCAL_ROZN = 20, PROG_KCAL_PROC = 0.15; // ROBOCZO: „wyraźna różnica” kcal wobec 4B+9T+4W
+  var NAZWY_POL = { kcal: 'kcal', b: 'białko', t: 'tłuszcz', w: 'węglowodany' };
+  var WL = [], WL_ID = {};
+  var znajdzBazy = Baza.znajdz;
+  // Baza.znajdz widzi też własne produkty, więc ekran, „Ostatnio używane”, „Twoje posiłki” i dyktowanie działają bez zmian
+  Baza.znajdz = function (id) { return znajdzBazy(id) || (Object.prototype.hasOwnProperty.call(WL_ID, id) ? WL_ID[id] : null); };
+  function pusty(x) { return x === undefined || x === null || String(x).trim() === ''; }
+  // przecinek i kropka działają tak samo; spacje (np. „1 200”) są pomijane
+  function num(x) {
+    var t = String(x).replace(/\s/g, '').replace(',', '.');
+    return /^-?(\d+(\.\d*)?|\.\d+)$/.test(t) ? +t : NaN;
+  }
+  function produktZDanych(d) {
+    return { id: d.id, n: d.n, al: '', kat: 'wlasne', kcal: d.kcal, b: d.b, t: d.t, w: d.w, bl: 0, alk: 0,
+      por: d.porG ? [{ n: d.porN === 'opakowanie' ? 'opakowanie' : 'sztuka', g: d.porG }] : [],
+      zr: 'wlasny', fdc: 0, stan: '', para: '', opis: '', ref: 0, szac: false, wlasny: true };
+  }
+  function produktZMigawki(spec) {
+    var m = spec.w100; if (!m || !liczba(m.kcal) || !liczba(m.b) || !liczba(m.t) || !liczba(m.w)) return null;
+    return produktZDanych({ id: spec.id, n: spec.n || 'Twój produkt', kcal: m.kcal, b: m.b, t: m.t, w: m.w, porN: spec.por, porG: spec.porG });
+  }
+  // spec składnika do ponownego przeliczenia; staly=true: liczymy z wartości z chwili zapisu (edycja wpisu)
+  function specZSkl(s, staly) {
+    var o = s.por ? { id: s.id, por: s.por, ile: s.ile } : { id: s.id, g: s.g };
+    if (s.w100) { o.w100 = s.w100; o.n = s.n; if (s.porG) o.porG = s.porG; if (staly) o.staly = true; }
+    return o;
+  }
+  function listaWlasnych(mag) {
+    return wczytajKlucz(mag, KLUCZ_PROD).filter(function (d) { return d && typeof d.id === 'string' && /^wl-/.test(d.id) && typeof d.n === 'string' && liczba(d.kcal) && liczba(d.b) && liczba(d.t) && liczba(d.w); });
+  }
+  function wczytajWlasne(mag) {
+    WL = listaWlasnych(mag).map(produktZDanych); WL_ID = {};
+    WL.forEach(function (p) { WL_ID[p.id] = p; });
+    INDEKS = null; return WL.length;
+  }
+  // dane: {nazwa, kcal, b, t, w, porN?: 'sztuka'|'opakowanie', porG?}; liczby także jako tekst z przecinkiem
+  // Blokuje tylko wartości niemożliwe. Wyraźna różnica kcal wobec 4B+9T+4W to ostrzeżenie, nie blokada.
+  function sprawdzProdukt(dane) {
+    dane = dane || {};
+    var nazwa = String(dane.nazwa || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!nazwa) return { ok: false, blad: 'Wpisz nazwę produktu.', pole: 'n' };
+    var v = {}, pola = ['kcal', 'b', 't', 'w'];
+    for (var i = 0; i < pola.length; i++) {
+      var k = pola[i], x = dane[k], n;
+      if (pusty(x)) return { ok: false, blad: 'Wpisz ' + NAZWY_POL[k] + ' z kolumny „w 100 g”. Jeśli na opakowaniu jest 0, wpisz 0.', pole: k };
+      n = num(x);
+      if (isNaN(n)) return { ok: false, blad: 'W polu „' + NAZWY_POL[k] + '” wpisz samą liczbę, np. 12,5.', pole: k };
+      if (n < 0) return { ok: false, blad: 'Wartości z opakowania nie są ujemne. Sprawdź pole „' + NAZWY_POL[k] + '”.', pole: k };
+      v[k] = n;
+    }
+    if (v.kcal > 900) return { ok: false, blad: 'W 100 g może być najwyżej 900 kcal. Sprawdź, czy to kolumna „w 100 g” i kcal, a nie kJ.', pole: 'kcal' };
+    if (v.b + v.t + v.w > 100) return { ok: false, blad: 'Białko, tłuszcz i węglowodany razem dają więcej niż 100 g w 100 g. Sprawdź kolumnę „w 100 g”.', pole: 'b' };
+    var d = { n: nazwa, kcal: Math.round(v.kcal), b: r1(v.b), t: r1(v.t), w: r1(v.w) };
+    if (!pusty(dane.porG)) {
+      var pg = num(dane.porG);
+      if (isNaN(pg) || pg <= 0 || pg > 5000) return { ok: false, blad: 'Waga sztuki albo opakowania: od 1 do 5000 g. To pole możesz zostawić puste.', pole: 'porG' };
+      d.porN = dane.porN === 'opakowanie' ? 'opakowanie' : 'sztuka'; d.porG = r1(pg);
+    }
+    var zMakro = Math.round(energia(v.b, v.t, v.w)), ostr = null;
+    if (Math.abs(v.kcal - zMakro) > Math.max(PROG_KCAL_ROZN, PROG_KCAL_PROC * v.kcal)) ostr = { kcal: d.kcal, zMakro: zMakro };
+    return { ok: true, d: d, ostrzezenie: ostr };
+  }
+  // id nigdy się nie powtarza (także po usunięciu), więc stary wpis nie trafi na inny produkt
+  function nowyIdProd(a) {
+    var uzyte = {}; a.forEach(function (d) { if (d && d.id) uzyte[d.id] = 1; });
+    var baza = 'wl-' + Date.now().toString(36), id = baza, n = 1;
+    while (uzyte[id] || znajdzBazy(id)) id = baza + '-' + (++n);
+    return id;
+  }
+  function zapiszProdukty(mag, a) { return zapiszKlucz(mag, KLUCZ_PROD, a); }
+  function indeksProd(a, id) { for (var i = 0; i < a.length; i++) if (a[i] && a[i].id === id) return i; return -1; }
+  // opcje.mimo: zapis mimo ostrzeżenia o kcal (błonnik, alkohol i słodziki zmieniają wynik)
+  function dodajProdukt(mag, dane, opcje) {
+    var r = sprawdzProdukt(dane); if (!r.ok) return r;
+    if (r.ostrzezenie && !(opcje && opcje.mimo)) return { ok: false, ostrzezenie: r.ostrzezenie };
+    var a = wczytajKlucz(mag, KLUCZ_PROD);
+    if (a.length >= LIMIT_PROD) return { ok: false, blad: 'Masz już ' + LIMIT_PROD + ' własnych produktów. Usuń któryś, żeby dodać nowy.' };
+    var d = r.d; d.id = nowyIdProd(a); d.od = (opcje && opcje.dzis) || dzisISO();
+    a.push(d);
+    if (!zapiszProdukty(mag, a)) return { ok: false, blad: 'zapis w pamięci telefonu nie przeszedł' };
+    wczytajWlasne(mag);
+    return { ok: true, produkt: WL_ID[d.id], ostrzezenie: r.ostrzezenie };
+  }
+  function zmienProdukt(mag, id, dane, opcje) {
+    var a = wczytajKlucz(mag, KLUCZ_PROD), i = indeksProd(a, id);
+    if (i < 0) return { ok: false, blad: 'nie ma takiego produktu' };
+    var r = sprawdzProdukt(dane); if (!r.ok) return r;
+    if (r.ostrzezenie && !(opcje && opcje.mimo)) return { ok: false, ostrzezenie: r.ostrzezenie };
+    var d = r.d; d.id = id; d.od = a[i].od; d.zm = (opcje && opcje.dzis) || dzisISO();
+    a[i] = d;
+    if (!zapiszProdukty(mag, a)) return { ok: false, blad: 'zapis w pamięci telefonu nie przeszedł' };
+    wczytajWlasne(mag);
+    return { ok: true, produkt: WL_ID[id], ostrzezenie: r.ostrzezenie };
+  }
+  function usunProdukt(mag, id) {
+    var a = wczytajKlucz(mag, KLUCZ_PROD), i = indeksProd(a, id);
+    if (i < 0) return { ok: false, blad: 'nie ma takiego produktu' };
+    var u = a.splice(i, 1)[0];
+    if (!zapiszProdukty(mag, a)) return { ok: false, blad: 'zapis w pamięci telefonu nie przeszedł' };
+    wczytajWlasne(mag);
+    return { ok: true, usuniety: u, miejsce: i };
+  }
+  function przywrocProdukt(mag, d, miejsce) {
+    var a = wczytajKlucz(mag, KLUCZ_PROD);
+    if (!d || !d.id) return { ok: false };
+    if (indeksProd(a, d.id) >= 0) return { ok: true, juz: true };
+    a.splice(Math.min(Math.max(0, miejsce | 0), a.length), 0, d);
+    if (!zapiszProdukty(mag, a)) return { ok: false };
+    wczytajWlasne(mag); return { ok: true };
+  }
+
   return { KLUCZ: KLUCZ, KLUCZ_DANIA: KLUCZ_DANIA, SLOTY: SLOTY, MAX_WSTECZ: MAX_WSTECZ, PROG_DNI: PROG_DNI,
     magazynPamieci: magazynPamieci, magazynUrzadzenia: magazynUrzadzenia, wczytaj: wczytaj, dzisISO: dzisISO, przesun: przesun,
     szukaj: szukaj, podpowiedzi: podpowiedzi, statystykiUzycia: statystykiUzycia, rdzen: rdzen,
@@ -32439,7 +32602,9 @@ var MirrorRejestr = (function (Baza) {
     migruj: migruj, widok: widok, wpisyDnia: wpisyDnia, dzienPodsumowanie: dzienPodsumowanie, jakWczoraj: jakWczoraj,
     listaDan: listaDan, zapiszDanie: zapiszDanie, zapiszDanieZWpisu: zapiszDanieZWpisu, usunDanie: usunDanie, uzyjDania: uzyjDania,
     zrodlaKcal: zrodlaKcal, ZAMIANY: ZAMIANY,
-    czySzacunek: czySzacunek, etykietaKcal: etykietaKcal, NOTA_SZACUNEK: NOTA_SZACUNEK };
+    czySzacunek: czySzacunek, etykietaKcal: etykietaKcal, NOTA_SZACUNEK: NOTA_SZACUNEK,
+    KLUCZ_PROD: KLUCZ_PROD, listaWlasnych: listaWlasnych, wczytajWlasne: wczytajWlasne, sprawdzProdukt: sprawdzProdukt, // gamer-282
+    dodajProdukt: dodajProdukt, zmienProdukt: zmienProdukt, usunProdukt: usunProdukt, przywrocProdukt: przywrocProdukt, specZSkl: specZSkl };
 })(MirrorBaza);
 if (typeof module !== 'undefined' && module.exports) module.exports = MirrorRejestr;
 
@@ -32458,6 +32623,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
   var AI = { gotowe: false }; // miejsce na „Powiedz albo napisz, co zjadłaś” (usługa AI); ukryte, dopóki nie działa
   var DZIS = null; // tylko testy: stała data
   try { R.migruj(MAG); } catch (e) {}
+  try { R.wczytajWlasne(MAG); } catch (e) {} // gamer-282
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function dzis() { return DZIS || R.dzisISO(); }
@@ -32469,7 +32635,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
   function plPos(n) { return n === 1 ? 'posiłek' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'posiłki' : 'posiłków'; }
   function wpisy() { return R.wczytaj(MAG); }
   function zajete(a, d) { var z = {}; a.forEach(function (e) { if (e && e.dzien === d && SN[e.slot]) z[e.slot] = 1; }); return z; }
-  function specZ(s) { return s.por ? { id: s.id, por: s.por, ile: s.ile } : { id: s.id, g: s.g }; }
+  function specZ(s) { return R.specZSkl(s); } // gamer-282: z migawką własnego produktu
+  function specZS(s) { return R.specZSkl(s, true); } // gamer-282: edycja wpisu liczy z wartości z chwili zapisu
   function blokada() { try { return typeof fuseW === 'function' && !!fuseW(); } catch (e) { return false; } }
   function zrodla() { return R.zrodlaKcal(wpisy(), { dzis: dzis(), blokada: blokada() }); }
 
@@ -32512,7 +32679,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
 
   /* ---------- czynności ---------- */
   function wartosci(vals, id) { if (vals && vals[id] !== undefined) return vals[id]; var el = W.document && W.document.getElementById(id); return el ? el.value : ''; }
-  function zamknij() { U.otw = null; U.krok = 'wybor'; U.q = ''; U.prod = null; U.skl = []; U.edyt = null; U.eskl = null; U.blad = null; U.fokus = null; }
+  function zamknij() { U.otw = null; U.krok = 'wybor'; U.q = ''; U.prod = null; U.skl = []; U.edyt = null; U.eskl = null; U.blad = null; U.fokus = null; U.wlEd = null; U.wlOstr = null; U.wlv = null; }
   function wybierzProd(id) {
     var p = B.znajdz(id); if (!p) return;
     var d = domyslna(p); U.prod = id; U.por = d.por; U.ile = d.ile; U.gram = d.gram; U.krok = 'porcja'; U.blad = null; U.fokus = null;
@@ -32544,8 +32711,40 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
     if (k === 'zapisz') { if (U.por === 'g') U.gram = +wartosci(vals, 'g275-g') || U.gram; var sp = specTeraz(); if (!sp) return; zapiszSkl(U.skl.concat([sp])); return; }
     if (k === 'kolejny') { if (U.por === 'g') U.gram = +wartosci(vals, 'g275-g') || U.gram; var sp2 = specTeraz(); var t = R.skladnik(sp2); if (!t.ok) { U.blad = t.blad; return; } U.skl.push(sp2); U.prod = null; U.krok = 'wybor'; U.q = ''; U.fokus = 'g275-q'; return; }
     if (k === 'zapskl') { if (U.skl.length) zapiszSkl(U.skl.slice()); return; }
-    if (k === 'wroc') { U.prod = null; U.krok = 'wybor'; U.blad = null; return; }
+    if (k === 'wroc' && U.krok === 'etyk' && U.wlEd && B.znajdz(U.wlEd)) { U.prod = U.wlEd; U.krok = 'porcja'; U.wlEd = null; U.wlOstr = null; U.wlv = null; U.blad = null; return; } // gamer-282
+    if (k === 'wroc') { U.prod = null; U.krok = 'wybor'; U.blad = null; U.wlOstr = null; return; }
     if (k === 'wlasny') { U.krok = 'wlasny'; U.blad = null; U.fokus = 'g275-on'; return; }
+    // gamer-282: własny produkt z etykiety (krok 'etyk'); zapis tylko w telefonie
+    if (k === 'etyk') {
+      var q0 = v === 'q' ? String(U.q || '').trim().slice(0, 60) : '';
+      U.krok = 'etyk'; U.wlEd = null; U.wlOstr = null; U.blad = null; U.prod = null;
+      U.wlv = { xn: q0, xk: '', xb: '', xt: '', xw: '', xp: '', pj: 'sztuka' }; U.fokus = q0 ? 'g275-xk' : 'g275-xn'; return;
+    }
+    if (k === 'wled') {
+      var pe = B.znajdz(U.prod); if (!pe || !pe.wlasny) return; var po = pe.por[0];
+      U.krok = 'etyk'; U.wlEd = pe.id; U.wlOstr = null; U.blad = null; U.fokus = null;
+      U.wlv = { xn: pe.n, xk: fmtIle(pe.kcal), xb: fmtIle(pe.b), xt: fmtIle(pe.t), xw: fmtIle(pe.w), xp: po ? fmtIle(po.g) : '', pj: po ? po.n : 'sztuka' }; return;
+    }
+    if (k === 'wlpj') { czytajEtyk(vals); U.wlv.pj = v === 'opakowanie' ? 'opakowanie' : 'sztuka'; return; }
+    if (k === 'wlpopr') { czytajEtyk(vals); U.wlOstr = null; U.fokus = 'g275-xk'; return; }
+    if (k === 'wlzap') {
+      czytajEtyk(vals);
+      var xv = U.wlv, dane = { nazwa: xv.xn, kcal: xv.xk, b: xv.xb, t: xv.xt, w: xv.xw, porG: xv.xp, porN: xv.pj };
+      var c = R.sprawdzProdukt(dane);
+      if (!c.ok) { U.blad = c.blad; U.wlOstr = null; return; }
+      // ostrzeżenie o kcal: pierwszy raz pokazujemy podpowiedź; „Zapisz mimo to” tylko dla tych samych liczb
+      if (c.ostrzezenie && !(v === 'mimo' && U.wlOstr && U.wlOstr.kcal === c.ostrzezenie.kcal && U.wlOstr.zMakro === c.ostrzezenie.zMakro)) { U.wlOstr = c.ostrzezenie; U.blad = null; return; }
+      r = U.wlEd ? R.zmienProdukt(MAG, U.wlEd, dane, { mimo: true, dzis: dzis() }) : R.dodajProdukt(MAG, dane, { mimo: true, dzis: dzis() });
+      if (!r.ok) { U.blad = r.blad || 'Coś nie zadziałało. Spróbuj jeszcze raz.'; return; }
+      var zm0 = !!U.wlEd; U.wlEd = null; U.wlOstr = null; U.wlv = null; U.q = '';
+      wybierzProd(r.produkt.id); U.info = { slot: U.otw, txt: zm0 ? 'Produkt zmieniony ✓' : 'Produkt zapisany ✓' }; return;
+    }
+    if (k === 'wlus') {
+      var pu = B.znajdz(U.prod); if (!pu || !pu.wlasny) return;
+      r = R.usunProdukt(MAG, pu.id); if (!r.ok) { U.blad = r.blad; return; }
+      U.prod = null; U.krok = 'wybor'; U.blad = null;
+      U.cof = { typ: 'wlp', p: r.usuniety, miejsce: r.miejsce, txt: 'Usunięto produkt: ' + r.usuniety.n + '. Wcześniejsze wpisy zostają.' }; return;
+    }
     if (k === 'zapwl') {
       r = R.dodajWpis(MAG, { dzien: d, slot: U.otw, typ: 'wlasny', opis: String(wartosci(vals, 'g275-on')).trim(), kcal: String(wartosci(vals, 'g275-ok')).replace(',', '.').trim() }, { dzis: dzis() });
       if (!r.ok) { U.blad = r.blad; return; }
@@ -32559,7 +32758,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
     if (k === 'edyt') {
       var a = wpisy(), e2 = a.filter(function (x) { return x && x.id === v; })[0]; if (!e2) return;
       zamknij(); U.otw = e2.slot; U.edyt = v; U.krok = 'edyt';
-      U.eskl = Array.isArray(e2.skl) && e2.skl.length ? e2.skl.map(specZ) : null; return;
+      U.eskl = Array.isArray(e2.skl) && e2.skl.length ? e2.skl.map(specZS) : null; return;
     }
     if (k === 'eile') {
       var p = String(v).split(':'), j = +p[0], kier = +p[1], x = U.eskl && U.eskl[j]; if (!x) return;
@@ -32591,6 +32790,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
       var c = U.cof; U.cof = null; if (!c) return;
       if (c.typ === 'us') R.przywrocWpis(MAG, c.wpis, c.miejsce);
       if (c.typ === 'jw') c.ids.forEach(function (id) { R.usunWpis(MAG, id); });
+      if (c.typ === 'wlp') R.przywrocProdukt(MAG, c.p, c.miejsce); // gamer-282
       return;
     }
   }
@@ -32600,11 +32800,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
   /* ---------- widok ---------- */
   function wynikiHTML(q) {
     var uz = R.statystykiUzycia(wpisy()), l = q ? R.szukaj(q, { uzycie: uz, limit: 8 }) : R.podpowiedzi(uz, U.otw && twoje(U.otw, 1).length ? 3 : 6);
-    if (!l.length) return q ? '<p class="sub n" style="margin:0">Nie ma tego w bazie. Wybierz „Własny posiłek” i wpisz nazwę oraz kcal na oko.</p>' : '';
+    if (!l.length) return q ? '<p class="sub n" style="margin:0">Nie ma tego w bazie. Masz opakowanie? Przepisz wartości z etykiety. Bez opakowania wybierz „Własny posiłek” i wpisz kcal na oko.</p><button class="g275-ch g282-brak" data-zr="etyk" data-zv="q">Dodaj produkt z etykiety</button>' : ''; // gamer-282
     return (q ? '' : '<p class="g275-lab">Ostatnio używane</p>') + l.map(function (x) {
       var p = x.p, d = domyslna(p), g0 = d.por === 'g' ? d.gram : (p.por.filter(function (y) { return y.n === d.por; })[0] || { g: 100 }).g * d.ile;
       var kc = B.wartosci(p, g0).kcal, lab = d.por === 'g' ? Math.round(g0) + ' g' : fmtIle(d.ile) + ' ' + d.por;
-      return '<button class="zyw-i g275-p" data-zr="prod" data-zv="' + esc(p.id) + '"><span>' + esc(p.n) + '<small>' + esc(lab) + '</small></span><em>ok. ' + Math.round(kc) + ' kcal</em></button>';
+      return '<button class="zyw-i g275-p" data-zr="prod" data-zv="' + esc(p.id) + '"><span>' + esc(p.n) + '<small>' + (p.wlasny ? 'Twój produkt · ' : '') + esc(lab) + '</small></span><em>ok. ' + Math.round(kc) + ' kcal</em></button>';
     }).join('');
   }
   function panelWybor(slot) {
@@ -32621,7 +32821,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
     if (AI.gotowe) h += '<button class="btn ghost" data-zr="ai">Powiedz albo napisz, co ' + gg('zjadłaś', 'zjadłeś') + '</button>';
     h += '<label class="g275-lab" for="g275-q">' + (U.skl.length ? 'Kolejny produkt' : 'Szukaj produktu') + '</label><input id="g275-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="np. jajko, chleb, banan" value="' + esc(U.q) + '">';
     h += '<div id="g275-wyn" class="g275-tl" aria-live="polite">' + wynikiHTML(U.q) + '</div>';
-    if (!U.skl.length) h += '<div class="g275-alt"><button class="g275-ch" data-zr="wlasny">Własny posiłek</button><button class="g275-ch" data-zr="np">Nie pamiętam</button><button class="g275-ch" data-zr="pom">' + gg('Nie jadłam', 'Nie jadłem') + '</button></div>';
+    if (!U.skl.length) h += '<div class="g275-alt"><button class="g275-ch" data-zr="wlasny">Własny posiłek</button><button class="g275-ch" data-zr="etyk">Produkt z etykiety</button><button class="g275-ch" data-zr="np">Nie pamiętam</button><button class="g275-ch" data-zr="pom">' + gg('Nie jadłam', 'Nie jadłem') + '</button></div>';
     h += '<button class="trlk" data-zr="zamknij">Zamknij</button>';
     return h;
   }
@@ -32629,13 +32829,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
     var p = B.znajdz(U.prod); if (!p) return '';
     var sp = specTeraz(), r = R.skladnik(sp), kc = r.ok ? Math.round(r.s.kcal) : 0, bi = r.ok ? Math.round(r.s.b) : 0;
     var pa = p.para && B.znajdz(p.para), PRZED = /such|surow/;
-    var h = '<p class="g275-pn"><b>' + esc(p.n) + '</b></p>' + (pa ? '<p class="g275-lab" style="margin:0 0 4px">Kiedy ważysz?</p><div class="g275-chips" role="group" aria-label="Kiedy ważysz">' + [p, pa].sort(function (x) { return PRZED.test(x.stan) ? -1 : 1; }).map(function (x) { var on = x.id === p.id; return '<button class="g275-ch' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-zr="prod" data-zv="' + esc(x.id) + '">' + (PRZED.test(x.stan) ? 'przed gotowaniem' : 'po ugotowaniu') + '</button>'; }).join('') + '</div>' : '') + '<div class="g275-chips" role="group" aria-label="Porcja">' +
+    var h = '<p class="g275-pn"><b>' + esc(p.n) + '</b>' + (p.wlasny ? '<small class="g275-in">Twój produkt</small>' : '') + '</p>' + (pa ? '<p class="g275-lab" style="margin:0 0 4px">Kiedy ważysz?</p><div class="g275-chips" role="group" aria-label="Kiedy ważysz">' + [p, pa].sort(function (x) { return PRZED.test(x.stan) ? -1 : 1; }).map(function (x) { var on = x.id === p.id; return '<button class="g275-ch' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-zr="prod" data-zv="' + esc(x.id) + '">' + (PRZED.test(x.stan) ? 'przed gotowaniem' : 'po ugotowaniu') + '</button>'; }).join('') + '</div>' : '') + '<div class="g275-chips" role="group" aria-label="Porcja">' +
       p.por.map(function (x) { var on = U.por === x.n; return '<button class="g275-ch' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-zr="por" data-zv="' + esc(x.n) + '">' + esc(x.n) + ' · ' + x.g + ' g</button>'; }).join('') +
       '<button class="g275-ch' + (U.por === 'g' ? ' on' : '') + '" aria-pressed="' + (U.por === 'g') + '" data-zr="por" data-zv="g">gramy</button></div>';
     if (U.por === 'g') h += '<label class="g275-lab" for="g275-g">Ile gramów</label><div class="g275-st"><button data-zr="ile" data-zv="-1" aria-label="10 g mniej">−</button><input id="g275-g" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" value="' + Math.round(U.gram) + '"><button data-zr="ile" data-zv="1" aria-label="10 g więcej">+</button></div>';
     else h += '<div class="g275-st"><button data-zr="ile" data-zv="-1" aria-label="Pół porcji mniej">−</button><output aria-live="polite">' + fmtIle(U.ile) + ' × ' + esc(U.por) + '</output><button data-zr="ile" data-zv="1" aria-label="Pół porcji więcej">+</button></div>';
     h += '<p class="g275-kc" id="g275-kc">ok. ' + kc + ' kcal · białko ok. ' + bi + ' g</p>';
     h += '<button class="btn" data-zr="zapisz">Zapisz</button><div class="g275-row"><button class="trlk" data-zr="kolejny">+ Kolejny produkt do tego posiłku</button><button class="trlk" data-zr="wroc">‹ Wróć</button></div>';
+    if (p.wlasny) h += '<div class="g275-row"><button class="trlk" data-zr="wled">Zmień produkt</button><button class="trlk" data-zr="wlus">Usuń produkt</button></div>'; // gamer-282
     return h;
   }
   function panelWlasny(e) {
@@ -32644,6 +32845,43 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
       '<label class="g275-lab" for="g275-ok">Ile kcal, na oko</label><input id="g275-ok" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" placeholder="np. 350" value="' + (v && v.kcal !== null ? v.kcal : '') + '">' +
       (e ? '' : '<p class="sub n" style="margin:0">Nie wiesz, ile kcal? Wyszukaj produkty albo wybierz „Nie pamiętam”.</p>') +
       '<button class="btn" data-zr="' + (e ? 'ezap' : 'zapwl') + '">' + (e ? 'Zapisz zmiany' : 'Zapisz') + '</button>' + (e ? '' : '<button class="trlk" data-zr="wroc">‹ Wróć</button>');
+  }
+  /* gamer-282: produkt z etykiety (wartości w 100 g); istniejące klasy g275, bez nowych kolorów */
+  var POLA_ETYK = ['xn', 'xk', 'xb', 'xt', 'xw', 'xp'];
+  function czytajEtyk(vals) {
+    if (!U.wlv) U.wlv = { xn: '', xk: '', xb: '', xt: '', xw: '', xp: '', pj: 'sztuka' };
+    POLA_ETYK.forEach(function (f) {
+      var id = 'g275-' + f, x;
+      if (vals && vals[id] !== undefined) x = vals[id];
+      else { var el = W.document && W.document.getElementById(id); if (el) x = el.value; }
+      if (x !== undefined) U.wlv[f] = String(x);
+    });
+    return U.wlv;
+  }
+  function poleEtyk(f, lab, ph, extra) {
+    return '<label class="g275-lab" for="g275-' + f + '">' + lab + '</label><input id="g275-' + f + '" type="text" ' + extra +
+      ' autocomplete="off" placeholder="' + esc(ph) + '" value="' + esc(U.wlv ? U.wlv[f] : '') + '">';
+  }
+  function panelEtyk() {
+    if (!U.wlv) czytajEtyk(null);
+    var x = U.wlv, ed = !!U.wlEd, dec = 'inputmode="decimal" enterkeyhint="next"';
+    var h = '<p class="g275-pn"><b>' + (ed ? 'Zmień produkt' : 'Produkt z etykiety') + '</b></p>' +
+      '<p class="sub n" style="margin:0">Przepisz z opakowania, z kolumny: w 100 g.' + (ed ? ' Zmiana nie rusza posiłków, które już ' + gg('zapisałaś', 'zapisałeś') + '.' : '') + '</p>';
+    h += poleEtyk('xn', 'Nazwa produktu', 'np. jogurt pitny waniliowy', 'maxlength="60" enterkeyhint="next"');
+    h += poleEtyk('xk', 'Wartość energetyczna, kcal w 100 g', 'np. 250', dec);
+    h += '<div class="g282-3">' + [['xb', 'Białko'], ['xt', 'Tłuszcz'], ['xw', 'Węglowodany']].map(function (a) {
+      return '<div>' + poleEtyk(a[0], a[1], 'g', dec) + '</div>';
+    }).join('') + '</div>';
+    h += '<p class="g275-lab" style="margin:0">Sztuka albo opakowanie (opcjonalnie)</p><div class="g275-chips" role="group" aria-label="Sztuka albo opakowanie">' +
+      ['sztuka', 'opakowanie'].map(function (n) { var on = x.pj === n; return '<button class="g275-ch' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-zr="wlpj" data-zv="' + n + '">' + n + '</button>'; }).join('') + '</div>';
+    h += poleEtyk('xp', 'Ile waży ' + (x.pj === 'opakowanie' ? 'opakowanie' : 'sztuka') + ', w g', 'np. 150', 'inputmode="decimal" enterkeyhint="done"');
+    if (U.wlOstr) {
+      h += '<p class="g275-bl" role="status">Sprawdź liczby z opakowania. Z białka, tłuszczu i węglowodanów wychodzi ok. ' + U.wlOstr.zMakro +
+        ' kcal, a wpisane jest ' + U.wlOstr.kcal + ' kcal. Błonnik, alkohol i słodziki mogą to zmieniać.</p>' +
+        '<button class="btn" data-zr="wlzap" data-zv="mimo">Zapisz mimo to</button><button class="trlk" data-zr="wlpopr">Popraw liczby</button>';
+    } else h += '<button class="btn" data-zr="wlzap">' + (ed ? 'Zapisz zmiany' : 'Zapisz produkt') + '</button>';
+    h += '<button class="trlk" data-zr="wroc">‹ Wróć</button>';
+    return h;
   }
   function panelEdyt() {
     var e = wpisy().filter(function (x) { return x && x.id === U.edyt; })[0]; if (!e) return '';
@@ -32694,7 +32932,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
       h += lw.map(wpisHTML).join('');
       if (otw) {
         h += '<div class="g275-pan" id="g275-pan">' + (U.blad ? '<p class="g275-bl" role="alert">' + esc(U.blad) + '</p>' : '') +
-          (U.krok === 'porcja' ? panelPorcja() : U.krok === 'wlasny' ? panelWlasny(null) : U.krok === 'edyt' ? panelEdyt() : U.krok === 'ai' && W.MZR278 ? W.MZR278.panel(api278()) : panelWybor(s)) + '</div>';
+          (U.krok === 'porcja' ? panelPorcja() : U.krok === 'wlasny' ? panelWlasny(null) : U.krok === 'etyk' ? panelEtyk() : U.krok === 'edyt' ? panelEdyt() : U.krok === 'ai' && W.MZR278 ? W.MZR278.panel(api278()) : panelWybor(s)) + '</div>';
       }
       h += '</section>';
     });
@@ -32704,6 +32942,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
       '<p class="sub">Dotknij „+ Dodaj” przy posiłku. Na górze są Twoje posiłki: te, które zapisujesz najczęściej o tej porze. Możesz też wyszukać produkt i wybrać porcję. Wpis da się zmienić albo usunąć: dotknij go.</p>' +
       '<p class="sub">Pełny dzień to co najmniej 3 posiłki z kcal i bez „Nie pamiętam”. Z 3 pełnych dni powstaje Twoja lista w Deficycie z diety: produkty, które wracają często i dają dużo kcal.</p>' +
       '<p class="sub">Kcal i białko są orientacyjne: produkty mają wartości z tabel USDA, a polskie dania są policzone ze składników. Kalorie z rejestru nie zmieniają celu dnia. Porcje na oko prawie każdy zaniża, średnio o ok. 28%.</p>' +
+      '<p class="sub">Produkt, którego nie ma w bazie, możesz przepisać z opakowania: „Produkt z etykiety”. W wyszukiwarce ma dopisek „Twój produkt”. Zmiana albo usunięcie produktu nie zmienia wcześniejszych wpisów.</p>' + // gamer-282
       '<p class="sub">Wpisy są tylko na tym telefonie. Możesz wpisywać do 7 dni wstecz.</p>' +
       (typeof S !== 'undefined' && S.gender !== 'm' ? '<p class="sub" style="margin:0">Najlepiej nie zaczynaj rejestru tuż przed miesiączką ani w jej trakcie. Obraz jedzenia bywa wtedy inny niż zwykle.</p>' : '') +
       (W.MZR278 ? W.MZR278.jakDziala(api278()) : '') + // gamer-278
@@ -32769,6 +33008,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
     W.document.addEventListener('input', function (e) {
       var t = e.target; if (!t) return;
       if (t.id === 'g275-q') { U.q = t.value; var w = W.document.getElementById('g275-wyn'); if (w) w.innerHTML = wynikiHTML(U.q.trim()); }
+      if (U.wlv && /^g275-x[nkbtwp]$/.test(t.id)) U.wlv[t.id.slice(5)] = t.value; // gamer-282
       if (t.id === 'g275-g') { U.gram = +t.value || U.gram; var k = W.document.getElementById('g275-kc'), r = R.skladnik(specTeraz()); if (k && r.ok) k.textContent = 'ok. ' + Math.round(r.s.kcal) + ' kcal · białko ok. ' + Math.round(r.s.b) + ' g'; }
     }, true);
     W.document.addEventListener('keydown', function (e) {
@@ -32776,6 +33016,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
       if (t.id === 'g275-q') { e.preventDefault(); var f = W.document.querySelector('#g275-wyn [data-zr="prod"]'); if (f) f.click(); }
       if (t.id === 'g275-on') { e.preventDefault(); var n = W.document.getElementById('g275-ok'); if (n) n.focus(); }
       if (t.id === 'g275-ok' || t.id === 'g275-g') { e.preventDefault(); t.blur(); }
+      var NX = { 'g275-xn': 'g275-xk', 'g275-xk': 'g275-xb', 'g275-xb': 'g275-xt', 'g275-xt': 'g275-xw', 'g275-xw': 'g275-xp' }; // gamer-282
+      if (NX[t.id]) { e.preventDefault(); var n2 = W.document.getElementById(NX[t.id]); if (n2) n2.focus(); }
+      if (t.id === 'g275-xp') { e.preventDefault(); t.blur(); }
     }, true);
     W.document.addEventListener('focusin', function (e) { var t = e.target; if (t && t.id && /^g275-/.test(t.id)) pokaz(t); }, true);
     if (W.visualViewport) W.visualViewport.addEventListener('resize', function () { var t = W.document.activeElement; if (t && t.id && /^g275-/.test(t.id)) pokaz(t); });
@@ -32783,7 +33026,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MirrorReje
   }
 
   W.MZR275 = { wersja: 'v2.77.2-g275', widok: widok, listaNaglowek: listaNaglowek, listaStopka: listaStopka, syncZL: syncZL, kafelTekst: kafelTekst, twoje: twoje, AI: AI,
-    _act: act, _U: U, _mag: function (m) { MAG = m; }, _dzis: function (d) { DZIS = d; U.dzien = null; }, _wyniki: wynikiHTML };
+    _act: act, _U: U, _mag: function (m) { MAG = m; try { R.wczytajWlasne(MAG); } catch (e) {} }, _dzis: function (d) { DZIS = d; U.dzien = null; }, _wyniki: wynikiHTML };
 })();
 
 </script>
@@ -33393,7 +33636,7 @@ if(typeof render==='function'){var R0=render;render=function(){reset();var r=R0.
 .w18b-pyt p{margin:0 0 6px;font-size:14px;color:var(--ink);line-height:1.4}
 </style>
 <script id="mirror-w18b">
-/* gamer-280 · v2.80.2-w21u (roboczo) · Zdjęcia sylwetki tylko w telefonie.
+/* gamer-280 · v2.80.2-w21b (roboczo) · Zdjęcia sylwetki tylko w telefonie.
    Rozbudowa istniejącego ekranu F-11f (bez drugiego ekranu). Tylko wersja twórcy i tylko osoba dorosła.
    Zdjęcia: wyłącznie IndexedDB tej przeglądarki (baza osobna od klucza zapisu gry). Bez sieci, bez AI.
    W stanie gry S zapisujemy tylko flagi: S.photos, S.w18bP (zdanie prawdy przeczytane), S.w18bTr (wynik persist). */
@@ -33949,6 +34192,14 @@ window.MW18G={wersja:'w18g',decyzja:decyzja,zapowiedz:zapowiedz,ods:ods,sklep:sk
 })();
 </script>
 
+<style id="mirror-g282">
+/* gamer-282: trzy pola (białko, tłuszcz, węglowodany) w rzędzie; reszta to istniejące klasy g275 */
+.g282-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g282-3>div{min-width:0}
+.g282-3 .g275-lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* gdy wyszukiwanie nic nie znalazło, jest jeden przycisk etykiety (przy wyniku), bez powtórki w rzędzie */
+#g275-wyn:has(.g282-brak)~.g275-alt [data-zr="etyk"]{display:none}
+</style>
 <style id="tester2607">details.g26bnt,.g26nt,.g6-sim,[data-tworca="1"],.simw,#mg260-ud,#mggen,#mggenst,#mggen-stan,#mggen-ok,.w15b-tw,.mg14p,[data-k="tr"][data-v^="ga"],[data-w16="tworca-ok"]{display:none!important}</style>
 <style id="tester-czysto">details.g26nt,details.g26bnt{display:none!important}</style>
 <script id="tester-czysto-js">(function(){
@@ -33972,7 +34223,7 @@ window.MW18G={wersja:'w18g',decyzja:decyzja,zapowiedz:zapowiedz,ods:ods,sklep:sk
    S.gen2Stop={d:dz(),zdrowie:true,poziom:(S.gen2Plan.status&&S.gen2Plan.status.poziom)||'SZKIC_TRENERA',tester:'zdrowie-bez-kodu-trenera'};
    S.gen2Info={d:dz(),t:'Masz ograniczenie zdrowotne, więc plan z ciężarami najpierw sprawdza trener.'};return true}
  }catch(e){}return false}
- window.MT269={wersja:'v2.80.2-w21u',popraw:popraw};
+ window.MT269={wersja:'v2.80.3-g282u',popraw:popraw};
  if(popraw()){try{zapisz()}catch(e){}try{render()}catch(e){}}
  if(typeof render==='function'){var R1=render;render=function(){if(popraw()){try{zapisz()}catch(e){}}return R1.apply(this,arguments)}}
 })();</script>
